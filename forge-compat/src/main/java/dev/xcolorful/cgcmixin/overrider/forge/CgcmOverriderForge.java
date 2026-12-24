@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.forge;
 
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
+import dev.xcolorful.cgcmixin.overrider.core.compat.ModInfoProvider;
 import dev.xcolorful.cgcmixin.overrider.core.compat.bukkit.BukkitHelper;
 import dev.xcolorful.cgcmixin.overrider.core.display.CustomDisplayEntities;
 import dev.xcolorful.cgcmixin.overrider.core.feature.OverriderCreativeTabs;
@@ -22,6 +23,7 @@ public class CgcmOverriderForge {
         CgcmOverrider.init();
         ForgeOverriderConfig.register(mcSide);
         CustomDisplayEntities.registerAll(FMLJavaModLoadingContext.get().getModEventBus());
+        ModInfoProvider.setProvider(new ForgeModInfoProvider());
         OverriderCreativeTabs.registerAll(FMLJavaModLoadingContext.get().getModEventBus());
         BukkitHelper.init(new ForgeBukkitPlatform());
 

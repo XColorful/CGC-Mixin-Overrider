@@ -2,7 +2,10 @@ package dev.xcolorful.cgcmixin.overrider.core.script;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.missile.MissileManager;
 import dev.xcolorful.cgcmixin.overrider.core.signal.SignalManager;
+import dev.xcolorful.cgcmixin.overrider.core.skill.context.SkillContext;
+import dev.xcolorful.cgcmixin.overrider.core.skill.expression.ExpressionHelper;
 import dev.xcolorful.cgcmixin.overrider.core.storage.DataStorage;
 import dev.xcolorful.cgcmixin.overrider.core.storage.DataType;
 import dev.xcolorful.cgcmixin.overrider.core.storage.FloatScoreData;
@@ -28,8 +31,8 @@ import org.jetbrains.annotations.Nullable;
  *     <li>{@code VarFloat_<name>} 读写 F30 {@link DataStorage} 的 FLOAT 分类</li>
  *     <li>{@code VarString_<name>} 读写 F30 {@link DataStorage} 的 STRING 分类</li>
  * </ul>
- * 表达式求值依赖 F13，当前 {@code parseExpression} 原样返回表达式字符串，
- * {@code modify}/{@code storeLockingTarget} 作为 F12/F14 预留空实现。
+ * 表达式求值已接入 F13 {@link ExpressionHelper}；{@code storeLockingTarget} 接入 F09 脚本锁定目标存储；
+ * {@code modify} 由 F12/F14 动作参数入口实现。
  */
 @NeedHumanReview
 @PureAiGenerated
@@ -213,11 +216,17 @@ public final class GunScriptApiServer {
         @NeedHumanReview
         @PureAiGenerated
         public @Nullable String parseExpression(LivingEntity player, String expression) {
-            if (!(player instanceof ServerPlayer)) {
+            if (!(player instanceof ServerPlayer serverPlayer)) {
                 return null;
             }
-            // F13 表达式引擎尚未接入，保留占位返回原表达式
-            return expression;
+            try {
+                SkillContext context = new SkillContext(serverPlayer);
+                return ExpressionHelper.evaluate(expression, context, serverPlayer, serverPlayer, java.util.Map.of()).asString();
+            } catch (RuntimeException exception) {
+                CustomGun.LOGGER.warn("[cgcmoverrider] Failed to evaluate script expression '{}' for {}", expression,
+                        serverPlayer.getGameProfile().getName(), exception);
+                return "";
+            }
         }
 
         @Override
@@ -231,7 +240,9 @@ public final class GunScriptApiServer {
         @NeedHumanReview
         @PureAiGenerated
         public void storeLockingTarget(LivingEntity player) {
-            // F12 锁定目标状态入口，当前未实现
+            if (player instanceof ServerPlayer serverPlayer) {
+                MissileManager.storeScriptLockingTarget(serverPlayer, MissileManager.getLockingTarget(serverPlayer));
+            }
         }
 
         private static @Nullable Integer getScoreboardScore(LivingEntity player, String name) {
