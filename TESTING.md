@@ -1,9 +1,9 @@
 # 测试清单（TESTING）
 
 > 本文件只列出**你可以手动在游戏中验证**的项目；日志、编译与 Mixin 注入等由 Agent 检查，不列在这里。
-> 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md)、[docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md) 与 [docs/branches/feature/aim-shake-and-gun-shield.md](docs/branches/feature/aim-shake-and-gun-shield.md)。
+> 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md)、[docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md)、[docs/branches/feature/aim-shake-and-gun-shield.md](docs/branches/feature/aim-shake-and-gun-shield.md) 与 [docs/branches/feature/gun-durability-and-metadata.md](docs/branches/feature/gun-durability-and-metadata.md)。
 > 分支处理记录、提交记录与审查状态见对应分支文档。
-> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。
+> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。
 
 ## 调试与数据指令
 
@@ -73,6 +73,33 @@
 - [ ] 格挡后枪械 NBT `Extras.DurabilityDamage` 增加 `base_durability_damage + extra_durability_damage_on_blocked`（有格挡因子）或 `base_durability_damage`（因子为 0）；达到 `extras.durability` 上限后护盾失效不再格挡（后续技能系统可通过 `ON_SHIELD_BREAK` 接收）
 - [ ] 斧类（玩家或生物手持斧）在格挡正面近战且 `can_be_disabled_by_axes: true` 时：枪械进入 `cooldown` tick 物品冷却，冷却期间无法格挡；`can_be_disabled_by_axes: false` 时不进入冷却；投射物攻击不会触发破盾冷却
 - [ ] 服务端/客户端无异常日志，近战、箭矢、CGC 子弹、爆炸/自定义来源伤害均按上述规则拦截，未被格挡的伤害数值与未装护盾时一致
+
+## F05 枪械耐久（待测试）
+
+> 需要含 `extras.durability`、`damage_probability`、`show_vanilla_damage_bar`、`remove_on_damaged`、`remove_delay` 的枪械数据；服务端与客户端使用同一枪包。
+
+- [ ] 枪械 `extras.durability: 3`、`damage_probability: 1.0`：每次成功开火后枪械 NBT `Extras.DurabilityDamage` 增加 1（物品栏同步刷新），第 3 次开火后耐久达到上限；第 4 次开火被拦截且不再消耗弹匣子弹/生成子弹；日志无异常
+- [ ] 连发模式枪械 `durability: 1`：首发后损坏，本次连发后续子弹不再生成、不再消耗弹匣子弹；非连发模式损坏后无法开火
+- [ ] `damage_probability: 0` 时开火永不扣耐久；`damage_probability: 0.5` 时多次开火后耐久伤害按概率增长（非每次必增）
+- [ ] `show_vanilla_damage_bar: true` 且已受损时，客户端物品栏/手持物品显示原版耐久条，宽度随 `DurabilityDamage / durability` 缩短、颜色由绿变红；`show_vanilla_damage_bar: false` 时不显示原版耐久条；其他原版/模组物品耐久条不受影响
+- [ ] 任何 `durability > 0` 的枪械物品 Tooltip 均追加灰色 `耐久：剩余 / 上限`（英文客户端 `Durability: remaining / max`），且不破坏 CGC 原有枪械 Tooltip；耐久为 0 时不追加
+- [ ] `remove_on_damaged: true`、`remove_delay: 20`：损坏后主手持有约 20 tick 后枪械数量减少 1/消失（延迟 0 时损坏后很快移除）；延迟期间切换副手/切枪不再持有主手时，待执行任务仍按原定时间移除该枪械物品
+- [ ] 损坏后延迟移除执行前登出再重新进入世界：不会误移除其他槽位枪械，重新登录后主手若仍是损坏枪械可再次触发延迟移除
+- [ ] 与 F07 护盾联动：格挡后 `Extras.DurabilityDamage` 按护盾配置增加并触发耐久条更新；达到 `durability` 上限后护盾失效且 `ON_SHIELD_BREAK` 行为保留；未出现重复扣减或异常日志
+- [ ] 资源重载/客户端重连后枪械 `Extras.DurabilityDamage`、损坏拦截、耐久条与 Tooltip 保持正确
+
+## F02 模块配件与物品元数据（待测试）
+
+> 需要 `category: "module"` 的配件索引、枪械 `allow_attachment_types` 包含 `"module"`，以及按 CGC `attachment_tags` / `gun_attachments` modtags 配置的安装关系；`misc`、`hidden`、`tooltip_hide_flags` 按索引测试。
+
+- [ ] 含 `category: "module"` 的配件索引在服务端/客户端加载无报错；该配件显示在 `cgcmoverrider:module`（模块）创造页，不在原版 CGC 配件分类页中；隐藏或 `misc: true` 的 module 配件不在模块页
+- [ ] `misc: true` 的枪械/配件从 CGC 对应分类创造页消失并出现在 `cgcmoverrider:misc`（杂项）页，按 `slot_sort` 排序；枪械使用首个开火模式与默认弹匣构建；`hidden`/`hide_in_game` 的物品不出现在杂项页或任何 CGC 页
+- [ ] 创造页标题与 `MODULE` 分类名称中英文正确（`杂项`/`Misc`、`模块`/`Module`）；两个新页图标与搜索栏正常，启动/切页/资源重载无异常日志
+- [ ] `allow_attachment_types` 包含 `"module"` 的枪械打开改装界面，显示模块分类槽位（图标复用未知配件图标）并可安装/拆卸模块配件，枪械 NBT 使用 `attachment_module` 键保存；未声明安装关系的模块配件不可安装；`allow_attachment_types` 不含 `module` 时不显示模块槽位
+- [ ] 改装界面可选配件列表与各个分类按钮对齐，模块分类的配件列表不越界/不偏移；安装弹匣仍按 CGC 既有逻辑卸载枪内弹药
+- [ ] 枪械索引 `tooltip_hide_flags`（如 `["description", "state_info"]`，大小写混用）隐藏 CGC 枪械 Tooltip 对应部分（`description` / `state_info` / `base_info` / `enchantment_info` / `guide_tip` / `detail_info`），其他部分正常显示；未知 flag 不报错；未配置时 Tooltip 与原版 CGC 一致
+- [ ] 弹药索引 `hidden` 隐藏行为正常；弹药 `misc` 字段不改变弹药创造页归类（当前不消费）
+- [ ] 资源重载/客户端重连后 `MODULE` 分类、新创造页与元数据行为保持正常；无 Mixin 应用失败/枚举相关异常日志
 
 ## 搁置测试
 

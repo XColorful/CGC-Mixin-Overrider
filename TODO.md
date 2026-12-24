@@ -20,10 +20,10 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
 | F01 | [扩展枪包数据解析与同步](docs/todo/F01-extras-data-sync.md) | 🚧 部分完成 | `GunExtraHolder` / `AttachmentExtraHolder` / `BulletExtraHolder` 与索引元数据解析、原始 JSON 保留与 CGC 同步挂载已完成；`AMMO_DATA`、`RESISTANCE_TABLE_DATA` 资源管理与双端同步暂缓（详见文档与分支记录） |
-| F02 | [模块配件与物品元数据](docs/todo/F02-module-attachment-and-item-metadata.md) | ⚠️ 待办 | 配置注入 `MODULE` 配件类型、misc/module 创造页、hidden / preview / tooltip_hide_flags 等物品元数据 |
+| F02 | [模块配件与物品元数据](docs/todo/F02-module-attachment-and-item-metadata.md) | 🚧 部分完成 | 已通过 Mixin 注入 `MODULE` 配件分类、新增 misc/module 创造页、按 `misc` 过滤原分类创造页、按 `tooltip_hide_flags` 隐藏枪械 Tooltip 项；`hidden` 复用 CGC，预览字段与 Tooltip 定制待 F27，`gunpack_allow_attachments.json` 由 CGC modtags 等价能力替代 |
 | F03 | [多弹种与临时切换弹药](docs/todo/F03-switch-ammo-types.md) | ⚠️ 待办 | `ammo_types` / `switch_ammo_condition`、选弹界面、切弹动作、模型控制与弹药归还 |
 | F04 | [下挂枪械切换](docs/todo/F04-under-barrel-gun.md) | ⚠️ 待办 | `under_barrel` 独立下挂枪械的状态、弹药、开火模式、显示与按键切换 |
-| F05 | [枪械耐久与损坏](docs/todo/F05-gun-durability.md) | ⚠️ 待办 | `durability` / `damage_probability` / `remove_on_damaged` / 原版耐久条显示 |
+| F05 | [枪械耐久与损坏](docs/todo/F05-gun-durability.md) | 🚧 部分完成 | 已完成服务端耐久/损坏概率/延迟移除/护盾联动与耐久触发器事件、客户端原版耐久条与剩余耐久 Tooltip；技能消费（F12/F14）与脚本写入（F11）待后续接入 |
 | F06 | [瞄准抖动](docs/todo/F06-aim-shake.md) | 🚧 部分完成 | 已完成 `aim_shake` 客户端瞄准抖动、CGC 相机事件叠加、枪械/玩家 NBT 倍率读取、S2C 抖动网络同步与调试指令；NBT/脚本写入接口待 F11，服务端自动瞄准触发无需网络（按上游客户端计算） |
 | F07 | [枪械护盾](docs/todo/F07-gun-shield.md) | 🚧 部分完成 | 已完成 `shield` 格挡条件、角度、威力上限与覆盖值、冷却、耐久扣除与斧破盾、原版/枪射物伤害拦截、Overrider 事件总线触发器；技能消费（F12/F14）、HUD/状态同步（F24）、完整耐久系统（F05）与穿透衰减（F08）待后续接入 |
 | F08 | [子弹扩展弹道与命中效果](docs/todo/F08-bullet-ballistics-and-hit-effects.md) | ⚠️ 待办 | 穿透与衰减、抗性表、方块累积破坏、偏转、近炸引信、弹孔开关 |
