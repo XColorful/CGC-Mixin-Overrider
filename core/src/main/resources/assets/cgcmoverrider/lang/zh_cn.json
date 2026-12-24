@@ -71,5 +71,10 @@
   "message.cgcmoverrider.missile.profile": "导弹飞行剖面覆盖：%s（%s）. ",
   "message.cgcmoverrider.missile.skill_target": "技能锁定目标已设为 %1$s（#%2$s）. ",
   "message.cgcmoverrider.missile.skill_cleared": "技能锁定覆盖已清空. ",
-  "message.cgcmoverrider.missile.skill_pos": "技能锁定位置已设为 (%s, %s, %s). "
+  "message.cgcmoverrider.missile.skill_pos": "技能锁定位置已设为 (%s, %s, %s). ",
+  "message.cgcmoverrider.advanced_rendering_notify": "高级渲染处于禁用状态. 请在配置中启用以使用夜视瞄准镜等相关功能. ",
+  "message.cgcmoverrider.incompatible.downgrade": "检测到不兼容的 Mod：请将 %s 降级至 %s 版本。",
+  "message.cgcmoverrider.sound.played": "已向 %1$s 下发动态音效 %2$s（分组=%3$s，距离=%4$s，音量=%5$s，音高=%6$s，单声道=%7$s）. ",
+  "message.cgcmoverrider.sound.stopped": "已停止 %1$s 的动态音效分组 %2$s. ",
+  "message.cgcmoverrider.sound.invalid_name": "无效的音效名称：%s"
 }

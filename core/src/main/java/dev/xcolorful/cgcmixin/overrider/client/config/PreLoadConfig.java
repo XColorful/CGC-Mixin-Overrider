@@ -10,7 +10,7 @@ import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
  * <p>
  * 上游使用独立的预加载配置文件以便在默认枪包状态机替换前读取；CGC 配置构建器只提供
  * CLIENT/COMMON/SERVER 三类配置，这里合并注册到 CLIENT 配置的 PreLoad Settings 分组。
- * 消费逻辑随 F25 接入。
+ * 消费逻辑见 {@code DefaultStateMachineReplacement}（F25）。
  */
 @NeedHumanReview
 @PureAiGenerated

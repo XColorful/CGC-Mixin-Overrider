@@ -10,6 +10,7 @@ import dev.xcolorful.cgcmixin.overrider.core.command.sub.CameraCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.CustomDisplayCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.DashCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.DumpCommand;
+import dev.xcolorful.cgcmixin.overrider.core.command.sub.DynamicSoundCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.GunCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.HookCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.HudCommand;
@@ -64,7 +65,8 @@ public final class OverriderCommands {
                 .then(CameraCommand.get())
                 .then(CustomDisplayCommand.get())
                 .then(HudCommand.get())
-                .then(MissileCommand.get());
+                .then(MissileCommand.get())
+                .then(DynamicSoundCommand.get());
     }
 
     @NeedHumanReview

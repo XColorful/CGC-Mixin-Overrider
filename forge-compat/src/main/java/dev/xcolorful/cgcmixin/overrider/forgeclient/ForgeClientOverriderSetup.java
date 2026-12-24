@@ -4,6 +4,7 @@ import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
 import dev.xcolorful.cgcmixin.overrider.client.event.ActionLockClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.CameraClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.ClientOverriderEventHandlers;
+import dev.xcolorful.cgcmixin.overrider.client.event.ClientResourceReloadHooks;
 import dev.xcolorful.cgcmixin.overrider.client.event.GunExtrasClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.GunSwitchClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.HudClientEventHandlers;
@@ -12,6 +13,7 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.CustomGun;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -41,5 +43,12 @@ public final class ForgeClientOverriderSetup {
             CameraClientEventHandlers.registerAll(CustomGun.getEventRegister());
             HudClientEventHandlers.registerAll(CustomGun.getEventRegister());
         });
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @SubscribeEvent
+    public static void onRegisterReloadListeners(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener(ClientResourceReloadHooks.INSTANCE);
     }
 }

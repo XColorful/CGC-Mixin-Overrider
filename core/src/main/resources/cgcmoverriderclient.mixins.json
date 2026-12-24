@@ -25,7 +25,13 @@
     "EntityTurnMixin",
     "LocalShooterSwitchFireModeLockMixin",
     "CameraAccessMixin",
-    "DefaultGunHudMixin"
+    "DefaultGunHudMixin",
+    "ObjectAnimationRunnerMixin",
+    "AnimationStateContextMixin",
+    "GunAnimationStateContextMixin",
+    "SoundPlayManagerMixin",
+    "GunDisplayInstanceMixin",
+    "GunItemRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
