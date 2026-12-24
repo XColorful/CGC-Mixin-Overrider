@@ -168,6 +168,62 @@ public final class GunExtrasNbt {
 
     @NeedHumanReview
     @PureAiGenerated
+    public static @Nullable Boolean getOverrideNightVision(ItemStack gunItem) {
+        return getGunBooleanOrNull(gunItem, GunKeys.OVERRIDE_NIGHT_VISION);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setOverrideNightVision(ItemStack gunItem, @Nullable Boolean value) {
+        setNullableGunBoolean(gunItem, GunKeys.OVERRIDE_NIGHT_VISION, value);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable Boolean getOverrideThermalImaging(ItemStack gunItem) {
+        return getGunBooleanOrNull(gunItem, GunKeys.OVERRIDE_THERMAL_IMAGING);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setOverrideThermalImaging(ItemStack gunItem, @Nullable Boolean value) {
+        setNullableGunBoolean(gunItem, GunKeys.OVERRIDE_THERMAL_IMAGING, value);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable Boolean getOverrideMonochrome(ItemStack gunItem) {
+        return getGunBooleanOrNull(gunItem, GunKeys.OVERRIDE_MONOCHROME);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setOverrideMonochrome(ItemStack gunItem, @Nullable Boolean value) {
+        setNullableGunBoolean(gunItem, GunKeys.OVERRIDE_MONOCHROME, value);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static @Nullable Boolean getGunBooleanOrNull(ItemStack gunItem, String key) {
+        CompoundTag root = getGunRootTag(gunItem);
+        if (root == null || !root.contains(key, Tag.TAG_BYTE)) {
+            return null;
+        }
+        return root.getBoolean(key);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static void setNullableGunBoolean(ItemStack gunItem, String key, @Nullable Boolean value) {
+        if (value == null) {
+            removeGunKey(gunItem, key);
+        } else {
+            setGunBoolean(gunItem, key, value);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
     public static @Nullable CompoundTag getUnderBarrelRootTag(ItemStack gunItem) {
         CompoundTag root = getGunRootTag(gunItem);
         if (root == null || !root.contains(GunKeys.UNDER_BARREL_ROOT, Tag.TAG_COMPOUND)) {

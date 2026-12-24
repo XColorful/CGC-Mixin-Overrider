@@ -11,6 +11,7 @@ import dev.xcolorful.cgcmixin.overrider.core.command.OverriderCommands;
 import dev.xcolorful.cgcmixin.overrider.core.skill.Skill;
 import dev.xcolorful.cgcmixin.overrider.core.skill.SkillManager;
 import dev.xcolorful.cgcmixin.overrider.core.skill.TriggerType;
+import dev.xcolorful.cgcmixin.overrider.core.skill.action.ActionManager;
 import dev.xcolorful.cgcmixin.overrider.core.skill.context.SkillContext;
 import dev.xcolorful.cgcmixin.overrider.core.skill.expression.ExpressionHelper;
 import dev.xcolorful.cgcmixin.overrider.core.skill.reload.SkillReloadCoordinator;
@@ -121,7 +122,7 @@ public final class SkillCommand {
                 .then(Commands.literal("actions")
                         .executes(context -> {
                             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.skill.actions",
-                                    String.join(", ", SkillManager.actionNames()));
+                                    String.join(", ", ActionManager.registeredNames()));
                             return Command.SINGLE_SUCCESS;
                         }));
     }

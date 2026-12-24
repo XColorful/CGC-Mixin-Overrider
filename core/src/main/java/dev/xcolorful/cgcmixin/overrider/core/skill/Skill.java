@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.overrider.core.skill;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.skill.action.Action;
+import dev.xcolorful.cgcmixin.overrider.core.skill.action.ActionManager;
 import dev.xcolorful.cgcmixin.overrider.core.skill.condition.SkillCondition;
 import dev.xcolorful.cgcmixin.overrider.core.skill.context.SkillContext;
 import dev.xcolorful.cgcmixin.overrider.core.skill.expression.ExpressionHelper;
@@ -300,6 +301,12 @@ public final class Skill {
     @NeedHumanReview
     @PureAiGenerated
     public boolean triggerAction(SkillContext context) {
+        return this.triggerAction(context, -1);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public boolean triggerAction(SkillContext context, int magicNum) {
         if (!this.active) {
             return false;
         }
@@ -324,6 +331,7 @@ public final class Skill {
             }
         }
 
+        context.setGun(this.resolveSourceItem(context, magicNum));
         this.runActions(context);
 
         int repeatTimes = this.config.getFlags().getRepeatTimes();
@@ -342,7 +350,7 @@ public final class Skill {
 
     private void runActions(SkillContext context) {
         for (Action action : this.config.getActions()) {
-            action.perform(this, context);
+            ActionManager.performAction(action, this, context);
         }
     }
 
@@ -369,7 +377,7 @@ public final class Skill {
             return;
         }
         for (Action action : this.config.getReverseActions()) {
-            action.perform(this, context);
+            ActionManager.performAction(action, this, context);
         }
     }
 }

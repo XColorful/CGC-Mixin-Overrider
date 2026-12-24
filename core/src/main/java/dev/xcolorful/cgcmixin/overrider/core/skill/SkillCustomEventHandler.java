@@ -157,10 +157,12 @@ public final class SkillCustomEventHandler implements ICustomEventHandler {
         if (attacker instanceof ServerPlayer shooter) {
             SkillContext context = hitContext(shooter, victim, projectile, hit);
             SkillManager.trigger(TriggerType.ON_HIT_ENTITY, context);
+            applyModifiedBaseDamage(context, hit);
         }
         if (victim instanceof ServerPlayer victimPlayer) {
             SkillContext context = hitContext(victimPlayer, attacker, projectile, hit);
             SkillManager.trigger(TriggerType.ON_HIT_BY_TARGET, context);
+            applyModifiedBaseDamage(context, hit);
         }
     }
 
@@ -170,7 +172,14 @@ public final class SkillCustomEventHandler implements ICustomEventHandler {
                 .setBullet(projectile)
                 .setDamageSource(hit.context.getBulletDamage())
                 .setDamageAmount(hit.context.getBaseDamage())
-                .setSourceEvent(hit);
+                .setSourceEvent(hit)
+                .captureModifyBaseDamage(hit.context.getBaseDamage());
+    }
+
+    private static void applyModifiedBaseDamage(SkillContext context, ProjectileHitEntityEvent hit) {
+        if (context.hasModifyBaseDamage()) {
+            hit.context.setBaseDamage(context.getModifyBaseDamage());
+        }
     }
 
     private static ServerPlayer resolveShooter(GunProjectileEvent event) {

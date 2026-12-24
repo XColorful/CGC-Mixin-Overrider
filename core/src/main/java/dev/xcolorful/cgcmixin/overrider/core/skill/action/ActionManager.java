@@ -7,7 +7,9 @@ import dev.xcolorful.cgcmixin.overrider.core.skill.context.SkillContext;
 import dev.xcolorful.cgcmixin.overrider.core.skill.yaml.YamlNode;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -24,6 +26,7 @@ import java.util.function.Function;
 public final class ActionManager {
 
     private static final Map<String, Function<YamlNode, Action>> FACTORIES = new LinkedHashMap<>();
+    private static final Map<String, String> DISPLAY_NAMES = new LinkedHashMap<>();
 
     private ActionManager() {
     }
@@ -31,7 +34,10 @@ public final class ActionManager {
     @NeedHumanReview
     @PureAiGenerated
     public static void register(String typeName, Function<YamlNode, Action> factory) {
-        FACTORIES.put(typeName.trim().toLowerCase(Locale.ROOT), factory);
+        String trimmed = typeName.trim();
+        String key = trimmed.toLowerCase(Locale.ROOT);
+        FACTORIES.put(key, factory);
+        DISPLAY_NAMES.put(key, trimmed);
     }
 
     @NeedHumanReview
@@ -43,7 +49,7 @@ public final class ActionManager {
     @NeedHumanReview
     @PureAiGenerated
     public static Set<String> registeredNames() {
-        return Set.copyOf(FACTORIES.keySet());
+        return Collections.unmodifiableSet(new LinkedHashSet<>(DISPLAY_NAMES.values()));
     }
 
     @NeedHumanReview

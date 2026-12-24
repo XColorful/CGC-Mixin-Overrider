@@ -91,8 +91,11 @@ public final class ExpressionHelper {
         CameraTraceEvaluationScope scope = previousScope != null ? previousScope : new CameraTraceEvaluationScope();
         context.setCameraTraceEvaluationScope(scope);
         try {
-            Map<String, ExpressionValue> safeLocals = locals == null ? Map.of() : locals;
-            return new ExpressionEvaluator(expression, context, target, newSelf, safeLocals).evaluate();
+            Map<String, ExpressionValue> mergedLocals = new LinkedHashMap<>(context.getVariables());
+            if (locals != null) {
+                mergedLocals.putAll(locals);
+            }
+            return new ExpressionEvaluator(expression, context, target, newSelf, mergedLocals).evaluate();
         } finally {
             if (previousScope == null) {
                 scope.invalidate();

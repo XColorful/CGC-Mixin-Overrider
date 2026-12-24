@@ -142,12 +142,13 @@
 
 - `reload`：事务重载 `config/cgcmoverrider/{skills,conditions,actions}` 与数据包 `expansions/` / `cgcmoverrider/` 下的 YAML 定义；失败时保留旧定义。
 - `list`：列出已加载技能总数、按触发器分组计数、命名条件数与命名动作数。
-- `trigger` / `reverse`：手动触发或反向触发指定玩家的技能触发器（`trigger` 可带槽位 `magicNum`，用于快捷栏/信号槽位匹配），并写入 `[cgcmoverrider-debug] skill ...` 日志。
+- `trigger` / `reverse`：手动触发或反向触发指定玩家的技能触发器（`trigger` 可带槽位 `magicNum`，用于快捷栏/信号槽位匹配并解析来源枪械到动作上下文），并写入 `[cgcmoverrider-debug] skill ...` 日志。
 - `cancel`：取消指定技能并设置可选持续时间；`runRemaining` 为 `true` 时立即执行剩余调度任务。
 - `eval`：以指定玩家为上下文求值 F13 表达式并返回字符串结果。
-- `conditions` / `actions`：列出已加载的命名条件与命名动作。
+- `conditions`：列出已加载的命名条件。
+- `actions`：列出全部已注册动作类型，包括 `TriggerSignal`、`Message`、`RunCommand`、`Modify`、`CancelSkill`、`Chain`、`ChainAction`、`Branch`、`Timer`、`Animation`、`CancelAction`、`CustomDisplay`、`Dash`、`DisableItem`、`Effect`、`FlashEmitter`、`ForceFire`、`ForceRotation`、`Frostbite`、`GenerateBullet`、`Hurt`、`Ignite`、`InvalidateCache`、`MythicMobsSkill`、`NBTEdit`、`ParticleEmitter`、`ParticleUpdate`、`RenderUtil`、`SetAmmoType`、`SetAttachment`、`SetCamera`、`SetHUD`、`SetLockingPos`、`SetLockingTarget`、`SetSurfaceCamera`、`SetTexture`、`Shake`、`Sound`、`SudoAction`、`Summon`。
 
-技能定义文件位于本地 `config/cgcmoverrider/skills/*.yaml`、`conditions/*.yaml`、`actions/*.yaml` 以及数据包 `expansions/{skills,conditions,actions}/*.yaml` 或 `cgcmoverrider/{skills,conditions,actions}/*.yaml`；`gunpack_skills.json` 映射枪械 ID 与技能名，`values.json` / `values.yml` 提供 `Val_` 全局值。F12 首版仅提供动作子集（`TriggerSignal`、`Message`、`RunCommand`、`Modify` 子集、`CancelSkill`、`Chain`、`Branch`、`Timer`），未知动作会在首次执行时输出告警。
+技能定义文件位于本地 `config/cgcmoverrider/skills/*.yaml`、`conditions/*.yaml`、`actions/*.yaml` 以及数据包 `expansions/{skills,conditions,actions}/*.yaml` 或 `cgcmoverrider/{skills,conditions,actions}/*.yaml`；`gunpack_skills.json` 映射枪械 ID 与技能名，`values.json` / `values.yml` 提供 `Val_` 全局值。F14 动作库已注册全部动作类型；未知动作在首次执行时输出告警。受 F19/F21/F23/F26 阻塞或限制的 `ParticleEmitter`、`ParticleUpdate`、`SetSurfaceCamera`、`SetTexture` 等动作保留解析与注册，执行时记录限制告警并安全忽略受限部分。
 
 
 # English
@@ -292,10 +293,11 @@ Plays or stops a CGC resource sound for the target player through S2C message (1
 
 - `reload`: transactionally reloads YAML definitions under `config/cgcmoverrider/{skills,conditions,actions}` and resource-pack `expansions/` / `cgcmoverrider/`; failed reloads keep the previous definitions.
 - `list`: prints total skills, per-trigger counts, and the number of named conditions/actions.
-- `trigger` / `reverse`: manually triggers or reverse-triggers a player's skill trigger (`trigger` accepts an optional `magicNum` slot for hotbar/signal matching); logs `[cgcmoverrider-debug] skill ...`.
+- `trigger` / `reverse`: manually triggers or reverse-triggers a player's skill trigger (`trigger` accepts an optional `magicNum` slot for hotbar/signal matching and resolves the source gun into the action context); logs `[cgcmoverrider-debug] skill ...`.
 - `cancel`: cancels a skill with an optional duration; `runRemaining=true` executes remaining scheduled tasks immediately.
 - `eval`: evaluates an F13 expression in the context of the target player and prints the string result.
-- `conditions` / `actions`: list loaded named conditions and actions.
+- `conditions`: lists loaded named conditions.
+- `actions`: lists all registered action types, including `TriggerSignal`, `Message`, `RunCommand`, `Modify`, `CancelSkill`, `Chain`, `ChainAction`, `Branch`, `Timer`, `Animation`, `CancelAction`, `CustomDisplay`, `Dash`, `DisableItem`, `Effect`, `FlashEmitter`, `ForceFire`, `ForceRotation`, `Frostbite`, `GenerateBullet`, `Hurt`, `Ignite`, `InvalidateCache`, `MythicMobsSkill`, `NBTEdit`, `ParticleEmitter`, `ParticleUpdate`, `RenderUtil`, `SetAmmoType`, `SetAttachment`, `SetCamera`, `SetHUD`, `SetLockingPos`, `SetLockingTarget`, `SetSurfaceCamera`, `SetTexture`, `Shake`, `Sound`, `SudoAction`, `Summon`.
 
-Skill definitions live in local `config/cgcmoverrider/skills/*.yaml`, `conditions/*.yaml`, `actions/*.yaml`, and in resource packs under `expansions/{skills,conditions,actions}/*.yaml` or `cgcmoverrider/{skills,conditions,actions}/*.yaml`; `gunpack_skills.json` maps gun IDs to skill names and `values.json` / `values.yml` provide `Val_` globals. The F12 action set is a subset (`TriggerSignal`, `Message`, `RunCommand`, `Modify` subset, `CancelSkill`, `Chain`, `Branch`, `Timer`); unknown actions warn once on first execution.
+Skill definitions live in local `config/cgcmoverrider/skills/*.yaml`, `conditions/*.yaml`, `actions/*.yaml`, and in resource packs under `expansions/{skills,conditions,actions}/*.yaml` or `cgcmoverrider/{skills,conditions,actions}/*.yaml`; `gunpack_skills.json` maps gun IDs to skill names and `values.json` / `values.yml` provide `Val_` globals. The F14 action library registers all action types; unknown actions warn once on first execution. Actions blocked or limited by F19/F21/F23/F26 such as `ParticleEmitter`, `ParticleUpdate`, `SetSurfaceCamera` and `SetTexture` stay registered, log their limitation once, and safely ignore the unsupported part.
 

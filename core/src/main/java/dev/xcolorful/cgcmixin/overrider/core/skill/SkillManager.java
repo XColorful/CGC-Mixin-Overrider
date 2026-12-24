@@ -550,7 +550,7 @@ public final class SkillManager {
     @NeedHumanReview
     @PureAiGenerated
     public static void triggerActionDirectly(SkillContext context, Skill skill, int magicNum) {
-        boolean triggered = skill.triggerAction(context);
+        boolean triggered = skill.triggerAction(context, magicNum);
         if (!skill.isActive()) {
             return;
         }

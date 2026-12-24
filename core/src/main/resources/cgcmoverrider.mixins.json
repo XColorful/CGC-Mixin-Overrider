@@ -40,7 +40,8 @@
     "GunProjectileConstructorMixin",
     "GunInventoryAmmoMixin",
     "GunItemUnderBarrelMixin",
-    "ProjectileMissileMixin"
+    "ProjectileMissileMixin",
+    "EntitySkillCompatMixin"
   ],
   "injectors": {
     "defaultRequire": 1
