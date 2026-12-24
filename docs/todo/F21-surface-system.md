@@ -31,3 +31,9 @@
 - CGC 模型系统（`client/model/BedrockPart`、`ModelObject`、`BoneAnchor` 等）可提供屏幕附着骨骼/面（`SurfaceBoneAnchor`、`SurfaceFace` 可迁移）。
 - 相机画面源依赖 F17；Iris 管线见 F32；HUD 路由 `SurfaceHud` 需要与 CGC `ClientOverlayRegistry` / `ClientRenderRegistry` 协调。
 - 风险：屏幕画面涉及离屏 framebuffer、后期管线与模板渲染，CGC 已重构为静态烘焙/模板渲染，渲染后端需重新设计；跨版本/光影兼容性未验证。
+
+## 实现状态（feature/surface-system 分支）
+
+- **已实现**：`SurfaceConfig`/`SurfaceDefinition`/`SurfaceEngine`/`SurfaceFeed`、`SurfaceResources`（资源包 `expansions/surfaces`/`surfaces` + 本地 `config/cgcmoverrider-surfaces.json`/`arcana-surfaces.json`）、`SurfaceClient` 生命周期；服务端 `SurfaceCameraUpdate`/`SurfaceCameraService`/`S2CMessageSurfaceCamera`（1031）、`/cgcmoverrider surface camera set|remove|clear|state`、`enableSurfaceSystem` 配置与登录/重生/维度重同步、F14 `SetSurfaceCamera` 动作；客户端 `/cgcmoverrider_surface reload|stats|clear`；`SurfaceCamera`/`SurfaceCameraOverride`/`SurfaceCameraPose` 与 `SurfaceRenderer` 离屏 `LevelRenderer.renderLevel` 画面、`GlStateManager._glBlitFrameBuffer` 合成；`SurfaceHud`/`HudRouting`/`CanvasFit` 与 `CustomHUDOverlay` Feed 路由/V 翻转；`SurfaceFace`/`FaceRenderer`/`SurfaceCubeRenderer`/`SurfaceMaterial`/`SurfaceVertexConsumer`/`SurfaceRenderState`/`SurfaceBackend`；`SurfaceBoneAnchor` 与 `ModelTargets`（显示 JSON 顶层 `faces` 绑定、动态面禁用静态烘焙）；4 个新客户端 Mixin（`GameRendererSurfaceMixin`、`MinecraftSurfaceMixin`、`LevelRendererSurfaceMixin`、`LightTextureAccessMixin`）并扩展现有模型/立方体/第一人称/资源 Mixin。
+- **降级/暂缓**：Iris/Oculus 光影包启用时相机画面不可用，`SurfaceBackend`/`SurfaceIrisPbr` 返回原因并降级为纯色/HUD 回退（真实 PBR/后处理管线留待 F32）；`night`/`thermal` 无真实后处理，仅以 HUD 染色近似；F19 粒子画面不支持；F22 手电筒合成未接入；CGC 无配件变体/槽位适配器，`SurfaceBoneAnchor`/`ModelTargets` 仅支持基础枪械/附件与 LOD；AR 接管模型时不显示屏幕面；world-space HUD 元素在 Feed 画布中仍使用主视图捕获矩阵，投影可能不精确；`SurfaceRenderState` 混合状态恢复仅保存开关并以 `defaultBlendFunc()` 恢复（无法读取 1.20.1 私有 blend 函数）。
+- **验证**：仅完成编译、reobfJar 与静态检查，**未运行时验证**；测试项见根目录 `TESTING.md` 与本分支记录 `docs/branches/feature/surface-system.md`。

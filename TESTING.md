@@ -368,7 +368,7 @@
 - [ ] `SetLockingPos`（`clear`、`fromSimpleMode`、坐标表达式）与 `SetLockingTarget`（raw/simple/selector）在 `/cgcmoverrider missile lock` 中可见对应技能锁定状态
 - [ ] `Animation`（PLAY/STOP/ADD_REDIRECT/REMOVE_REDIRECT、track/playMode/transitionTime）客户端动画正确且 `volatile` 作用域符合预期；`SetHUD`、`SetCamera`、`Shake`、`Sound`、`RenderUtil`、`SudoAction` 与 F17/F24/F25 联动正常，消息 ID 1026/1027 无编解码错误；`SudoAction` 的 BindCamera/BindTarget/BindLockingTime/BindCurrentLockingTime/Hook 首次告警并忽略
 - [ ] `CustomDisplay` 生成展示实体并应用模型/贴图/动画/寿命/尺寸/血量/名称/免疫表/观看者过滤/死亡动作；坐标在生成时静态求值、`ambientSound` 首次告警忽略
-- [ ] `SetTexture` 仅对主手整枪 `Extras.OverrideTexture` 生效并首次告警限制；`SetSurfaceCamera`（F21）、`ParticleEmitter`/`ParticleUpdate`（F19）可解析并注册，执行时首次告警忽略且服务端不崩溃
+- [ ] `SetTexture` 仅对主手整枪 `Extras.OverrideTexture` 生效并首次告警限制；`ParticleEmitter`/`ParticleUpdate`（F19）可解析并注册，执行时首次告警忽略且服务端不崩溃；`SetSurfaceCamera` 表达式求值后按 selector 目标下发 F21 屏幕相机覆盖（日志 `surface op=apply ...`），`remove`/`anchor`/`bone`/空间切换按 F21 测试项验证
 - [ ] 启动日志无 `EntitySkillCompatMixin` 等新增 Mixin 失败；`core` 无平台 import；消息 ID 1026/1027 与 `ForgeNetworkRegistry` 一致；无既有 Mixin/事件重复注入冲突
 
 ### F26 模型渲染增强与兼容钩子（待测试）
@@ -440,3 +440,18 @@
 - [ ] 编辑器编辑与提交：拖动 R/G/B 区域颜色/HSV/混合/缩放滑块与颜色选择器实时刷新预览物品模型；修改停止约 200ms 或关闭面板/界面时提交一次（ID 1030），重复相同值不重复提交；重置按钮清空涂装；预览仅作用于复制的 `ItemStack`，不污染实际手持物品 NBT；安装/卸载 MODULE 配件前草稿提交或失效，不出现错配提交
 - [ ] 资源生命周期与性能：资源重载（F3+T/枪包重载）后日志出现 `paint reload epoch=...`，旧生成贴图释放、涂装按新资源重建；多次切换颜色/枪械后 GPU 贴图与预算回收无无限增长/崩溃；退出世界/重新登录后资源清空并重建，无异常日志
 - [ ] 降级与限制确认：Iris/Oculus 环境日志出现 `paint Iris PBR loader is not registered (F32 pending)`（无 PBR 法线/高光渲染，不要求兼容）；`PaintExternalOwners` 无外部快照行为；无新增 shader/美术/音频资源；编辑器无 TaCZ 属性示意图列且预览渲染正常不崩溃
+
+### F21 屏幕画面与监控台系统（待测试）
+
+> 需要客户端与服务端同时使用本分支构建；准备含 `expansions/surfaces/<name>.json` 或 `surfaces/<name>.json` 的测试资源包（含相机与 HUD 配置），以及带 `faces` 数组的枪械/配件显示 JSON（`bone`/`cube`/`face`/`feed`/`rotation`/`mirror`）。服务端指令需要权限等级 2；调试日志前缀 `[cgcmoverrider-debug]`。以下全部仅完成编译、reobfJar 与静态检查，**未运行时验证**。
+
+- [ ] 启动与注册：日志无 `Mixin apply failed`（重点确认新增 `GameRendererSurfaceMixin`、`MinecraftSurfaceMixin`、`LevelRendererSurfaceMixin`、`LightTextureAccessMixin` 及修改后的 `ModelObjectMixin`/`BedrockCubeBoxMixin`/`BedrockCubePerFaceMixin`/`GunFirstPersonRenderMixin`/`AssetsInstanceManagerPaintMixin`）；服务端配置生成 `enableSurfaceSystem`（默认 `true`）；`core` 无平台 import；网络 ID 1031 `S2CMessageSurfaceCamera` 编解码无异常
+- [ ] 资源与本地覆盖：`expansions/surfaces` 与 `surfaces` 下同名 JSON 均可加载，`/cgcmoverrider_surface reload` 输出 `[cgcmoverrider-debug] surface reload feeds=... sources=... shaderpack=...`；在 `config/cgcmoverrider-surfaces.json` 覆写同名 Feed 后重载生效，删除该文件并放置 `arcana-surfaces.json` 可兼容加载；非法 JSON/字段记录 `[cgcmoverrider-debug] surface:` 错误且不崩溃；`SurfaceResources` 在 CGC 客户端资源重载/枪包重载后重建 Feed 与面绑定
+- [ ] 显示 JSON 面绑定：在枪械或配件显示 JSON 顶层添加 `faces`（合法 `bone`/`cube`/`face`/`feed`/`rotation`/`mirror`）后，对应立方体面在第一人称、第三人称与物品展示中显示 Feed 纹理；UV 旋转（90 倍数）与镜像方向正确，未绑定面保持原纹理；重复/非法绑定输出告警并忽略；纯服务端模型/AR 接管模型无屏幕面且不崩溃
+- [ ] HUD 与 HudRouting：服务端 `AddHUD` 下发带 `feed` 字段的元素时，元素显示对应 Feed 帧缓冲（V 方向正确、不上下颠倒）；标识符为 `surface:<feedId>/<name>` 的元素不在主 HUD 绘制而是进入对应 Feed 画布，最长前缀匹配多个 Feed 正确；主 HUD 中普通 HUD 元素行为不变；Feed 静态元素 `hud.elements` 按 `stretch`/`contain`/`cover`/`center_crop` 画布适配；仅 HUD（无相机）Feed 背景透明，退出世界后元素与 Feed 清理
+- [ ] 相机画面（无光影）：Feed 配置 `camera.space` 为 `player`/`world` 时，绑定面/self HUD 显示对应视角真实场景（含天空、实体、方块、粒子可见），不同 `fov`/`distance`/`yaw`/`pitch`/`roll` 与偏移生效；仅当 Feed 画面可见（面在视锥内或 HUD 引用）时按 `fps` 调度更新，离开视野约 2 帧后停止；`/cgcmoverrider_surface stats` 显示更新次数与平均 CPU 提交耗时；离屏渲染后主画面投影/视口/深度/光照/混合恢复，无黑屏/残留状态
+- [ ] 相机覆盖服务端指令：`/cgcmoverrider surface camera set world|player|entity|bone <player> <identifier> ...` 分别验证世界坐标、玩家/实体锚点眼空间偏移、骨骼相机；`remove` 恢复资源定义相机、`clear` 清除该玩家全部覆盖、`state` 输出覆盖数量及 `surface op=state` 日志；非法 identifier/space/fov/distance/vision 返回失败提示并记录 `surface op=command_rejected`；玩家重生、切换维度、重新登录后自动重发覆盖；服务端关闭 `enableSurfaceSystem=false` 时 `set` 被拒绝并记录 `surface op=apply_rejected`，客户端也停止更新屏幕画面与 Feed HUD
+- [ ] 相机 override 与过渡：`durationMillis>0` 时相机位置/角度/镜头从当前位姿平滑过渡到目标（smoothstep），0 立即切换；`<player>` 与 `<entity>` 覆盖字段逐项合并保持先前未覆盖字段；`bone` 相机仅在第一人称主手模型动画更新后解析骨骼位姿（移动、开火、换弹、瞄具/配件偏移下正确），无有效骨骼/非第一人称时不显示相机并记录 `camera unavailable: ...`；`vision=night`/`thermal` 日志出现 `using HUD tint fallback`，画面分别叠加绿色/橙色染色，切回 `normal` 恢复
+- [ ] F14 `SetSurfaceCamera` 动作：技能 YAML 配置表达式坐标/角度/duration/fov/distance/vision/shaders、`space`、`bone`、`anchor` selector、`selector` 多目标与 `remove:true`，触发后对应玩家收到 1031 覆盖并在 `/cgcmoverrider surface camera state` 可见；空 anchor 选区发送 `-1`；非法表达式/范围被拒绝并记录 `surface op=action_rejected`；`ParticleEmitter`/`ParticleUpdate` 仍首次告警忽略
+- [ ] 降级路径：Iris/Oculus 启用光影包时日志/`stats` 显示 `camera unavailable: ... F32 pending ...`，相机 Feed 降级为深色纯色/HUD 画面而非崩溃，主画面与光影正常；关闭光影后相机画面可恢复（按帧检测）且无角色残影；`enableSurfaceSystem=false` 时面/HUD 回退为原模型与普通 HUD；F22 手电筒不合成进表面画面、F19 粒子画面不支持（文档已记录）
+- [ ] 生命周期与 F17 联动：退出世界/重登后离屏纹理解放、相机覆盖与 `SurfaceCameraOverride` 清空、`RuntimeConfig.enableSurfaceSystem` 重置为 `true`，重新进入世界无残留相机/黑块；`/cgcmoverrider_surface clear` 释放目标且后续渲染仍可重新分配；离屏相机世界 pass 期间 `ViewStateManager` 不上报 F17 视角、`CustomHUDOverlay.captureMatrices` 不覆盖主 HUD 世界矩阵；主 HUD 世界空间元素与本分支改动前行为一致；`SurfaceBoneAnchor` 捕获不改变正常第一人称枪模位置/动画

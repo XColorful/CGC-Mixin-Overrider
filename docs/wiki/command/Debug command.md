@@ -1,7 +1,7 @@
 [English](#English)
 
 # 调试指令
-> wiki 版本：`0.0.0`.7
+> wiki 版本：`0.0.0`.10
 
 ## 服务端指令
 
@@ -151,8 +151,18 @@
 技能定义文件位于本地 `config/cgcmoverrider/skills/*.yaml`、`conditions/*.yaml`、`actions/*.yaml` 以及数据包 `expansions/{skills,conditions,actions}/*.yaml` 或 `cgcmoverrider/{skills,conditions,actions}/*.yaml`；`gunpack_skills.json` 映射枪械 ID 与技能名，`values.json` / `values.yml` 提供 `Val_` 全局值。F14 动作库已注册全部动作类型；未知动作在首次执行时输出告警。受 F19/F21/F23/F26 阻塞或限制的 `ParticleEmitter`、`ParticleUpdate`、`SetSurfaceCamera`、`SetTexture` 等动作保留解析与注册，执行时记录限制告警并安全忽略受限部分。
 
 
+### 屏幕画面调试
+
+> _/cgcmoverrider_surface reload|stats|clear_
+
+- `reload`：重新扫描资源包 `expansions/surfaces` / `surfaces` 与本地 `config/cgcmoverrider-surfaces.json`（兼容 `arcana-surfaces.json`），重建 Feed 与显示 JSON `faces` 绑定，并输出 `[cgcmoverrider-debug] surface reload feeds=... sources=... shaderpack=...` 日志。
+- `stats`：为每个 Feed 输出更新次数、CPU 提交平均耗时及 `camera unavailable: ...` 原因（若被光影/锚点/后端禁用）；同时记录 `[cgcmoverrider-debug] surface op=stats ...`。
+- `clear`：释放当前屏幕画面离屏目标并清除全部相机覆盖（等同离开世界时的运行时清理）。
+- 服务端调试指令见 [服务端指令](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Server-commands) 的「屏幕画面」一节：`/cgcmoverrider surface camera ...`。
+
+
 # English
-> wiki version: `0.0.0`.7
+> wiki version: `0.0.0`.10
 
 ## Server commands
 
@@ -300,4 +310,14 @@ Plays or stops a CGC resource sound for the target player through S2C message (1
 - `actions`: lists all registered action types, including `TriggerSignal`, `Message`, `RunCommand`, `Modify`, `CancelSkill`, `Chain`, `ChainAction`, `Branch`, `Timer`, `Animation`, `CancelAction`, `CustomDisplay`, `Dash`, `DisableItem`, `Effect`, `FlashEmitter`, `ForceFire`, `ForceRotation`, `Frostbite`, `GenerateBullet`, `Hurt`, `Ignite`, `InvalidateCache`, `MythicMobsSkill`, `NBTEdit`, `ParticleEmitter`, `ParticleUpdate`, `RenderUtil`, `SetAmmoType`, `SetAttachment`, `SetCamera`, `SetHUD`, `SetLockingPos`, `SetLockingTarget`, `SetSurfaceCamera`, `SetTexture`, `Shake`, `Sound`, `SudoAction`, `Summon`.
 
 Skill definitions live in local `config/cgcmoverrider/skills/*.yaml`, `conditions/*.yaml`, `actions/*.yaml`, and in resource packs under `expansions/{skills,conditions,actions}/*.yaml` or `cgcmoverrider/{skills,conditions,actions}/*.yaml`; `gunpack_skills.json` maps gun IDs to skill names and `values.json` / `values.yml` provide `Val_` globals. The F14 action library registers all action types; unknown actions warn once on first execution. Actions blocked or limited by F19/F21/F23/F26 such as `ParticleEmitter`, `ParticleUpdate`, `SetSurfaceCamera` and `SetTexture` stay registered, log their limitation once, and safely ignore the unsupported part.
+
+### Surface debugging
+
+> _/cgcmoverrider_surface reload|stats|clear_
+
+- `reload`: rescans resource-pack `expansions/surfaces` / `surfaces` and local `config/cgcmoverrider-surfaces.json` (with `arcana-surfaces.json` fallback), rebuilds feeds and display JSON `faces` bindings, and logs `[cgcmoverrider-debug] surface reload feeds=... sources=... shaderpack=...`.
+- `stats`: prints per-feed update count, average CPU submission time, and any `camera unavailable: ...` reason (shader pack, missing anchor, or backend fallback), also logging `[cgcmoverrider-debug] surface op=stats ...`.
+- `clear`: releases surface offscreen targets and clears every camera override (same runtime cleanup as leaving a world).
+- Server-side commands are documented in [Server commands](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Server-commands#English) under "Surface": `/cgcmoverrider surface camera ...`.
+
 

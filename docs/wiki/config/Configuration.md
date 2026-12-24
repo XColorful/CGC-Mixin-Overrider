@@ -39,6 +39,7 @@
 | `defaultLaserState` | 布尔 | `false` | 默认开启激光指示器 |
 | `defaultFlashlightState` | 布尔 | `false` | 未写入 `Extras.Flashlight` 时的默认手电筒开关（自 F22 起生效） |
 | `enablePaintSystem` | 布尔 | `true` | 允许客户端提交 MODULE 配件涂装更新（服务端校验开关，经 S2CConfig 同步客户端；自 F20 起生效） |
+| `enableSurfaceSystem` | 布尔 | `true` | 允许屏幕相机覆盖/技能动作并通过 S2CConfig 下发（自 F21 起生效；关闭时客户端屏幕画面渲染/HUD Feed 也停用） |
 | `defaultBlockAimWhileReloading` | 布尔 | `false` | 换弹时默认禁止瞄准；枪械 `extras.block_aim_while_reloading` 可覆盖；通过 S2CConfig 在登录、重生、切换维度及服务端配置重载时下发客户端 |
 | `returnAmmoAllTypeCreativeAmmoBox` | 布尔 | `false` | 使用全类型创造弹药箱切换弹种时是否归还原弹药（自 F03 起生效） |
 
@@ -89,11 +90,11 @@
 
 ## 运行时配置
 
-客户端运行时配置不落盘：`defaultBlockAimWhileReloading` 与 `enablePaintSystem` 由服务端通过 S2CConfig 同步，退出世界/断开连接时分别重置为 `false` 与 `true`。
+客户端运行时配置不落盘：`defaultBlockAimWhileReloading`、`enablePaintSystem` 与 `enableSurfaceSystem` 由服务端通过 S2CConfig 同步，退出世界/断开连接时分别重置为 `false`、`true` 与 `true`。
 
 ## 待接入功能说明
 
-- F20 已消费服务端 `enablePaintSystem` 与客户端 `paintEditorStyle`/`paintEditorLayout`（涂装合成/渲染在受限资源下为降级实现，Iris PBR 留待 F32，详见分支记录）；F22/F23 已消费 `enableRenderFunc`、`enableAdvancedRenderingByDefault`、瞄具 shader 配置与新增服务端 `defaultFlashlightState`（F22 手电筒与 F23 瞄具均为无新增 shader 的降级实现，详见分支记录）；F25 已接入 `enableDefaultStateMachineReplacement`、`enableRenderFunc` 登录提示与 `enableModsCompatibilityCheck`；F26 已消费 `enableRenderFunc`、`enableAdvancedBeamRendering`、`coplanarFaceSeparation` 与 `coplanarFaceSeparationNamespaces`；F27 的物品预览、Tooltip 与改装界面扩展不新增配置项。
+- F20 已消费服务端 `enablePaintSystem` 与客户端 `paintEditorStyle`/`paintEditorLayout`（涂装合成/渲染在受限资源下为降级实现，Iris PBR 留待 F32，详见分支记录）；F22/F23 已消费 `enableRenderFunc`、`enableAdvancedRenderingByDefault`、瞄具 shader 配置与新增服务端 `defaultFlashlightState`（F22 手电筒与 F23 瞄具均为无新增 shader 的降级实现，详见分支记录）；F25 已接入 `enableDefaultStateMachineReplacement`、`enableRenderFunc` 登录提示与 `enableModsCompatibilityCheck`；F26 已消费 `enableRenderFunc`、`enableAdvancedBeamRendering`、`coplanarFaceSeparation` 与 `coplanarFaceSeparationNamespaces`；F27 的物品预览、Tooltip 与改装界面扩展不新增配置项；F21 已消费服务端 `enableSurfaceSystem`（屏幕相机离屏渲染在光影包启用时光降级为纯色/HUD 回退，`night`/`thermal` 仅为 HUD 染色近似，详见分支记录）。
 - 服务端导弹干扰/雷达配置已随 F09 生效，激光等配置的消费逻辑仍待后续功能接入；`defaultBlockAimWhileReloading` 已随 F11 生效，`returnAmmoAllTypeCreativeAmmoBox` 已随 F03 生效。
 
 ## 技能定义文件
@@ -148,6 +149,7 @@ Each `jammingEntities` line has the format `entity_type_or_#tag,efficiency,radiu
 | `defaultLaserState` | boolean | `false` | Enable laser by default |
 | `defaultFlashlightState` | boolean | `false` | Default flashlight state when `Extras.Flashlight` is absent (active since F22) |
 | `enablePaintSystem` | boolean | `true` | Allow clients to submit MODULE attachment paint updates (server validation switch, synchronized to clients via S2CConfig; active since F20) |
+| `enableSurfaceSystem` | boolean | `true` | Allow surface camera overrides/skill actions and synchronize the toggle via S2CConfig (active since F21; when disabled, clients also stop surface rendering/HUD feeds) |
 | `defaultBlockAimWhileReloading` | boolean | `false` | Block aiming while reloading by default; overridden by gun `extras.block_aim_while_reloading`; sent to the client via S2CConfig on login, respawn, dimension change, and server config reload |
 | `returnAmmoAllTypeCreativeAmmoBox` | boolean | `false` | Return the original ammo when switching ammo types while the ammo source is the All Type Creative Ammo Box (active since F03) |
 
@@ -198,11 +200,11 @@ When enabled, if a gun display uses CGC's default state machine script, the repl
 
 ## Runtime config
 
-Client runtime config is not written to disk: `defaultBlockAimWhileReloading` and `enablePaintSystem` are synchronized from the server via S2CConfig and reset to `false` and `true` respectively when leaving the world/disconnecting.
+Client runtime config is not written to disk: `defaultBlockAimWhileReloading`, `enablePaintSystem`, and `enableSurfaceSystem` are synchronized from the server via S2CConfig and reset to `false`, `true`, and `true` respectively when leaving the world/disconnecting.
 
 ## Pending features
 
-- F20 consumes server `enablePaintSystem` and client `paintEditorStyle`/`paintEditorLayout` (paint compositing/rendering is a degraded implementation under asset restrictions; Iris PBR is pending F32; see the branch record); F22/F23 consume `enableRenderFunc`, `enableAdvancedRenderingByDefault`, the scope shader settings, and the new server `defaultFlashlightState` (both flashlight and scope vision are degraded implementations without shader assets; see the branch record); F25 has wired `enableDefaultStateMachineReplacement`, the `enableRenderFunc` login notice, and `enableModsCompatibilityCheck`; F26 consumes `enableRenderFunc`, `enableAdvancedBeamRendering`, `coplanarFaceSeparation`, and `coplanarFaceSeparationNamespaces`; F27 item preview, tooltips, and refit UI extensions add no config options.
+- F20 consumes server `enablePaintSystem` and client `paintEditorStyle`/`paintEditorLayout` (paint compositing/rendering is a degraded implementation under asset restrictions; Iris PBR is pending F32; see the branch record); F22/F23 consume `enableRenderFunc`, `enableAdvancedRenderingByDefault`, the scope shader settings, and the new server `defaultFlashlightState` (both flashlight and scope vision are degraded implementations without shader assets; see the branch record); F25 has wired `enableDefaultStateMachineReplacement`, the `enableRenderFunc` login notice, and `enableModsCompatibilityCheck`; F26 consumes `enableRenderFunc`, `enableAdvancedBeamRendering`, `coplanarFaceSeparation`, and `coplanarFaceSeparationNamespaces`; F27 item preview, tooltips, and refit UI extensions add no config options; F21 consumes server `enableSurfaceSystem` (offscreen camera rendering degrades to solid-color/HUD fallback when an Iris/Oculus shader pack is active, and `night`/`thermal` vision is only approximated with a HUD tint; see the branch record).
 - Server missile jamming/radar options are active since F09; laser and related options await later features. `defaultBlockAimWhileReloading` is active since F11 and `returnAmmoAllTypeCreativeAmmoBox` is active since F03.
 
 ## Skill definition files
@@ -217,3 +219,14 @@ F12/F13 support these local files (no data pack required):
 
 Data packs may use `expansions/{skills,conditions,actions}/*.yaml` or `cgcmoverrider/{skills,conditions,actions}/*.yaml`; root `gunpack_skills.json` maps gun IDs to skill name lists. After editing, run `/cgcmoverrider skill reload` or trigger a data-pack reload transaction.
 
+## 屏幕画面文件
+
+- 资源包：`assets/<namespace>/expansions/surfaces/<path>.json` 或 `assets/<namespace>/surfaces/<path>.json`，顶层 `{"feeds": {"<namespace>:<id>": {width,height,fps,camera,hud}}}`；模型面绑定写在枪械/配件显示 JSON 顶层 `faces` 数组（`bone`/`cube`/`face`/`feed`/`rotation`/`mirror`）。
+- 本地覆盖：`config/cgcmoverrider-surfaces.json`（兼容 `config/arcana-surfaces.json`），结构同为 `{"feeds": {...}}`，覆盖同名 Feed。
+- 修改后执行 `/cgcmoverrider_surface reload` 或资源重载（F3+T）；场景相机覆盖由 `/cgcmoverrider surface camera ...` 或 F14 `SetSurfaceCamera` 动作下发。
+
+## Surface files
+
+- Resource packs: `assets/<namespace>/expansions/surfaces/<path>.json` or `assets/<namespace>/surfaces/<path>.json` with top-level `{"feeds": {"<namespace>:<id>": {width,height,fps,camera,hud}}}`; model face bindings live in the gun/attachment display JSON top-level `faces` array (`bone`/`cube`/`face`/`feed`/`rotation`/`mirror`).
+- Local overrides: `config/cgcmoverrider-surfaces.json` (compatible with `config/arcana-surfaces.json`) with the same `{"feeds": {...}}` schema, overriding same-named feeds.
+- Reload with `/cgcmoverrider_surface reload` or a resource reload (F3+T); camera overrides are sent by `/cgcmoverrider surface camera ...` or the F14 `SetSurfaceCamera` action.
