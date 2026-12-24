@@ -32,3 +32,11 @@
 - 偏转与近炸引信可挂在 projectile 物理/命中管理器或 Mixin CGC 弹道流程；触发事件可基于 CGC 的 `ProjectileHitEntityEvent` / `ProjectileHitBlockEvent` / `ProjectileKillEntityEvent` / `ProjectileHitEntityFinishEvent` 及自定义事件分发。
 - 方块破坏与抗性表可复用 F29 的累积破坏流程；抗性表资源由 F01 提供。
 - 风险：CGC 弹道流程采用 manager 链式处理，偏转需要修改速度/命中目标并保持同步；`pierce` 与 Arcana 的穿透衰减语义不同，需要适配；未做运行时验证。
+
+
+## 实现进度（feature/bullet-ballistics-and-break-progress）
+
+- 已实现：`core/bullet/` 下的子弹扩展弹道处理、运行时状态、抗性解析、事件与弹孔发送；`forge-compat` 下 6 个 Mixin 分别挂接 CGC `GunProjectile#processTick`、`ProjectilePhysicsManager#physicTick`、`ProjectileImpactManager#cgc$onProjectileImpact`、`_TempExplode#preExplode`、`_TempExplode$ProjectileExplosion#explode` 及原版 `Entity#remove`。
+- 已实现子项：`penetration` / `penetration_decay`、`block_table.table` 内联条目与 `ServerConfig.blockResistanceTable` 全局条目、`shouldDestroyBlock` 与 `bypass_global_destroy_limit`、穿透不足时的累积破坏（联动 F29）、`deflection` 等 5 个偏转字段、近炸引信 4 个字段、`start_explosion_delay_on_impact`、`render_normal_bullet_hole` / `render_penetration_bullet_hole` / `render_deflection_bullet_hole`、`ON_BULLET_SPAWN` / `ON_BULLET_DISCARD` / `ON_BULLET_PENETRATE` / `ON_BULLET_DEFLECT` / `ON_BULLET_EXPLOSION_HURT` / `ON_BULLET_EXPLOSION_KILL`，并更新 F07 护盾读取扣除后的剩余穿透。
+- 未完成/限制：`block_table.reference` 外部 `RESISTANCE_TABLE_DATA` 仍随 F01 暂缓（当前仅内联与全局配置可用）；`accumulate_damage` 已解析但子弹流程沿用上游始终累积；`extras.penetration` 与 CGC 实体 `pierce` 相互独立；方块穿透后同 tick 不重新搜索穿透路径后的实体（下一 tick 生效）；未做游戏内运行时验证。
+- 分支记录：[feature/bullet-ballistics-and-break-progress.md](../branches/feature/bullet-ballistics-and-break-progress.md)。

@@ -1,9 +1,9 @@
 [English](#English)
 
 # 枪包扩展数据
-> wiki 版本：`0.0.0`.5
+> wiki 版本：`0.0.0`.6
 
-本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability` 与索引元数据的 `misc` / `tooltip_hide_flags` / `module` 分类行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随 F02–F10 等后续功能接入生效。
+本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与方块破坏进度、以及索引元数据的 `misc` / `tooltip_hide_flags` / `module` 分类行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随 F03–F10 等后续功能接入生效。
 
 字段类型错误时会在日志输出 `[cgcmoverrider] Malformed extras field ...` 警告并回退默认值，其余字段与整个枪包仍会继续加载。原始 JSON 会保留并随资源同步原样回传。
 
@@ -94,7 +94,7 @@
 ### 枪械护盾 `shield`
 
 - 格挡条件 `blocking_condition`：`when_aiming`（完全进入瞄准）、`when_not_aiming`（未瞄准且瞄准进度为 0）、`always`。
-- 攻击方向需位于 `blocking_angle` 定义的正面范围内（默认 `90` 度）；`blocking_power` 为威力上限，可被枪械 `Extras` 中的浮点键 `OverrideBlockingPower` 覆盖。枪射物按子弹 `extras.penetration` 与此上限比较：小于上限可格挡，达到或超过上限不格挡。
+- 攻击方向需位于 `blocking_angle` 定义的正面范围内（默认 `90` 度）；`blocking_power` 为威力上限，可被枪械 `Extras` 中的浮点键 `OverrideBlockingPower` 覆盖。枪射物按子弹当前剩余 `extras.penetration`（穿透方块后会扣除并衰减）与此上限比较：小于上限可格挡，达到或超过上限不格挡。
 - 每次格挡按 `base_durability_damage + extra_durability_damage_on_blocked`（有效格挡因子大于 0 时）增加枪械的 `Extras.DurabilityDamage`；当 `extras.durability` 大于 0 且 `DurabilityDamage` 达到上限时护盾失效（`durability` 为 `0` 表示不限耐久）。
 - 手持斧类武器正面攻击正在格挡的护盾时，若 `can_be_disabled_by_axes` 为真，枪械进入 `cooldown` tick 的物品冷却，冷却期间无法格挡；投射物攻击不会触发该冷却。
 
@@ -106,6 +106,22 @@
 - 任意 `durability > 0` 的枪械物品 Tooltip 会追加灰色剩余耐久文本 `Durability: remaining / max`（中文 `耐久：剩余 / 上限`），不受 `show_vanilla_damage_bar` 开关影响。
 - `remove_on_damaged: true` 时，玩家主手持有已损坏枪械会在服务端按 `remove_delay` tick（默认 `0`）延迟消耗 1 件枪械物品；玩家登出或服务端停止时取消未执行的延迟移除任务。
 - 耐久变化会通过 Overrider 内部事件总线发布 `GunDurabilityEvent`（`ON_GUN_DAMAGED` / `ON_GUN_BROKEN` / `ON_GUN_REMOVED`），供后续技能系统接入；当前没有新增配置项。
+
+### 子弹弹道与命中效果 `extras`
+
+- 方块抗性判定先匹配子弹 `extras.block_table.table` 内联条目，再匹配服务端配置 `blockResistanceTable` 的全局条目；键支持方块 ID 与 `#` 开头的方块标签。未命中抗性条目的方块保持 CGC 默认方块命中流程。
+- 穿透值 `penetration` 足够（≥ 方块 `resistance`）时触发可取消的 `ON_BULLET_PENETRATE` 事件并扣除对应抗性值；`penetration_decay: true` 时按剩余穿透与初始穿透的比例缩放速度（速度低于阈值时停止）与后续伤害。方块 `destroyable` 为真且配置允许破坏时直接破坏方块（`shouldDestroyBlock` 为 `false` 时仅 `bypass_global_destroy_limit: true` 的内联条目可破坏）；未破坏时按 `show_particle` 播放穿透粒子，并按 `render_penetration_bullet_hole` 显示穿透弹孔（含反向出口弹孔）。
+- 穿透值不足但方块 `destroyable` 且允许破坏时，按 `penetration / resistance` 向 F29 破坏进度累积伤害；进度打满后破坏方块并按剩余伤害继续穿透。`accumulate_damage` 字段已解析，但当前与上游一致在子弹流程中始终累积进度。
+- 偏转：方块 `deflectable`、子弹 `deflection: true` 且未超过 `max_deflection_count`、入射角不小于 `min_incidence_angle` 时反射速度（乘 `deflection_speed_factor`）、后续伤害乘 `deflection_damage_factor`、偏转次数 +1，并触发可取消的 `ON_BULLET_DEFLECT` 事件；`render_deflection_bullet_hole` 控制偏转弹孔。
+- 近炸引信：子弹 `proximity_fuze_range > 0` 且 CGC 爆炸数据启用爆炸时，满足 `proximity_fuze_arming_ticks` / `proximity_fuze_arming_distance`（同时读取 `missile` 同名字段取较大值）且速度不低于 `proximity_fuze_min_speed` 后，在本 tick 弹道线段附近寻找实体并作为命中目标处理；未解锁或未启用爆炸时不生效。
+- `start_explosion_delay_on_impact: true` 时，引信超时爆炸会等到子弹命中实体或方块后才允许触发；命中前不会在空中起爆。
+- 普通弹孔由 `render_normal_bullet_hole` 控制。子弹爆炸伤害触发可取消且可修改伤害的 `ON_BULLET_EXPLOSION_HURT`，爆炸伤害造成击杀时触发 `ON_BULLET_EXPLOSION_KILL`；子弹生成与丢弃分别触发 `ON_BULLET_SPAWN`、`ON_BULLET_DISCARD`。以上事件通过 Overrider 事件总线以 `BulletEvent` 分发（`BulletTriggerType`）。
+
+### 方块破坏进度可视化
+
+- 子弹对可破坏方块累积伤害时，服务端通过原版方块破坏进度协议（裂纹阶段 0–9）向跟踪该区块的玩家同步裂纹显示，不新增自定义网络消息。
+- 进度打满时破坏方块并清理进度；超过 100 tick 未再受击的进度每 50 tick 检查并清除一次；服务端停止时清空全部进度。进度不持久化，重进世界或重启服务器后从零开始。
+- `shouldDestroyBlock: false` 时不会累积或破坏方块（`bypass_global_destroy_limit: true` 的内联抗性条目除外）。
 
 ## 索引元数据
 
@@ -132,9 +148,9 @@
 - `preview`、`preview_scale`、`preview_offset_x/y/z`、`preview_title`、`preview_detail` 仅解析与同步，预览界面与 Tooltip 定制随 F27 接入。
 
 # English
-> wiki version: `0.0.0`.5
+> wiki version: `0.0.0`.6
 
-This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, and the index metadata `misc` / `tooltip_hide_flags` / `module` category is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as F02–F10 and related features are ported.
+This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and block break progress), and the index metadata `misc` / `tooltip_hide_flags` / `module` category is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as F03–F10 and related features are ported.
 
 Fields with a wrong type log a `[cgcmoverrider] Malformed extras field ...` warning and fall back to their defaults; other fields and the whole pack still load. The original JSON is preserved and sent back as-is through resource sync.
 
@@ -225,7 +241,7 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
 ### Gun shield `shield`
 
 - `blocking_condition`: `when_aiming` (fully aiming), `when_not_aiming` (not aiming and aiming progress is 0), `always`.
-- The attack direction must fall inside the frontal `blocking_angle` (default `90` degrees). `blocking_power` is the power limit and can be overridden by the float key `OverrideBlockingPower` in the gun's `Extras`. On gun projectiles, the bullet's `extras.penetration` is compared against the limit: below it blocks, at or above it does not block.
+- The attack direction must fall inside the frontal `blocking_angle` (default `90` degrees). `blocking_power` is the power limit and can be overridden by the float key `OverrideBlockingPower` in the gun's `Extras`. On gun projectiles, the bullet's current remaining `extras.penetration` (reduced and decayed after penetrating blocks) is compared against the limit: below it blocks, at or above it does not block.
 - Each block adds `base_durability_damage + extra_durability_damage_on_blocked` (when the blocking factor is greater than 0) to the gun's `Extras.DurabilityDamage`. When `extras.durability` is greater than 0 and `DurabilityDamage` reaches it, the shield stops working (`durability` of `0` means unlimited durability).
 - Striking a blocking shield in melee with an axe (when `can_be_disabled_by_axes` is true) puts the gun on a `cooldown`-tick item cooldown during which it cannot block; projectile hits do not trigger this cooldown.
 
@@ -237,6 +253,22 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
 - Every gun item with `durability > 0` appends a gray remaining-durability tooltip line `Durability: remaining / max` (Chinese `耐久：剩余 / 上限`), independent of `show_vanilla_damage_bar`.
 - With `remove_on_damaged: true`, holding a broken gun in the main hand consumes 1 gun item after `remove_delay` ticks (default `0`) on the server; pending removal tasks are cancelled when the player logs out or the server stops.
 - Durability changes are published on the Overrider internal event bus as `GunDurabilityEvent` (`ON_GUN_DAMAGED` / `ON_GUN_BROKEN` / `ON_GUN_REMOVED`) for future skill integration. No new configuration options are added.
+
+### Bullet ballistics and hit effects (`extras`)
+
+- Block resistance is resolved first from the bullet's inline `extras.block_table.table` entries, then from the server config `blockResistanceTable` global entries; keys accept block IDs or `#`-prefixed block tags. Blocks without a matching resistance entry keep CGC's default block hit flow.
+- When `penetration` is sufficient (≥ the block's `resistance`), the cancelable `ON_BULLET_PENETRATE` event fires and the resistance is consumed. With `penetration_decay: true`, speed (stopping below a small threshold) and subsequent damage are scaled by remaining / initial penetration. If the block's `destroyable` is true and destruction is allowed, the block is destroyed directly (`shouldDestroyBlock: false` only allows inline entries with `bypass_global_destroy_limit: true`); otherwise `show_particle` controls the penetration particles and `render_penetration_bullet_hole` controls penetration bullet holes (including the reverse exit hole).
+- When `penetration` is insufficient but the block is `destroyable` and destruction is allowed, `penetration / resistance` is added to F29 break progress. Once progress reaches 1, the block breaks and the remaining damage continues penetrating. The `accumulate_damage` field is parsed, but bullet flow currently always accumulates progress, matching upstream.
+- Deflection: when the block is `deflectable`, the bullet has `deflection: true` and has not exceeded `max_deflection_count`, and the incidence angle is at least `min_incidence_angle`, velocity is reflected (times `deflection_speed_factor`), subsequent damage is multiplied by `deflection_damage_factor`, the deflection count increments, and the cancelable `ON_BULLET_DEFLECT` event fires; `render_deflection_bullet_hole` controls deflection bullet holes.
+- Proximity fuze: when the bullet has `proximity_fuze_range > 0` and CGC explosion data enables exploding, and `proximity_fuze_arming_ticks` / `proximity_fuze_arming_distance` (taking the larger value with `missile` fields of the same names) are satisfied while speed is at least `proximity_fuze_min_speed`, nearby entities along the current tick's clipped segment are injected as hit targets; it does not apply before arming or without enabled explosion data.
+- With `start_explosion_delay_on_impact: true`, fuse timeout explosions wait until the bullet has hit an entity or block; the bullet does not explode in mid-air before impact.
+- `render_normal_bullet_hole` controls normal bullet holes. Bullet explosion damage fires cancelable `ON_BULLET_EXPLOSION_HURT` with modifiable damage, and a kill caused by explosion damage fires `ON_BULLET_EXPLOSION_KILL`. Bullet spawn and discard fire `ON_BULLET_SPAWN` and `ON_BULLET_DISCARD`. All of these events are posted on the Overrider event bus as `BulletEvent` (`BulletTriggerType`).
+
+### Visual block break progress
+
+- When bullets accumulate damage on a destroyable block, the server syncs crack stages 0–9 to players tracking the chunk using the vanilla block destruction progress protocol; no custom network message is added.
+- Reaching full progress breaks the block and clears its progress; progress untouched for more than 100 ticks is checked every 50 ticks and cleared; all progress is cleared when the server stops. Progress is not persisted and starts from zero after rejoining or restarting the server.
+- With `shouldDestroyBlock: false`, progress is not accumulated and blocks are not destroyed (except inline resistance entries with `bypass_global_destroy_limit: true`).
 
 ## Index metadata
 
