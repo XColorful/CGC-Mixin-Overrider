@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.overrider.client.event;
 import dev.xcolorful.cgcmixin.overrider.client.durability.DurabilityTooltipHandler;
 import dev.xcolorful.cgcmixin.overrider.client.hook.ClientHookManager;
 import dev.xcolorful.cgcmixin.overrider.client.shake.ShakeManager;
+import dev.xcolorful.cgcmixin.overrider.client.sound.DynamicSoundManager;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.client.api.event.IClientTickEvent;
@@ -52,6 +53,7 @@ public final class ClientOverriderEventHandlers implements IEventHandler {
             case CLIENT_TICK_EVENT -> {
                 if (event instanceof IClientTickEvent) {
                     ShakeManager.onClientTick();
+                    DynamicSoundManager.onClientTick();
                 }
             }
             case COMPUTE_CAMERA_ANGLES_EVENT -> {

@@ -1,7 +1,7 @@
 [English](#English)
 
 # 调试指令
-> wiki 版本：`0.0.0`.6
+> wiki 版本：`0.0.0`.7
 
 ## 服务端指令
 
@@ -107,8 +107,34 @@
 
 通过 S2C 消息（1016–1022）向指定玩家下发自定义 HUD 元素并触发闪光、冻伤与 TV 覆盖层。`renderSpace` 为 `screen` / `world`，`alignment` 为 `left` / `center` / `right`，`anchor` 为九宫格 `top_left` … `bottom_right`（不区分大小写）；`text` 支持 `%VarName%`、`%VarX$2%`、`%VarX$2$(默认值)%` 变量与 PlaceholderAPI 占位符；`imagePath` 为贴图资源位置。HUD 元素在玩家登录/重生/切换维度时重新同步。日志记录 `[cgcmoverrider-debug] hud ...`。
 
+### 导弹
+
+> _/cgcmoverrider missile info|lock|clear|camera|unbind_
+> _/cgcmoverrider missile enforcing \<value\>_
+> _/cgcmoverrider missile profile \<index\>_
+> _/cgcmoverrider missile skilltarget \<entity\>|clear_
+> _/cgcmoverrider missile skillpos \<x\> \<y\> \<z\>|clear_
+
+- `info`：输出主手导弹的制导方式、锁定与飞行剖面配置及全局干扰规则数量。
+- `lock`：输出 `RAW` / `SIMPLE` / `EFFECTIVE` / `SKILL` 四种锁定解析结果与当前锁定时间。
+- `clear`：清空该玩家当前锁定目标与锁定时间。
+- `camera`：输出服务端记录的 TV / 无人机导弹相机绑定。
+- `unbind`：解除该玩家的导弹相机绑定并通知客户端。
+- `enforcing <value>`：写入主手枪械 NBT `Extras.EnforcingSimpleLockMode`。
+- `profile <index>`：写入主手枪械 NBT `Extras.MissileFlightProfileType`（`index` 取 `-1`..`3`，`-1` 清除覆盖）。
+- `skilltarget <entity|clear>` / `skillpos <x> <y> <z>|clear`：设置或清除技能锁定目标/坐标。
+
+以上指令均写入 `[cgcmoverrider-debug] missile ...` 日志。
+
+### 动态音效
+
+> _/cgcmoverrider sound play \<player\> \<group\> \<sound\> [distance] [volume] [pitch] [mono]_
+> _/cgcmoverrider sound stop \<player\> \<group\>_
+
+通过 S2C 消息（1025）向指定玩家播放或停止 CGC 资源音效；`sound` 为资源位置，`distance` 默认 `128`，`volume` 默认 `1.0`，`pitch` 默认 `1.0`，`mono` 默认 `false`。同一 `group` 最多保留 8 个实例；客户端资源不存在时跳过并仅告警一次。日志记录 `[cgcmoverrider-debug] sound ...`。
+
 # English
-> wiki version: `0.0.0`.6
+> wiki version: `0.0.0`.7
 
 ## Server commands
 
@@ -213,3 +239,29 @@ Spawns, updates, removes, and lists F18 custom display entities (`cgcmoverrider:
 > _/cgcmoverrider hud tvstop \<player\>_
 
 Sends custom HUD elements to the target player and triggers flash, frostbite, and TV overlays through S2C messages (1016–1022). `renderSpace` is `screen` / `world`, `alignment` is `left` / `center` / `right`, and `anchor` is one of the nine grid anchors `top_left` … `bottom_right` (case-insensitive); `text` supports `%VarName%`, `%VarX$2%`, `%VarX$2$(default)%` variables and PlaceholderAPI placeholders; `imagePath` is a texture resource location. HUD elements are resynced when the player logs in, respawns, or changes dimension. Logs `[cgcmoverrider-debug] hud ...`.
+
+### Missile
+
+> _/cgcmoverrider missile info|lock|clear|camera|unbind_
+> _/cgcmoverrider missile enforcing \<value\>_
+> _/cgcmoverrider missile profile \<index\>_
+> _/cgcmoverrider missile skilltarget \<entity\>|clear_
+> _/cgcmoverrider missile skillpos \<x\> \<y\> \<z\>|clear_
+
+- `info`: prints the main-hand missile's guidance type, locking and flight profile configuration, and the number of global jamming rules.
+- `lock`: prints the `RAW` / `SIMPLE` / `EFFECTIVE` / `SKILL` lock resolution results and the current locking time.
+- `clear`: clears the player's current locking target and locking time.
+- `camera`: prints the server-recorded TV / drone missile camera binding.
+- `unbind`: unbinds the player's missile camera and notifies the client.
+- `enforcing <value>`: writes the main-hand gun NBT key `Extras.EnforcingSimpleLockMode`.
+- `profile <index>`: writes the main-hand gun NBT key `Extras.MissileFlightProfileType` (`index` is `-1`..`3`; `-1` clears the override).
+- `skilltarget <entity|clear>` / `skillpos <x> <y> <z>|clear`: sets or clears the skill locking target/position.
+
+All of these log with the `[cgcmoverrider-debug] missile ...` prefix.
+
+### Dynamic sound
+
+> _/cgcmoverrider sound play \<player\> \<group\> \<sound\> [distance] [volume] [pitch] [mono]_
+> _/cgcmoverrider sound stop \<player\> \<group\>_
+
+Plays or stops a CGC resource sound for the target player through S2C message (1025); `sound` is a resource location, `distance` defaults to `128`, `volume` to `1.0`, `pitch` to `1.0`, and `mono` to `false`. Each `group` keeps at most 8 instances; missing client-side resources are skipped with a one-time warning. Logs `[cgcmoverrider-debug] sound ...`.

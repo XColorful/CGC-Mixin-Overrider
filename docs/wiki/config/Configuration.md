@@ -1,7 +1,7 @@
 [English](#English)
 
 # 配置项
-> wiki 版本：`0.0.0`.6
+> wiki 版本：`0.0.0`.7
 
 首次启动后 Forge 会按模组 ID 生成配置文件：
 
@@ -25,9 +25,11 @@
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `jammingCheckDelay` | 整数（≥0） | `20` | 每隔 X tick 检查导弹干扰 |
-| `jammingEntities` | 字符串列表 | 空 | 导弹干扰实体表 |
-| `radarCheckDelay` | 整数（≥0） | `5` | 每隔 X tick 检查导弹主动雷达目标 |
+| `jammingCheckDelay` | 整数（≥0） | `20` | 每隔 X tick 检查导弹干扰（自 F09 起生效） |
+| `jammingEntities` | 字符串列表 | 空 | 导弹全局干扰实体表（自 F09 起生效） |
+| `radarCheckDelay` | 整数（≥0） | `5` | 每隔 X tick 检查导弹主动雷达目标（自 F09 起生效） |
+
+`jammingEntities` 每行格式为 `实体类型或#标签,efficiency,radius`（逗号分隔，空格会被去除；`efficiency` 与 `radius` 为非负小数）。全局规则优先于枪械 `extras.jamming_entities`，非法行会被忽略。
 
 ### Other Settings
 
@@ -44,7 +46,7 @@
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `enableRenderFunc` | 布尔 | `true` | 启用自定义渲染功能 |
+| `enableRenderFunc` | 布尔 | `true` | 启用自定义渲染功能；仅作为登录提示条件（自 F25 起） |
 | `enableAdvancedRenderingByDefault` | 布尔 | `false` | 默认启用高级渲染（配件 `advanced_rendering`） |
 | `defaultFovControl` | 布尔 | `true` | 对默认高级渲染的瞄具应用模型 FOV 缩放 |
 | `hudAmmoFadeOut` | 整数（ms） | `0` | 弹药 HUD 淡出延迟（自 F24 起生效，`0` 表示不淡出） |
@@ -57,13 +59,17 @@
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `enableModsCompatibilityCheck` | 布尔 | `true` | 加入时显示兼容性提示 |
+| `enableModsCompatibilityCheck` | 布尔 | `true` | 加入时显示兼容性提示（自 F25 起检测 `tacztweaks` 3.0 及以上版本） |
+
+`enableRenderFunc: false` 时，玩家登录后会收到高级渲染已关闭的提示；`enableModsCompatibilityCheck: true` 且检测到不兼容的 `tacztweaks`（主版本 ≥3）时，登录后提示降级相关模组版本。
 
 ### PreLoad Settings
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `enableDefaultStateMachineReplacement` | 布尔 | `false` | 替换默认枪包的默认状态机 lua 脚本 |
+| `enableDefaultStateMachineReplacement` | 布尔 | `false` | 替换默认枪包的默认状态机 lua 脚本（自 F25 起生效） |
+
+启用后，当枪械显示使用 CGC 默认状态机脚本时，会依次尝试显式 API 注册的脚本、`config/cgcmoverrider/default_state_machine.lua`、资源包脚本 `cgcmoverrider:default_state_machine` 作为替代；本模组不内置替代 Lua 文本，均缺失或无效时记录警告并回退原默认状态机。
 
 ### Paint Editor Settings
 
@@ -85,11 +91,11 @@
 
 ## 待接入功能说明
 
-- 客户端视觉/涂装/瞄具/预加载配置的消费逻辑随 F20（涂装）、F22（手电筒）、F23（瞄具夜视/热成像/单色）、F25（动态音效/状态机）、F26（模型渲染增强）接入。
-- 服务端导弹干扰/雷达、激光等配置的消费逻辑随 F09/F15 等功能接入；`defaultBlockAimWhileReloading` 已随 F11 生效，`returnAmmoAllTypeCreativeAmmoBox` 已随 F03 生效。
+- 客户端视觉/涂装/瞄具/预加载配置的消费逻辑随 F20（涂装）、F22（手电筒）、F23（瞄具夜视/热成像/单色）、F26（模型渲染增强）接入；F25 已接入 `enableDefaultStateMachineReplacement`、`enableRenderFunc` 登录提示与 `enableModsCompatibilityCheck`。
+- 服务端导弹干扰/雷达配置已随 F09 生效，激光等配置的消费逻辑仍待后续功能接入；`defaultBlockAimWhileReloading` 已随 F11 生效，`returnAmmoAllTypeCreativeAmmoBox` 已随 F03 生效。
 
 # English
-> wiki version: `0.0.0`.6
+> wiki version: `0.0.0`.7
 
 After the first launch Forge generates config files from the mod ID:
 
@@ -113,9 +119,11 @@ Each `blockResistanceTable` line has the format `key,resistance,destroyable,show
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `jammingCheckDelay` | int (≥0) | `20` | Check missile jamming every X ticks |
-| `jammingEntities` | string list | empty | Missile jamming entity table |
-| `radarCheckDelay` | int (≥0) | `5` | Check missile active radar targets every X ticks |
+| `jammingCheckDelay` | int (≥0) | `20` | Check missile jamming every X ticks (active since F09) |
+| `jammingEntities` | string list | empty | Global missile jamming entity table (active since F09) |
+| `radarCheckDelay` | int (≥0) | `5` | Check missile active radar targets every X ticks (active since F09) |
+
+Each `jammingEntities` line has the format `entity_type_or_#tag,efficiency,radius` (comma-separated, spaces stripped; `efficiency` and `radius` are non-negative decimals). Global rules take precedence over the gun's `extras.jamming_entities`; invalid lines are ignored.
 
 ### Other Settings
 
@@ -132,7 +140,7 @@ Each `blockResistanceTable` line has the format `key,resistance,destroyable,show
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `enableRenderFunc` | boolean | `true` | Enable custom rendering functions |
+| `enableRenderFunc` | boolean | `true` | Enable custom rendering functions; only used as the login notice condition (active since F25) |
 | `enableAdvancedRenderingByDefault` | boolean | `false` | Enable advanced rendering by default (attachment `advanced_rendering`) |
 | `defaultFovControl` | boolean | `true` | Apply model FOV scaling to scopes enabled by the default advanced rendering setting |
 | `hudAmmoFadeOut` | int (ms) | `0` | Ammo HUD fadeout delay (active since F24; `0` disables fading) |
@@ -145,13 +153,17 @@ Each `blockResistanceTable` line has the format `key,resistance,destroyable,show
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `enableModsCompatibilityCheck` | boolean | `true` | Show compatibility message on join |
+| `enableModsCompatibilityCheck` | boolean | `true` | Show compatibility message on join (since F25 detects `tacztweaks` 3.0 and newer) |
+
+With `enableRenderFunc: false`, players receive a notice after login that advanced rendering is disabled; with `enableModsCompatibilityCheck: true` and an incompatible `tacztweaks` (major version ≥3) detected, players receive a notice after login to downgrade the related mod.
 
 ### PreLoad Settings
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `enableDefaultStateMachineReplacement` | boolean | `false` | Replace the default pack's default state machine lua script |
+| `enableDefaultStateMachineReplacement` | boolean | `false` | Replace the default pack's default state machine lua script (active since F25) |
+
+When enabled, if a gun display uses CGC's default state machine script, the replacement is resolved in order from an explicitly API-registered script, `config/cgcmoverrider/default_state_machine.lua`, and the resource-pack script `cgcmoverrider:default_state_machine`. No replacement Lua text is bundled; when none is valid, a warning is logged and the original default state machine is kept.
 
 ### Paint Editor Settings
 
@@ -173,5 +185,5 @@ Client runtime config is not written to disk: `defaultBlockAimWhileReloading` is
 
 ## Pending features
 
-- Client visual/paint/scope/preload options are consumed as F20 (paint), F22 (flashlight), F23 (scope night vision/thermal/monochrome), F25 (dynamic sound/state machine), and F26 (model render enhancements) are ported.
-- Server missile jamming/radar and laser options are consumed as F09/F15 and related features are ported; `defaultBlockAimWhileReloading` is active since F11 and `returnAmmoAllTypeCreativeAmmoBox` is active since F03.
+- Client visual/paint/scope/preload options are consumed as F20 (paint), F22 (flashlight), F23 (scope night vision/thermal/monochrome), and F26 (model render enhancements) are ported; F25 has wired `enableDefaultStateMachineReplacement`, the `enableRenderFunc` login notice, and `enableModsCompatibilityCheck`.
+- Server missile jamming/radar options are active since F09; laser and related options await later features. `defaultBlockAimWhileReloading` is active since F11 and `returnAmmoAllTypeCreativeAmmoBox` is active since F03.

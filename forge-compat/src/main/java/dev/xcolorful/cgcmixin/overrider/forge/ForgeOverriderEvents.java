@@ -13,6 +13,8 @@ import dev.xcolorful.cgcmixin.overrider.core.display.CustomDisplayManager;
 import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityManager;
 import dev.xcolorful.cgcmixin.overrider.core.hook.HookManager;
 import dev.xcolorful.cgcmixin.overrider.core.hud.HudManager;
+import dev.xcolorful.cgcmixin.overrider.core.missile.MissileJammingRules;
+import dev.xcolorful.cgcmixin.overrider.core.missile.MissileManager;
 import dev.xcolorful.cgcmixin.overrider.core.network.OverriderSyncService;
 import dev.xcolorful.cgcmixin.overrider.core.rotation.RotationManager;
 import dev.xcolorful.cgcmixin.overrider.core.signal.SignalManager;
@@ -57,6 +59,7 @@ public final class ForgeOverriderEvents {
             HookManager.release(player);
             DashManager.onPlayerLoggedOut(player);
             HudManager.discardPlayer(player);
+            MissileManager.discardPlayer(player);
         }
     }
 
@@ -76,5 +79,7 @@ public final class ForgeOverriderEvents {
         CameraViewStateManager.clearAll();
         CustomDisplayManager.clear();
         HudManager.clear();
+        MissileManager.clear();
+        MissileJammingRules.clearCaches();
     }
 }

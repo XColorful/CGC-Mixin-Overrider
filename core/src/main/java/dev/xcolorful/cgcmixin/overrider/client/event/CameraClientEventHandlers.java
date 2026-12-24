@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.client.event;
 
 import dev.xcolorful.cgcmixin.overrider.client.camera.CameraManager;
+import dev.xcolorful.cgcmixin.overrider.client.camera.MissileCameraController;
 import dev.xcolorful.cgcmixin.overrider.client.camera.RemoteCameraSession;
 import dev.xcolorful.cgcmixin.overrider.client.camera.ViewStateManager;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
@@ -56,6 +57,7 @@ public final class CameraClientEventHandlers implements IEventHandler {
             case CLIENT_TICK_EVENT -> {
                 if (event instanceof IClientTickEvent) {
                     CameraManager.onClientTick();
+                    MissileCameraController.onClientTick();
                     RemoteCameraSession.onClientTick();
                 }
             }
@@ -76,6 +78,9 @@ public final class CameraClientEventHandlers implements IEventHandler {
 
     private static void onComputeCameraAngles(IComputeCameraAnglesEvent event) {
         CameraManager.applyToCamera(event);
+        if (MissileCameraController.applyToCamera(event)) {
+            return;
+        }
         if (CameraManager.isModified() || !RemoteCameraSession.isActive()) {
             return;
         }

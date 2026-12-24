@@ -112,4 +112,30 @@ public final class ClientConfig {
             return true;
         }
     }
+
+    /**
+     * 安全读取进阶渲染开关，配置尚未加载时回退 true（F25 登录提示使用）。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getEnableRenderFunc() {
+        try {
+            return ENABLE_RENDER_FUNC == null || ENABLE_RENDER_FUNC.get();
+        } catch (RuntimeException error) {
+            return true;
+        }
+    }
+
+    /**
+     * 安全读取模组兼容性检查开关，配置尚未加载时回退 true（F25 登录提示使用）。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getEnableModsCompatibilityCheck() {
+        try {
+            return ENABLE_MODS_COMPATIBILITY_CHECK == null || ENABLE_MODS_COMPATIBILITY_CHECK.get();
+        } catch (RuntimeException error) {
+            return true;
+        }
+    }
 }

@@ -61,5 +61,20 @@
   "message.cgcmoverrider.hud.frostbite": "Frostbite overlay sent to %1$s for %2$s ticks. ",
   "message.cgcmoverrider.hud.tv_started": "TV overlay started for %1$s (yaw=%2$s). ",
   "message.cgcmoverrider.hud.tv_stopped": "TV overlay stopped for %s. ",
-  "message.cgcmoverrider.hud.invalid_argument": "Invalid HUD argument: %s. "
+  "message.cgcmoverrider.hud.invalid_argument": "Invalid HUD argument: %s. ",
+  "message.cgcmoverrider.missile.info": "Missile info: %s",
+  "message.cgcmoverrider.missile.lock": "Missile lock: %s",
+  "message.cgcmoverrider.missile.cleared": "Missile locking state cleared for %s. ",
+  "message.cgcmoverrider.missile.camera": "Missile camera: %s",
+  "message.cgcmoverrider.missile.unbound": "Missile camera unbound for %s. ",
+  "message.cgcmoverrider.missile.enforcing": "Enforcing simple lock mode: %s. ",
+  "message.cgcmoverrider.missile.profile": "Missile flight profile override: %s (%s). ",
+  "message.cgcmoverrider.missile.skill_target": "Skill locking target set to %1$s (#%2$s). ",
+  "message.cgcmoverrider.missile.skill_cleared": "Skill locking override cleared. ",
+  "message.cgcmoverrider.missile.skill_pos": "Skill locking position set to (%s, %s, %s). ",
+  "message.cgcmoverrider.advanced_rendering_notify": "Advanced Rendering is disabled. Please enable it in the configuration to use functions like Night Vision Scope. ",
+  "message.cgcmoverrider.incompatible.downgrade": "Incompatible MOD detected: Please downgrade %s to version %s.",
+  "message.cgcmoverrider.sound.played": "Dynamic sound %2$s sent to %1$s (group=%3$s, distance=%4$s, volume=%5$s, pitch=%6$s, mono=%7$s). ",
+  "message.cgcmoverrider.sound.stopped": "Dynamic sound group %2$s stopped for %1$s. ",
+  "message.cgcmoverrider.sound.invalid_name": "Invalid sound name: %s"
 }

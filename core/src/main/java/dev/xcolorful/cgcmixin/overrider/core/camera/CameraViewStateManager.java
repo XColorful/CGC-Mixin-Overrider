@@ -131,7 +131,10 @@ public final class CameraViewStateManager {
                 state.clientCamera = null;
                 clearCameraPath(player);
             }
-            case UNBIND_CAMERA -> stopRemoteCamera(player, false);
+            case UNBIND_CAMERA -> {
+                dev.xcolorful.cgcmixin.overrider.core.missile.MissileManager.onRemoteCameraUnbound(player);
+                stopRemoteCamera(player, false);
+            }
         }
     }
 

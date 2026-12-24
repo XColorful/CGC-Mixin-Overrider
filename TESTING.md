@@ -284,3 +284,42 @@
 - [ ] 混合端（如 Mohist/Arclight，未装 MythicMobs/PlaceholderAPI）执行 status：`bukkit=true`，其余 `false`，无异常
 - [ ] 混合端安装并启用 MythicMobs 后执行 status：`mythicMobs=true` 且 `mythicMobsUsable=true`；禁用/卸载插件后恢复 `false` 或优雅降级且不影响服务端
 - [ ] 混合端安装并启用 PlaceholderAPI 后执行 status：`placeholderAPI=true` 且 `placeholderAPIUsable=true`；禁用/卸载插件后恢复 `false` 或优雅降级且不影响服务端
+
+## 当前测试
+
+> 本节记录 `feature/missile-and-sound-hooks` 分支新增的 F09 / F25 待测试项；均未做运行时验证。需要客户端与服务端同时使用本分支构建，服务端指令需要权限等级 2。
+
+### F09 导弹制导与锁定对抗
+
+> 准备带 `extras.missile` 的枪械与多类可用弹丸（至少覆盖 `semi_active_laser`、`tv`、`drone`、`active_radar` 及不同飞行剖面）；建议在有目标生物/玩家与遮挡物的开阔场景测试。调试指令输出写入 `[cgcmoverrider-debug] missile ...` 日志。
+
+- [ ] `/cgcmoverrider missile info`：主手不是导弹枪时回复 `mainHandMissile=false`；持导弹枪时输出制导方式、`simpleLocking`、`mustLocking`、`lockingTime`、`maxSpeed`、`thrust`、`fuel`、`delay`、`profile`、`jammableAngle`、`maxJammingDistance`、`jammingRules` 与 NBT 覆盖状态，日志记录 `missile info ...`；数值与枪包 `missile` 字段及枪械 NBT 一致
+- [ ] `/cgcmoverrider missile lock` 输出 `raw` / `simple` / `effective` / `skill` 目标与 `lockingTime`（无目标显示 `none`）；瞄准目标持续超过 `locking_time` 后 `simple`/`effective` 解析到目标，失去瞄准超过 `locking_remaining_time` 后清空；`clear` 清空全部锁定状态并回复成功
+- [ ] `/cgcmoverrider missile enforcing true|false`、`profile -1|0|1|2|3`：写入/清除主手 NBT `Extras.EnforcingSimpleLockMode` 与 `Extras.MissileFlightProfileType`，再次 `info` 输出同步变化；`enforcing true` 时 `is_simple_locking: false` 的导弹也改走简单锁定；`profile 0..3` 覆盖飞行剖面而 `-1` 恢复枪包配置
+- [ ] `/cgcmoverrider missile skilltarget <entity>` / `skillpos <x> <y> <z>` 与对应 `clear`：`lock` / `skill` 解析与技能锁定引导使用目标/坐标；`clear` 后回退为空；无权限或参数非法时返回正常指令错误而非崩溃
+- [ ] 简单锁定与 `must_locking`：`must_locking: true` 且未满足锁定时无法发射并触发 F15 `MISSILE_FIRE` 内部锁，满足锁定后立即恢复可发射；`must_locking: false` 未锁定也能发射；`SKILL` 锁定模式使用技能目标而非简单锁定目标；被 `actionlock lock <player> missile_fire <ticks>` 锁定时无法发射，解锁后恢复
+- [ ] 半主动激光制导（`semi_active_laser` / `semi_active_laser_2`）：持续瞄准目标发射后导弹追踪目标，失去瞄准后按解析规则失去目标并继续直飞；无目标时 `semi_active_laser_2` 的准星落点/最大距离方向作为引导点；`targetable_entity_types`（实体 ID、`#` 标签、`any` / `otherteamplayers` / `offtheground` / `riding` / `isnotdragonparts`）过滤生效
+- [ ] 主动雷达制导（`active_radar`）：无锁定目标时按 `radarCheckDelay` 搜索 `max_locking_distance` / `max_off_axis_angle_on_locking` 内最近可瞄准目标并转向；无目标或目标丢失时直飞；目标超出 `max_off_axis_angle_on_guidance` 后解除跟踪
+- [ ] TV / 无人机制导：发射后玩家进入导弹远程相机视角，`/cgcmoverrider camera state <player>` 可看到会话，`/cgcmoverrider missile camera` 输出绑定信息与 yaw/pitch/input；TV 模式移动鼠标改变导弹方向，无人机模式 WASD/跳跃/潜行输入驱动导弹；`tv_rotation_lock: true` 时相机锁定无法主动转向，`tv_rotation_clamp: true` 时按 `tv_rotation_clamp_modifier` 钳制视角偏转；引导期间再次开火被取消，导弹命中/丢弃/燃料耗尽/`/cgcmoverrider missile unbind <player>` 后退出相机并恢复玩家视角
+- [ ] TV 覆盖层联动：TV/无人机引导期间 F24 `TVOverlay` 显示速度、高度、罗盘与 `tv_overlay_texture` 背景（缺失贴图不崩溃），结束后自动关闭；服务端日志/客户端无 1023/1024 消息解码错误
+- [ ] 飞行剖面：`pure_pursuit` 直接追踪；`height_offset_pure_pursuit` 保持 `height_offset` 高度差；`proportional_navigation` 按 `navigation_gain` 提前量截击移动目标；`top_attack` 在 `climb_distance` 内爬升并按 `ascent_angle`/`strike_angle` 转入俯冲攻击；`fuel` 耗尽后停止制导；`acceleration_limit`/`max_speed`/`thrust` 影响转向与速度上限
+- [ ] 干扰规则：在 `config/cgcmoverrider-server.toml` 配置 `jammingEntities`（如 `minecraft:zombie,1.0,8.0`）或在枪械 `extras.jamming_entities` 配置局部规则，导弹接近符合规则且处于 `jammable_angle` / `max_jammable_distance` 内的实体时按 `jammingCheckDelay` 概率被干扰并转向干扰实体；被遮挡目标提高概率、`guidance_stability` 越高越难被干扰；全局规则优先于局部规则；非法规则行被忽略
+- [ ] 近炸与爆炸伤害：导弹 `proximity_fuze_range > 0` 且满足 `proximity_fuze_arming_ticks` / `proximity_fuze_arming_distance` 后在接近目标时起爆，造成 CGC 爆炸伤害并触发可取消/可改伤的 `ON_BULLET_EXPLOSION_HURT` 与击杀时的 `ON_BULLET_EXPLOSION_KILL`；未解锁或爆炸数据未启用时不提前起爆
+- [ ] 生命周期与清理：导弹被丢弃/命中/超时、玩家登出、切换维度、死亡重生或服务端停止后无残留状态/相机绑定/TV 覆盖层；重进后锁定状态与 TV 相机正常重置；启动日志无 `Mixin apply failed`（尤其 `ProjectileMissileMixin`、`EntityTurnMixin`），消息 ID 1023/1024 与服务端注册一致
+
+### F25 动态音效与动画/声音钩子
+
+> 需要客户端与服务端同时使用本分支构建；准备带有效 CGC 音效资源的枪包、可调 `ReloadTimeModifier`/`AimTimeModifier`/`BoltSpeedModifier`/`DrawSpeedModifier` 的枪械，以及用于默认状态机替换/贴图覆盖测试的文件与资源包。调试指令输出写入 `[cgcmoverrider-debug] sound ...` 日志。
+
+- [ ] `/cgcmoverrider sound play <player> test1 <sound>`：客户端播放对应 CGC 枪声资源，日志出现 `sound play ...`；`/cgcmoverrider sound stop <player> test1` 后立即停止并记录 `sound stop ...`；`sound` 为非法资源位置时返回无效名称提示且不发送；缺失资源时客户端跳过并仅输出一次 `[cgcmoverrider-sound] Missing CGC sound resource ...` 警告
+- [ ] 动态音效参数与分组：指定 `distance`、`volume`、`pitch`、`mono` 后效果变化符合参数；同一 `group` 连续播放超过 8 次时最旧实例被停止，不同分组互不影响；离开范围后音量按距离衰减至 0；断开连接/退出世界后所有动态音效停止且缓存清空；消息 ID 1025 编解码无异常
+- [ ] 声音替换：通过 `SoundReplacementHooks.registerReplacement` 注册替换器后，CGC 枪声与 `stopMainTrackSound` 使用替换后的资源位置，`unregisterReplacement`/`clear` 后恢复原声；下挂枪主枪声回退规则不报错（F04 路由下多数情况预期为原声）；资源重载后动态音效资源存在性缓存刷新
+- [ ] 动画时间修饰：设置枪械/玩家 `ReloadTimeModifier`、`AimTimeModifier`、`BoltSpeedModifier`、`DrawSpeedModifier`（如 `2.0` 与 `0.5`）后，对应 `reload` / `aim` 或 `ads` / `bolt` / `draw` 状态机动画与对象动画运行器速度按 `1 / modifier` 缩放且过渡目标动画同步缩放；乘数非有限或 ≤0 时回退 1；无关动画不加速
+- [ ] 下挂动画名与重定向：使用下挂枪时非旁路动画自动加 `sub_` 前缀，`idle`/移动/ADS/近战/滑铲等旁路动画不加前缀；已以 `sub_` 开头的名称不重复添加；F24 动画重定向表生效后优先使用重定向名称
+- [ ] 状态机脚本 API：在枪械动画 Lua 脚本中通过 `GunAnimStateContext` 调用 `getPlayerScoreInt/Float/String`，返回值与 `/cgcmoverrider score`/原版计分板一致；无客户端玩家时返回 `0`/`0.0`/空串；无 Lua 反射/签名异常
+- [ ] 默认状态机替换关闭：`enableDefaultStateMachineReplacement: false` 时修改 `config/cgcmoverrider/default_state_machine.lua` 不影响默认状态机，行为与未启用一致
+- [ ] 默认状态机替换开启且无替代：开启后不提供任何替代脚本时，日志仅警告一次 `enableDefaultStateMachineReplacement is enabled but no valid replacement script was found ...` 并回退原默认状态机，枪械动画正常
+- [ ] 默认状态机替换来源：依次验证显式 `DefaultStateMachineReplacement.setReplacementScriptLocation`、`config/cgcmoverrider/default_state_machine.lua`、资源包 `cgcmoverrider:default_state_machine` 生效且优先级正确；修改配置脚本文件（mtime/size 变化）并重载资源/刷新显示后加载新脚本；无效 Lua 记录 error 并回退原脚本；自定义枪械脚本不被替换
+- [ ] 登录提示：客户端 `enableRenderFunc: false` 时登录收到 `message.cgcmoverrider.advanced_rendering_notify` 提示，`true` 时不提示；`enableModsCompatibilityCheck: true` 且安装 `tacztweaks` 主版本 ≥3 时登录收到 `incompatible.downgrade` 提示，未安装或主版本 <3 时不提示，`false` 时始终不提示
+- [ ] 贴图覆盖：对主手枪械写入 NBT `Extras.OverrideTexture` 为已存在的贴图资源位置，物品栏/第一人称/基模型渲染使用覆盖贴图；资源不存在或格式非法时保留原贴图且不崩溃；资源重载后缓存刷新、断开连接清理；LOD 独立贴图/涂装/附件贴图不受影响
+- [ ] 启动与重载：客户端启动日志无 `Mixin apply failed`（尤其 `ObjectAnimationRunnerMixin`、`AnimationStateContextMixin`、`GunAnimationStateContextMixin`、`SoundPlayManagerMixin`、`GunDisplayInstanceMixin`、`GunItemRendererMixin`）；资源重载监听器成功注册并执行缓存清理；退出重载/断开世界无残留音效或覆盖缓存；`core` 无平台 import

@@ -1,7 +1,7 @@
 [English](#English)
 
 # 枪械脚本 API
-> wiki 版本：`0.0.0`.1
+> wiki 版本：`0.0.0`.2
 
 本模组在 CGC `GunScriptApi`（Lua 枪械脚本中脚本 API 对象）上追加以下可调用方法，用于读写枪械/玩家扩展数据、计分板变量与属性修饰乘数。NBT 键名与行为开关说明见[枪包扩展数据](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Extras-data)。
 
@@ -14,6 +14,7 @@
 - `dispatchSignal(signal, duration)`（仅服务端）：触发全局信号，等价于 `/cgcmoverrider signal`。
 - `refreshVariable(variable)` / `refreshAllVariable()`：预留的变量刷新入口，客户端变量缓存接入后生效。
 - `parseExpression(expression)` / `modify(name, action, expression)` / `storeLockingTarget()`：为后续条件表达式与技能动作预留；当前 `parseExpression` 原样返回表达式字符串，`modify` / `storeLockingTarget` 为空实现。
+- 客户端枪械动画状态上下文（`GunAnimStateContext`）也可直接调用 `getPlayerScoreInt(name)` / `getPlayerScoreFloat(name)` / `getPlayerScoreString(name)`，按当前客户端玩家读取计分板或变量；玩家不存在时分别返回 `0` / `0.0` / 空串。
 
 ## 扩展数据读写
 
@@ -37,13 +38,14 @@
 - `getRPMModifier()`、`getAimTimeModifier()`、`getDrawTimeModifier()`、`getReloadTimeModifier()`、`getBoltTimeModifier()`、`getJumpSpreadModifier()`、`getRecoilModifier()`、`getSpreadModifier()`。
 - 返回值已叠加“枪械 `Extras` × 玩家扩展数据”乘数；后坐力/散布按当前射击状态读取对应键，缺失时回退 `All`。
 - 默认换弹/拉栓/切枪流程与属性缓存会自动应用这些乘数；脚本自定义 `TICK_RELOAD` / `TICK_BOLT` 可自行调用 `getReloadTimeModifier()` / `getBoltTimeModifier()`。
+- 客户端状态机中名称包含 `reload` / `aim` 或 `ads` / `bolt` / `draw` 的动画会自动按对应时间乘数缩放运行器速度（倍率 `1 / modifier`）；下挂模式下的非旁路动画名会自动加 `sub_` 前缀。
 
 ## 窗口信息（仅客户端）
 
 - `getWindowWidth()`、`getWindowHeight()`、`getGuiScaledWidth()`、`getGuiScaledHeight()`、`getGuiScale()`；服务端调用返回 `0`。
 
 # English
-> wiki version: `0.0.0`.1
+> wiki version: `0.0.0`.2
 
 This mod exposes the following callable methods on CGC `GunScriptApi` (the script API object in Lua gun scripts) for reading/writing gun/player extras data, scoreboard variables and attribute multipliers. See [Gunpack extras](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Extras-data#English) for NBT key names and behavior switches.
 
@@ -56,6 +58,7 @@ This mod exposes the following callable methods on CGC `GunScriptApi` (the scrip
 - `dispatchSignal(signal, duration)` (server only): fires a global signal, equivalent to `/cgcmoverrider signal`.
 - `refreshVariable(variable)` / `refreshAllVariable()`: reserved variable refresh entry points that take effect once the client variable cache is wired.
 - `parseExpression(expression)` / `modify(name, action, expression)` / `storeLockingTarget()`: reserved for the upcoming condition expression and skill action systems; currently `parseExpression` returns the expression string unchanged and `modify` / `storeLockingTarget` are no-ops.
+- The client-side gun animation state context (`GunAnimStateContext`) can also call `getPlayerScoreInt(name)` / `getPlayerScoreFloat(name)` / `getPlayerScoreString(name)` directly, reading the scoreboard or variable for the current client player; when no player is available these return `0` / `0.0` / an empty string respectively.
 
 ## Extras data access
 
@@ -79,6 +82,7 @@ This mod exposes the following callable methods on CGC `GunScriptApi` (the scrip
 - `getRPMModifier()`, `getAimTimeModifier()`, `getDrawTimeModifier()`, `getReloadTimeModifier()`, `getBoltTimeModifier()`, `getJumpSpreadModifier()`, `getRecoilModifier()`, `getSpreadModifier()`.
 - Returned values already combine the gun `Extras` and player extras multipliers; recoil/spread read the key for the current shoot state and fall back to `All`.
 - The default reload/bolt/draw flow and modifier cache apply these multipliers automatically; custom `TICK_RELOAD` / `TICK_BOLT` scripts can call `getReloadTimeModifier()` / `getBoltTimeModifier()` themselves.
+- Client state-machine animations whose names contain `reload` / `aim` or `ads` / `bolt` / `draw` automatically scale the runner speed with the corresponding time multiplier (`1 / modifier`); under-barrel non-bypass animation names automatically receive the `sub_` prefix.
 
 ## Window information (client only)
 

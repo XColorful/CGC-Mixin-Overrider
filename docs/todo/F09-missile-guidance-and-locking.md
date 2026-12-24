@@ -31,3 +31,10 @@
 - TV/无人机视角可接入 CGC 的 `client/api/event/` 相机事件与 F17 的远程相机模块；`TVOverlay` 可复用 `ClientOverlayRegistry`（`client/api/gui/overlay/`）注册覆盖层。
 - 客户端导弹状态同步可使用 `INetworkAdapter` 或 CGC 的实体数据同步（`S2CMessageUpdateEntityData` 模式）。
 - 风险：导弹逻辑量大，需要 CGC projectile 生命周期与同步的深度适配；TV 相机与 F17/F32（光影）互相影响；未做运行时验证。
+
+## 实现进度（feature/missile-and-sound-hooks）
+
+- 已实现：`core/missile/` 下的导弹数学、干扰规则、运行时状态、管理器、锁定目标解析、事件与 tick 处理；`forge-compat` 的 `ProjectileMissileMixin`（CGC `ProjectilePhysicsManager#physicTick` 入口）；`S2CMessageMissileSync`（1023）与 `C2SMessageMissileControl`（1024）；客户端 `MissileCameraController` 与 `_S2CMessageMissileSync`；复用 F17 远程相机与 F24 `TVOverlay`/`HudManager`；`ServerConfig` 的 `jammingCheckDelay`/`jammingEntities`/`radarCheckDelay`；`GunExtrasNbt`/`GunKeys` 的 `EnforcingSimpleLockMode`、`MissileFlightProfileType`；`ActionLockEventHandlers` 的 `MISSILE_FIRE` 拦截；`EntityTurnMixin` 的相机转向；`/cgcmoverrider missile` 调试指令。
+- 已实现子项：`none` / `semi_active_laser` / `semi_active_laser_2` / `tv` / `drone` / `active_radar` 制导；`pure_pursuit` / `height_offset_pure_pursuit` / `proportional_navigation` / `top_attack` 飞行剖面；简单锁定/技能锁定解析（`RAW`/`SIMPLE`/`EFFECTIVE`/`SKILL`）、`must_locking` 与 `is_simple_locking`；全局与枪械干扰规则、遮挡加成、`guidance_stability` 抗干扰；近炸引信起爆并复用 CGC/F08 爆炸伤害；导弹丢弃/命中/登出/停服清理与相机解绑；TV/无人机位置速度与相机旋转限制同步；技能锁定目标/坐标接口。
+- 未完成/限制：客户端锁定目标与锁定进度 HUD 同步未实现（保留 PlayerState binding 字段与 `LockingTargetResolver` API 供 F12）；远程相机清理以 `BulletEvent ON_BULLET_DISCARD` 与 10 tick stale 清理替代上游 `onBulletDiscard`/`StopTracking`；`ACTIVE_RADAR` 搜索取最近匹配后即停止；未实现上游 `isValidCameraRotation` 的更多细节；未新增客户端导弹粒子/飞行视觉特效；未做游戏内运行时验证。
+- 分支记录：[feature/missile-and-sound-hooks.md](../branches/feature/missile-and-sound-hooks.md)。
