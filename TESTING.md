@@ -3,7 +3,7 @@
 > 本文件只列出**你可以手动在游戏中验证**的项目；日志、编译与 Mixin 注入等由 Agent 检查，不列在这里。
 > 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md)、[docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md)、[docs/branches/feature/aim-shake-and-gun-shield.md](docs/branches/feature/aim-shake-and-gun-shield.md)、[docs/branches/feature/gun-durability-and-metadata.md](docs/branches/feature/gun-durability-and-metadata.md)、[docs/branches/feature/hook-and-dash-melee.md](docs/branches/feature/hook-and-dash-melee.md) 与 [docs/branches/feature/script-api-and-action-lock.md](docs/branches/feature/script-api-and-action-lock.md) 与 [docs/branches/feature/rotation-and-camera.md](docs/branches/feature/rotation-and-camera.md)。
 > 分支处理记录、提交记录与审查状态见对应分支文档。
-> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。F10 抓钩弹与拉拽与 F28 冲刺与近战等状态扩展尚未做运行时验证。F11 枪械脚本 API 与 NBT 属性修饰与 F15 动作锁与输入/交互禁用尚未做运行时验证。F03 多弹种与临时切换弹药与 F04 下挂枪械切换尚未做运行时验证。F16 视角旋转限制与强制转向与 F17 镜头路径、远程相机与视角状态尚未做运行时验证。
+> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。F10 抓钩弹与拉拽与 F28 冲刺与近战等状态扩展尚未做运行时验证。F11 枪械脚本 API 与 NBT 属性修饰与 F15 动作锁与输入/交互禁用尚未做运行时验证。F03 多弹种与临时切换弹药与 F04 下挂枪械切换尚未做运行时验证。F16 视角旋转限制与强制转向与 F17 镜头路径、远程相机与视角状态尚未做运行时验证。F22 手电筒与体积光渲染与 F23 瞄具夜视/热成像/单色尚未做运行时验证（受资源限制为降级实现）。
 
 ## 调试与数据指令
 
@@ -23,6 +23,7 @@
 | `/cgcmoverrider blind <entity> <ticks>` | 设置指定生物的致盲时长（`0` 清除；写入 `[cgcmoverrider-debug]` 日志） |
 | `/cgcmoverrider actionlock <lock\|statuslock\|internal\|remove\|removestatus\|removeinternal\|statusenter\|statusleave\|clear\|disableitem\|get> ...` | 管理服务端权威动作锁（`lock <player> <action> <ticks> [id]`、`get <player>` 等；动作名 `sprint`/`aim`/`walk`/`jump`/`fire`/`reload`/`missile_fire`/`zoom`/`rotate`/`shoot_key`/`inventory`/`inspect`/`drop`；写入 `[cgcmoverrider-debug] actionlock ...` 日志） |
 | `/cgcmoverrider gun info` / `switchammo <ammoId>` / `underbarrel on\|off\|toggle` | 查询主手枪械状态并切换弹种/下挂枪（写入 `[cgcmoverrider-debug] gun info ...` 与 `switch ammo ...` / `switch underbarrel ...` 日志） |
+| `/cgcmoverrider gun flashlight on\|off\|toggle` 与 `/cgcmoverrider gun scope nightvision\|thermal\|monochrome on\|off\|clear` | 切换主手手电筒开关；写入/清除瞄具夜视、热成像、单色 NBT 覆盖（写入 `[cgcmoverrider-debug] switch flashlight ...` / `gun scope override ...` 日志） |
 | `/cgcmoverrider rotation <limit\|statuslock\|unlock\|unlockstatus\|statusenter\|statusleave\|force\|stopforce\|clear\|get> ...` | 管理旋转范围限制、状态限制与强制转向（写入 `[cgcmoverrider-debug] rotation op=...` 日志） |
 | `/cgcmoverrider camera <path\|remote\|stop\|state\|trace> ...` | 触发镜头路径/远程相机、停止并恢复视角、查询服务端解析视角、按视角射线追踪（写入 `[cgcmoverrider-debug] camera op=...` 日志） |
 | `/cgcmoverrider display <spawn\|update\|remove\|list> ...` | 生成/更新/移除/列出 F18 自定义展示实体（写入 `[cgcmoverrider-debug] display ...` 日志） |
@@ -397,3 +398,28 @@
 - [ ] 弹药 Tooltip：弹药 Tooltip 在 `ENCHANTMENT_INFO` 显示弹药数量、等级（>0 时）、最大堆叠；设置无限供弹/全类型弹药 NBT 后显示对应文本，移除后恢复；无异常或文本重叠
 - [ ] 改装界面槽位偏移与入口：通过测试 addon 注册 `RefitScreenExtensions.SlotOffsetProvider`（如分类/背包槽位 x/y 偏移）后打开改装界面，分类按钮、配件列表、卸载/翻页按钮按偏移显示且点击区域跟随；关闭重开/切换分类偏移不累积；注册 `PaintEditorEntry` 后 `init`、`render`、安装/卸载前、`onClose` 回调按顺序触发；`getPaintEditorLayout/Style` 返回 `PaintUiConfig` 值；F02 `MODULE` 分类对齐不回归
 - [ ] 库存/切枪拦截：在测试 addon 或 F20 中调用 `PaintInteractionGuard.cancelInventory(20)` 后，滚轮切换快捷栏、背包键、拾取键、副手键与快捷栏数字键被拦截，打开 `InventoryScreen` 被取消；约 20 tick 后自动恢复；退出世界/重新登录后计时清零且行为恢复；普通箱子等非 `InventoryScreen` 容器不被该 Opening 拦截（已知范围）
+
+### F22 手电筒与体积光渲染（待测试）
+
+> 需要客户端与服务端同时使用本分支构建；准备带节点 `flashlight` 且 `extras.flashlight.enable=true` 的配件与枪械。默认可按 `L` 键或 `/cgcmoverrider gun flashlight on|off|toggle` 切换。以下全部仅完成编译与静态检查，**未运行时验证**。
+
+- [ ] 启动日志无 `Mixin apply failed`（重点确认 F26 `AttachmentRenderMixin` 修改后仍正常应用）；`core` 无平台 import；消息 ID 1028/1029 无编解码错误
+- [ ] NBT 与默认值：`/cgcmoverrider gun info` 显示 `flashlight`/`flashlightAttachment`；`/cgcmoverrider gun flashlight on|off|toggle` 写入/切换 `Extras.Flashlight` 并输出 `[cgcmoverrider-debug] switch flashlight ...`；`defaultFlashlightState=true` 时未写键的枪械按开启处理（服务端），`false` 时默认关闭；状态变化后装备与 HUD 同步
+- [ ] 按键切换：主手为枪时按 `L` 键触发 C2S 1028 并收到 S2C 1029；旁观、界面打开、切枪锁定、主手非枪时无请求/不崩溃；`K`/`I` 键功能不受影响
+- [ ] 触发与事件：切换手电筒时触发 `ON_SWITCH_FLASHLIGHT` 技能（用 `skill trigger` 或切换按键验证对应技能日志/动作执行）；`FlashlightSwitchEvent` 订阅方可收到状态；无手电筒配件时服务端仍可切换 NBT 但不崩溃
+- [ ] 渲染降级：第三人称可见灯头光点与暖白半透明光锥从 `flashlight` 节点发出，锥体随 `angle/range/luminance` 变化（视觉长度上限 32 格），第一人称光锥跟随枪体；无 `flashlight` 节点、节点不可见、`flashlight.enable=false`、NBT 关闭、非第一/第三人称、`enableRenderFunc=false` 或 Iris 阴影阶段不渲染且不崩溃
+- [ ] 眩光覆盖层：第三人称观察开着手电筒的枪械且灯头面向镜头时屏幕出现眩光；打开界面或 `hideGui` 时不绘制；每帧/登出后队列清空无残留
+- [ ] 生命周期与清理：切换物品/丢弃枪械/退出重进世界/登出后 `FlashlightClientState`、`FlashlightGlareOverlay`、`FlashlightLodRenderer` 缓存清空；资源重载后路径缓存不持有旧模型；无异常（已知限制：无后处理体积光/深度遮挡/真实场景照明）
+
+### F23 瞄具夜视 / 热成像 / 单色（待测试）
+
+> 需要客户端与服务端同时使用本分支构建；准备带 `extras.advanced_rendering: true` 及 `night_vision`/`thermal_imaging`/`monochrome` 的 SCOPE 配件（模型带目镜/准心节点），以及可瞄准的枪械。可用 `/cgcmoverrider gun scope nightvision|thermal|monochrome on|off|clear` 写入/清除覆盖。以下全部仅完成编译与静态检查，**未运行时验证**。
+
+- [ ] 启动日志无 `Mixin apply failed`（重点确认新增 `AttachmentModelRenderMixin` 成功注入 `_AttachmentModelRender.render/renderOcularAndDivision/renderDivisionOnly/renderDivision`）；`core` 无平台 import
+- [ ] 配置与解析：`/cgcmoverrider gun info` 显示 `scopeAdvanced/nightVision/thermalImaging/monochrome`；`advanced_rendering` 缺省时按 `enableAdvancedRenderingByDefault` 生效（`true/false` 切换验证）；`enableRenderFunc=false` 时所有瞄具视觉状态为 false 且覆盖层不显示；无 SCOPE 配件时 `scopeAdvanced=false`
+- [ ] NBT 覆盖：`/cgcmoverrider gun scope nightvision|thermal|monochrome on|off|clear` 写入/清除 `Extras.Override*` 并输出 `[cgcmoverrider-debug] gun scope override ...`；覆盖优先于配件配置（如配件 `night_vision=false` 时 override `on` 仍亮）；`clear` 恢复配件配置；重新登录后覆盖值保留
+- [ ] 瞄具门控：仅第一人称、未隐藏 GUI（`hideGui=false`）、非旁观、非睡眠、相机为本地玩家、主手为启用了 scope 的瞄具且瞄准进度 > 0 时覆盖层出现；第三人称、停止瞄准、切枪、打开 GUI/隐藏 GUI、旁观、睡眠时不显示
+- [ ] 视觉降级：热成像显示紫蓝染色圆面、夜视显示绿色染色圆面、单色显示灰色染色圆面（无真实去色/热成像/亮度提升）；圆面随瞄准进度由中心扩展并带外环；热成像/夜视优先于单色；切换模式无异常；覆盖层同时染色圆面内准心/HUD（已知限制）
+- [ ] 状态接口：`ScopeLensComposition.isComposing()/isTrackingDraw()` 在瞄具镜片/准心渲染期间状态变化符合预期（可用调试 addon/日志验证）；`ScopeManager.lastScopeModel/lastScopeViewPath/lastProjectionMatrix/lastViewMatrix/lastCameraPos` 在开镜渲染/`AFTER_ENTITIES` 后更新；登出后重置
+- [ ] 配置消费：`preloadScopeShaderResources=true` 进入世界日志出现一次 shader 资源不可用降级提示；`false` 时首次显示覆盖层才出现惰性初始化日志；`enableScopeShaderFlickerFix` 值被读取并写入日志（无 shader 历史，预期无视觉差异）
+- [ ] 生命周期：退出世界/重新登录后 `ScopeManager`、`ScopeLensComposition`、`ScopeShaderSupport` 状态清理正常；资源重载后瞄具渲染正常；无 `ScopeVisionOverlay`/`AttachmentModelRenderMixin` 异常
