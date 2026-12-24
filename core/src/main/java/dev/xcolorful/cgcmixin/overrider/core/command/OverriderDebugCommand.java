@@ -1,6 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.core.command;
 
-import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
@@ -26,12 +26,11 @@ public final class OverriderDebugCommand {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("cgcmoverrider")
-                .then(Commands.literal("debug")
-                        .requires(source -> source.hasPermission(2))
-                        .then(Commands.literal("status")
-                                .executes(OverriderDebugCommand::status))));
+    public static LiteralArgumentBuilder<CommandSourceStack> debug() {
+        return Commands.literal("debug")
+                .requires(source -> source.hasPermission(2))
+                .then(Commands.literal("status")
+                        .executes(OverriderDebugCommand::status));
     }
 
     @NeedHumanReview

@@ -1,0 +1,39 @@
+package dev.xcolorful.cgcmixin.overrider.forge;
+
+import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
+import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.event.OverriderEventHandlers;
+import dev.xcolorful.cgcmixin.overrider.core.util.OverriderVersion;
+import dev.xcolorful.customgun.CustomGun;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+
+/**
+ * 模组加载阶段的平台初始化：版本信息、CGC 网络消息注册与 CGC 事件处理器注册。
+ * 放在 CommonSetup 确保所有模组构造阶段（含 CGC）已完成。
+ */
+@NeedHumanReview
+@PureAiGenerated
+@Mod.EventBusSubscriber(modid = CgcmOverrider.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+public final class ForgeOverriderSetup {
+
+    private ForgeOverriderSetup() {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @SubscribeEvent
+    public static void onCommonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            String version = ModList.get().getModContainerById(CgcmOverrider.MOD_ID)
+                    .map(container -> container.getModInfo().getVersion().toString())
+                    .orElse("Unknown");
+            OverriderVersion.init(version);
+            ForgeNetworkRegistry.register();
+            OverriderEventHandlers.registerAll(CustomGun.getEventRegister());
+        });
+    }
+}

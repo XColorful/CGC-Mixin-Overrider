@@ -1,0 +1,89 @@
+package dev.xcolorful.cgcmixin.overrider.client.config;
+
+import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
+import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
+
+import java.util.List;
+
+/**
+ * 客户端视觉/渲染配置定义。
+ * <p>
+ * 对应 F20/F22/F23/F26 等渲染功能的配置项先行定义，消费逻辑随对应功能接入。
+ */
+@NeedHumanReview
+@PureAiGenerated
+public final class ClientConfig {
+
+    public static IModConfigSpec<Boolean> ENABLE_RENDER_FUNC;
+    public static IModConfigSpec<Boolean> ENABLE_ADVANCED_RENDERING_BY_DEFAULT;
+    public static IModConfigSpec<Boolean> DEFAULT_FOV_CONTROL;
+    public static IModConfigSpec<Integer> HUD_AMMO_FADE_OUT;
+    public static IModConfigSpec<Boolean> ENABLE_ADVANCED_BEAM_RENDERING;
+    public static IModConfigSpec<Boolean> SHOW_OVERHEAT_BAR_BY_DEFAULT;
+    public static IModConfigSpec<Double> COPLANAR_FACE_SEPARATION;
+    public static IModConfigSpec<List<String>> COPLANAR_FACE_SEPARATION_NAMESPACES;
+    public static IModConfigSpec<Boolean> ENABLE_MODS_COMPATIBILITY_CHECK;
+
+    private ClientConfig() {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void init(IModConfigSpecBuilder builder) {
+        builder.startBuild("Visual Settings");
+
+        builder.addComment("Enable custom rendering functions");
+        ENABLE_RENDER_FUNC = builder.addConfig("enableRenderFunc", true);
+
+        builder.addComment("Enable advanced rendering functions by default (attachment: advanced_rendering)");
+        ENABLE_ADVANCED_RENDERING_BY_DEFAULT = builder.addConfig("enableAdvancedRenderingByDefault", false);
+
+        builder.addComment("Apply model FOV scaling to scopes enabled by the default advanced rendering setting.");
+        DEFAULT_FOV_CONTROL = builder.addConfig("defaultFovControl", true);
+
+        builder.addComment("Ammo HUD Fadeout Delay (ms)");
+        HUD_AMMO_FADE_OUT = builder.addConfig("hudAmmoFadeOut", 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
+
+        builder.addComment("Enable advanced beam rendering function");
+        ENABLE_ADVANCED_BEAM_RENDERING = builder.addConfig("enableAdvancedBeamRendering", true);
+
+        builder.addComment("Show overheat bar by default (gun: show_overheat_bar)");
+        SHOW_OVERHEAT_BAR_BY_DEFAULT = builder.addConfig("showOverheatBarByDefault", true);
+
+        builder.addComments(
+                "Depth gap in model pixels lifting overlapping flush faces of gun, attachment and other TacZ models,",
+                "so textures such as camouflage do not flicker where parts share a surface. 0 keeps models unchanged.",
+                "Takes effect on the next resource reload."
+        );
+        COPLANAR_FACE_SEPARATION = builder.addConfig("coplanarFaceSeparation", 0.002, 0.0, 0.1);
+
+        builder.addComments(
+                "Model resource namespaces eligible for coplanar face separation (exact matches, no wildcards).",
+                "Only official TacZ models are enabled by default. An empty list disables separation for all models.",
+                "Uses the model ID namespace, not the gun ID or pack folder. Takes effect on the next resource reload."
+        );
+        COPLANAR_FACE_SEPARATION_NAMESPACES = builder.addConfig("coplanarFaceSeparationNamespaces", List.of("tacz"));
+
+        builder.finishBuild();
+
+        builder.startBuild("Other Settings");
+
+        builder.addComment("Show compatibility message on join");
+        ENABLE_MODS_COMPATIBILITY_CHECK = builder.addConfig("enableModsCompatibilityCheck", true);
+
+        builder.finishBuild();
+    }
+
+    /**
+     * 与上游一致：启用自定义渲染、默认高级渲染且未开启 defaultFovControl 时跳过默认模型 FOV 缩放。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean shouldSkipDefaultModelFov() {
+        return ENABLE_RENDER_FUNC.get()
+                && ENABLE_ADVANCED_RENDERING_BY_DEFAULT.get()
+                && !DEFAULT_FOV_CONTROL.get();
+    }
+}

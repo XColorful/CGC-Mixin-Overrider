@@ -17,6 +17,7 @@ public class CgcmOverriderForge {
         McSide mcSide = dist.isClient() ? McSide.CLIENT : McSide.DEDICATED_SERVER;
 
         CgcmOverrider.init();
+        ForgeOverriderConfig.register(mcSide);
         BukkitHelper.init(new ForgeBukkitPlatform());
 
         if (mcSide == McSide.CLIENT) {

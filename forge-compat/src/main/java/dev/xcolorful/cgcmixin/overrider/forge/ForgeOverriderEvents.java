@@ -1,0 +1,42 @@
+package dev.xcolorful.cgcmixin.overrider.forge;
+
+import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
+import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.network.OverriderSyncService;
+import dev.xcolorful.cgcmixin.overrider.core.signal.SignalManager;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.server.ServerStoppingEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/**
+ * 服务端平台生命周期事件：登录时下发配置与玩家扩展数据；服务端停止时清理全局信号状态。
+ * 重生与切换维度使用 CGC 事件（见 OverriderEventHandlers）；登出后的持久化 DataStorage 与上游一致保留，
+ * 客户端缓存由 forgeclient 在断开世界时清理。
+ */
+@NeedHumanReview
+@PureAiGenerated
+@Mod.EventBusSubscriber(modid = CgcmOverrider.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public final class ForgeOverriderEvents {
+
+    private ForgeOverriderEvents() {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @SubscribeEvent
+    public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            OverriderSyncService.syncPlayer(player);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @SubscribeEvent
+    public static void onServerStopping(ServerStoppingEvent event) {
+        SignalManager.clear();
+    }
+}

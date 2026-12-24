@@ -1,0 +1,92 @@
+package dev.xcolorful.cgcmixin.overrider.core.config;
+
+import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
+import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
+
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * 服务端配置定义，复用 CGC 的配置构建器接口，由平台层在模组构造阶段注册。
+ * <p>
+ * 部分配置项对应尚未实现的功能（F08/F09/F11/F15/F20 等），当前仅提供配置读取入口，
+ * 具体消费随对应功能接入。
+ */
+@NeedHumanReview
+@PureAiGenerated
+public final class ServerConfig {
+
+    public static IModConfigSpec<Boolean> SHOULD_DESTROY_BLOCK;
+    public static IModConfigSpec<List<String>> BLOCK_RESISTANCE_TABLE;
+    public static IModConfigSpec<Integer> JAMMING_CHECK_DELAY;
+    public static IModConfigSpec<List<String>> JAMMING_ENTITIES;
+    public static IModConfigSpec<Integer> RADAR_CHECK_DELAY;
+    public static IModConfigSpec<Integer> RAY_TRACE_DISTANCE;
+    public static IModConfigSpec<Boolean> DEFAULT_LASER_STATE;
+    public static IModConfigSpec<Boolean> DEFAULT_BLOCK_AIM_WHILE_RELOADING;
+    public static IModConfigSpec<Boolean> RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX;
+
+    private ServerConfig() {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void init(IModConfigSpecBuilder builder) {
+        builder.startBuild("Bullet Settings");
+
+        builder.addComment("Bullets can destroy blocks if a block resistance table is configured");
+        SHOULD_DESTROY_BLOCK = builder.addConfig("shouldDestroyBlock", true);
+
+        builder.addComment("Global block resistance table for bullet (bullet: block_table)");
+        BLOCK_RESISTANCE_TABLE = builder.addConfig("blockResistanceTable", Collections.emptyList());
+
+        builder.finishBuild();
+
+        builder.startBuild("Missile Settings");
+
+        builder.addComment("Checks missile jamming every X ticks");
+        JAMMING_CHECK_DELAY = builder.addConfig("jammingCheckDelay", 20, 0, Integer.MAX_VALUE);
+
+        builder.addComment("Missile jamming entities table");
+        JAMMING_ENTITIES = builder.addConfig("jammingEntities", Collections.emptyList());
+
+        builder.addComment("Checks missile active radar target every X ticks");
+        RADAR_CHECK_DELAY = builder.addConfig("radarCheckDelay", 5, 0, Integer.MAX_VALUE);
+
+        builder.finishBuild();
+
+        builder.startBuild("Other Settings");
+
+        builder.addComment("Default max raytrace distance");
+        RAY_TRACE_DISTANCE = builder.addConfig("rayTraceDistance", 128);
+
+        builder.addComment("Enable laser by default");
+        DEFAULT_LASER_STATE = builder.addConfig("defaultLaserState", false);
+
+        builder.addComment("Block aim while reloading by default");
+        DEFAULT_BLOCK_AIM_WHILE_RELOADING = builder.addConfig("defaultBlockAimWhileReloading", false);
+
+        builder.addComment("Whether to return the original ammo when switching ammo types while the ammo source is the All Type Creative Ammo Box");
+        RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX = builder.addConfig("returnAmmoAllTypeCreativeAmmoBox", false);
+
+        builder.finishBuild();
+    }
+
+    /**
+     * 读取 defaultBlockAimWhileReloading，配置尚未加载时回退到默认值 false。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getDefaultBlockAimWhileReloading() {
+        if (DEFAULT_BLOCK_AIM_WHILE_RELOADING == null) {
+            return false;
+        }
+        try {
+            return DEFAULT_BLOCK_AIM_WHILE_RELOADING.get();
+        } catch (IllegalStateException notLoaded) {
+            return false;
+        }
+    }
+}
