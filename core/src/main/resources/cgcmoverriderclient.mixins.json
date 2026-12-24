@@ -1,9 +1,11 @@
 {
-  "package": "dev.xcolorful.cgcmixin.overrider.client.mixin",
+  "package": "dev.xcolorful.cgcmixin.overrider.forgeclient.mixin",
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_17",
   "refmap": "cgcmoverrider.refmap.json",
-  "client": [],
+  "client": [
+    "ItemDurabilityBarMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

@@ -10,7 +10,8 @@
     "BulletDataMixin",
     "GunIndexMixin",
     "AttachmentIndexMixin",
-    "AmmoIndexMixin"
+    "AmmoIndexMixin",
+    "DefaultGunFireMixin"
   ],
   "injectors": {
     "defaultRequire": 1
