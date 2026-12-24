@@ -1,0 +1,504 @@
+package dev.xcolorful.cgcmixin.overrider.core.script;
+
+import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
+import dev.xcolorful.cgcmixin.overrider.core.extras.GunKeys;
+import dev.xcolorful.customgun.core.api.entity.ShootState;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * F11 枪械脚本 API 的公共委托层（对应上游 {@code GunScriptAPICommon}）。
+ * <p>
+ * 服务端实现由 {@link GunScriptApiServer} 注册，客户端实现由
+ * {@code dev.xcolorful.cgcmixin.overrider.client.script.GunScriptApiClient} 注册；
+ * 扩展数据读写直接操作枪械 NBT {@code Extras} 与玩家扩展数据。
+ * 依赖 F12/F13/F14 的表达式与动作入口保留委托钩子，未接入时安全降级。
+ */
+@NeedHumanReview
+@PureAiGenerated
+public final class GunScriptApiCommon {
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public interface ServerDelegate {
+        int getPlayerScoreInt(LivingEntity player, String name);
+
+        float getPlayerScoreFloat(LivingEntity player, String name);
+
+        String getPlayerScoreString(LivingEntity player, String name);
+
+        default boolean setPlayerScoreInt(LivingEntity player, String name, int value) {
+            return false;
+        }
+
+        default boolean setPlayerScoreFloat(LivingEntity player, String name, float value) {
+            return false;
+        }
+
+        default boolean setPlayerScoreString(LivingEntity player, String name, String value) {
+            return false;
+        }
+
+        default boolean dispatchSignal(LivingEntity player, String signal, int duration) {
+            return false;
+        }
+
+        default @Nullable String parseExpression(LivingEntity player, String expression) {
+            return null;
+        }
+
+        default void modify(LivingEntity player, String name, String action, String expression) {
+        }
+
+        default void storeLockingTarget(LivingEntity player) {
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public interface ClientDelegate {
+        int getPlayerScoreInt(LivingEntity player, String name);
+
+        float getPlayerScoreFloat(LivingEntity player, String name);
+
+        String getPlayerScoreString(LivingEntity player, String name);
+
+        default void refreshVariable(LivingEntity player, String variable) {
+        }
+
+        default void refreshAllVariable(LivingEntity player) {
+        }
+
+        default int getWindowWidth() {
+            return 0;
+        }
+
+        default int getWindowHeight() {
+            return 0;
+        }
+
+        default int getGuiScaledWidth() {
+            return 0;
+        }
+
+        default int getGuiScaledHeight() {
+            return 0;
+        }
+
+        default double getGuiScale() {
+            return 0.0;
+        }
+    }
+
+    private static @Nullable ServerDelegate serverDelegate;
+    private static @Nullable ClientDelegate clientDelegate;
+
+    private GunScriptApiCommon() {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setServerDelegate(@Nullable ServerDelegate delegate) {
+        serverDelegate = delegate;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setClientDelegate(@Nullable ClientDelegate delegate) {
+        clientDelegate = delegate;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getPlayerScoreInt(@Nullable LivingEntity player, String name) {
+        if (player == null) {
+            return 0;
+        }
+        if (player.level().isClientSide) {
+            return clientDelegate == null ? 0 : clientDelegate.getPlayerScoreInt(player, name);
+        }
+        return serverDelegate == null ? 0 : serverDelegate.getPlayerScoreInt(player, name);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static float getPlayerScoreFloat(@Nullable LivingEntity player, String name) {
+        if (player == null) {
+            return 0.0f;
+        }
+        if (player.level().isClientSide) {
+            return clientDelegate == null ? 0.0f : clientDelegate.getPlayerScoreFloat(player, name);
+        }
+        return serverDelegate == null ? 0.0f : serverDelegate.getPlayerScoreFloat(player, name);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static String getPlayerScoreString(@Nullable LivingEntity player, String name) {
+        if (player == null) {
+            return "";
+        }
+        if (player.level().isClientSide) {
+            return clientDelegate == null ? "" : clientDelegate.getPlayerScoreString(player, name);
+        }
+        return serverDelegate == null ? "" : serverDelegate.getPlayerScoreString(player, name);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean setPlayerScoreInt(@Nullable LivingEntity player, String name, int value) {
+        if (player == null || player.level().isClientSide || serverDelegate == null) {
+            return false;
+        }
+        return serverDelegate.setPlayerScoreInt(player, name, value);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean setPlayerScoreFloat(@Nullable LivingEntity player, String name, float value) {
+        if (player == null || player.level().isClientSide || serverDelegate == null) {
+            return false;
+        }
+        return serverDelegate.setPlayerScoreFloat(player, name, value);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean setPlayerScoreString(@Nullable LivingEntity player, String name, String value) {
+        if (player == null || player.level().isClientSide || serverDelegate == null) {
+            return false;
+        }
+        return serverDelegate.setPlayerScoreString(player, name, value);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean dispatchSignal(@Nullable LivingEntity player, String signal, int duration) {
+        if (player == null || player.level().isClientSide || serverDelegate == null) {
+            return false;
+        }
+        return serverDelegate.dispatchSignal(player, signal, duration);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable String parseExpression(@Nullable LivingEntity player, String expression) {
+        if (player == null || player.level().isClientSide || serverDelegate == null) {
+            return null;
+        }
+        return serverDelegate.parseExpression(player, expression);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void refreshVariable(@Nullable LivingEntity player, String variable) {
+        if (player != null && player.level().isClientSide && clientDelegate != null) {
+            clientDelegate.refreshVariable(player, variable);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void refreshAllVariable(@Nullable LivingEntity player) {
+        if (player != null && player.level().isClientSide && clientDelegate != null) {
+            clientDelegate.refreshAllVariable(player);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void modify(@Nullable LivingEntity player, String name, String action, String expression) {
+        if (player != null && !player.level().isClientSide && serverDelegate != null) {
+            serverDelegate.modify(player, name, action, expression);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void storeLockingTarget(@Nullable LivingEntity player) {
+        if (player != null && !player.level().isClientSide && serverDelegate != null) {
+            serverDelegate.storeLockingTarget(player);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getWindowWidth() {
+        return clientDelegate == null ? 0 : clientDelegate.getWindowWidth();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getWindowHeight() {
+        return clientDelegate == null ? 0 : clientDelegate.getWindowHeight();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getGuiScaledWidth() {
+        return clientDelegate == null ? 0 : clientDelegate.getGuiScaledWidth();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getGuiScaledHeight() {
+        return clientDelegate == null ? 0 : clientDelegate.getGuiScaledHeight();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static double getGuiScale() {
+        return clientDelegate == null ? 0.0 : clientDelegate.getGuiScale();
+    }
+
+    // --------Gun/Player Extras NBT access--------
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static CompoundTag getGunExtrasTag(ItemStack gunItem) {
+        CompoundTag root = GunExtrasNbt.getGunRootTag(gunItem);
+        return root == null ? new CompoundTag() : root;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static CompoundTag getPlayerExtrasTag(@Nullable LivingEntity player) {
+        if (player == null) {
+            return new CompoundTag();
+        }
+        CompoundTag root = GunExtrasNbt.getPlayerRootTag(player);
+        return root == null ? new CompoundTag() : root;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static float getGunExtraFloat(ItemStack gunItem, String key, float defaultValue) {
+        return GunExtrasNbt.getGunFloat(gunItem, key, defaultValue);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getGunExtraInt(ItemStack gunItem, String key, int defaultValue) {
+        return GunExtrasNbt.getGunInt(gunItem, key, defaultValue);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static String getGunExtraString(ItemStack gunItem, String key) {
+        String value = GunExtrasNbt.getGunString(gunItem, key);
+        return value == null ? "" : value;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getGunExtraBoolean(ItemStack gunItem, String key, boolean defaultValue) {
+        return GunExtrasNbt.getGunBoolean(gunItem, key, defaultValue);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setGunExtraFloat(@Nullable LivingEntity shooter, ItemStack gunItem, String key, float value) {
+        GunExtrasNbt.setGunFloat(gunItem, key, value);
+        if (shooter != null) {
+            GunExtrasNbt.refreshModifierCache(gunItem, shooter);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setGunExtraInt(ItemStack gunItem, String key, int value) {
+        GunExtrasNbt.setGunInt(gunItem, key, value);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setGunExtraString(ItemStack gunItem, String key, @Nullable String value) {
+        GunExtrasNbt.setGunString(gunItem, key, value);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setGunExtraBoolean(@Nullable LivingEntity shooter, ItemStack gunItem, String key, boolean value) {
+        GunExtrasNbt.setGunBoolean(gunItem, key, value);
+        if (shooter != null) {
+            GunExtrasNbt.refreshModifierCache(gunItem, shooter);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void removeGunExtra(@Nullable LivingEntity shooter, ItemStack gunItem, String key) {
+        GunExtrasNbt.removeGunKey(gunItem, key);
+        if (shooter != null) {
+            GunExtrasNbt.refreshModifierCache(gunItem, shooter);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getUsingUnderBarrel(ItemStack gunItem) {
+        return GunExtrasNbt.getUsingUnderBarrel(gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setUsingUnderBarrel(@Nullable LivingEntity shooter, ItemStack gunItem, boolean value) {
+        GunExtrasNbt.setUsingUnderBarrel(gunItem, value);
+        if (shooter != null) {
+            GunExtrasNbt.refreshModifierCache(gunItem, shooter);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static String getCurrentExtraAmmoId(ItemStack gunItem) {
+        ResourceLocation id = GunExtrasNbt.getCurrentExtraAmmoId(gunItem);
+        return id == null ? "" : id.toString();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setCurrentExtraAmmoId(@Nullable LivingEntity shooter, ItemStack gunItem, @Nullable String ammoId) {
+        GunExtrasNbt.setCurrentExtraAmmoId(gunItem, ammoId == null || ammoId.isEmpty() ? null : ResourceLocation.tryParse(ammoId));
+        if (shooter != null) {
+            GunExtrasNbt.refreshModifierCache(gunItem, shooter);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static CompoundTag getUnderBarrelRootTag(ItemStack gunItem) {
+        CompoundTag root = GunExtrasNbt.getUnderBarrelRootTag(gunItem);
+        return root == null ? new CompoundTag() : root;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static CompoundTag getOrCreateUnderBarrelRootTag(ItemStack gunItem) {
+        return GunExtrasNbt.getOrCreateUnderBarrelRootTag(gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void deleteUnderBarrelRootTag(ItemStack gunItem) {
+        GunExtrasNbt.deleteUnderBarrelRootTag(gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static float getRpmModifier(@Nullable LivingEntity shooter, ItemStack gunItem) {
+        return GunExtrasNbt.getRpmModifier(shooter, gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static float getAimTimeModifier(@Nullable LivingEntity shooter, ItemStack gunItem) {
+        return GunExtrasNbt.getAimTimeModifier(shooter, gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static float getReloadTimeModifier(@Nullable LivingEntity shooter, ItemStack gunItem) {
+        return GunExtrasNbt.getReloadTimeModifier(shooter, gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static float getDrawTimeModifier(@Nullable LivingEntity shooter, ItemStack gunItem) {
+        return GunExtrasNbt.getDrawTimeModifier(shooter, gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static float getBoltTimeModifier(@Nullable LivingEntity shooter, ItemStack gunItem) {
+        return GunExtrasNbt.getBoltTimeModifier(shooter, gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static float getJumpSpreadModifier(@Nullable LivingEntity shooter, ItemStack gunItem) {
+        return GunExtrasNbt.getJumpSpreadModifier(shooter, gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static float getRecoilModifier(@Nullable LivingEntity shooter, ItemStack gunItem) {
+        ShootState state = shooter == null ? null : ShootState.fromLivingShooter(shooter);
+        return GunExtrasNbt.getRecoilModifier(shooter, gunItem, state);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static float getSpreadModifier(@Nullable LivingEntity shooter, ItemStack gunItem) {
+        ShootState state = shooter == null ? null : ShootState.fromLivingShooter(shooter);
+        return GunExtrasNbt.getSpreadModifier(shooter, gunItem, state);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setPlayerExtraFloat(@Nullable LivingEntity player, String key, float value) {
+        if (player != null) {
+            GunExtrasNbt.setPlayerFloat(player, key, value);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setPlayerExtraBoolean(@Nullable LivingEntity player, String key, boolean value) {
+        if (player != null) {
+            GunExtrasNbt.setPlayerBoolean(player, key, value);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setPlayerExtraString(@Nullable LivingEntity player, String key, @Nullable String value) {
+        if (player != null) {
+            GunExtrasNbt.setPlayerString(player, key, value);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static float getPlayerExtraFloat(@Nullable LivingEntity player, String key, float defaultValue) {
+        return player == null ? defaultValue : GunExtrasNbt.getPlayerFloat(player, key, defaultValue);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static String getPlayerExtraString(@Nullable LivingEntity player, String key) {
+        if (player == null) {
+            return "";
+        }
+        String value = GunExtrasNbt.getPlayerString(player, key);
+        return value == null ? "" : value;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getPlayerExtraBoolean(@Nullable LivingEntity player, String key, boolean defaultValue) {
+        return player != null && GunExtrasNbt.getPlayerBoolean(player, key, defaultValue);
+    }
+
+    /**
+     * 外部（F12/F14）可读取的当前键名常量透传，避免脚本侧硬编码字符串。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static String getModifierKeyName(String name) {
+        return switch (name) {
+            case "RPM" -> GunKeys.RPM_MODIFIER;
+            case "Reload" -> GunKeys.RELOAD_TIME_MODIFIER;
+            case "Aim" -> GunKeys.AIM_TIME_MODIFIER;
+            case "Draw" -> GunKeys.DRAW_TIME_MODIFIER;
+            case "Bolt" -> GunKeys.BOLT_TIME_MODIFIER;
+            case "JumpSpread" -> GunKeys.JUMP_SPREAD_MODIFIER;
+            default -> name;
+        };
+    }
+}

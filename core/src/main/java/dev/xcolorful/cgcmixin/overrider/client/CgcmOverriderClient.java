@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client;
 
+import dev.xcolorful.cgcmixin.overrider.client.script.GunScriptApiClient;
 import dev.xcolorful.cgcmixin.overrider.client.storage.PlayerExtrasClient;
 
 public class CgcmOverriderClient {
@@ -10,6 +11,7 @@ public class CgcmOverriderClient {
         if (initialized) return;
 
         PlayerExtrasClient.init();
+        GunScriptApiClient.init();
         initialized = true;
     }
 }

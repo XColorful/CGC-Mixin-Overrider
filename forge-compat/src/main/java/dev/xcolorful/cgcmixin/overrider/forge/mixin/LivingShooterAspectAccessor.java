@@ -2,6 +2,7 @@ package dev.xcolorful.cgcmixin.overrider.forge.mixin;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.customgun.core.api.entity.ShooterProperty;
 import dev.xcolorful.customgun.core.entity.shooter.LivingShooterAspect;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,4 +22,9 @@ public interface LivingShooterAspectAccessor {
     @PureAiGenerated
     @Accessor("livingShooter")
     LivingEntity cgcmoverrider$getLivingShooter();
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Accessor("shooterProperty")
+    ShooterProperty cgcmoverrider$getShooterProperty();
 }

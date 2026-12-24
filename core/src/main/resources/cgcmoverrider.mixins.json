@@ -26,7 +26,13 @@
     "LivingShooterProneMixin",
     "LivingShooterZoomMixin",
     "LivingEntityBlindMixin",
-    "MobBlindMixin"
+    "MobBlindMixin",
+    "GunScriptApiMixin",
+    "ShooterGunModifierCacheMixin",
+    "GunAttackManagerMixin",
+    "DefaultGunActionTimingMixin",
+    "LivingShooterDrawMixin",
+    "LivingShooterAimMixin"
   ],
   "injectors": {
     "defaultRequire": 1
