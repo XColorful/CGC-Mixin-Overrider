@@ -30,8 +30,8 @@
 - 待审查平台 API 使用：
   - `core` 未引入 Forge/NeoForge/Bukkit import；新代码使用的 Minecraft 原版服务端 API：`ClientboundBlockDestructionPacket`、`ServerLevel#getChunkSource().chunkMap.getPlayers(ChunkPos, boolean)`、`ChunkPos`、`ResourceKey<Level>`、`ServerLevel#destroyBlock` / `levelEvent`、`ServerLevel#sendParticles`、`BlockPos#asLong/of/immutable`、`Entity#remove`/`discard`、`RayTraceUtils.BlockTrace`、`ClipContext`、`VoxelShape#clip`、`EntityUtils`（CGC）等；请确认这些原版 API 是否需要兼容封装
   - `forge-compat` Mixin 注入 CGC 内部：`GunProjectile#processTick`、`ProjectilePhysicsManager#physicTick`、`ProjectileImpactManager#cgc$onProjectileImpact(BlockHitResult, IGunProjectile, Entity)`、`_TempExplode#preExplode`、`_TempExplode$ProjectileExplosion#explode` 与 `EntityUtils#hurt` 调用、`Entity#remove`；`ProjectileImpactManagerMixin` 与 `TempExplodeProjectileExplosionMixin` 使用 remap=true 以生成 vanilla/SRG 映射，其余 CGC 自有方法名 Mixin 使用 remap=false（已核对发布 jar 方法名一致）
-- 推送状态：未推送
-- PR 状态：未创建
+- 推送状态：已推送 `feature/bullet-ballistics-and-break-progress` 与本地 wiki
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/6（待审查）
 
 ## 提交记录
 
