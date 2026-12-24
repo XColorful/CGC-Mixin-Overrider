@@ -36,8 +36,8 @@
     - F25：`ObjectAnimationRunnerMixin`（`@Mixin(value = ObjectAnimationRunner.class, remap = false)`，`@ModifyVariable update` 的 `alphaProgress` STORE、`@ModifyArg updateSoundOnly`、`@Redirect` `ObjectAnimationSoundChannel.playSound`）、`AnimationStateContextMixin`（`AnimStateContext`，`@Redirect` `AnimController.runAnimation` + `@Inject TAIL`）、`GunAnimationStateContextMixin`（`GunAnimStateContext`，`@Unique` 三个 score getter）、`SoundPlayManagerMixin`（`playClientSound` HEAD `@ModifyVariable` argsOnly + `stopMainTrackSound` `@Redirect` `GunDisplayInstance#getGunSound`）、`GunDisplayInstanceMixin`（`resetCache` `@Redirect` `ClientResourceApi.getAssetsScript`）、`GunItemRendererMixin`（`getTextureLocation` `@Inject RETURN` + `renderFirstPerson`/`renderByItem` HEAD/RETURN 与 `GunDisplay#getTextureLocation` `@Redirect`）
     - F25 平台 API：`net.minecraftforge.client.event.RegisterClientReloadListenersEvent`、`net.minecraftforge.fml.ModList`、`ClientPlayerNetworkEvent.LoggingIn`、`LocalPlayer.sendSystemMessage`、`Component.translatable`；`PoseStack` 与 `ItemDisplayContext` 用于渲染 Mixin 参数
   - 上述新增平台 API 是否需要兼容封装请审查确认
-- 推送状态：未推送（分支提交与本地 wiki 提交均未推送到远端）
-- PR：未创建（待审查）
+- 推送状态：已推送 `feature/missile-and-sound-hooks` 与本地 wiki
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/12（待审查）
 
 ## 提交记录
 
