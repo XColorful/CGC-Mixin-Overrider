@@ -36,8 +36,8 @@
     - `EntityTurnMixin`：`@Inject(method = "turn", HEAD, cancellable = true)`（refmap 映射 `Entity#turn`），依次检查 F15 动作锁、F17 镜头路径/远程相机转向锁，再交给 `RotationController.turn`
     - `KeyboardInputMixin`：`tick` TAIL 注入，合并 F17 移动/跳跃/疾跑输入锁
   - 上述 API 是否需要兼容封装请审查确认
-- 推送状态：未推送（仅本地提交；wiki 仅本地提交，未推送）
-- PR：未创建
+- 推送状态：已推送 `feature/rotation-and-camera` 与本地 wiki
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/10（待审查）
 
 ## 提交记录
 
