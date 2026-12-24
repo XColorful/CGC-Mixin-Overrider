@@ -66,7 +66,7 @@ public final class CustomDisplayEntityRenderer extends EntityRenderer<CustomDisp
         float scale = entity.getRenderScale();
         CustomDisplayClientInstance instance = CustomDisplayClientManager.getInstance(entity);
         GunModelObject model = instance == null ? null : instance.getModel();
-        ResourceLocation texture = instance == null || instance.getTextureLocation() == null
+        var texture = instance == null || instance.getTextureLocation() == null
                 ? FALLBACK_TEXTURE : instance.getTextureLocation();
 
         poseStack.pushPose();

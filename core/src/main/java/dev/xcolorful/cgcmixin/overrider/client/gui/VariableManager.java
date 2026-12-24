@@ -2,8 +2,8 @@ package dev.xcolorful.cgcmixin.overrider.client.gui;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageGetVariable;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.skill.C2SMessageGetVariable;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.Nullable;
 

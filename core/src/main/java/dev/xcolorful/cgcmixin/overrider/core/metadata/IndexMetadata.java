@@ -34,7 +34,7 @@ public final class IndexMetadata {
     @NeedHumanReview
     @PureAiGenerated
     public static boolean isMiscGun(ItemStack gunItem) {
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
             return false;
         }
@@ -44,7 +44,7 @@ public final class IndexMetadata {
     @NeedHumanReview
     @PureAiGenerated
     public static boolean isMiscAttachment(ItemStack attachmentItem) {
-        IAttachment iAttachment = IAttachmentGetter.fromItemStack(attachmentItem);
+        @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(attachmentItem);
         if (iAttachment == null) {
             return false;
         }
@@ -96,16 +96,16 @@ public final class IndexMetadata {
         if (itemStack == null || itemStack.isEmpty()) {
             return null;
         }
-        IGun iGun = IGunGetter.fromItemStack(itemStack);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(itemStack);
         if (iGun != null) {
             return fromExtras(Extras.getIndexExtras(ResourceApi.getGunIndex(iGun.getGunLocation(itemStack))));
         }
-        IAttachment iAttachment = IAttachmentGetter.fromItemStack(itemStack);
+        @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(itemStack);
         if (iAttachment != null) {
             return fromExtras(Extras.getIndexExtras(
                     ResourceApi.getAttachmentIndex(iAttachment.getAttachmentLocation(itemStack))));
         }
-        IAmmo iAmmo = IAmmoGetter.fromItemStack(itemStack);
+        @Nullable IAmmo iAmmo = IAmmoGetter.fromItemStack(itemStack);
         if (iAmmo != null) {
             return fromExtras(Extras.getIndexExtras(
                     ResourceApi.getAmmoIndex(iAmmo.getAmmoLocation(itemStack))));

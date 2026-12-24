@@ -10,7 +10,7 @@ import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmo;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
 import dev.xcolorful.cgcmixin.overrider.core.extras.SwitchAmmoCondition;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageGunSwitchState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.gun.S2CMessageGunSwitchState;
 import dev.xcolorful.cgcmixin.overrider.core.skill.SkillManager;
 import dev.xcolorful.cgcmixin.overrider.core.skill.TriggerType;
 import dev.xcolorful.cgcmixin.overrider.core.skill.context.SkillContext;
@@ -26,7 +26,7 @@ import dev.xcolorful.customgun.core.api.resource.ResourceTag;
 import dev.xcolorful.customgun.core.entity.shooter.modifier.ShooterGunModifierManager;
 import dev.xcolorful.customgun.core.init.registry.ModItems;
 import dev.xcolorful.customgun.core.resource.data.data.GunData;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -49,20 +49,20 @@ public final class GunAmmoSwitchService {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static boolean switchAmmo(ServerPlayer player, ResourceLocation ammoId) {
-        return switchAmmo(player, ammoId, false);
+    public static boolean switchAmmo(ServerPlayer player, ResourceLocation ammoLocation) {
+        return switchAmmo(player, ammoLocation, false);
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public static boolean switchAmmo(ServerPlayer player, @Nullable ResourceLocation ammoId, boolean bypassCondition) {
-        if (player == null || ammoId == null) {
+    public static boolean switchAmmo(ServerPlayer player, @Nullable ResourceLocation ammoLocation, boolean bypassCondition) {
+        if (player == null || ammoLocation == null) {
             return false;
         }
         SkillManager.trigger(TriggerType.REQUEST_CHANGE_AMMO,
-                new SkillContext(player).setRequestedAmmoId(ammoId));
+                new SkillContext(player).setRequestedAmmoLocation(ammoLocation));
         ItemStack gunItem = player.getMainHandItem();
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
             return false;
         }
@@ -75,11 +75,11 @@ public final class GunAmmoSwitchService {
         if (shooterProperty.reloadStateType.isReloading() || shooterProperty.isBolting) {
             return false;
         }
-        ResourceLocation previousAmmoId = GunExtraAmmoResolver.getCurrentAmmoId(gunData, gunItem);
-        if (previousAmmoId != null && previousAmmoId.equals(ammoId)) {
+        var previousAmmoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(gunData, gunItem);
+        if (previousAmmoLocation != null && previousAmmoLocation.equals(ammoLocation)) {
             return false;
         }
-        if (!GunExtraAmmoResolver.isValidAmmoId(gunData, gunItem, ammoId)) {
+        if (!GunExtraAmmoResolver.isValidAmmoLocation(gunData, gunItem, ammoLocation)) {
             return false;
         }
 
@@ -99,7 +99,7 @@ public final class GunAmmoSwitchService {
             }
         }
 
-        GunAmmoInventory.Result stock = GunAmmoInventory.countAmmo(player, ammoId);
+        GunAmmoInventory.Result stock = GunAmmoInventory.countAmmo(player, ammoLocation);
         if (!player.isCreative() && stock.amount() <= 0) {
             return false;
         }
@@ -114,10 +114,10 @@ public final class GunAmmoSwitchService {
         if (oldBarrelAmmo > 0) {
             iGun.setBarrelAmmoCount(gunItem, 0);
             if (returnOldAmmo && !player.isCreative()
-                    && previousAmmoId != null && !previousAmmoId.equals(ResourceTag.NULL_LOCATION)
+                    && previousAmmoLocation != null && !previousAmmoLocation.equals(ResourceTag.NULL_LOCATION)
                     && gunData.getBoltType() != BoltType.OPEN_BOLT) {
                 ItemStack ammoItem = AmmoBuilder.create(ModItems.AMMO.get())
-                        .setProperty(AmmoProperty.AMMO_LOCATION, ResourceLocation.class, previousAmmoId)
+                        .setProperty(AmmoProperty.AMMO_LOCATION, ResourceLocation.class, previousAmmoLocation)
                         .setProperty(AmmoProperty.AMMO_COUNT, Integer.class, 1)
                         .build();
                 if (!player.getInventory().add(ammoItem)) {
@@ -126,10 +126,10 @@ public final class GunAmmoSwitchService {
             }
         }
 
-        if (ammoId.equals(gunData.getAmmoLocation())) {
-            GunExtrasNbt.setCurrentExtraAmmoId(gunItem, null);
+        if (ammoLocation.equals(gunData.getAmmoLocation())) {
+            GunExtrasNbt.setCurrentExtraAmmoLocation(gunItem, null);
         } else {
-            GunExtrasNbt.setCurrentExtraAmmoId(gunItem, ammoId);
+            GunExtrasNbt.setCurrentExtraAmmoLocation(gunItem, ammoLocation);
         }
 
         if (player.isCreative()) {
@@ -144,24 +144,24 @@ public final class GunAmmoSwitchService {
 
         ShooterGunModifierManager.postChangeEvent(player, gunItem);
         player.inventoryMenu.broadcastChanges();
-        ResourceLocation currentAmmoId = GunExtraAmmoResolver.getCurrentAmmoId(gunData, gunItem);
+        var currentAmmoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(gunData, gunItem);
         SendUtils.sendMessageToPlayer(player, new S2CMessageGunSwitchState(
                 player.getId(),
                 GunExtrasNbt.getUsingUnderBarrel(gunItem),
-                currentAmmoId == null ? "" : currentAmmoId.toString(),
+                currentAmmoLocation == null ? "" : currentAmmoLocation.toString(),
                 0.0f));
 
-        GunExtraAmmo targetEntry = GunExtraAmmoResolver.getExtraAmmo(gunData, gunItem, ammoId, true);
+        GunExtraAmmo targetEntry = GunExtraAmmoResolver.getExtraAmmo(gunData, gunItem, ammoLocation, true);
         OverriderEventBus.post(new GunAmmoSwitchEvent(
                 player,
                 gunItem,
-                previousAmmoId,
-                ammoId,
+                previousAmmoLocation,
+                ammoLocation,
                 targetEntry != null && targetEntry.isAutoModelControl(),
                 targetEntry != null ? targetEntry.getChangeModelDelay() : 0.0f));
 
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] switch ammo player={} from={} to={} stock={} allTypeCreative={}",
-                player.getGameProfile().getName(), previousAmmoId, ammoId, stock.amount(), stock.allTypeCreative());
+                player.getGameProfile().getName(), previousAmmoLocation, ammoLocation, stock.amount(), stock.allTypeCreative());
         return true;
     }
 }

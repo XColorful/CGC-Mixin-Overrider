@@ -362,14 +362,14 @@ public final class GunScriptApiCommon {
     @NeedHumanReview
     @PureAiGenerated
     public static String getCurrentExtraAmmoId(ItemStack gunItem) {
-        ResourceLocation id = GunExtrasNbt.getCurrentExtraAmmoId(gunItem);
-        return id == null ? "" : id.toString();
+        var currentExtraAmmoLocation = GunExtrasNbt.getCurrentExtraAmmoLocation(gunItem);
+        return currentExtraAmmoLocation == null ? "" : currentExtraAmmoLocation.toString();
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public static void setCurrentExtraAmmoId(@Nullable LivingEntity shooter, ItemStack gunItem, @Nullable String ammoId) {
-        GunExtrasNbt.setCurrentExtraAmmoId(gunItem, ammoId == null || ammoId.isEmpty() ? null : ResourceLocation.tryParse(ammoId));
+        GunExtrasNbt.setCurrentExtraAmmoLocation(gunItem, ammoId == null || ammoId.isEmpty() ? null : ResourceLocation.tryParse(ammoId));
         if (shooter != null) {
             GunExtrasNbt.refreshModifierCache(gunItem, shooter);
         }
@@ -510,8 +510,8 @@ public final class GunScriptApiCommon {
     @NeedHumanReview
     @PureAiGenerated
     public static String getCurrentAmmoId(ItemStack gunItem) {
-        ResourceLocation ammoId = GunExtraAmmoResolver.getCurrentAmmoId(gunItem);
-        return ammoId == null ? "" : ammoId.toString();
+        var ammoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(gunItem);
+        return ammoLocation == null ? "" : ammoLocation.toString();
     }
 
     @NeedHumanReview
@@ -523,7 +523,7 @@ public final class GunScriptApiCommon {
     @NeedHumanReview
     @PureAiGenerated
     public static java.util.List<ResourceLocation> getAvailableAmmoIds(ItemStack gunItem) {
-        return GunExtraAmmoResolver.getSelectableAmmoIds(gunItem);
+        return GunExtraAmmoResolver.getSelectableAmmoLocations(gunItem);
     }
 
     /**
@@ -533,15 +533,15 @@ public final class GunScriptApiCommon {
     @NeedHumanReview
     @PureAiGenerated
     public static @Nullable Object getAvailableAmmoIdsLuaTable(ItemStack gunItem) {
-        java.util.List<ResourceLocation> ammoIds = getAvailableAmmoIds(gunItem);
+        java.util.List<ResourceLocation> ammoLocations = getAvailableAmmoIds(gunItem);
         try {
             Class<?> luaValueClass = Class.forName("org.luaj.vm2.LuaValue");
             Class<?> luaTableClass = Class.forName("org.luaj.vm2.LuaTable");
             Object table = luaTableClass.getDeclaredConstructor().newInstance();
             java.lang.reflect.Method valueOf = luaValueClass.getMethod("valueOf", String.class);
             java.lang.reflect.Method set = luaTableClass.getMethod("set", int.class, luaValueClass);
-            for (int i = 0; i < ammoIds.size(); i++) {
-                Object value = valueOf.invoke(null, ammoIds.get(i).toString());
+            for (int i = 0; i < ammoLocations.size(); i++) {
+                Object value = valueOf.invoke(null, ammoLocations.get(i).toString());
                 set.invoke(table, i + 1, value);
             }
             return table;
@@ -598,6 +598,6 @@ public final class GunScriptApiCommon {
     @PureAiGenerated
     public static String getUnderBarrelGunId(ItemStack gunItem) {
         UnderBarrel underBarrel = GunUnderBarrelResolver.getValidUnderBarrel(gunItem);
-        return underBarrel == null || underBarrel.gunId() == null ? "" : underBarrel.gunId().toString();
+        return underBarrel == null || underBarrel.gunLocation() == null ? "" : underBarrel.gunLocation().toString();
     }
 }

@@ -32,11 +32,11 @@ public final class ScopeExtrasResolver {
     @NeedHumanReview
     @PureAiGenerated
     public static @Nullable ResourceLocation getScopeAttachmentLocation(ItemStack gunItem) {
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
             return null;
         }
-        ResourceLocation location = iGun.getAttachmentLocation(gunItem, AttachmentCategory.SCOPE);
+        var location = iGun.getAttachmentLocation(gunItem, AttachmentCategory.SCOPE);
         if (location.equals(ResourceTag.NULL_LOCATION)) {
             location = iGun.getBuiltinAttachmentLocation(gunItem, AttachmentCategory.SCOPE);
         }
@@ -46,7 +46,7 @@ public final class ScopeExtrasResolver {
     @NeedHumanReview
     @PureAiGenerated
     public static @Nullable AttachmentExtraHolder getScopeExtras(ItemStack gunItem) {
-        ResourceLocation location = getScopeAttachmentLocation(gunItem);
+        var location = getScopeAttachmentLocation(gunItem);
         if (location == null) {
             return null;
         }

@@ -324,7 +324,7 @@ public final class GunExtrasNbt {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static @Nullable ResourceLocation getCurrentExtraAmmoId(ItemStack gunItem) {
+    public static @Nullable ResourceLocation getCurrentExtraAmmoLocation(ItemStack gunItem) {
         CompoundTag root = getUsingUnderBarrel(gunItem) ? getUnderBarrelRootTag(gunItem) : getGunRootTag(gunItem);
         if (root == null || !root.contains(GunKeys.EXTRA_AMMO, Tag.TAG_STRING)) {
             return null;
@@ -334,12 +334,12 @@ public final class GunExtrasNbt {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static void setCurrentExtraAmmoId(ItemStack gunItem, @Nullable ResourceLocation ammoId) {
+    public static void setCurrentExtraAmmoLocation(ItemStack gunItem, @Nullable ResourceLocation ammoLocation) {
         CompoundTag root = getUsingUnderBarrel(gunItem) ? getOrCreateUnderBarrelRootTag(gunItem) : getOrCreateGunRootTag(gunItem);
-        if (ammoId == null) {
+        if (ammoLocation == null) {
             root.remove(GunKeys.EXTRA_AMMO);
         } else {
-            root.putString(GunKeys.EXTRA_AMMO, ammoId.toString());
+            root.putString(GunKeys.EXTRA_AMMO, ammoLocation.toString());
         }
     }
 

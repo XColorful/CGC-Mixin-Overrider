@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.client.config;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.overrider.core.api.config.ClientModConfigTag;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
@@ -36,20 +37,13 @@ public final class PaintUiConfig {
         if (STYLE != null) {
             throw new IllegalStateException("Paint editor settings registered twice");
         }
-        builder.startBuild("Paint Editor Settings");
+        builder.startBuild(ClientModConfigTag.paintEditorSettings_path);
 
-        builder.addComments(
-                "Paint editor look: WORKSHOP is dark slate with amber accents; TACZ matches TacZ's translucent cream buttons.",
-                "Allowed Values: WORKSHOP, TACZ"
-        );
-        STYLE = builder.addConfig("paintEditorStyle", Style.WORKSHOP);
+        builder.addComments(ClientModConfigTag.paintEditorStyle_comment);
+        STYLE = builder.addConfig(ClientModConfigTag.paintEditorStyle_path, Style.WORKSHOP);
 
-        builder.addComments(
-                "Paint editor position: LEFT takes over TacZ's property-diagram column while painting;",
-                "RIGHT keeps the diagrams and docks beside the attachment lists.",
-                "Allowed Values: LEFT, RIGHT"
-        );
-        LAYOUT = builder.addConfig("paintEditorLayout", Layout.LEFT);
+        builder.addComments(ClientModConfigTag.paintEditorLayout_comment);
+        LAYOUT = builder.addConfig(ClientModConfigTag.paintEditorLayout_path, Layout.LEFT);
 
         builder.finishBuild();
     }

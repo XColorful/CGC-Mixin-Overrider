@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.render.paint;
 
+import org.jetbrains.annotations.Nullable;
 import dev.xcolorful.cgcmixin.overrider.client.paint.PaintConfig;
 import dev.xcolorful.cgcmixin.overrider.client.paint.PaintParameters;
 import dev.xcolorful.cgcmixin.overrider.client.texture.TextureOverrideResolver;
@@ -39,10 +40,10 @@ public final class PaintResolver {
         if (display == null || original == null) {
             return original;
         }
-        IGun iGun = IGunGetter.fromItemStack(stack);
-        ResourceLocation displayId = iGun == null ? null : iGun.getGunDisplayLocation(stack);
-        PaintResources.Gun gun = displayId == null ? null : PaintResources.gun(displayId);
-        ResourceLocation override = TextureOverrideResolver.resolveStaticOverride(stack);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(stack);
+        var displayLocation = iGun == null ? null : iGun.getGunDisplayLocation(stack);
+        PaintResources.Gun gun = displayLocation == null ? null : PaintResources.gun(displayLocation);
+        var override = TextureOverrideResolver.resolveStaticOverride(stack);
         boolean independent = independentLod(display, gun, original, useGunLod);
         // 与上游一致：独立 LOD UV 表面上的旧静态覆盖会被抑制，保留原贴图。
         if (override != null) {
@@ -56,7 +57,7 @@ public final class PaintResolver {
         if (surface == null || !surface.original().equals(original)) {
             return original;
         }
-        return painted(stack, "gun", displayId, independent ? gun.lodModel() : gun.model(),
+        return painted(stack, "gun", displayLocation, independent ? gun.lodModel() : gun.model(),
                 gun.config(), surface, recipe, original);
     }
 
@@ -83,7 +84,7 @@ public final class PaintResolver {
             return original;
         }
         boolean independent = useLod && attachment.far() != attachment.near();
-        return painted(gun, attachment.kind(), attachment.displayId(),
+        return painted(gun, attachment.kind(), attachment.displayLocation(),
                 independent ? attachment.lodModel() : attachment.model(), attachment.config(),
                 surface, recipe, original);
     }
@@ -97,7 +98,7 @@ public final class PaintResolver {
         if (!PaintResources.ready(surface, recipe)) {
             return original;
         }
-        IGun item = IGunGetter.fromItemStack(stack);
+        @Nullable IGun item = IGunGetter.fromItemStack(stack);
         AttachmentCategory module = IndexMetadata.getModuleCategory();
         if (item == null || module == null) {
             return original;
@@ -123,7 +124,7 @@ public final class PaintResolver {
         return PaintPreviewCache.matches(stack)
                 ? PaintPreviewCache.resolve(kind, display, model, original, surface.mask(), input)
                 : PaintTextureCache.resolve(kind, display, model, original, surface.mask(),
-                        recipe.displayId(), input);
+                        recipe.displayLocation(), input);
     }
 
     @NeedHumanReview

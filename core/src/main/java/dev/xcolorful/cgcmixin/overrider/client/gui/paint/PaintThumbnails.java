@@ -21,7 +21,7 @@ final class PaintThumbnails {
     @NeedHumanReview
     @PureAiGenerated
     ResourceLocation get(ResourceLocation pattern) {
-        ResourceLocation id = owned.get(pattern);
+        var id = owned.get(pattern);
         if (id != null || failed.containsKey(pattern)) return id;
         var mc = Minecraft.getInstance();
         try (var stream = mc.getResourceManager().open(pattern)) {

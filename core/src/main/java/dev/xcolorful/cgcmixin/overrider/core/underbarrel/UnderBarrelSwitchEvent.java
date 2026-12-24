@@ -16,6 +16,6 @@ public record UnderBarrelSwitchEvent(
         ServerPlayer player,
         ItemStack gunItem,
         boolean usingUnderBarrel,
-        @Nullable ResourceLocation underBarrelGunId
+        @Nullable ResourceLocation underBarrelGunLocation
 ) {
 }

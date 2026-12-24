@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * F27 枪械 Tooltip 当前弹种适配（对应上游 {@code MixinClientGunTooltip} 中重建 ammo 物品的逻辑）：
  * {@code GunTooltip.fromItem} 原先固定使用枪械默认弹种，这里改为
- * {@link GunExtraAmmoResolver#getCurrentAmmoId(ItemStack)} 解析出的当前弹种，
+ * {@link GunExtraAmmoResolver#getCurrentAmmoLocation(ItemStack)} 解析出的当前弹种，
  * 使弹药名称与弹药 Tooltip 跟随多弹种切换。
  */
 @NeedHumanReview
@@ -37,16 +37,16 @@ public abstract class GunTooltipMixin {
         if (original == null || gunItem == null) {
             return;
         }
-        ResourceLocation currentAmmoId = GunExtraAmmoResolver.getCurrentAmmoId(gunItem);
-        if (currentAmmoId == null) {
+        var currentAmmoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(gunItem);
+        if (currentAmmoLocation == null) {
             return;
         }
-        IAmmo currentAmmo = IAmmoGetter.fromItemStack(original.ammoItem());
-        if (currentAmmo != null && currentAmmoId.equals(currentAmmo.getAmmoLocation(original.ammoItem()))) {
+        @Nullable IAmmo currentAmmo = IAmmoGetter.fromItemStack(original.ammoItem());
+        if (currentAmmo != null && currentAmmoLocation.equals(currentAmmo.getAmmoLocation(original.ammoItem()))) {
             return;
         }
         ItemStack ammoItem = AmmoBuilder.create(ModItems.AMMO.get())
-                .setProperty(AmmoProperty.AMMO_LOCATION, ResourceLocation.class, currentAmmoId)
+                .setProperty(AmmoProperty.AMMO_LOCATION, ResourceLocation.class, currentAmmoLocation)
                 .build();
         cir.setReturnValue(new GunTooltip(original.iGun(), original.gunItem(), ammoItem,
                 original.gunLocation()));

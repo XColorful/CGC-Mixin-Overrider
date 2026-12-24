@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.core.command.sub;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandArgument;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -24,7 +25,6 @@ import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import dev.xcolorful.customgun.core.resource.data.data.GunData;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -49,7 +49,7 @@ public final class GunCommand {
         return Commands.literal("gun")
                 .then(Commands.literal("info").executes(GunCommand::info))
                 .then(Commands.literal("switchammo")
-                        .then(Commands.argument("ammoId", ResourceLocationArgument.id())
+                        .then(Commands.argument("ammoLocation", CommandArgument._location())
                                 .executes(GunCommand::switchAmmo)))
                 .then(Commands.literal("underbarrel")
                         .then(Commands.literal("on").executes(context -> setUnderBarrel(context, true)))
@@ -82,14 +82,14 @@ public final class GunCommand {
     private static int info(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack mainHand = player.getMainHandItem();
-        IGun iGun = IGunGetter.fromItemStack(mainHand);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(mainHand);
         if (iGun == null) {
             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.no_gun");
             return 0;
         }
         GunData gunData = GunExtraAmmoResolver.getGunData(mainHand);
-        ResourceLocation currentAmmoId = GunExtraAmmoResolver.getCurrentAmmoId(gunData, mainHand);
-        List<ResourceLocation> availableAmmo = GunExtraAmmoResolver.getSelectableAmmoIds(mainHand);
+        var currentAmmoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(gunData, mainHand);
+        List<ResourceLocation> availableAmmo = GunExtraAmmoResolver.getSelectableAmmoLocations(mainHand);
         boolean usingUnderBarrel = GunUnderBarrelResolver.isUsingUnderBarrel(mainHand);
         String gunId = iGun.getGunLocation(mainHand).toString();
         boolean flashlight = GunExtrasNbt.getFlashlight(mainHand);
@@ -103,7 +103,7 @@ public final class GunCommand {
                 gunId,
                 GunExtrasNbt.getGunUuid(mainHand),
                 usingUnderBarrel,
-                currentAmmoId == null ? "null" : currentAmmoId,
+                currentAmmoLocation == null ? "null" : currentAmmoLocation,
                 iGun.getMagAmmoCount(mainHand),
                 iGun.getMagAmmoLimit(mainHand),
                 iGun.getBarrelAmmoCount(mainHand),
@@ -125,13 +125,13 @@ public final class GunCommand {
     @PureAiGenerated
     private static int switchAmmo(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
-        ResourceLocation ammoId = ResourceLocationArgument.getId(context, "ammoId");
-        boolean switched = GunAmmoSwitchService.switchAmmo(player, ammoId);
+        var ammoLocation = CommandArgument.getLocation(context, "ammoLocation");
+        boolean switched = GunAmmoSwitchService.switchAmmo(player, ammoLocation);
         if (switched) {
-            OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.switch_ammo.success", ammoId.toString());
+            OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.switch_ammo.success", ammoLocation.toString());
             return Command.SINGLE_SUCCESS;
         }
-        OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.switch_ammo.rejected", ammoId.toString());
+        OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.switch_ammo.rejected", ammoLocation.toString());
         return 0;
     }
 
@@ -153,7 +153,7 @@ public final class GunCommand {
     private static int paintInfo(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack mainHand = player.getMainHandItem();
-        IGun iGun = IGunGetter.fromItemStack(mainHand);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(mainHand);
         if (iGun == null) {
             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.no_gun");
             return 0;
@@ -170,7 +170,7 @@ public final class GunCommand {
     private static int clearPaint(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack mainHand = player.getMainHandItem();
-        IGun iGun = IGunGetter.fromItemStack(mainHand);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(mainHand);
         if (iGun == null) {
             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.no_gun");
             return 0;
@@ -197,7 +197,7 @@ public final class GunCommand {
     @NeedHumanReview
     @PureAiGenerated
     private static String describePaint(ItemStack gunItem) {
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         AttachmentCategory module = IndexMetadata.getModuleCategory();
         if (iGun == null || module == null) {
             return "unavailable";
@@ -224,7 +224,7 @@ public final class GunCommand {
                                         @Nullable Boolean value) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack mainHand = player.getMainHandItem();
-        IGun iGun = IGunGetter.fromItemStack(mainHand);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(mainHand);
         if (iGun == null) {
             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.no_gun");
             return 0;

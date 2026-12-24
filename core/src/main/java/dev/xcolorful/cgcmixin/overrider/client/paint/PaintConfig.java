@@ -142,39 +142,39 @@ public final class PaintConfig {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static Surface compileSurface(JsonElement input, ResourceLocation displayId, Consumer<String> diagnostics) {
+    public static Surface compileSurface(JsonElement input, ResourceLocation displayLocation, Consumer<String> diagnostics) {
         if (input == null || input.isJsonNull()) return null;
         try {
             JsonObject paint = object(input, "paint");
-            ResourceLocation mask = resource(paint.get("mask"), "paint.mask");
+            var mask = resource(paint.get("mask"), "paint.mask");
             double u = 16, v = 16;
             if (paint.has("uv_repeat")) {
                 double[] repeat = pair(paint.get("uv_repeat"), "paint.uv_repeat");
                 u = positive(repeat[0], "paint.uv_repeat[0]");
                 v = positive(repeat[1], "paint.uv_repeat[1]");
             }
-            ResourceLocation lod = paint.has("lod_mask")
+            var lod = paint.has("lod_mask")
                     ? resource(paint.get("lod_mask"), "paint.lod_mask") : null;
-            return new Surface(mask, u, v, lod, compileLabels(paint.get("region_labels"), displayId, diagnostics),
-                    compilePbr(paint.get("pbr"), "paint.pbr", displayId, diagnostics),
-                    compilePbr(paint.get("lod_pbr"), "paint.lod_pbr", displayId, diagnostics),
-                    compileBases(paint.get("bases"), displayId, diagnostics));
+            return new Surface(mask, u, v, lod, compileLabels(paint.get("region_labels"), displayLocation, diagnostics),
+                    compilePbr(paint.get("pbr"), "paint.pbr", displayLocation, diagnostics),
+                    compilePbr(paint.get("lod_pbr"), "paint.lod_pbr", displayLocation, diagnostics),
+                    compileBases(paint.get("bases"), displayLocation, diagnostics));
         } catch (Invalid ex) {
-            diagnostics.accept(displayId + ": " + ex.getMessage());
+            diagnostics.accept(displayLocation + ": " + ex.getMessage());
             return null;
         }
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    private static Map<String, Base> compileBases(JsonElement input, ResourceLocation displayId,
+    private static Map<String, Base> compileBases(JsonElement input, ResourceLocation displayLocation,
                                                    Consumer<String> diagnostics) {
         if (input == null) return Map.of();
         JsonObject bases;
         try {
             bases = object(input, "paint.bases");
         } catch (Invalid ex) {
-            diagnostics.accept(displayId + ": " + ex.getMessage() + "; keeping original base");
+            diagnostics.accept(displayLocation + ": " + ex.getMessage() + "; keeping original base");
             return Map.of();
         }
         Map<String, Base> result = new LinkedHashMap<>();
@@ -183,13 +183,13 @@ public final class PaintConfig {
             try {
                 if (entry.getKey().isBlank()) throw invalid(path, "expected nonblank base name");
                 JsonObject base = object(entry.getValue(), path);
-                ResourceLocation texture = resource(base.get("texture"), path + ".texture");
-                ResourceLocation lod = base.has("lod_texture")
+                var texture = resource(base.get("texture"), path + ".texture");
+                var lod = base.has("lod_texture")
                         ? resource(base.get("lod_texture"), path + ".lod_texture") : null;
                 result.put(entry.getKey(), new Base(texture, lod,
-                        compilePbr(base.get("pbr"), path + ".pbr", displayId, diagnostics)));
+                        compilePbr(base.get("pbr"), path + ".pbr", displayLocation, diagnostics)));
             } catch (Invalid ex) {
-                diagnostics.accept(displayId + ": " + ex.getMessage() + "; keeping original base");
+                diagnostics.accept(displayLocation + ": " + ex.getMessage() + "; keeping original base");
             }
         }
         return result;
@@ -198,13 +198,13 @@ public final class PaintConfig {
     // Skip malformed optional UI labels while retaining the paint surface.
     @NeedHumanReview
     @PureAiGenerated
-    private static RegionLabels compileLabels(JsonElement input, ResourceLocation displayId, Consumer<String> diagnostics) {
+    private static RegionLabels compileLabels(JsonElement input, ResourceLocation displayLocation, Consumer<String> diagnostics) {
         if (input == null) return RegionLabels.EMPTY;
         JsonObject labels;
         try {
             labels = object(input, "paint.region_labels");
         } catch (Invalid ex) {
-            diagnostics.accept(displayId + ": " + ex.getMessage() + "; using generic region labels");
+            diagnostics.accept(displayLocation + ": " + ex.getMessage() + "; using generic region labels");
             return RegionLabels.EMPTY;
         }
         String[] values = new String[3];
@@ -217,7 +217,7 @@ public final class PaintConfig {
                 if (value.isBlank()) throw invalid(path, "expected nonblank translation key or literal text");
                 values[i] = value;
             } catch (Invalid ex) {
-                diagnostics.accept(displayId + ": " + ex.getMessage() + "; using generic region label");
+                diagnostics.accept(displayLocation + ": " + ex.getMessage() + "; using generic region label");
             }
         }
         return new RegionLabels(values[0], values[1], values[2]);
@@ -225,9 +225,9 @@ public final class PaintConfig {
 
     @NeedHumanReview
     @PureAiGenerated
-    private static Pbr compilePbr(JsonElement input, String path, ResourceLocation displayId,
+    private static Pbr compilePbr(JsonElement input, String path, ResourceLocation displayLocation,
                                   Consumer<String> diagnostics) {
-        return compilePbr(input, path, message -> diagnostics.accept(displayId + ": " + message));
+        return compilePbr(input, path, message -> diagnostics.accept(displayLocation + ": " + message));
     }
 
     @NeedHumanReview
@@ -236,8 +236,8 @@ public final class PaintConfig {
         if (input == null) return null;
         try {
             JsonObject value = object(input, path);
-            ResourceLocation normal = value.has("normal") ? resource(value.get("normal"), path + ".normal") : null;
-            ResourceLocation specular = value.has("specular") ? resource(value.get("specular"), path + ".specular") : null;
+            var normal = value.has("normal") ? resource(value.get("normal"), path + ".normal") : null;
+            var specular = value.has("specular") ? resource(value.get("specular"), path + ".specular") : null;
             if (normal == null && specular == null) throw invalid(path, "expected normal and/or specular");
             return new Pbr(normal, specular);
         } catch (Invalid ex) {
@@ -248,7 +248,7 @@ public final class PaintConfig {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static Recipe compileRecipe(JsonElement input, ResourceLocation displayId, Consumer<String> diagnostics) {
+    public static Recipe compileRecipe(JsonElement input, ResourceLocation displayLocation, Consumer<String> diagnostics) {
         if (input == null || input.isJsonNull()) return null;
         JsonObject channels;
         boolean switchPbr = false;
@@ -260,15 +260,15 @@ public final class PaintConfig {
                 JsonElement selected = paint.get("base");
                 if (selected.isJsonPrimitive() && selected.getAsJsonPrimitive().isString()
                         && !selected.getAsString().isBlank()) base = selected.getAsString();
-                else diagnostics.accept(displayId + ": paint.base: expected nonblank string; keeping original base");
+                else diagnostics.accept(displayLocation + ": paint.base: expected nonblank string; keeping original base");
             }
             if (paint.has("switch_pbr")) {
                 JsonElement flag = paint.get("switch_pbr");
                 if (flag.isJsonPrimitive() && flag.getAsJsonPrimitive().isBoolean()) switchPbr = flag.getAsBoolean();
-                else diagnostics.accept(displayId + ": paint.switch_pbr: expected boolean; keeping original PBR");
+                else diagnostics.accept(displayLocation + ": paint.switch_pbr: expected boolean; keeping original PBR");
             }
         } catch (Invalid ex) {
-            diagnostics.accept(displayId + ": " + ex.getMessage());
+            diagnostics.accept(displayLocation + ": " + ex.getMessage());
             return null;
         }
         Channel[] result = new Channel[3];
@@ -280,9 +280,9 @@ public final class PaintConfig {
             List<String> warnings = new ArrayList<>();
             try {
                 result[region] = channel(object(channels.get(name), path), path, warnings);
-                warnings.forEach(message -> diagnostics.accept(displayId + ": " + message));
+                warnings.forEach(message -> diagnostics.accept(displayLocation + ": " + message));
             } catch (Invalid ex) {
-                diagnostics.accept(displayId + ": " + ex.getMessage() + "; region skipped");
+                diagnostics.accept(displayLocation + ": " + ex.getMessage() + "; region skipped");
             }
         }
         return new Recipe(result[0], result[1], result[2], switchPbr, base);
@@ -301,7 +301,7 @@ public final class PaintConfig {
         Axis s = axis(hsv[1], range.get("s"), path + ".base_color.range.s", false, false, warnings);
         Axis v = axis(hsv[2], range.get("v"), path + ".base_color.range.v", false, false, warnings);
         Axis scale = scale(input.get("scale"), path + ".scale", warnings);
-        ResourceLocation texture = input.has("texture") ? resource(input.get("texture"), path + ".texture") : null;
+        var texture = input.has("texture") ? resource(input.get("texture"), path + ".texture") : null;
         Axis mix = new Axis(0, 0, 0, false);
         if (texture != null) {
             JsonObject blend = object(input.get("mix"), path + ".mix");
@@ -411,7 +411,7 @@ public final class PaintConfig {
     private static ResourceLocation resource(JsonElement value, String path) {
         String id = string(value, path);
         // Require an explicit namespace for author-supplied resource locations.
-        ResourceLocation parsed = id.indexOf(':') > 0 ? ResourceLocation.tryParse(id) : null;
+        var parsed = id.indexOf(':') > 0 ? ResourceLocation.tryParse(id) : null;
         if (parsed == null) throw invalid(path, "expected full namespace:path resource location");
         return parsed;
     }

@@ -172,7 +172,7 @@ public final class Skill {
         if (this.config.getGuns() == null || this.config.getGuns().isEmpty()) {
             return false;
         }
-        IGun iGun = IGunGetter.fromItemStack(item);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(item);
         if (iGun == null) {
             return false;
         }
@@ -189,7 +189,7 @@ public final class Skill {
         if (this.config.getAttachments() == null || this.config.getAttachments().isEmpty()) {
             return false;
         }
-        IGun iGun = IGunGetter.fromItemStack(item);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(item);
         if (iGun == null) {
             return false;
         }
@@ -197,7 +197,7 @@ public final class Skill {
             if (category == AttachmentCategory.NONE) {
                 continue;
             }
-            for (ResourceLocation attachmentId : List.of(
+            for (var attachmentId : List.of(
                     iGun.getAttachmentLocation(item, category),
                     iGun.getBuiltinAttachmentLocation(item, category))) {
                 if (attachmentId == null || attachmentId.equals(ResourceTag.NULL_LOCATION)) {
@@ -218,7 +218,7 @@ public final class Skill {
     @NeedHumanReview
     @PureAiGenerated
     public boolean checkMatchConfig(ItemStack item) {
-        IGun iGun = IGunGetter.fromItemStack(item);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(item);
         if (iGun == null) {
             return false;
         }
@@ -284,11 +284,11 @@ public final class Skill {
             if (bullet != null) {
                 IGunProjectile projectile = IGunProjectileGetter.fromEntity(bullet);
                 if (projectile != null) {
-                    ResourceLocation gunId = projectile.getGunLocation(bullet);
-                    if (gunId != null && !gunId.equals(ResourceTag.NULL_LOCATION)) {
+                    var gunLocation = projectile.getGunLocation(bullet);
+                    if (gunLocation != null && !gunLocation.equals(ResourceTag.NULL_LOCATION)) {
                         ItemStack mainHand = self.getMainHandItem();
-                        IGun iGun = IGunGetter.fromItemStack(mainHand);
-                        if (iGun != null && gunId.equals(iGun.getGunLocation(mainHand))) {
+                        @Nullable IGun iGun = IGunGetter.fromItemStack(mainHand);
+                        if (iGun != null && gunLocation.equals(iGun.getGunLocation(mainHand))) {
                             return mainHand;
                         }
                     }

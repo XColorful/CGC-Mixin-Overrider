@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.scope;
 
+import org.jetbrains.annotations.Nullable;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.client.api.entity.shooter.ILocalShooterGetter;
@@ -52,11 +53,11 @@ public final class ScopeVisibility {
             return false;
         }
         ItemStack stack = player.getMainHandItem();
-        IGun gun = IGunGetter.fromItemStack(stack);
+        @Nullable IGun gun = IGunGetter.fromItemStack(stack);
         if (gun == null) {
             return false;
         }
-        ResourceLocation location = gun.getAttachmentLocation(stack, AttachmentCategory.SCOPE);
+        var location = gun.getAttachmentLocation(stack, AttachmentCategory.SCOPE);
         if (location.equals(ResourceTag.NULL_LOCATION)) {
             location = gun.getBuiltinAttachmentLocation(stack, AttachmentCategory.SCOPE);
         }

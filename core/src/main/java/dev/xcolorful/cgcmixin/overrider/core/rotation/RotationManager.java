@@ -1,13 +1,14 @@
 package dev.xcolorful.cgcmixin.overrider.core.rotation;
 
+import dev.xcolorful.customgun.core.util.InventoryUtils;
 import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockAction;
 import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockManager;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageForceRotation;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageRotationState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.rotation.S2CMessageForceRotation;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.rotation.S2CMessageRotationState;
 import dev.xcolorful.customgun.CustomGun;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -67,7 +68,7 @@ public final class RotationManager {
             this.position = player.position();
             this.pose = player.getPose();
             this.heldItem = player.getMainHandItem().copy();
-            this.selectedSlot = player.getInventory().selected;
+            this.selectedSlot = InventoryUtils.getSelectedSlot(player.getInventory());
             this.dimension = player.level().dimension();
 
             double yaw = "CURRENT".equals(spec.yawReference()) ? player.getYRot() : spec.yawCenter();
@@ -94,7 +95,7 @@ public final class RotationManager {
                     || (spec.releaseOnPoseChange() && player.getPose() != pose)
                     || (spec.releaseOnItemChange()
                     && (!ItemStack.isSameItemSameTags(player.getMainHandItem(), heldItem)
-                    || player.getInventory().selected != selectedSlot));
+                    || InventoryUtils.getSelectedSlot(player.getInventory()) != selectedSlot));
         }
     }
 

@@ -167,7 +167,7 @@ public final class MissileJammingRules {
             return null;
         }
         boolean tag = parts[0].startsWith("#");
-        ResourceLocation id = ResourceLocation.tryParse(tag ? parts[0].substring(1) : parts[0]);
+        var id = ResourceLocation.tryParse(tag ? parts[0].substring(1) : parts[0]);
         if (id == null) {
             return null;
         }

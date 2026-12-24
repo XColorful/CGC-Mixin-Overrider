@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.mixin;
 
+import dev.xcolorful.customgun.core.util.InventoryUtils;
 import dev.xcolorful.cgcmixin.overrider.client.gui.refit.RefitScreenExtensions;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
@@ -50,7 +51,7 @@ public abstract class GunRefitScreenExtensionMixin {
     private void cgcmoverrider$beforeInstall(Button button, LocalPlayer localPlayer,
                                              Inventory inventory, CallbackInfo ci) {
         RefitScreenExtensions.dispatchBeforeRefit((Screen) (Object) this,
-                inventory.selected, RefitScreenTransformState.get().getCurrentTransformType());
+                InventoryUtils.getSelectedSlot(inventory), RefitScreenTransformState.get().getCurrentTransformType());
     }
 
     @NeedHumanReview
@@ -59,7 +60,7 @@ public abstract class GunRefitScreenExtensionMixin {
     private void cgcmoverrider$beforeUnload(LocalPlayer localPlayer, Inventory inventory,
                                             AttachmentCategorySlot button, CallbackInfo ci) {
         RefitScreenExtensions.dispatchBeforeRefit((Screen) (Object) this,
-                inventory.selected, button.getCategory());
+                InventoryUtils.getSelectedSlot(inventory), button.getCategory());
     }
 
     @NeedHumanReview

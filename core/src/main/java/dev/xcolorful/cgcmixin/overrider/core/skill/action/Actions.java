@@ -7,7 +7,7 @@ import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunKeys;
 import dev.xcolorful.cgcmixin.overrider.core.melee.MeleeHitEvent;
 import dev.xcolorful.cgcmixin.overrider.core.missile.MissileManager;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSudoAction;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.skill.S2CMessageSudoAction;
 import dev.xcolorful.cgcmixin.overrider.core.signal.SignalManager;
 import dev.xcolorful.cgcmixin.overrider.core.skill.DefinitionScope;
 import dev.xcolorful.cgcmixin.overrider.core.skill.Skill;
@@ -36,7 +36,7 @@ import dev.xcolorful.customgun.core.api.event.projectile.ProjectileHitEntityEven
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import dev.xcolorful.customgun.core.resource.data.data.gun.bullet._ExplosionData;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
@@ -543,7 +543,7 @@ public final class Actions {
                     case "AmmoCount" -> {
                         if (target instanceof LivingEntity living) {
                             ItemStack gunItem = living.getMainHandItem();
-                            IGun iGun = IGunGetter.fromItemStack(gunItem);
+                            @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
                             if (iGun != null) {
                                 iGun.setMagAmmoCount(gunItem, (int) numberValue);
                                 broadcast(living);
@@ -790,7 +790,7 @@ public final class Actions {
                 }
                 EntityType<?> checkedType = checked.getType();
                 for (String id : entityTypes) {
-                    ResourceLocation location = ResourceLocation.tryParse(id);
+                    var location = ResourceLocation.tryParse(id);
                     if (location == null) {
                         throw new IllegalArgumentException("Unknown target entity type " + id);
                     }

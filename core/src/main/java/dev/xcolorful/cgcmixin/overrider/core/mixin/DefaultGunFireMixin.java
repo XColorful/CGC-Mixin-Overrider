@@ -63,9 +63,9 @@ public abstract class DefaultGunFireMixin {
         if (context == null) {
             return;
         }
-        ResourceLocation currentAmmoId = GunExtraAmmoResolver.getCurrentAmmoId(gunData, gunItem);
-        if (currentAmmoId != null) {
-            context.ammoLocation = currentAmmoId;
+        var currentAmmoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(gunData, gunItem);
+        if (currentAmmoLocation != null) {
+            context.ammoLocation = currentAmmoLocation;
         }
         _BulletData bulletData = GunExtraAmmoResolver.getCurrentBulletData(gunData, gunItem);
         if (bulletData != null) {

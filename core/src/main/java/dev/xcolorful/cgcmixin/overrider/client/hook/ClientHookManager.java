@@ -6,10 +6,10 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.extras.HookData;
 import dev.xcolorful.cgcmixin.overrider.core.hook.HookInstance;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageReleaseHook;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.hook.C2SMessageReleaseHook;
 import dev.xcolorful.customgun.client.api.event.IRenderLevelStageEvent;
 import dev.xcolorful.customgun.client.api.event.RenderLevelStage;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
@@ -29,7 +29,7 @@ import java.util.List;
 /**
  * 客户端钩爪状态与渲染（对应上游 {@code client/.../render/HookManager.kt} 的简化适配）：
  * <ul>
- *     <li>接收 {@link dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageHook} 维护本地连接列表；</li>
+ *     <li>接收 {@link dev.xcolorful.cgcmixin.overrider.core.network.message.hook.S2CMessageHook} 维护本地连接列表；</li>
  *     <li>在 CGC {@code RENDER_LEVEL_STAGE_EVENT} 的 {@code AFTER_ENTITIES} 阶段渲染绳索
  *     （原版 {@link RenderType#leash()}）与线框钩头（原版 {@link RenderType#lines()}）；</li>
  *     <li>提供 {@link #requestRelease()} 供后续 F14/F15 按键或动作调用发送释放请求。</li>

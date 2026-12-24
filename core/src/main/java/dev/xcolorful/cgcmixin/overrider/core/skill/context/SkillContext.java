@@ -45,7 +45,7 @@ public class SkillContext {
     private boolean attachmentChange;
     private @Nullable String previousAttachmentId;
     private @Nullable String currentAttachmentId;
-    private @Nullable ResourceLocation requestedAmmoId;
+    private @Nullable ResourceLocation requestedAmmoLocation;
     private @Nullable Boolean blocked;
     private float blockingFactor;
     private int hitPart;
@@ -329,14 +329,14 @@ public class SkillContext {
 
     @NeedHumanReview
     @PureAiGenerated
-    public @Nullable ResourceLocation getRequestedAmmoId() {
-        return this.requestedAmmoId;
+    public @Nullable ResourceLocation getRequestedAmmoLocation() {
+        return this.requestedAmmoLocation;
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public SkillContext setRequestedAmmoId(@Nullable ResourceLocation requestedAmmoId) {
-        this.requestedAmmoId = requestedAmmoId;
+    public SkillContext setRequestedAmmoLocation(@Nullable ResourceLocation requestedAmmoLocation) {
+        this.requestedAmmoLocation = requestedAmmoLocation;
         return this;
     }
 

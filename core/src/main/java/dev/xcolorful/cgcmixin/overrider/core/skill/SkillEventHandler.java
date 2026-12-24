@@ -84,9 +84,9 @@ public final class SkillEventHandler implements IEventHandler {
             }
             case ADD_SERVER_RELOAD_LISTENER_EVENT -> {
                 if (event instanceof IAddServerReloadListenerEvent reloadEvent) {
-                    reloadEvent.addListener(PlainSkillDefinitionManager.listenerId(), PlainSkillDefinitionManager.get());
-                    reloadEvent.addListener(PackSkillsManager.listenerId(), PackSkillsManager.get());
-                    reloadEvent.addListener(PackValuesManager.listenerId(), PackValuesManager.get());
+                    reloadEvent.addListener(PlainSkillDefinitionManager.listenerLocation(), PlainSkillDefinitionManager.get());
+                    reloadEvent.addListener(PackSkillsManager.listenerLocation(), PackSkillsManager.get());
+                    reloadEvent.addListener(PackValuesManager.listenerLocation(), PackValuesManager.get());
                 }
             }
             default -> {

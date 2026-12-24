@@ -81,9 +81,9 @@ public final class ModelTargets {
         for (Map.Entry<ResourceLocation, ClientAttachmentIndexInstance> entry
                 : ClientResourceApi.getAllClientAttachmentIndexInstance()) {
             ClientAttachmentIndexInstance instance = entry.getValue();
-            ResourceLocation displayId = instance.getPojo().getDisplayIndexLocation();
-            List<SurfaceConfig.Face> faces = displayId == null
-                    ? List.of() : attachmentFaces.getOrDefault(displayId, List.of());
+            var displayLocation = instance.getPojo().getDisplayIndexLocation();
+            List<SurfaceConfig.Face> faces = displayLocation == null
+                    ? List.of() : attachmentFaces.getOrDefault(displayLocation, List.of());
             if (!faces.isEmpty()) {
                 any = true;
             }
@@ -138,7 +138,7 @@ public final class ModelTargets {
             return false;
         }
         boolean boneFaces = SurfaceBoneAnchor.mainFirstPerson(stack, context);
-        IGun gun = IGunGetter.fromItemStack(stack);
+        @Nullable IGun gun = IGunGetter.fromItemStack(stack);
         if (gun == null) {
             return attachmentDynamic(stack, boneFaces);
         }
@@ -164,11 +164,11 @@ public final class ModelTargets {
     @NeedHumanReview
     @PureAiGenerated
     private static boolean attachmentDynamic(ItemStack stack, boolean boneFaces) {
-        IAttachment attachment = IAttachmentGetter.fromItemStack(stack);
+        @Nullable IAttachment attachment = IAttachmentGetter.fromItemStack(stack);
         if (attachment == null) {
             return false;
         }
-        ResourceLocation location = attachment.getAttachmentLocation(stack);
+        var location = attachment.getAttachmentLocation(stack);
         ClientAttachmentIndexInstance index = ClientResourceApi.getClientAttachmentIndexInstance(location);
         if (index == null) {
             return false;

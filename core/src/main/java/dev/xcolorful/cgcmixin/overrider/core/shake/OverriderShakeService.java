@@ -2,9 +2,9 @@ package dev.xcolorful.cgcmixin.overrider.core.shake;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageShake;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageStopShake;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.shake.S2CMessageShake;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.shake.S2CMessageStopShake;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.server.level.ServerPlayer;
 
 /**

@@ -4,11 +4,11 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.config.ServerConfig;
 import dev.xcolorful.cgcmixin.overrider.core.hud.HudManager;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageConfig;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.config.S2CMessageConfig;
 import dev.xcolorful.cgcmixin.overrider.core.storage.PlayerExtrasServer;
 import dev.xcolorful.cgcmixin.overrider.core.surface.SurfaceCameraService;
 import dev.xcolorful.customgun.CustomGun;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 

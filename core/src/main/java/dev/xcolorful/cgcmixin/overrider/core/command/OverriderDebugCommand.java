@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.core.command;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandLevel;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
@@ -28,7 +29,7 @@ public final class OverriderDebugCommand {
     @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> debug() {
         return Commands.literal("debug")
-                .requires(source -> source.hasPermission(2))
+                .requires(CommandLevel.hasPermission(2))
                 .then(Commands.literal("status")
                         .executes(OverriderDebugCommand::status));
     }

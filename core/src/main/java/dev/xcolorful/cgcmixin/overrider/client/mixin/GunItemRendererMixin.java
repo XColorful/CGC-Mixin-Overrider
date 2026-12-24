@@ -45,9 +45,9 @@ public abstract class GunItemRendererMixin {
     @Inject(method = "getTextureLocation", at = @At("RETURN"), cancellable = true, remap = false)
     private void cgcmoverrider$overrideTextureLocation(ItemStack gunItem,
                                                        CallbackInfoReturnable<ResourceLocation> cir) {
-        ResourceLocation original = cir.getReturnValue();
+        var original = cir.getReturnValue();
         GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(gunItem);
-        ResourceLocation resolved = display == null
+        var resolved = display == null
                 ? TextureOverrideResolver.resolveStaticOverride(gunItem)
                 : PaintResolver.resolve(gunItem, display, original, false);
         if (resolved != null) {
@@ -81,7 +81,7 @@ public abstract class GunItemRendererMixin {
             remap = false)
     private ResourceLocation cgcmoverrider$overrideFirstPersonTexture(GunDisplay instance) {
         ItemStack stack = CGCMOVERRIDER$CURRENT_ITEM.get();
-        ResourceLocation original = instance.getTextureLocation();
+        var original = instance.getTextureLocation();
         GunDisplayInstance display = stack == null ? null : ClientResourceApi.getGunDisplayInstance(stack);
         return display == null
                 ? TextureOverrideResolver.resolve(stack, original)
@@ -114,7 +114,7 @@ public abstract class GunItemRendererMixin {
             remap = false)
     private ResourceLocation cgcmoverrider$overrideItemTexture(GunDisplay instance) {
         ItemStack stack = CGCMOVERRIDER$CURRENT_ITEM.get();
-        ResourceLocation original = instance.getTextureLocation();
+        var original = instance.getTextureLocation();
         GunDisplayInstance display = stack == null ? null : ClientResourceApi.getGunDisplayInstance(stack);
         return display == null
                 ? TextureOverrideResolver.resolve(stack, original)
@@ -129,7 +129,7 @@ public abstract class GunItemRendererMixin {
             remap = false)
     private ResourceLocation cgcmoverrider$overrideLodItemTexture(_LodDisplay instance) {
         ItemStack stack = CGCMOVERRIDER$CURRENT_ITEM.get();
-        ResourceLocation original = instance.getTextureLocation();
+        var original = instance.getTextureLocation();
         GunDisplayInstance display = stack == null ? null : ClientResourceApi.getGunDisplayInstance(stack);
         return display == null
                 ? TextureOverrideResolver.resolve(stack, original)

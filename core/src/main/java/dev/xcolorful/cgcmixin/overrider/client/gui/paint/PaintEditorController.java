@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.gui.paint;
 
+import dev.xcolorful.customgun.core.util.InventoryUtils;
 import dev.xcolorful.cgcmixin.overrider.client.config.PaintUiConfig;
 import dev.xcolorful.cgcmixin.overrider.client.config.RuntimeConfig;
 import dev.xcolorful.cgcmixin.overrider.client.gui.refit.PaintRefitScreenHost;
@@ -10,14 +11,14 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
 import dev.xcolorful.cgcmixin.overrider.core.metadata.IndexMetadata;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessagePaintUpdate;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.paint.C2SMessagePaintUpdate;
 import dev.xcolorful.cgcmixin.overrider.core.paint.PaintState;
 import dev.xcolorful.cgcmixin.overrider.core.paint.PaintUpdate;
 import dev.xcolorful.customgun.client.animation.screen.RefitScreenTransformState;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.attachment.AttachmentCategory;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
@@ -48,7 +49,7 @@ public final class PaintEditorController {
     private final PaintRefitScreenHost host;
     private int slot;
     private String uuid;
-    private ResourceLocation moduleId;
+    private ResourceLocation moduleLocation;
     private PaintState draft = PaintState.DEFAULT;
     private PaintState submitted = PaintState.DEFAULT;
     private PaintConfig.Recipe recipe;
@@ -93,7 +94,7 @@ public final class PaintEditorController {
         Minecraft mc = Minecraft.getInstance();
         if (IndexMetadata.isModuleCategory(category)
                 && mc.player != null
-                && mc.player.getInventory().selected == gunSlot
+                && InventoryUtils.getSelectedSlot(mc.player.getInventory()) == gunSlot
                 && mc.screen == this.screen) {
             this.host.cgcmoverrider$invalidatePaint();
         }
@@ -107,7 +108,7 @@ public final class PaintEditorController {
             return null;
         }
         ItemStack gun = player.getMainHandItem();
-        IGun accessor = IGunGetter.fromItemStack(gun);
+        @Nullable IGun accessor = IGunGetter.fromItemStack(gun);
         if (accessor == null) {
             return null;
         }
@@ -121,9 +122,9 @@ public final class PaintEditorController {
         if (targetUuid == null || targetUuid.isEmpty() || current == null || !hasRegions(regions)) {
             return null;
         }
-        this.slot = player.getInventory().selected;
+        this.slot = InventoryUtils.getSelectedSlot(player.getInventory());
         this.uuid = targetUuid;
-        this.moduleId = accessor.getAttachmentLocation(gun, module);
+        this.moduleLocation = accessor.getAttachmentLocation(gun, module);
         CompoundTag tag = accessor.getAttachmentCustomDataTag(gun, module);
         this.draft = this.submitted = PaintState.read(tag);
         this.recipe = current;
@@ -152,7 +153,7 @@ public final class PaintEditorController {
             return false;
         }
         var player = Minecraft.getInstance().player;
-        if (player == null || player.getInventory().selected != this.slot) {
+        if (player == null || InventoryUtils.getSelectedSlot(player.getInventory()) != this.slot) {
             return false;
         }
         AttachmentCategory module = IndexMetadata.getModuleCategory();
@@ -160,11 +161,11 @@ public final class PaintEditorController {
             return false;
         }
         ItemStack gun = player.getMainHandItem();
-        IGun accessor = IGunGetter.fromItemStack(gun);
+        @Nullable IGun accessor = IGunGetter.fromItemStack(gun);
         return accessor != null
                 && this.uuid.equals(GunExtrasNbt.getGunUuid(gun))
-                && this.moduleId != null
-                && this.moduleId.equals(accessor.getAttachmentLocation(gun, module))
+                && this.moduleLocation != null
+                && this.moduleLocation.equals(accessor.getAttachmentLocation(gun, module))
                 && !accessor.getAttachment(gun, module).isEmpty();
     }
 
@@ -233,7 +234,7 @@ public final class PaintEditorController {
         if (!RuntimeConfig.getEnablePaintSystem() || !targetValid() || !pending()) {
             return;
         }
-        byte[] payload = new PaintUpdate(this.slot, this.uuid, this.moduleId, this.draft).encode();
+        byte[] payload = new PaintUpdate(this.slot, this.uuid, this.moduleLocation, this.draft).encode();
         SendUtils.sendMessageToServer(new C2SMessagePaintUpdate(payload));
         this.submitted = this.draft;
     }
@@ -267,7 +268,7 @@ public final class PaintEditorController {
                 return false;
             }
             this.preview = gun.copy();
-            IGun accessor = IGunGetter.fromItemStack(this.preview);
+            @Nullable IGun accessor = IGunGetter.fromItemStack(this.preview);
             if (accessor == null) {
                 return false;
             }

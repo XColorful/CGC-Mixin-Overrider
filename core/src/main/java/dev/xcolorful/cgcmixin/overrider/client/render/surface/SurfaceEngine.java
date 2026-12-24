@@ -236,7 +236,7 @@ public final class SurfaceEngine {
     @NeedHumanReview
     @PureAiGenerated
     private static void putCamera(String id, SurfaceCameraOverride override) {
-        ResourceLocation parsed = id == null ? null : ResourceLocation.tryParse(id);
+        var parsed = id == null ? null : ResourceLocation.tryParse(id);
         if (parsed == null || !parsed.toString().equals(id)) {
             throw new IllegalArgumentException("Invalid surface identifier: " + id);
         }

@@ -1,11 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.core.command.sub;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandArgument;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -20,7 +16,6 @@ import dev.xcolorful.cgcmixin.overrider.core.rotation.RotationManager;
 import dev.xcolorful.cgcmixin.overrider.core.rotation.RotationSpec;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;
@@ -43,70 +38,70 @@ public final class RotationCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("rotation")
                 .then(Commands.literal("limit")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("ticks", IntegerArgumentType.integer(0))
-                                        .then(Commands.argument("yawMin", DoubleArgumentType.doubleArg(-180.0, 180.0))
-                                                .then(Commands.argument("yawMax", DoubleArgumentType.doubleArg(-180.0, 180.0))
-                                                        .then(Commands.argument("pitchMin", DoubleArgumentType.doubleArg(-180.0, 180.0))
-                                                                .then(Commands.argument("pitchMax", DoubleArgumentType.doubleArg(-180.0, 180.0))
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("ticks", CommandArgument._int(0))
+                                        .then(Commands.argument("yawMin", CommandArgument._double(-180.0, 180.0))
+                                                .then(Commands.argument("yawMax", CommandArgument._double(-180.0, 180.0))
+                                                        .then(Commands.argument("pitchMin", CommandArgument._double(-180.0, 180.0))
+                                                                .then(Commands.argument("pitchMax", CommandArgument._double(-180.0, 180.0))
                                                                         .executes(ctx -> limit(ctx, DEFAULT_IDENTIFIER))
-                                                                        .then(Commands.argument("identifier", StringArgumentType.word())
+                                                                        .then(Commands.argument("identifier", CommandArgument._word())
                                                                                 .executes(ctx -> limit(ctx,
-                                                                                        StringArgumentType.getString(ctx, "identifier")))))))))))
+                                                                                        CommandArgument.getString(ctx, "identifier")))))))))))
                 .then(Commands.literal("statuslock")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("status", StringArgumentType.word())
-                                        .then(Commands.argument("yawMin", DoubleArgumentType.doubleArg(-180.0, 180.0))
-                                                .then(Commands.argument("yawMax", DoubleArgumentType.doubleArg(-180.0, 180.0))
-                                                        .then(Commands.argument("pitchMin", DoubleArgumentType.doubleArg(-180.0, 180.0))
-                                                                .then(Commands.argument("pitchMax", DoubleArgumentType.doubleArg(-180.0, 180.0))
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("status", CommandArgument._word())
+                                        .then(Commands.argument("yawMin", CommandArgument._double(-180.0, 180.0))
+                                                .then(Commands.argument("yawMax", CommandArgument._double(-180.0, 180.0))
+                                                        .then(Commands.argument("pitchMin", CommandArgument._double(-180.0, 180.0))
+                                                                .then(Commands.argument("pitchMax", CommandArgument._double(-180.0, 180.0))
                                                                         .executes(ctx -> statusLimit(ctx, DEFAULT_IDENTIFIER))
-                                                                        .then(Commands.argument("identifier", StringArgumentType.word())
+                                                                        .then(Commands.argument("identifier", CommandArgument._word())
                                                                                 .executes(ctx -> statusLimit(ctx,
-                                                                                        StringArgumentType.getString(ctx, "identifier")))))))))))
+                                                                                        CommandArgument.getString(ctx, "identifier")))))))))))
                 .then(Commands.literal("unlock")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("identifier", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("identifier", CommandArgument._word())
                                         .executes(RotationCommand::unlock))))
                 .then(Commands.literal("unlockstatus")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("status", StringArgumentType.word())
-                                        .then(Commands.argument("identifier", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("status", CommandArgument._word())
+                                        .then(Commands.argument("identifier", CommandArgument._word())
                                                 .executes(RotationCommand::unlockStatus)))))
                 .then(Commands.literal("statusenter")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("status", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("status", CommandArgument._word())
                                         .executes(RotationCommand::statusEnter))))
                 .then(Commands.literal("statusleave")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("status", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("status", CommandArgument._word())
                                         .executes(RotationCommand::statusLeave))))
                 .then(Commands.literal("force")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("yaw", FloatArgumentType.floatArg())
-                                        .then(Commands.argument("pitch", FloatArgumentType.floatArg())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("yaw", CommandArgument._float())
+                                        .then(Commands.argument("pitch", CommandArgument._float())
                                                 .executes(ctx -> force(ctx, false, 0))
-                                                .then(Commands.argument("relative", BoolArgumentType.bool())
+                                                .then(Commands.argument("relative", CommandArgument._bool())
                                                         .executes(ctx -> force(ctx,
-                                                                BoolArgumentType.getBool(ctx, "relative"), 0))
-                                                        .then(Commands.argument("ticks", IntegerArgumentType.integer(0))
+                                                                CommandArgument.getBool(ctx, "relative"), 0))
+                                                        .then(Commands.argument("ticks", CommandArgument._int(0))
                                                                 .executes(ctx -> force(ctx,
-                                                                        BoolArgumentType.getBool(ctx, "relative"),
-                                                                        IntegerArgumentType.getInteger(ctx, "ticks")))))))))
+                                                                        CommandArgument.getBool(ctx, "relative"),
+                                                                        CommandArgument.getInteger(ctx, "ticks")))))))))
                 .then(Commands.literal("stopforce")
-                        .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("player", CommandArgument._player())
                                 .executes(RotationCommand::stopForce)))
                 .then(Commands.literal("clear")
-                        .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("player", CommandArgument._player())
                                 .executes(RotationCommand::clear)))
                 .then(Commands.literal("get")
-                        .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("player", CommandArgument._player())
                                 .executes(RotationCommand::getState)));
     }
 
     private static int limit(CommandContext<CommandSourceStack> context, String identifier) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        int ticks = IntegerArgumentType.getInteger(context, "ticks");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        int ticks = CommandArgument.getInteger(context, "ticks");
         RotationSpec spec = parseSpec(context);
         if (spec == null) {
             return 0;
@@ -120,8 +115,8 @@ public final class RotationCommand {
     }
 
     private static int statusLimit(CommandContext<CommandSourceStack> context, String identifier) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        String status = StringArgumentType.getString(context, "status");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        String status = CommandArgument.getString(context, "status");
         RotationSpec spec = parseSpec(context);
         if (spec == null) {
             return 0;
@@ -134,10 +129,10 @@ public final class RotationCommand {
     }
 
     private static RotationSpec parseSpec(CommandContext<CommandSourceStack> context) {
-        double yawMin = DoubleArgumentType.getDouble(context, "yawMin");
-        double yawMax = DoubleArgumentType.getDouble(context, "yawMax");
-        double pitchMin = DoubleArgumentType.getDouble(context, "pitchMin");
-        double pitchMax = DoubleArgumentType.getDouble(context, "pitchMax");
+        double yawMin = CommandArgument.getDouble(context, "yawMin");
+        double yawMax = CommandArgument.getDouble(context, "yawMax");
+        double pitchMin = CommandArgument.getDouble(context, "pitchMin");
+        double pitchMax = CommandArgument.getDouble(context, "pitchMax");
         try {
             return RotationSpec.centered(yawMin, yawMax, pitchMin, pitchMax);
         } catch (IllegalArgumentException e) {
@@ -147,8 +142,8 @@ public final class RotationCommand {
     }
 
     private static int unlock(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        String identifier = StringArgumentType.getString(context, "identifier");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        String identifier = CommandArgument.getString(context, "identifier");
         RotationManager.removeLimit(player, identifier);
         log("unlock", player, "id=" + identifier);
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.rotation.removed",
@@ -157,9 +152,9 @@ public final class RotationCommand {
     }
 
     private static int unlockStatus(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        String status = StringArgumentType.getString(context, "status");
-        String identifier = StringArgumentType.getString(context, "identifier");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        String status = CommandArgument.getString(context, "status");
+        String identifier = CommandArgument.getString(context, "identifier");
         RotationManager.removeStatusLimit(player, status, identifier);
         log("unlockstatus", player, "status=" + status + " id=" + identifier);
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.rotation.removed",
@@ -168,8 +163,8 @@ public final class RotationCommand {
     }
 
     private static int statusEnter(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        String status = StringArgumentType.getString(context, "status");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        String status = CommandArgument.getString(context, "status");
         ActionLockManager.notifyStatusEntry(player, status);
         log("statusenter", player, "status=" + status);
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.actionlock.status_entered",
@@ -178,8 +173,8 @@ public final class RotationCommand {
     }
 
     private static int statusLeave(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        String status = StringArgumentType.getString(context, "status");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        String status = CommandArgument.getString(context, "status");
         ActionLockManager.notifyStatusLeave(player, status);
         RotationManager.leaveStatus(player, status);
         log("statusleave", player, "status=" + status);
@@ -190,9 +185,9 @@ public final class RotationCommand {
 
     private static int force(CommandContext<CommandSourceStack> context, boolean relative, int ticks)
             throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        float yaw = FloatArgumentType.getFloat(context, "yaw");
-        float pitch = FloatArgumentType.getFloat(context, "pitch");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        float yaw = CommandArgument.getFloat(context, "yaw");
+        float pitch = CommandArgument.getFloat(context, "pitch");
         boolean started;
         try {
             started = RotationManager.forceRotation(player, new ForceRotationSpec(yaw, pitch, relative, ticks));
@@ -209,7 +204,7 @@ public final class RotationCommand {
     }
 
     private static int stopForce(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         RotationManager.stopForceRotation(player);
         log("stopforce", player, "");
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.succeeded");
@@ -217,7 +212,7 @@ public final class RotationCommand {
     }
 
     private static int clear(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         RotationManager.clear(player);
         log("clear", player, "");
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.succeeded");
@@ -225,7 +220,7 @@ public final class RotationCommand {
     }
 
     private static int getState(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         List<RotationLimit> limits = RotationManager.getLimits(player);
         String joined = limits.isEmpty() ? "none" : limits.stream()
                 .map(limit -> String.format("[center=%.1f yaw=%.1f..%.1f pitch=%.1f..%.1f]",

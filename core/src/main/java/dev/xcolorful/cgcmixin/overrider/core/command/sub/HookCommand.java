@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.core.command.sub;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandArgument;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -11,7 +12,6 @@ import dev.xcolorful.cgcmixin.overrider.core.command.OverriderCommands;
 import dev.xcolorful.cgcmixin.overrider.core.hook.HookManager;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -29,14 +29,14 @@ public final class HookCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("hook")
                 .then(Commands.literal("release")
-                        .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("player", CommandArgument._player())
                                 .executes(HookCommand::release)));
     }
 
     @NeedHumanReview
     @PureAiGenerated
     private static int release(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         int count = HookManager.release(player);
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] hook release player={} count={}",
                 player.getGameProfile().getName(), count);

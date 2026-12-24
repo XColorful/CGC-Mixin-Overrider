@@ -1,8 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.core.command.sub;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandArgument;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -14,7 +13,6 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.command.OverriderCommands;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Locale;
@@ -38,62 +36,62 @@ public final class ActionLockCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("actionlock")
                 .then(Commands.literal("lock")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("action", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("action", CommandArgument._word())
                                         .suggests(ActionLockCommand::suggestActions)
-                                        .then(Commands.argument("ticks", IntegerArgumentType.integer(0))
+                                        .then(Commands.argument("ticks", CommandArgument._int(0))
                                                 .executes(ctx -> lockTimed(ctx, DEFAULT_IDENTIFIER))
-                                                .then(Commands.argument("identifier", StringArgumentType.word())
-                                                        .executes(ctx -> lockTimed(ctx, StringArgumentType.getString(ctx, "identifier"))))))))
+                                                .then(Commands.argument("identifier", CommandArgument._word())
+                                                        .executes(ctx -> lockTimed(ctx, CommandArgument.getString(ctx, "identifier"))))))))
                 .then(Commands.literal("statuslock")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("action", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("action", CommandArgument._word())
                                         .suggests(ActionLockCommand::suggestActions)
-                                        .then(Commands.argument("status", StringArgumentType.word())
-                                                .then(Commands.argument("identifier", StringArgumentType.word())
+                                        .then(Commands.argument("status", CommandArgument._word())
+                                                .then(Commands.argument("identifier", CommandArgument._word())
                                                         .executes(ActionLockCommand::lockStatus))))))
                 .then(Commands.literal("internal")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("action", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("action", CommandArgument._word())
                                         .suggests(ActionLockCommand::suggestActions)
-                                        .then(Commands.argument("identifier", StringArgumentType.word())
+                                        .then(Commands.argument("identifier", CommandArgument._word())
                                                 .executes(ActionLockCommand::lockInternal)))))
                 .then(Commands.literal("remove")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("action", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("action", CommandArgument._word())
                                         .suggests(ActionLockCommand::suggestActions)
-                                        .then(Commands.argument("identifier", StringArgumentType.word())
+                                        .then(Commands.argument("identifier", CommandArgument._word())
                                                 .executes(ActionLockCommand::removeTimed)))))
                 .then(Commands.literal("removestatus")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("action", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("action", CommandArgument._word())
                                         .suggests(ActionLockCommand::suggestActions)
-                                        .then(Commands.argument("status", StringArgumentType.word())
-                                                .then(Commands.argument("identifier", StringArgumentType.word())
+                                        .then(Commands.argument("status", CommandArgument._word())
+                                                .then(Commands.argument("identifier", CommandArgument._word())
                                                         .executes(ActionLockCommand::removeStatus))))))
                 .then(Commands.literal("removeinternal")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("action", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("action", CommandArgument._word())
                                         .suggests(ActionLockCommand::suggestActions)
-                                        .then(Commands.argument("identifier", StringArgumentType.word())
+                                        .then(Commands.argument("identifier", CommandArgument._word())
                                                 .executes(ActionLockCommand::removeInternal)))))
                 .then(Commands.literal("statusenter")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("status", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("status", CommandArgument._word())
                                         .executes(ActionLockCommand::statusEnter))))
                 .then(Commands.literal("statusleave")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("status", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("status", CommandArgument._word())
                                         .executes(ActionLockCommand::statusLeave))))
                 .then(Commands.literal("clear")
-                        .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("player", CommandArgument._player())
                                 .executes(ActionLockCommand::clear)))
                 .then(Commands.literal("disableitem")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("ticks", IntegerArgumentType.integer(1))
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("ticks", CommandArgument._int(1))
                                         .executes(ActionLockCommand::disableItem))))
                 .then(Commands.literal("get")
-                        .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("player", CommandArgument._player())
                                 .executes(ActionLockCommand::getState)));
     }
 
@@ -107,12 +105,12 @@ public final class ActionLockCommand {
     }
 
     private static int lockTimed(CommandContext<CommandSourceStack> context, String identifier) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         ActionLockAction action = parseAction(context);
         if (action == null) {
             return 0;
         }
-        int ticks = IntegerArgumentType.getInteger(context, "ticks");
+        int ticks = CommandArgument.getInteger(context, "ticks");
         ActionLockManager.cancelAction(player, action, ticks, identifier);
         log(context, "lock", player, action, "ticks=" + ticks + " id=" + identifier);
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.actionlock.applied",
@@ -121,13 +119,13 @@ public final class ActionLockCommand {
     }
 
     private static int lockStatus(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         ActionLockAction action = parseAction(context);
         if (action == null) {
             return 0;
         }
-        String status = StringArgumentType.getString(context, "status");
-        String identifier = StringArgumentType.getString(context, "identifier");
+        String status = CommandArgument.getString(context, "status");
+        String identifier = CommandArgument.getString(context, "identifier");
         ActionLockManager.cancelAction(player, action, status, identifier);
         log(context, "statuslock", player, action, "status=" + status + " id=" + identifier);
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.actionlock.applied",
@@ -136,12 +134,12 @@ public final class ActionLockCommand {
     }
 
     private static int lockInternal(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         ActionLockAction action = parseAction(context);
         if (action == null) {
             return 0;
         }
-        String identifier = StringArgumentType.getString(context, "identifier");
+        String identifier = CommandArgument.getString(context, "identifier");
         ActionLockManager.cancelInternalAction(player, action, identifier);
         log(context, "internal", player, action, "id=" + identifier);
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.actionlock.applied",
@@ -150,12 +148,12 @@ public final class ActionLockCommand {
     }
 
     private static int removeTimed(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         ActionLockAction action = parseAction(context);
         if (action == null) {
             return 0;
         }
-        String identifier = StringArgumentType.getString(context, "identifier");
+        String identifier = CommandArgument.getString(context, "identifier");
         ActionLockManager.removeCancel(player, action, identifier);
         log(context, "remove", player, action, "id=" + identifier);
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.actionlock.removed",
@@ -164,13 +162,13 @@ public final class ActionLockCommand {
     }
 
     private static int removeStatus(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         ActionLockAction action = parseAction(context);
         if (action == null) {
             return 0;
         }
-        String status = StringArgumentType.getString(context, "status");
-        String identifier = StringArgumentType.getString(context, "identifier");
+        String status = CommandArgument.getString(context, "status");
+        String identifier = CommandArgument.getString(context, "identifier");
         ActionLockManager.removeCancel(player, action, status, identifier);
         log(context, "removestatus", player, action, "status=" + status + " id=" + identifier);
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.actionlock.removed",
@@ -179,12 +177,12 @@ public final class ActionLockCommand {
     }
 
     private static int removeInternal(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         ActionLockAction action = parseAction(context);
         if (action == null) {
             return 0;
         }
-        String identifier = StringArgumentType.getString(context, "identifier");
+        String identifier = CommandArgument.getString(context, "identifier");
         ActionLockManager.removeInternalAction(player, action, identifier);
         log(context, "removeinternal", player, action, "id=" + identifier);
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.actionlock.removed",
@@ -193,8 +191,8 @@ public final class ActionLockCommand {
     }
 
     private static int statusEnter(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        String status = StringArgumentType.getString(context, "status");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        String status = CommandArgument.getString(context, "status");
         ActionLockManager.notifyStatusEntry(player, status);
         log(context, "statusenter", player, null, "status=" + status);
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.actionlock.status_entered",
@@ -203,8 +201,8 @@ public final class ActionLockCommand {
     }
 
     private static int statusLeave(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        String status = StringArgumentType.getString(context, "status");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        String status = CommandArgument.getString(context, "status");
         ActionLockManager.notifyStatusLeave(player, status);
         log(context, "statusleave", player, null, "status=" + status);
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.actionlock.status_left",
@@ -213,7 +211,7 @@ public final class ActionLockCommand {
     }
 
     private static int clear(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         ActionLockManager.reinitialize(player);
         log(context, "clear", player, null, "");
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.succeeded");
@@ -221,8 +219,8 @@ public final class ActionLockCommand {
     }
 
     private static int disableItem(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        int ticks = IntegerArgumentType.getInteger(context, "ticks");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        int ticks = CommandArgument.getInteger(context, "ticks");
         ActionLockManager.disableMainHandItem(player, ticks);
         log(context, "disableitem", player, null, "ticks=" + ticks);
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.actionlock.item_disabled",
@@ -231,7 +229,7 @@ public final class ActionLockCommand {
     }
 
     private static int getState(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         Set<ActionLockAction> actions = ActionLockManager.getLockedActions(player);
         String joined = actions.isEmpty() ? "none"
                 : actions.stream().map(Enum::name).collect(Collectors.joining(","));
@@ -241,7 +239,7 @@ public final class ActionLockCommand {
     }
 
     private static ActionLockAction parseAction(CommandContext<CommandSourceStack> context) {
-        String raw = StringArgumentType.getString(context, "action");
+        String raw = CommandArgument.getString(context, "action");
         ActionLockAction action = ActionLockAction.fromName(raw);
         if (action == null) {
             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.actionlock.invalid_action", raw);

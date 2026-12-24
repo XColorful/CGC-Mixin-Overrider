@@ -2,11 +2,11 @@ package dev.xcolorful.cgcmixin.overrider.core.camera;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageCameraControl;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageViewState;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageRemoteCamera;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.C2SMessageCameraControl;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.C2SMessageViewState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.S2CMessageRemoteCamera;
 import dev.xcolorful.customgun.CustomGun;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;

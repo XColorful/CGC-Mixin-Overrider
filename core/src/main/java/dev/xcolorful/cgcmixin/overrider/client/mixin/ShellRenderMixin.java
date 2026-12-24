@@ -36,12 +36,12 @@ public abstract class ShellRenderMixin {
                     target = "Ldev/xcolorful/customgun/core/resource/data/data/GunData;getAmmoLocation()Lnet/minecraft/resources/ResourceLocation;"),
             remap = false)
     private ResourceLocation cgcmoverrider$currentAmmoLocation(GunData gunData) {
-        ResourceLocation original = gunData.getAmmoLocation();
+        var original = gunData.getAmmoLocation();
         if (!ClientConfig.getEnableRenderFunc()) {
             return original;
         }
         ItemStack gunItem = this.gunModelObject.getCurrentGunItem();
-        @Nullable ResourceLocation current = GunExtraAmmoResolver.getCurrentAmmoId(gunData, gunItem);
+        @Nullable var current = GunExtraAmmoResolver.getCurrentAmmoLocation(gunData, gunItem);
         return current != null ? current : original;
     }
 }

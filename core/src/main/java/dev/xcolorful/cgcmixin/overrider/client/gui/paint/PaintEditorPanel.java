@@ -357,7 +357,7 @@ public final class PaintEditorPanel extends AbstractWidget {
             int rgb = effective.rgb();
             int s0 = x0 + 3, s1 = s0 + height - 6;
             PaintTheme.swatch(graphics, s0, y0 + 3, s1, y1 - 3, rgb);
-            ResourceLocation thumbnail =
+            var thumbnail =
                     channel.texture() != null && effective.mix() > 0 ? thumbnails.get(channel.texture()) : null;
             if (thumbnail != null)
                 PaintTheme.pattern(graphics, s0 + 1, y0 + 4, s1 - 1, y1 - 4, thumbnail, rgb,

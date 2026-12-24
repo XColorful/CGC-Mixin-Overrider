@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.client.config;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.overrider.core.api.config.ClientModConfigTag;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
@@ -24,10 +25,10 @@ public final class PreLoadConfig {
     @NeedHumanReview
     @PureAiGenerated
     public static void init(IModConfigSpecBuilder builder) {
-        builder.startBuild("PreLoad Settings");
+        builder.startBuild(ClientModConfigTag.preLoadSettings_path);
 
-        builder.addComment("Replace the default pack's default state machine lua script");
-        ENABLE_DEFAULT_STATE_MACHINE_REPLACEMENT = builder.addConfig("enableDefaultStateMachineReplacement", false);
+        builder.addComment(ClientModConfigTag.enableDefaultStateMachineReplacement_comment);
+        ENABLE_DEFAULT_STATE_MACHINE_REPLACEMENT = builder.addConfig(ClientModConfigTag.enableDefaultStateMachineReplacement_path, false);
 
         builder.finishBuild();
     }

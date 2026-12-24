@@ -100,7 +100,7 @@ public class DynamicSoundInstance extends AbstractTickableSoundInstance {
     public @Nullable WeighedSoundEvents resolve(SoundManager soundManager) {
         WeighedSoundEvents events = super.resolve(soundManager);
         if (events != null) {
-            ResourceLocation path = ResourceSoundInstance.getPathLocation(this.soundName);
+            var path = ResourceSoundInstance.getPathLocation(this.soundName);
             if (path != null) {
                 Sound template = super.getSound();
                 if (template != null) {

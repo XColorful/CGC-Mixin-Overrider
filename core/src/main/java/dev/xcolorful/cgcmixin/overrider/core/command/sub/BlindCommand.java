@@ -1,7 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.core.command.sub;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandArgument;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -12,7 +12,6 @@ import dev.xcolorful.cgcmixin.overrider.core.blind.BlindManager;
 import dev.xcolorful.cgcmixin.overrider.core.command.OverriderCommands;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -30,20 +29,20 @@ public final class BlindCommand {
     @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("blind")
-                .then(Commands.argument("entity", EntityArgument.entity())
-                        .then(Commands.argument("ticks", IntegerArgumentType.integer(0))
+                .then(Commands.argument("entity", CommandArgument._entity())
+                        .then(Commands.argument("ticks", CommandArgument._int(0))
                                 .executes(BlindCommand::apply)));
     }
 
     @NeedHumanReview
     @PureAiGenerated
     private static int apply(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity target = EntityArgument.getEntity(context, "entity");
+        Entity target = CommandArgument.getEntity(context, "entity");
         if (!(target instanceof LivingEntity living)) {
             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.target_not_living");
             return 0;
         }
-        int ticks = IntegerArgumentType.getInteger(context, "ticks");
+        int ticks = CommandArgument.getInteger(context, "ticks");
         BlindManager.setBlindTime(living, ticks);
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] blind entity={} ticks={}",
                 living.getName().getString(), ticks);

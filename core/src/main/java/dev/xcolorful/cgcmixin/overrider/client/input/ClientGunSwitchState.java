@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.input;
 
+import org.jetbrains.annotations.Nullable;
 import dev.xcolorful.cgcmixin.overrider.client.gui.SelectAmmoScreen;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
@@ -54,7 +55,7 @@ public final class ClientGunSwitchState {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static void apply(dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageGunSwitchState message) {
+    public static void apply(dev.xcolorful.cgcmixin.overrider.core.network.message.gun.S2CMessageGunSwitchState message) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.player.getId() != message.entityId()) {
             return;
@@ -92,7 +93,7 @@ public final class ClientGunSwitchState {
             return;
         }
         ItemStack mainHand = player.getMainHandItem();
-        IGun iGun = IGunGetter.fromItemStack(mainHand);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(mainHand);
         if (iGun == null) {
             pendingAmmoDrawId = null;
             return;
@@ -102,8 +103,8 @@ public final class ClientGunSwitchState {
             pendingAmmoDrawId = null;
             return;
         }
-        ResourceLocation currentAmmoId = GunExtraAmmoResolver.getCurrentAmmoId(gunData, mainHand);
-        String current = currentAmmoId == null ? "" : currentAmmoId.toString();
+        var currentAmmoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(gunData, mainHand);
+        String current = currentAmmoLocation == null ? "" : currentAmmoLocation.toString();
         if (Objects.equals(current, pendingAmmoDrawId)) {
             pendingAmmoDrawId = null;
             ILocalShooterGetter.fromLocalPlayer(player).cgc$clientDraw(ItemStack.EMPTY);

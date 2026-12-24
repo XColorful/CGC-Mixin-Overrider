@@ -24,7 +24,7 @@ public final class ExtrasLookup {
     @NeedHumanReview
     @PureAiGenerated
     public static GunExtraHolder getGunExtras(ItemStack gunItem) {
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
             return Extras.getGunExtras(null);
         }

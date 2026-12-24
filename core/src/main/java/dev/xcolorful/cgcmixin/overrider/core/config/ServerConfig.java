@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.core.config;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.overrider.core.api.config.ModConfigTag;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
@@ -37,51 +38,51 @@ public final class ServerConfig {
     @NeedHumanReview
     @PureAiGenerated
     public static void init(IModConfigSpecBuilder builder) {
-        builder.startBuild("Bullet Settings");
+        builder.startBuild(ModConfigTag.bulletSettings_path);
 
-        builder.addComment("Bullets can destroy blocks if a block resistance table is configured");
-        SHOULD_DESTROY_BLOCK = builder.addConfig("shouldDestroyBlock", true);
+        builder.addComment(ModConfigTag.shouldDestroyBlock_comment);
+        SHOULD_DESTROY_BLOCK = builder.addConfig(ModConfigTag.shouldDestroyBlock_path, true);
 
-        builder.addComment("Global block resistance table for bullet (bullet: block_table)");
-        BLOCK_RESISTANCE_TABLE = builder.addConfig("blockResistanceTable", Collections.emptyList());
-
-        builder.finishBuild();
-
-        builder.startBuild("Missile Settings");
-
-        builder.addComment("Checks missile jamming every X ticks");
-        JAMMING_CHECK_DELAY = builder.addConfig("jammingCheckDelay", 20, 0, Integer.MAX_VALUE);
-
-        builder.addComment("Missile jamming entities table");
-        JAMMING_ENTITIES = builder.addConfig("jammingEntities", Collections.emptyList());
-
-        builder.addComment("Checks missile active radar target every X ticks");
-        RADAR_CHECK_DELAY = builder.addConfig("radarCheckDelay", 5, 0, Integer.MAX_VALUE);
+        builder.addComment(ModConfigTag.blockResistanceTable_comment);
+        BLOCK_RESISTANCE_TABLE = builder.addConfig(ModConfigTag.blockResistanceTable_path, Collections.emptyList());
 
         builder.finishBuild();
 
-        builder.startBuild("Other Settings");
+        builder.startBuild(ModConfigTag.missileSettings_path);
 
-        builder.addComment("Default max raytrace distance");
-        RAY_TRACE_DISTANCE = builder.addConfig("rayTraceDistance", 128);
+        builder.addComment(ModConfigTag.jammingCheckDelay_comment);
+        JAMMING_CHECK_DELAY = builder.addConfig(ModConfigTag.jammingCheckDelay_path, 20, 0, Integer.MAX_VALUE);
 
-        builder.addComment("Enable laser by default");
-        DEFAULT_LASER_STATE = builder.addConfig("defaultLaserState", false);
+        builder.addComment(ModConfigTag.jammingEntities_comment);
+        JAMMING_ENTITIES = builder.addConfig(ModConfigTag.jammingEntities_path, Collections.emptyList());
 
-        builder.addComment("Enable flashlight by default when the gun has no explicit Flashlight NBT value");
-        DEFAULT_FLASHLIGHT_STATE = builder.addConfig("defaultFlashlightState", false);
+        builder.addComment(ModConfigTag.radarCheckDelay_comment);
+        RADAR_CHECK_DELAY = builder.addConfig(ModConfigTag.radarCheckDelay_path, 5, 0, Integer.MAX_VALUE);
 
-        builder.addComment("Block aim while reloading by default");
-        DEFAULT_BLOCK_AIM_WHILE_RELOADING = builder.addConfig("defaultBlockAimWhileReloading", false);
+        builder.finishBuild();
 
-        builder.addComment("Whether to return the original ammo when switching ammo types while the ammo source is the All Type Creative Ammo Box");
-        RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX = builder.addConfig("returnAmmoAllTypeCreativeAmmoBox", false);
+        builder.startBuild(ModConfigTag.otherSettings_path);
 
-        builder.addComment("Allow clients to apply MODULE paint updates (server-side validation toggle for F20 paint system)");
-        ENABLE_PAINT_SYSTEM = builder.addConfig("enablePaintSystem", true);
+        builder.addComment(ModConfigTag.rayTraceDistance_comment);
+        RAY_TRACE_DISTANCE = builder.addConfig(ModConfigTag.rayTraceDistance_path, 128);
 
-        builder.addComment("Allow surface camera overrides and surface feed sync (server-side validation toggle for F21 surface system)");
-        ENABLE_SURFACE_SYSTEM = builder.addConfig("enableSurfaceSystem", true);
+        builder.addComment(ModConfigTag.defaultLaserState_comment);
+        DEFAULT_LASER_STATE = builder.addConfig(ModConfigTag.defaultLaserState_path, false);
+
+        builder.addComment(ModConfigTag.defaultFlashlightState_comment);
+        DEFAULT_FLASHLIGHT_STATE = builder.addConfig(ModConfigTag.defaultFlashlightState_path, false);
+
+        builder.addComment(ModConfigTag.defaultBlockAimWhileReloading_comment);
+        DEFAULT_BLOCK_AIM_WHILE_RELOADING = builder.addConfig(ModConfigTag.defaultBlockAimWhileReloading_path, false);
+
+        builder.addComment(ModConfigTag.returnAmmoAllTypeCreativeAmmoBox_comment);
+        RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX = builder.addConfig(ModConfigTag.returnAmmoAllTypeCreativeAmmoBox_path, false);
+
+        builder.addComment(ModConfigTag.enablePaintSystem_comment);
+        ENABLE_PAINT_SYSTEM = builder.addConfig(ModConfigTag.enablePaintSystem_path, true);
+
+        builder.addComment(ModConfigTag.enableSurfaceSystem_comment);
+        ENABLE_SURFACE_SYSTEM = builder.addConfig(ModConfigTag.enableSurfaceSystem_path, true);
 
         builder.finishBuild();
     }

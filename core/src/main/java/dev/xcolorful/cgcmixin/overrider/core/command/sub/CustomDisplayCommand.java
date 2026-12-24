@@ -1,10 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.core.command.sub;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandArgument;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -17,7 +14,6 @@ import dev.xcolorful.cgcmixin.overrider.core.display.CustomDisplayManager;
 import dev.xcolorful.cgcmixin.overrider.core.display.CustomDisplaySpec;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -42,47 +38,47 @@ public final class CustomDisplayCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("display")
                 .then(Commands.literal("spawn")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("modelId", StringArgumentType.string())
-                                        .then(Commands.argument("textureId", StringArgumentType.string())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("modelId", CommandArgument._string())
+                                        .then(Commands.argument("textureId", CommandArgument._string())
                                                 .executes(context -> spawn(context, 40, null, null, 1.0f, true))
-                                                .then(Commands.argument("life", IntegerArgumentType.integer(-1))
+                                                .then(Commands.argument("life", CommandArgument._int(-1))
                                                         .executes(context -> spawn(context,
-                                                                IntegerArgumentType.getInteger(context, "life"),
+                                                                CommandArgument.getInteger(context, "life"),
                                                                 null, null, 1.0f, true))
-                                                        .then(Commands.argument("animationId", StringArgumentType.string())
-                                                                .then(Commands.argument("animationName", StringArgumentType.string())
+                                                        .then(Commands.argument("animationId", CommandArgument._string())
+                                                                .then(Commands.argument("animationName", CommandArgument._string())
                                                                         .executes(context -> spawn(context,
-                                                                                IntegerArgumentType.getInteger(context, "life"),
-                                                                                StringArgumentType.getString(context, "animationId"),
-                                                                                StringArgumentType.getString(context, "animationName"),
+                                                                                CommandArgument.getInteger(context, "life"),
+                                                                                CommandArgument.getString(context, "animationId"),
+                                                                                CommandArgument.getString(context, "animationName"),
                                                                                 1.0f, true))
-                                                                        .then(Commands.argument("scale", FloatArgumentType.floatArg(0.01f))
+                                                                        .then(Commands.argument("scale", CommandArgument._float(0.01f))
                                                                                 .executes(context -> spawn(context,
-                                                                                        IntegerArgumentType.getInteger(context, "life"),
-                                                                                        StringArgumentType.getString(context, "animationId"),
-                                                                                        StringArgumentType.getString(context, "animationName"),
-                                                                                        FloatArgumentType.getFloat(context, "scale"), true))
-                                                                                .then(Commands.argument("visible", BoolArgumentType.bool())
+                                                                                        CommandArgument.getInteger(context, "life"),
+                                                                                        CommandArgument.getString(context, "animationId"),
+                                                                                        CommandArgument.getString(context, "animationName"),
+                                                                                        CommandArgument.getFloat(context, "scale"), true))
+                                                                                .then(Commands.argument("visible", CommandArgument._bool())
                                                                                         .executes(context -> spawn(context,
-                                                                                                IntegerArgumentType.getInteger(context, "life"),
-                                                                                                StringArgumentType.getString(context, "animationId"),
-                                                                                                StringArgumentType.getString(context, "animationName"),
-                                                                                                FloatArgumentType.getFloat(context, "scale"),
-                                                                                                BoolArgumentType.getBool(context, "visible"))))))))))))
+                                                                                                CommandArgument.getInteger(context, "life"),
+                                                                                                CommandArgument.getString(context, "animationId"),
+                                                                                                CommandArgument.getString(context, "animationName"),
+                                                                                                CommandArgument.getFloat(context, "scale"),
+                                                                                                CommandArgument.getBool(context, "visible"))))))))))))
                 .then(Commands.literal("update")
-                        .then(Commands.argument("entity", EntityArgument.entity())
+                        .then(Commands.argument("entity", CommandArgument._entity())
                                 .then(Commands.literal("visible")
-                                        .then(Commands.argument("value", BoolArgumentType.bool())
+                                        .then(Commands.argument("value", CommandArgument._bool())
                                                 .executes(CustomDisplayCommand::updateVisible)))
                                 .then(Commands.literal("scale")
-                                        .then(Commands.argument("value", FloatArgumentType.floatArg(0.01f))
+                                        .then(Commands.argument("value", CommandArgument._float(0.01f))
                                                 .executes(CustomDisplayCommand::updateScale)))
                                 .then(Commands.literal("animation")
-                                        .then(Commands.argument("name", StringArgumentType.string())
+                                        .then(Commands.argument("name", CommandArgument._string())
                                                 .executes(CustomDisplayCommand::updateAnimation)))))
                 .then(Commands.literal("remove")
-                        .then(Commands.argument("entity", EntityArgument.entity())
+                        .then(Commands.argument("entity", CommandArgument._entity())
                                 .executes(CustomDisplayCommand::remove)))
                 .then(Commands.literal("list").executes(CustomDisplayCommand::list));
     }
@@ -92,9 +88,9 @@ public final class CustomDisplayCommand {
     private static int spawn(CommandContext<CommandSourceStack> context, int life,
                              String animationId, String animationName, float scale, boolean visible)
             throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        String modelId = StringArgumentType.getString(context, "modelId");
-        String textureId = StringArgumentType.getString(context, "textureId");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        String modelId = CommandArgument.getString(context, "modelId");
+        String textureId = CommandArgument.getString(context, "textureId");
         CustomDisplaySpec spec = CustomDisplaySpec.basic(modelId, textureId, life)
                 .withAnimation(animationId, animationName, 0, null)
                 .withVisibility(visible, scale);
@@ -113,7 +109,7 @@ public final class CustomDisplayCommand {
     @NeedHumanReview
     @PureAiGenerated
     private static CustomDisplayEntity requireDisplay(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, "entity");
+        Entity entity = CommandArgument.getEntity(context, "entity");
         return entity instanceof CustomDisplayEntity display ? display : null;
     }
 
@@ -125,7 +121,7 @@ public final class CustomDisplayCommand {
             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.display.not_display");
             return 0;
         }
-        boolean value = BoolArgumentType.getBool(context, "value");
+        boolean value = CommandArgument.getBool(context, "value");
         CustomDisplayManager.update(entity, data -> {
             data.putBoolean(CustomDisplayEntity.KEY_VISIBLE, value);
             return data;
@@ -143,7 +139,7 @@ public final class CustomDisplayCommand {
             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.display.not_display");
             return 0;
         }
-        float value = FloatArgumentType.getFloat(context, "value");
+        float value = CommandArgument.getFloat(context, "value");
         CustomDisplayManager.update(entity, data -> {
             data.putFloat(CustomDisplayEntity.KEY_SCALE, value);
             return data;
@@ -161,7 +157,7 @@ public final class CustomDisplayCommand {
             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.display.not_display");
             return 0;
         }
-        String name = StringArgumentType.getString(context, "name");
+        String name = CommandArgument.getString(context, "name");
         CustomDisplayManager.update(entity, data -> {
             data.putString(CustomDisplayEntity.KEY_ANIMATION_NAME, name);
             return data;
@@ -174,7 +170,7 @@ public final class CustomDisplayCommand {
     @NeedHumanReview
     @PureAiGenerated
     private static int remove(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, "entity");
+        Entity entity = CommandArgument.getEntity(context, "entity");
         if (!(entity instanceof CustomDisplayEntity display)) {
             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.display.not_display");
             return 0;

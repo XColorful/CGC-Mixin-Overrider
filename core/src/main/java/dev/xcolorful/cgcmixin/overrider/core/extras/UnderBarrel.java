@@ -13,7 +13,7 @@ import org.jetbrains.annotations.Nullable;
 @NeedHumanReview
 @PureAiGenerated
 public record UnderBarrel(
-        @Nullable ResourceLocation gunId,
+        @Nullable ResourceLocation gunLocation,
         @Nullable String gunDisplayNamespace,
         String gunDisplayPrefix,
         boolean ignoreSilencer,
@@ -34,7 +34,7 @@ public record UnderBarrel(
 
     @NeedHumanReview
     @PureAiGenerated
-    public @Nullable ResourceLocation getDisplayId(@Nullable ResourceLocation original) {
+    public @Nullable ResourceLocation getDisplayLocation(@Nullable ResourceLocation original) {
         if (original == null) {
             return null;
         }

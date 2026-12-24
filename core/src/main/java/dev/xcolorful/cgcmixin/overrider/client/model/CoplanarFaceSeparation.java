@@ -55,15 +55,15 @@ public final class CoplanarFaceSeparation {
      */
     @NeedHumanReview
     @PureAiGenerated
-    public static void separateOnce(@Nullable ResourceLocation modelId, @Nullable BedrockModel pojo) {
-        if (modelId == null || pojo == null) {
+    public static void separateOnce(@Nullable ResourceLocation modelLocation, @Nullable BedrockModel pojo) {
+        if (modelLocation == null || pojo == null) {
             return;
         }
         float step = (float) ClientConfig.getCoplanarFaceSeparation();
         if (step <= 0.0f) {
             return;
         }
-        if (!isNamespaceEnabled(modelId)) {
+        if (!isNamespaceEnabled(modelLocation)) {
             return;
         }
 
@@ -76,7 +76,7 @@ public final class CoplanarFaceSeparation {
             } catch (RuntimeException error) {
                 SEPARATED.remove(pojo);
                 CgcmOverrider.LOGGER.warn("[cgcmoverrider] Failed to separate coplanar faces for model {}: {}",
-                        modelId, error.getMessage());
+                        modelLocation, error.getMessage());
             }
         }
     }
@@ -92,8 +92,8 @@ public final class CoplanarFaceSeparation {
 
     @NeedHumanReview
     @PureAiGenerated
-    private static boolean isNamespaceEnabled(ResourceLocation modelId) {
-        String namespace = modelId.getNamespace();
+    private static boolean isNamespaceEnabled(ResourceLocation modelLocation) {
+        String namespace = modelLocation.getNamespace();
         for (String allowed : ClientConfig.getCoplanarFaceSeparationNamespaces()) {
             if (namespace.equals(allowed)) {
                 return true;

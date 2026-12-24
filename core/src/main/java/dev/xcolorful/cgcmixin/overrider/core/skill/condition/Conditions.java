@@ -391,7 +391,7 @@ public final class Conditions {
         @PureAiGenerated
         public boolean check(SkillContext context) {
             ItemStack gunItem = context.getSelf().getMainHandItem();
-            IGun iGun = IGunGetter.fromItemStack(gunItem);
+            @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
             if (iGun == null) {
                 return false;
             }
@@ -424,8 +424,8 @@ public final class Conditions {
             if (IGunGetter.fromItemStack(gunItem) == null) {
                 return false;
             }
-            ResourceLocation ammoId = GunExtraAmmoResolver.getCurrentAmmoId(gunItem);
-            return ammoId != null && matchesPatterns(ammoId.toString(), this.types, this.useRegex);
+            var ammoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(gunItem);
+            return ammoLocation != null && matchesPatterns(ammoLocation.toString(), this.types, this.useRegex);
         }
     }
 
@@ -454,7 +454,7 @@ public final class Conditions {
             if (stack.isEmpty()) {
                 return false;
             }
-            ResourceLocation key = CustomGun.getMcRegistry().getItemRl(stack.getItem());
+            var key = CustomGun.getMcRegistry().getItemRl(stack.getItem());
             return key != null && matchesPatterns(key.toString(), this.types, this.useRegex);
         }
     }
@@ -474,7 +474,7 @@ public final class Conditions {
         @NeedHumanReview
         @PureAiGenerated
         public boolean check(SkillContext context) {
-            ResourceLocation key = context.getSelf().level().getBiome(context.getSelf().blockPosition().below())
+            var key = context.getSelf().level().getBiome(context.getSelf().blockPosition().below())
                     .unwrapKey().map(ResourceKey::location).orElse(null);
             return key != null && matchesPatterns(key.toString(), this.biomes, this.useRegex);
         }
@@ -552,7 +552,7 @@ public final class Conditions {
             if (context.getDamageSource() == null) {
                 return false;
             }
-            ResourceLocation key = context.getDamageSource().typeHolder().unwrapKey()
+            var key = context.getDamageSource().typeHolder().unwrapKey()
                     .map(ResourceKey::location).orElse(null);
             return key != null && matchesPatterns(key.toString(), this.types, this.useRegex);
         }
@@ -588,7 +588,7 @@ public final class Conditions {
             for (Entity entity : entities) {
                 boolean typeMatch = this.types == null;
                 if (!typeMatch) {
-                    ResourceLocation key = CustomGun.getMcRegistry().getEntityTypeRl(entity.getType());
+                    var key = CustomGun.getMcRegistry().getEntityTypeRl(entity.getType());
                     typeMatch = key != null && matchesPatterns(key.toString(), this.types, this.useRegex);
                 }
                 if (!typeMatch) {
@@ -628,7 +628,7 @@ public final class Conditions {
         @PureAiGenerated
         public boolean check(SkillContext context) {
             ItemStack gunItem = context.getSelf().getMainHandItem();
-            IGun iGun = IGunGetter.fromItemStack(gunItem);
+            @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
             if (iGun == null) {
                 return false;
             }
@@ -639,12 +639,12 @@ public final class Conditions {
                 if (category == AttachmentCategory.NONE) {
                     continue;
                 }
-                ResourceLocation installed = iGun.getAttachmentLocation(gunItem, category);
+                var installed = iGun.getAttachmentLocation(gunItem, category);
                 if (installed != null && !installed.equals(ResourceTag.NULL_LOCATION)
                         && matchesPatterns(installed.toString(), this.attachments, this.useRegex)) {
                     return true;
                 }
-                ResourceLocation builtin = iGun.getBuiltinAttachmentLocation(gunItem, category);
+                var builtin = iGun.getBuiltinAttachmentLocation(gunItem, category);
                 if (builtin != null && !builtin.equals(ResourceTag.NULL_LOCATION)
                         && matchesPatterns(builtin.toString(), this.attachments, this.useRegex)) {
                     return true;
@@ -687,7 +687,7 @@ public final class Conditions {
         @PureAiGenerated
         public boolean check(SkillContext context) {
             for (EffectEntry entry : this.effects) {
-                ResourceLocation key = parseRl(entry.effect());
+                var key = parseRl(entry.effect());
                 MobEffect effect = key == null ? null : CustomGun.getMcRegistry().getMobEffect(key);
                 if (effect == null || !context.getSelf().hasEffect(effect)) {
                     return false;
@@ -808,7 +808,7 @@ public final class Conditions {
         public boolean check(SkillContext context) {
             Map<String, Requirement> requirements = new LinkedHashMap<>();
             for (ItemData data : this.items) {
-                ResourceLocation key = parseRl(data.item);
+                var key = parseRl(data.item);
                 Item item = key == null ? null : CustomGun.getMcRegistry().getItem(key);
                 if (item == null || data.count <= 0) {
                     return false;
@@ -1081,12 +1081,12 @@ public final class Conditions {
                 continue;
             }
             if (entry.startsWith("#")) {
-                ResourceLocation tagRl = parseRl(entry.substring(1));
+                var tagRl = parseRl(entry.substring(1));
                 if (tagRl != null && state.is(TagKey.create(Registries.BLOCK, tagRl))) {
                     return true;
                 }
             } else {
-                ResourceLocation blockRl = parseRl(entry);
+                var blockRl = parseRl(entry);
                 Block block = blockRl == null ? null : CustomGun.getMcRegistry().getBlock(blockRl);
                 if (block != null && state.getBlock() == block) {
                     return true;
@@ -1132,19 +1132,19 @@ public final class Conditions {
             if (target == null) {
                 return false;
             }
-            ResourceLocation targetKey = CustomGun.getMcRegistry().getEntityTypeRl(target.getType());
+            var targetKey = CustomGun.getMcRegistry().getEntityTypeRl(target.getType());
             String targetKeyText = targetKey == null ? "" : targetKey.toString();
             for (String entry : this.entities) {
                 if (entry == null || entry.isEmpty()) {
                     continue;
                 }
                 if (entry.startsWith("#")) {
-                    ResourceLocation tagRl = parseRl(entry.substring(1));
+                    var tagRl = parseRl(entry.substring(1));
                     if (tagRl != null && target.getType().is(TagKey.create(Registries.ENTITY_TYPE, tagRl))) {
                         return true;
                     }
                 } else {
-                    ResourceLocation entityRl = parseRl(entry);
+                    var entityRl = parseRl(entry);
                     EntityType<?> type = entityRl == null ? null : CustomGun.getMcRegistry().getEntityType(entityRl);
                     if ((type != null && target.getType() == type)
                             || targetKeyText.equals(entry)) {

@@ -2,9 +2,9 @@ package dev.xcolorful.cgcmixin.overrider.client.camera;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageCameraControl;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageRemoteCamera;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.C2SMessageCameraControl;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.S2CMessageRemoteCamera;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;

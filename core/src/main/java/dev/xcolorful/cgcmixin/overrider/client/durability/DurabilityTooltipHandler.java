@@ -2,6 +2,7 @@ package dev.xcolorful.cgcmixin.overrider.client.durability;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.api.text.tooltip.TooltipTag;
 import dev.xcolorful.cgcmixin.overrider.core.extras.ExtrasLookup;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraHolder;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
@@ -38,7 +39,7 @@ public final class DurabilityTooltipHandler {
             return;
         }
         int remaining = Math.max(0, maxDurability - GunExtrasNbt.getDurabilityDamage(gunItem));
-        event.getToolTip().add(Component.translatable("tooltip.cgcmoverrider.durability", remaining, maxDurability)
+        event.getToolTip().add(Component.translatable(TooltipTag.DURABILITY, remaining, maxDurability)
                 .withStyle(ChatFormatting.GRAY));
     }
 }

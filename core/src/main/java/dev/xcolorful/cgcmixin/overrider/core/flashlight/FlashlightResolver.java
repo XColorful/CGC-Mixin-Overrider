@@ -28,7 +28,7 @@ public final class FlashlightResolver {
     @NeedHumanReview
     @PureAiGenerated
     public static @Nullable ResourceLocation getFlashlightLocation(ItemStack gunItem) {
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
             return null;
         }
@@ -36,7 +36,7 @@ public final class FlashlightResolver {
             if (category == AttachmentCategory.NONE) {
                 continue;
             }
-            ResourceLocation attachmentLocation = iGun.getAttachmentLocation(gunItem, category);
+            var attachmentLocation = iGun.getAttachmentLocation(gunItem, category);
             if (attachmentLocation.equals(ResourceTag.NULL_LOCATION)) {
                 attachmentLocation = iGun.getBuiltinAttachmentLocation(gunItem, category);
             }
@@ -54,7 +54,7 @@ public final class FlashlightResolver {
     @NeedHumanReview
     @PureAiGenerated
     public static @Nullable Flashlight getFlashlight(ItemStack gunItem) {
-        ResourceLocation location = getFlashlightLocation(gunItem);
+        var location = getFlashlightLocation(gunItem);
         if (location == null) {
             return null;
         }

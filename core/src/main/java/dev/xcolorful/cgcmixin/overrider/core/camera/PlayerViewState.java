@@ -2,7 +2,7 @@ package dev.xcolorful.cgcmixin.overrider.core.camera;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageViewState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.C2SMessageViewState;
 import org.jetbrains.annotations.Nullable;
 
 /**

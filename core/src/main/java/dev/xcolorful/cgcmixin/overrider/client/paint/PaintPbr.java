@@ -43,8 +43,8 @@ public final class PaintPbr {
     @PureAiGenerated
     public static Sources select(ResourceLocation original, PaintConfig.Pbr base,
                                  PaintConfig.Pbr painted, boolean switchPbr) {
-        ResourceLocation normal = base != null && base.normal() != null ? base.normal() : companion(original, "_n");
-        ResourceLocation specular = base != null && base.specular() != null ? base.specular() : companion(original, "_s");
+        var normal = base != null && base.normal() != null ? base.normal() : companion(original, "_n");
+        var specular = base != null && base.specular() != null ? base.specular() : companion(original, "_s");
         if (switchPbr && painted != null) {
             if (painted.normal() != null) normal = painted.normal();
             if (painted.specular() != null) specular = painted.specular();

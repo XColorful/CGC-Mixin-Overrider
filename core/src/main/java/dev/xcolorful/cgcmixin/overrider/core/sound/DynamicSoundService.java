@@ -2,8 +2,8 @@ package dev.xcolorful.cgcmixin.overrider.core.sound;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageDynamicSound;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.sound.S2CMessageDynamicSound;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -37,7 +37,7 @@ public final class DynamicSoundService {
         if (player == null || soundName == null || soundName.isEmpty()) {
             return;
         }
-        ResourceLocation parsed = ResourceLocation.tryParse(soundName);
+        var parsed = ResourceLocation.tryParse(soundName);
         if (parsed == null) {
             return;
         }

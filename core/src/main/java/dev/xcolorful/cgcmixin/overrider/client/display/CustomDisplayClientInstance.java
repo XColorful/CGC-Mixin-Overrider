@@ -66,11 +66,11 @@ public final class CustomDisplayClientInstance {
         String deathAnimationName = data.contains(CustomDisplayEntity.KEY_DEATH_ANIMATION_NAME)
                 ? data.getString(CustomDisplayEntity.KEY_DEATH_ANIMATION_NAME) : null;
 
-        ResourceLocation textureLocation = ResourceLocation.tryParse(textureId);
+        var textureLocation = ResourceLocation.tryParse(textureId);
         GunModelObject model = null;
         AnimController controller = null;
         try {
-            ResourceLocation modelLocation = ResourceLocation.tryParse(modelId);
+            var modelLocation = ResourceLocation.tryParse(modelId);
             if (modelLocation != null) {
                 BedrockModel bedrockModel = ClientResourceApi.getBedrockModel(modelLocation);
                 if (bedrockModel != null) {
@@ -78,7 +78,7 @@ public final class CustomDisplayClientInstance {
                 }
             }
             if (model != null && !animationId.isEmpty()) {
-                ResourceLocation animationLocation = ResourceLocation.tryParse(animationId);
+                var animationLocation = ResourceLocation.tryParse(animationId);
                 BedrockAnimation animation = animationLocation == null
                         ? null : ClientResourceApi.getBedrockAnimation(animationLocation);
                 if (animation != null) {

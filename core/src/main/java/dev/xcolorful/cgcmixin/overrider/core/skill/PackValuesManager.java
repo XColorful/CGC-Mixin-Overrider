@@ -40,7 +40,7 @@ public final class PackValuesManager extends SimplePreparableReloadListener<Map<
     protected Map<String, Map<String, Object>> prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
         Map<String, Map<String, Object>> output = new LinkedHashMap<>();
         for (String namespace : resourceManager.getNamespaces()) {
-            ResourceLocation location = new ResourceLocation(namespace, FILE_NAME);
+            var location = new ResourceLocation(namespace, FILE_NAME);
             try {
                 var optional = resourceManager.getResource(location);
                 if (optional.isEmpty()) {
@@ -103,7 +103,7 @@ public final class PackValuesManager extends SimplePreparableReloadListener<Map<
 
     @NeedHumanReview
     @PureAiGenerated
-    public static ResourceLocation listenerId() {
+    public static ResourceLocation listenerLocation() {
         return new ResourceLocation("cgcmoverrider", "pack_values");
     }
 }

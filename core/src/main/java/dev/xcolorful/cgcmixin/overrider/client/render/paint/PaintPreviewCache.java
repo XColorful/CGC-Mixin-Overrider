@@ -46,7 +46,7 @@ public final class PaintPreviewCache {
         PaintEntry entry = entries.get(key);
         if (entry == null) {
             boolean primary = kind.equals("gun") && !gunPreview;
-            ResourceLocation location = new ResourceLocation("cgcmoverrider",
+            var location = new ResourceLocation("cgcmoverrider",
                     primary ? "paint/preview" : "paint/preview/" + sequence++);
             entry = PaintEntry.create(location, input);
             entries.put(key, entry);

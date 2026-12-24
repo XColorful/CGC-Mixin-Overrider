@@ -169,7 +169,7 @@ final class ExtrasJson {
         if (value == null) {
             return null;
         }
-        ResourceLocation location = CustomGun.getMcRegistry().createResourceLocation(value);
+        var location = CustomGun.getMcRegistry().createResourceLocation(value);
         if (location == null) {
             CgcmOverrider.LOGGER.warn("[cgcmoverrider] Malformed extras field '{}.{}': invalid resource location '{}'", context, key, value);
         }

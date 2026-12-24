@@ -2,8 +2,8 @@ package dev.xcolorful.cgcmixin.overrider.core.storage;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSyncPlayerStorage;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.player.S2CMessageSyncPlayerStorage;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;

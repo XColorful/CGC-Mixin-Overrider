@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.client.config;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.overrider.core.api.config.ClientModConfigTag;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
@@ -31,21 +32,13 @@ public final class ScopeShaderConfig {
         if (FLICKER_FIX != null) {
             throw new IllegalStateException("Scope settings registered twice");
         }
-        builder.startBuild("Scope Shader Settings");
+        builder.startBuild(ClientModConfigTag.scopeShaderSettings_path);
 
-        builder.addComments(
-                "Keep separate shader histories for the main view and magnified scopes to reduce flickering.",
-                "Uses additional VRAM. Disable this if you encounter visual glitches or freezes.",
-                "Requires a full game restart."
-        );
-        FLICKER_FIX = builder.addConfig("enableScopeShaderFlickerFix", true);
+        builder.addComments(ClientModConfigTag.enableScopeShaderFlickerFix_comment);
+        FLICKER_FIX = builder.addConfig(ClientModConfigTag.enableScopeShaderFlickerFix_path, true);
 
-        builder.addComments(
-                "Preload scope shaders when entering a world or dimension to reduce stuttering when first aiming.",
-                "May increase loading time and uses VRAM earlier. Disable this to defer loading until first use.",
-                "Requires a full game restart."
-        );
-        PRELOAD = builder.addConfig("preloadScopeShaderResources", true);
+        builder.addComments(ClientModConfigTag.preloadScopeShaderResources_comment);
+        PRELOAD = builder.addConfig(ClientModConfigTag.preloadScopeShaderResources_path, true);
 
         builder.finishBuild();
     }

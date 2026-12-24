@@ -3,7 +3,7 @@ package dev.xcolorful.cgcmixin.overrider.client.render.flashlight;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageFlashlightState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.gun.S2CMessageFlashlightState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 

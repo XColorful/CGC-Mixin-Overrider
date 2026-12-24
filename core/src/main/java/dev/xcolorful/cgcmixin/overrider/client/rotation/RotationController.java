@@ -2,8 +2,8 @@ package dev.xcolorful.cgcmixin.overrider.client.rotation;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageForceRotation;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageRotationState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.rotation.S2CMessageForceRotation;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.rotation.S2CMessageRotationState;
 import dev.xcolorful.cgcmixin.overrider.core.rotation.RotationLimit;
 import dev.xcolorful.cgcmixin.overrider.core.rotation.RotationMath;
 import net.minecraft.client.Minecraft;

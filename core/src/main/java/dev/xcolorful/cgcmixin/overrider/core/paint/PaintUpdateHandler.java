@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.core.paint;
 
+import dev.xcolorful.customgun.core.util.InventoryUtils;
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
@@ -41,13 +42,13 @@ public final class PaintUpdateHandler {
                     playerName, update.slot());
             return false;
         }
-        if (player.getInventory().selected != update.slot()) {
+        if (InventoryUtils.getSelectedSlot(player.getInventory()) != update.slot()) {
             CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] paint update rejected reason=slot player={} target={} selected={}",
-                    playerName, update.slot(), player.getInventory().selected);
+                    playerName, update.slot(), InventoryUtils.getSelectedSlot(player.getInventory()));
             return false;
         }
         ItemStack gun = player.getInventory().getItem(update.slot());
-        IGun accessor = IGunGetter.fromItemStack(gun);
+        @Nullable IGun accessor = IGunGetter.fromItemStack(gun);
         if (accessor == null) {
             CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] paint update rejected reason=not_gun player={} slot={}",
                     playerName, update.slot());
@@ -67,15 +68,15 @@ public final class PaintUpdateHandler {
         }
         ItemStack attachment = accessor.getAttachment(gun, module);
         if (attachment.isEmpty()
-                || !update.moduleId().equals(accessor.getAttachmentLocation(gun, module))) {
+                || !update.moduleLocation().equals(accessor.getAttachmentLocation(gun, module))) {
             CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] paint update rejected reason=module player={} expected={} actual={}",
-                    playerName, update.moduleId(), accessor.getAttachmentLocation(gun, module));
+                    playerName, update.moduleLocation(), accessor.getAttachmentLocation(gun, module));
             return false;
         }
         CompoundTag tag = accessor.getAttachmentCustomDataTag(gun, module);
         if (tag == null) {
             CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] paint update rejected reason=missing_tag player={} module={}",
-                    playerName, update.moduleId());
+                    playerName, update.moduleLocation());
             return false;
         }
         boolean removeDefaultTag = update.state().isDefault()
@@ -89,7 +90,7 @@ public final class PaintUpdateHandler {
         player.getInventory().setChanged();
         player.containerMenu.broadcastChanges();
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] paint update applied player={} slot={} uuid={} module={} default={}",
-                playerName, update.slot(), update.gunUuid(), update.moduleId(), update.state().isDefault());
+                playerName, update.slot(), update.gunUuid(), update.moduleLocation(), update.state().isDefault());
         return true;
     }
 }

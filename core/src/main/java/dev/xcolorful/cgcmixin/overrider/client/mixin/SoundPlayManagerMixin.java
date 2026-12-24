@@ -47,7 +47,7 @@ public abstract class SoundPlayManagerMixin {
                     target = "Ldev/xcolorful/customgun/client/resource/instance/assets/GunDisplayInstance;getGunSound(Ldev/xcolorful/customgun/client/api/sound/gun/GunSoundType;)Lnet/minecraft/resources/ResourceLocation;"),
             remap = false)
     private ResourceLocation cgcmoverrider$resolveMainTrackSound(GunDisplayInstance instance, GunSoundType animationName) {
-        ResourceLocation original = instance.getGunSound(animationName);
+        var original = instance.getGunSound(animationName);
         return SoundReplacementHooks.resolveSoundLocation(original, Minecraft.getInstance().player);
     }
 }

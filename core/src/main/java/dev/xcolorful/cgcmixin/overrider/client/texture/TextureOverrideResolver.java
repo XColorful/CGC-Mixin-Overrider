@@ -50,7 +50,7 @@ public final class TextureOverrideResolver {
     @NeedHumanReview
     @PureAiGenerated
     public static @Nullable ResourceLocation resolve(@Nullable ItemStack stack, @Nullable ResourceLocation original) {
-        ResourceLocation override = resolveStaticOverride(stack);
+        var override = resolveStaticOverride(stack);
         return override != null ? override : original;
     }
 
@@ -63,7 +63,7 @@ public final class TextureOverrideResolver {
     @NeedHumanReview
     @PureAiGenerated
     private static Optional<ResourceLocation> parseAndCheck(String key) {
-        ResourceLocation location = ResourceLocation.tryParse(key);
+        var location = ResourceLocation.tryParse(key);
         if (location == null) {
             return Optional.empty();
         }

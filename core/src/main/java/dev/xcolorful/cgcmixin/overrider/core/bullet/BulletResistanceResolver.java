@@ -39,7 +39,7 @@ public final class BulletResistanceResolver {
      */
     @NeedHumanReview
     @PureAiGenerated
-    private record ResolvedEntry(@Nullable ResourceLocation blockId,
+    private record ResolvedEntry(@Nullable ResourceLocation blockLocation,
                                  @Nullable TagKey<Block> tag,
                                  BlockResistanceData data) {
 
@@ -49,8 +49,8 @@ public final class BulletResistanceResolver {
             if (this.tag != null) {
                 return state.is(this.tag);
             }
-            if (this.blockId != null) {
-                return this.blockId.equals(CustomGun.getMcRegistry().getBlockRl(state.getBlock()));
+            if (this.blockLocation != null) {
+                return this.blockLocation.equals(CustomGun.getMcRegistry().getBlockRl(state.getBlock()));
             }
             return false;
         }
@@ -132,7 +132,7 @@ public final class BulletResistanceResolver {
         }
         boolean isTag = trimmed.startsWith("#");
         String identifier = isTag ? trimmed.substring(1) : trimmed;
-        ResourceLocation location = CustomGun.getMcRegistry().createResourceLocation(identifier);
+        var location = CustomGun.getMcRegistry().createResourceLocation(identifier);
         if (location == null) {
             return null;
         }

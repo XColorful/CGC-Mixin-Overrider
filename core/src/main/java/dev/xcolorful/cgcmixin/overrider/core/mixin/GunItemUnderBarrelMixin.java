@@ -291,7 +291,7 @@ public abstract class GunItemUnderBarrelMixin {
     @NeedHumanReview
     @PureAiGenerated
     public boolean installAttachment(ItemStack gunItem, ItemStack attachmentItem) {
-        IAttachment iAttachment = IAttachmentGetter.fromItemStack(attachmentItem);
+        @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(attachmentItem);
         if (iAttachment == null) {
             return false;
         }

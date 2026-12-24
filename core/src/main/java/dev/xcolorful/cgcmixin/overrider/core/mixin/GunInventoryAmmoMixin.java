@@ -98,8 +98,8 @@ public abstract class GunInventoryAmmoMixin {
     @NeedHumanReview
     @PureAiGenerated
     private static void pushForGun(ItemStack gunItem, @Nullable GunData gunData) {
-        ResourceLocation ammoLocation = gunData == null ? ResourceTag.NULL_LOCATION
-                : GunExtraAmmoResolver.getCurrentAmmoId(gunData, gunItem);
+        var ammoLocation = gunData == null ? ResourceTag.NULL_LOCATION
+                : GunExtraAmmoResolver.getCurrentAmmoLocation(gunData, gunItem);
         GunAmmoScopes.pushAmmoLocation(ammoLocation == null ? ResourceTag.NULL_LOCATION : ammoLocation);
     }
 

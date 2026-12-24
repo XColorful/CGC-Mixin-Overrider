@@ -1,8 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.core.command.sub;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandArgument;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -14,7 +13,6 @@ import dev.xcolorful.cgcmixin.overrider.core.shake.OverriderShakeService;
 import dev.xcolorful.cgcmixin.overrider.core.shake.ShakeSpec;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -35,17 +33,17 @@ public final class ShakeCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("shake")
                 .then(Commands.literal("trigger")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("amplitudeYRot", FloatArgumentType.floatArg())
-                                        .then(Commands.argument("amplitudeXRot", FloatArgumentType.floatArg())
-                                                .then(Commands.argument("durationMillis", LongArgumentType.longArg(1L))
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("amplitudeYRot", CommandArgument._float())
+                                        .then(Commands.argument("amplitudeXRot", CommandArgument._float())
+                                                .then(Commands.argument("durationMillis", CommandArgument._long(1L))
                                                         .executes(ShakeCommand::triggerDefault)
-                                                        .then(Commands.argument("frequencyHz", FloatArgumentType.floatArg(0.0f))
+                                                        .then(Commands.argument("frequencyHz", CommandArgument._float(0.0f))
                                                                 .executes(ShakeCommand::triggerFrequency)
-                                                                .then(Commands.argument("randomness", FloatArgumentType.floatArg(0.0f))
+                                                                .then(Commands.argument("randomness", CommandArgument._float(0.0f))
                                                                         .executes(ShakeCommand::triggerFull))))))))
                 .then(Commands.literal("stop")
-                        .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("player", CommandArgument._player())
                                 .executes(ShakeCommand::stop)));
     }
 
@@ -58,25 +56,25 @@ public final class ShakeCommand {
     @NeedHumanReview
     @PureAiGenerated
     private static int triggerFrequency(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        return trigger(context, FloatArgumentType.getFloat(context, "frequencyHz"), DEFAULT_RANDOMNESS);
+        return trigger(context, CommandArgument.getFloat(context, "frequencyHz"), DEFAULT_RANDOMNESS);
     }
 
     @NeedHumanReview
     @PureAiGenerated
     private static int triggerFull(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         return trigger(context,
-                FloatArgumentType.getFloat(context, "frequencyHz"),
-                FloatArgumentType.getFloat(context, "randomness"));
+                CommandArgument.getFloat(context, "frequencyHz"),
+                CommandArgument.getFloat(context, "randomness"));
     }
 
     @NeedHumanReview
     @PureAiGenerated
     private static int trigger(CommandContext<CommandSourceStack> context, float frequencyHz, float randomness)
             throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        float amplitudeYRot = FloatArgumentType.getFloat(context, "amplitudeYRot");
-        float amplitudeXRot = FloatArgumentType.getFloat(context, "amplitudeXRot");
-        long durationMillis = LongArgumentType.getLong(context, "durationMillis");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        float amplitudeYRot = CommandArgument.getFloat(context, "amplitudeYRot");
+        float amplitudeXRot = CommandArgument.getFloat(context, "amplitudeXRot");
+        long durationMillis = CommandArgument.getLong(context, "durationMillis");
         OverriderShakeService.triggerShake(player, new ShakeSpec(
                 amplitudeYRot,
                 amplitudeXRot,
@@ -96,7 +94,7 @@ public final class ShakeCommand {
     @NeedHumanReview
     @PureAiGenerated
     private static int stop(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         OverriderShakeService.stopShake(player);
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] shake stop player={}", player.getGameProfile().getName());
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.shake.stopped", player.getDisplayName());

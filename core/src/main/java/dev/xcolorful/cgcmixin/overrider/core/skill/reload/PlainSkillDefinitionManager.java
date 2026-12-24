@@ -50,7 +50,7 @@ public final class PlainSkillDefinitionManager extends SimplePreparableReloadLis
 
     @NeedHumanReview
     @PureAiGenerated
-    public static ResourceLocation listenerId() {
+    public static ResourceLocation listenerLocation() {
         return new ResourceLocation("cgcmoverrider", "skill_definitions");
     }
 
@@ -65,7 +65,7 @@ public final class PlainSkillDefinitionManager extends SimplePreparableReloadLis
                 Map<ResourceLocation, Resource> found = resourceManager.listResources(prefix,
                         location -> isYamlPath(location.getPath()));
                 for (Map.Entry<ResourceLocation, Resource> entry : found.entrySet()) {
-                    ResourceLocation location = entry.getKey();
+                    var location = entry.getKey();
                     String source = "resource:" + location;
                     if (definitions.containsKey(source)) {
                         continue;

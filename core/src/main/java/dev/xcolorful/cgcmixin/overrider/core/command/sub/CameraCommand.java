@@ -1,12 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.core.command.sub;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandArgument;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.LongArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -22,11 +17,10 @@ import dev.xcolorful.cgcmixin.overrider.core.camera.CameraViewStateManager;
 import dev.xcolorful.cgcmixin.overrider.core.camera.CoordinateType;
 import dev.xcolorful.cgcmixin.overrider.core.camera.RemoteCameraSession;
 import dev.xcolorful.cgcmixin.overrider.core.command.OverriderCommands;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageCameraPath;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.S2CMessageCameraPath;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
@@ -55,57 +49,57 @@ public final class CameraCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("camera")
                 .then(Commands.literal("path")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("type", StringArgumentType.word())
-                                        .then(Commands.argument("durationMillis", LongArgumentType.longArg(1L))
-                                                .then(Commands.argument("x", DoubleArgumentType.doubleArg())
-                                                        .then(Commands.argument("y", DoubleArgumentType.doubleArg())
-                                                                .then(Commands.argument("z", DoubleArgumentType.doubleArg())
-                                                                        .then(Commands.argument("yaw", FloatArgumentType.floatArg())
-                                                                                .then(Commands.argument("pitch", FloatArgumentType.floatArg())
-                                                                                        .then(Commands.argument("roll", FloatArgumentType.floatArg())
-                                                                                                .then(Commands.argument("allowMove", BoolArgumentType.bool())
-                                                                                                        .then(Commands.argument("allowRotate", BoolArgumentType.bool())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("type", CommandArgument._word())
+                                        .then(Commands.argument("durationMillis", CommandArgument._long(1L))
+                                                .then(Commands.argument("x", CommandArgument._double())
+                                                        .then(Commands.argument("y", CommandArgument._double())
+                                                                .then(Commands.argument("z", CommandArgument._double())
+                                                                        .then(Commands.argument("yaw", CommandArgument._float())
+                                                                                .then(Commands.argument("pitch", CommandArgument._float())
+                                                                                        .then(Commands.argument("roll", CommandArgument._float())
+                                                                                                .then(Commands.argument("allowMove", CommandArgument._bool())
+                                                                                                        .then(Commands.argument("allowRotate", CommandArgument._bool())
                                                                                                                 .executes(CameraCommand::startPath)))))))))))))
                 .then(Commands.literal("remote")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("entity", EntityArgument.entity())
-                                        .then(Commands.argument("durationTicks", IntegerArgumentType.integer(0))
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("entity", CommandArgument._entity())
+                                        .then(Commands.argument("durationTicks", CommandArgument._int(0))
                                                 .executes(ctx -> startRemote(ctx, false, false))
-                                                .then(Commands.argument("allowMove", BoolArgumentType.bool())
+                                                .then(Commands.argument("allowMove", CommandArgument._bool())
                                                         .executes(ctx -> startRemote(ctx,
-                                                                BoolArgumentType.getBool(ctx, "allowMove"), false))
-                                                        .then(Commands.argument("allowRotate", BoolArgumentType.bool())
+                                                                CommandArgument.getBool(ctx, "allowMove"), false))
+                                                        .then(Commands.argument("allowRotate", CommandArgument._bool())
                                                                 .executes(ctx -> startRemote(ctx,
-                                                                        BoolArgumentType.getBool(ctx, "allowMove"),
-                                                                        BoolArgumentType.getBool(ctx, "allowRotate")))))))))
+                                                                        CommandArgument.getBool(ctx, "allowMove"),
+                                                                        CommandArgument.getBool(ctx, "allowRotate")))))))))
                 .then(Commands.literal("stop")
-                        .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("player", CommandArgument._player())
                                 .executes(CameraCommand::stop)))
                 .then(Commands.literal("state")
-                        .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("player", CommandArgument._player())
                                 .executes(CameraCommand::state)))
                 .then(Commands.literal("trace")
-                        .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("player", CommandArgument._player())
                                 .executes(CameraCommand::trace)));
     }
 
     private static int startPath(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        CoordinateType coordinateType = parseCoordinateType(StringArgumentType.getString(context, "type"));
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        CoordinateType coordinateType = parseCoordinateType(CommandArgument.getString(context, "type"));
         if (coordinateType == null) {
             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.failed");
             return 0;
         }
-        long durationMillis = LongArgumentType.getLong(context, "durationMillis");
-        double x = DoubleArgumentType.getDouble(context, "x");
-        double y = DoubleArgumentType.getDouble(context, "y");
-        double z = DoubleArgumentType.getDouble(context, "z");
-        float yaw = FloatArgumentType.getFloat(context, "yaw");
-        float pitch = FloatArgumentType.getFloat(context, "pitch");
-        float roll = FloatArgumentType.getFloat(context, "roll");
-        boolean allowMove = BoolArgumentType.getBool(context, "allowMove");
-        boolean allowRotate = BoolArgumentType.getBool(context, "allowRotate");
+        long durationMillis = CommandArgument.getLong(context, "durationMillis");
+        double x = CommandArgument.getDouble(context, "x");
+        double y = CommandArgument.getDouble(context, "y");
+        double z = CommandArgument.getDouble(context, "z");
+        float yaw = CommandArgument.getFloat(context, "yaw");
+        float pitch = CommandArgument.getFloat(context, "pitch");
+        float roll = CommandArgument.getFloat(context, "roll");
+        boolean allowMove = CommandArgument.getBool(context, "allowMove");
+        boolean allowRotate = CommandArgument.getBool(context, "allowRotate");
 
         Vec3 eye = player.getEyePosition();
         CameraPath start = new CameraPath(eye.x, eye.y, eye.z,
@@ -135,9 +129,9 @@ public final class CameraCommand {
 
     private static int startRemote(CommandContext<CommandSourceStack> context, boolean allowMove, boolean allowRotate)
             throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        Entity entity = EntityArgument.getEntity(context, "entity");
-        int durationTicks = IntegerArgumentType.getInteger(context, "durationTicks");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        Entity entity = CommandArgument.getEntity(context, "entity");
+        int durationTicks = CommandArgument.getInteger(context, "durationTicks");
         boolean started = CameraViewStateManager.startRemoteCamera(
                 player, entity.getId(), allowMove, allowRotate, durationTicks);
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] camera op=remote player={} entity={} entityId={} durationTicks={} allowMove={} allowRotate={} started={}",
@@ -150,7 +144,7 @@ public final class CameraCommand {
     }
 
     private static int stop(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         boolean remoteStopped = CameraViewStateManager.stopRemoteCamera(player, true);
         CameraViewStateManager.clearCameraPath(player);
         SendUtils.sendMessageToPlayer(player, new S2CMessageCameraPath(true, true, List.of(), 0L));
@@ -161,7 +155,7 @@ public final class CameraCommand {
     }
 
     private static int state(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         CameraPathSession session = CameraViewStateManager.getCameraPathSession(player);
         RemoteCameraSession remote = CameraViewStateManager.getRemoteCameraSession(player);
         CameraView view = CameraViewStateManager.resolve(player);
@@ -178,7 +172,7 @@ public final class CameraCommand {
     }
 
     private static int trace(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         CameraTraceResult result = CameraRaycastService.trace(player);
         String entityName = result.entity() == null ? "none" : result.entity().getName().getString();
         String blockPos = result.blockPos() == null ? "none" : result.blockPos().toShortString();

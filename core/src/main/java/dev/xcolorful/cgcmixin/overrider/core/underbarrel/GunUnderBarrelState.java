@@ -138,7 +138,7 @@ public final class GunUnderBarrelState {
     @PureAiGenerated
     public static void ensureInitialized(ItemStack gunItem, UnderBarrel underBarrel) {
         CompoundTag root = GunExtrasNbt.getOrCreateUnderBarrelRootTag(gunItem);
-        GunIndexInstance gunIndexInstance = ResourceApi.getGunIndexInstance(underBarrel.gunId());
+        GunIndexInstance gunIndexInstance = ResourceApi.getGunIndexInstance(underBarrel.gunLocation());
         if (gunIndexInstance == null) {
             return;
         }

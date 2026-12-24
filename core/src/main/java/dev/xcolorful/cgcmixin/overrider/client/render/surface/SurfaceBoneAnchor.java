@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.render.surface;
 
+import dev.xcolorful.customgun.core.util.InventoryUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
@@ -285,12 +286,12 @@ public final class SurfaceBoneAnchor {
             if (item.isEmpty()) {
                 item = gun.getBuiltinAttachment(stack, type);
             }
-            IAttachment api = IAttachmentGetter.fromItemStack(item);
+            @Nullable IAttachment api = IAttachmentGetter.fromItemStack(item);
             if (api == null) {
                 continue;
             }
-            ResourceLocation attachmentId = api.getAttachmentLocation(item);
-            ClientAttachmentIndexInstance index = ClientResourceApi.getClientAttachmentIndexInstance(attachmentId);
+            var attachmentLocation = api.getAttachmentLocation(item);
+            ClientAttachmentIndexInstance index = ClientResourceApi.getClientAttachmentIndexInstance(attachmentLocation);
             if (index == null || index.getAttachmentModel() == null) {
                 continue;
             }
@@ -300,7 +301,7 @@ public final class SurfaceBoneAnchor {
             }
             layers.add(new Layer(index.getAttachmentModel(), mount, 0.0f, -1.5f, 0.0f));
         }
-        return new Equipment(mc.player, mc.level, mc.player.getInventory().selected, model, List.copyOf(layers));
+        return new Equipment(mc.player, mc.level, InventoryUtils.getSelectedSlot(mc.player.getInventory()), model, List.copyOf(layers));
     }
 
     @NeedHumanReview

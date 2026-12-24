@@ -175,23 +175,23 @@ public final class PaintResources {
 
     @NeedHumanReview
     @PureAiGenerated
-    record Gun(ResourceLocation displayId, PaintConfig.Surface config, ResourceLocation model,
+    record Gun(ResourceLocation displayLocation, PaintConfig.Surface config, ResourceLocation model,
                ResourceLocation lodModel, Surface near, Surface far) {
     }
 
     @NeedHumanReview
     @PureAiGenerated
     static final class Recipe {
-        private final ResourceLocation displayId;
+        private final ResourceLocation displayLocation;
         volatile PaintConfig.Recipe config;
         private final PaintInputs owner;
         private final PaintInputs.Slot<PaintCompositor.Pattern>[] patterns;
         private CompletableFuture<Void> preparation;
         boolean prepared;
 
-        Recipe(ResourceLocation displayId, PaintConfig.Recipe config, PaintInputs owner,
+        Recipe(ResourceLocation displayLocation, PaintConfig.Recipe config, PaintInputs owner,
                PaintInputs.Slot<PaintCompositor.Pattern>[] patterns) {
-            this.displayId = displayId;
+            this.displayLocation = displayLocation;
             this.config = config;
             this.owner = owner;
             this.patterns = patterns;
@@ -200,8 +200,8 @@ public final class PaintResources {
 
         @NeedHumanReview
         @PureAiGenerated
-        ResourceLocation displayId() {
-            return displayId;
+        ResourceLocation displayLocation() {
+            return displayLocation;
         }
 
         @NeedHumanReview
@@ -253,7 +253,7 @@ public final class PaintResources {
 
     @NeedHumanReview
     @PureAiGenerated
-    record Attachment(String kind, ResourceLocation displayId, PaintConfig.Surface config,
+    record Attachment(String kind, ResourceLocation displayLocation, PaintConfig.Surface config,
                       ResourceLocation model, ResourceLocation lodModel, Surface near, Surface far) {
     }
 
@@ -265,8 +265,8 @@ public final class PaintResources {
 
     @NeedHumanReview
     @PureAiGenerated
-    static Gun gun(ResourceLocation displayId) {
-        return guns.get(displayId);
+    static Gun gun(ResourceLocation displayLocation) {
+        return guns.get(displayLocation);
     }
 
     @NeedHumanReview
@@ -321,56 +321,56 @@ public final class PaintResources {
         Map<ResourceLocation, DisplayPaint> attachmentPaintCache = new HashMap<>();
 
         for (var entry : ClientResourceApi.getAllGunDisplay()) {
-            ResourceLocation displayId = entry.getKey();
+            var displayLocation = entry.getKey();
             GunDisplay display = entry.getValue();
-            JsonElement paint = displayPaint(manager, "guns", displayId);
-            PaintConfig.Surface config = PaintConfig.compileSurface(paint, displayId, PaintResources::diagnostic);
+            JsonElement paint = displayPaint(manager, "guns", displayLocation);
+            PaintConfig.Surface config = PaintConfig.compileSurface(paint, displayLocation, PaintResources::diagnostic);
             if (config == null) {
                 continue;
             }
-            Surface near = surface(displayId, display.getTextureLocation(), config, false, manager, images, failed);
+            Surface near = surface(displayLocation, display.getTextureLocation(), config, false, manager, images, failed);
             _LodDisplay lod = display.getLodDisplay();
             boolean shared = lod == null || (Objects.equals(lod.getModelLocation(), display.getModelLocation())
                     && Objects.equals(lod.getTextureLocation(), display.getTextureLocation()));
             Surface far = shared ? near : config.lodMask() == null ? null
-                    : surface(displayId, lod.getTextureLocation(), config, true, manager, images, failed);
+                    : surface(displayLocation, lod.getTextureLocation(), config, true, manager, images, failed);
             if (!shared && config.lodMask() == null) {
-                diagnostic(displayId + ": independent gun LOD has no paint.lod_mask; retaining LOD original");
+                diagnostic(displayLocation + ": independent gun LOD has no paint.lod_mask; retaining LOD original");
             }
-            nextGuns.put(displayId, new Gun(displayId, config, display.getModelLocation(),
+            nextGuns.put(displayLocation, new Gun(displayLocation, config, display.getModelLocation(),
                     lod == null ? null : lod.getModelLocation(), near, far));
         }
 
         for (var entry : ClientResourceApi.getAllClientAttachmentIndexInstance()) {
-            ResourceLocation attachmentLocation = entry.getKey();
+            var attachmentLocation = entry.getKey();
             ClientAttachmentIndexInstance instance = entry.getValue();
             AttachmentDisplay display = instance.getAttachmentDisplay();
-            ResourceLocation displayId = instance.getPojo().getDisplayIndexLocation();
-            if (display == null || displayId == null) {
+            var displayLocation = instance.getPojo().getDisplayIndexLocation();
+            if (display == null || displayLocation == null) {
                 continue;
             }
-            DisplayPaint paint = attachmentPaintCache.computeIfAbsent(displayId,
+            DisplayPaint paint = attachmentPaintCache.computeIfAbsent(displayLocation,
                     id -> compileAttachmentPaint(manager, id));
             if (paint.surface() != null) {
-                Surface near = surface(displayId, display.getTextureLocation(), paint.surface(), false,
+                Surface near = surface(displayLocation, display.getTextureLocation(), paint.surface(), false,
                         manager, images, failed);
                 _LodDisplay lod = display.getLodDisplay();
                 boolean shared = lod == null || (Objects.equals(lod.getModelLocation(), display.getModelLocation())
                         && Objects.equals(lod.getTextureLocation(), display.getTextureLocation()));
                 Surface far = shared ? near : paint.surface().lodMask() == null ? null
-                        : surface(displayId, lod.getTextureLocation(), paint.surface(), true,
+                        : surface(displayLocation, lod.getTextureLocation(), paint.surface(), true,
                                 manager, images, failed);
                 if (!shared && paint.surface().lodMask() == null) {
-                    diagnostic("attachment " + displayId
+                    diagnostic("attachment " + displayLocation
                             + ": independent attachment LOD has no paint.lod_mask; retaining original");
                 }
-                nextAttachments.put(attachmentLocation, new Attachment("attachment", displayId,
+                nextAttachments.put(attachmentLocation, new Attachment("attachment", displayLocation,
                         paint.surface(), display.getModelLocation(),
                         lod == null ? null : lod.getModelLocation(), near, far));
             }
             if (paint.recipe() != null
                     && IndexMetadata.isModuleCategory(instance.getPojo().getAttachmentCategory())) {
-                Recipe compiled = compileRecipe(attachmentLocation, displayId, paint.recipe(), manager, images, failed);
+                Recipe compiled = compileRecipe(attachmentLocation, displayLocation, paint.recipe(), manager, images, failed);
                 if (compiled != null) {
                     nextRecipes.put(attachmentLocation, compiled);
                 }
@@ -387,7 +387,7 @@ public final class PaintResources {
 
     @NeedHumanReview
     @PureAiGenerated
-    private static Recipe compileRecipe(ResourceLocation attachmentLocation, ResourceLocation displayId,
+    private static Recipe compileRecipe(ResourceLocation attachmentLocation, ResourceLocation displayLocation,
                                         PaintConfig.Recipe config, ResourceManager manager,
                                         Map<ResourceLocation, Dimensions> images, Set<ResourceLocation> failed) {
         PaintConfig.Channel[] channels = new PaintConfig.Channel[3];
@@ -419,7 +419,7 @@ public final class PaintResources {
         }
         PaintConfig.Recipe valid = new PaintConfig.Recipe(channels[0], channels[1], channels[2],
                 config.switchPbr(), config.base());
-        return valid.empty() ? null : new Recipe(displayId, valid, inputs, patterns);
+        return valid.empty() ? null : new Recipe(displayLocation, valid, inputs, patterns);
     }
 
     @NeedHumanReview
@@ -429,38 +429,38 @@ public final class PaintResources {
 
     @NeedHumanReview
     @PureAiGenerated
-    private static DisplayPaint compileAttachmentPaint(ResourceManager manager, ResourceLocation displayId) {
-        JsonElement paint = displayPaint(manager, "attachments", displayId);
+    private static DisplayPaint compileAttachmentPaint(ResourceManager manager, ResourceLocation displayLocation) {
+        JsonElement paint = displayPaint(manager, "attachments", displayLocation);
         PaintConfig.Surface surface = null;
         PaintConfig.Recipe recipe = null;
         if (paint != null && paint.isJsonObject()) {
             JsonObject object = paint.getAsJsonObject();
             if (object.has("channels") || object.has("base")) {
-                recipe = PaintConfig.compileRecipe(object, displayId, PaintResources::diagnostic);
+                recipe = PaintConfig.compileRecipe(object, displayLocation, PaintResources::diagnostic);
             }
             if (object.has("mask")) {
-                surface = PaintConfig.compileSurface(object, displayId, PaintResources::diagnostic);
+                surface = PaintConfig.compileSurface(object, displayLocation, PaintResources::diagnostic);
             }
         } else if (paint != null && !paint.isJsonNull()) {
-            recipe = PaintConfig.compileRecipe(paint, displayId, PaintResources::diagnostic);
+            recipe = PaintConfig.compileRecipe(paint, displayLocation, PaintResources::diagnostic);
         }
         return new DisplayPaint(surface, recipe);
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    private static JsonElement displayPaint(ResourceManager manager, String folder, ResourceLocation displayId) {
+    private static JsonElement displayPaint(ResourceManager manager, String folder, ResourceLocation displayLocation) {
         JsonElement display = readJson(manager,
-                new ResourceLocation(displayId.getNamespace(), "cgc_display/" + folder + "/" + displayId.getPath() + ".json"));
+                new ResourceLocation(displayLocation.getNamespace(), "cgc_display/" + folder + "/" + displayLocation.getPath() + ".json"));
         if (display == null) {
             display = readJson(manager,
-                    new ResourceLocation(displayId.getNamespace(), "display/" + folder + "/" + displayId.getPath() + ".json"));
+                    new ResourceLocation(displayLocation.getNamespace(), "display/" + folder + "/" + displayLocation.getPath() + ".json"));
         }
         if (display != null && display.isJsonObject() && display.getAsJsonObject().has("paint")) {
             return display.getAsJsonObject().get("paint");
         }
         return readJson(manager,
-                new ResourceLocation(displayId.getNamespace(), "paint_defaults/" + folder + "/" + displayId.getPath() + ".json"));
+                new ResourceLocation(displayLocation.getNamespace(), "paint_defaults/" + folder + "/" + displayLocation.getPath() + ".json"));
     }
 
     @NeedHumanReview
@@ -482,17 +482,17 @@ public final class PaintResources {
 
     @NeedHumanReview
     @PureAiGenerated
-    private static Surface surface(ResourceLocation displayId, ResourceLocation original,
+    private static Surface surface(ResourceLocation displayLocation, ResourceLocation original,
                                    PaintConfig.Surface config, boolean lod, ResourceManager manager,
                                    Map<ResourceLocation, Dimensions> images, Set<ResourceLocation> failed) {
-        ResourceLocation mask = lod ? config.lodMask() : config.mask();
+        var mask = lod ? config.lodMask() : config.mask();
         Dimensions base = dimensions(original, manager, images, failed);
         Dimensions template = dimensions(mask, manager, images, failed);
         if (base == null || template == null) {
             return null;
         }
         if (base.width() != template.width() || base.height() != template.height()) {
-            diagnostic(displayId + ": mask " + mask + " dimensions differ from " + original);
+            diagnostic(displayLocation + ": mask " + mask + " dimensions differ from " + original);
             return null;
         }
         Map<String, Base> bases = Map.of();
@@ -500,9 +500,9 @@ public final class PaintResources {
             bases = new HashMap<>();
             for (var entry : config.bases().entrySet()) {
                 var declared = entry.getValue();
-                ResourceLocation texture = lod ? declared.lodTexture() : declared.texture();
+                var texture = lod ? declared.lodTexture() : declared.texture();
                 if (texture == null) {
-                    diagnostic(displayId + ": paint.bases." + entry.getKey()
+                    diagnostic(displayLocation + ": paint.bases." + entry.getKey()
                             + " has no lod_texture; retaining LOD original base");
                     continue;
                 }
@@ -511,32 +511,32 @@ public final class PaintResources {
                     continue;
                 }
                 if (size.width() != template.width() || size.height() != template.height()) {
-                    diagnostic(displayId + ": base " + texture + " dimensions differ from mask " + mask);
+                    diagnostic(displayLocation + ": base " + texture + " dimensions differ from mask " + mask);
                     continue;
                 }
                 bases.put(entry.getKey(), new Base(inputs.image(texture, size.width(), size.height()),
-                        availablePbr(displayId, declared.pbr(), manager)));
+                        availablePbr(displayLocation, declared.pbr(), manager)));
             }
         }
         return new Surface(original, mask, base.width(), base.height(),
-                availablePbr(displayId, lod ? config.lodPbr() : config.pbr(), manager), bases, inputs);
+                availablePbr(displayLocation, lod ? config.lodPbr() : config.pbr(), manager), bases, inputs);
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    private static PaintConfig.Pbr availablePbr(ResourceLocation displayId, PaintConfig.Pbr pbr,
+    private static PaintConfig.Pbr availablePbr(ResourceLocation displayLocation, PaintConfig.Pbr pbr,
                                                 ResourceManager manager) {
         return pbr == null ? null : new PaintConfig.Pbr(
-                pbrMap(displayId, pbr.normal(), manager), pbrMap(displayId, pbr.specular(), manager));
+                pbrMap(displayLocation, pbr.normal(), manager), pbrMap(displayLocation, pbr.specular(), manager));
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    private static ResourceLocation pbrMap(ResourceLocation displayId, ResourceLocation map, ResourceManager manager) {
+    private static ResourceLocation pbrMap(ResourceLocation displayLocation, ResourceLocation map, ResourceManager manager) {
         if (map == null || manager.getResource(map).isPresent()) {
             return map;
         }
-        diagnostic(displayId + ": painted PBR map " + map + " is missing; using fallback for that map");
+        diagnostic(displayLocation + ": painted PBR map " + map + " is missing; using fallback for that map");
         return null;
     }
 

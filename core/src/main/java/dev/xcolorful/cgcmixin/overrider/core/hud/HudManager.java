@@ -2,12 +2,12 @@ package dev.xcolorful.cgcmixin.overrider.core.hud;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageAddHUD;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageFlash;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageFrostbite;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageRemoveHUD;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageTVOverlay;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.hud.S2CMessageAddHUD;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.hud.S2CMessageFlash;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.hud.S2CMessageFrostbite;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.hud.S2CMessageRemoveHUD;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.hud.S2CMessageTVOverlay;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 

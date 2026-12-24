@@ -51,7 +51,7 @@ public abstract class PaintAttachmentRenderMixin {
                                                        IAttachment iAttachment,
                                                        ItemStack attachmentItem,
                                                        CallbackInfo ci) {
-        ResourceLocation location = iAttachment == null ? null : iAttachment.getAttachmentLocation(attachmentItem);
+        var location = iAttachment == null ? null : iAttachment.getAttachmentLocation(attachmentItem);
         CGCMOVERRIDER$PAINT_CONTEXT.get().push(new Context(gunItem, location));
     }
 
@@ -81,7 +81,7 @@ public abstract class PaintAttachmentRenderMixin {
                     target = "Ldev/xcolorful/customgun/client/resource/assets/display/AttachmentDisplay;getTextureLocation()Lnet/minecraft/resources/ResourceLocation;"),
             remap = false)
     private static ResourceLocation cgcmoverrider$paintAttachmentTexture(AttachmentDisplay display) {
-        ResourceLocation original = display.getTextureLocation();
+        var original = display.getTextureLocation();
         Context context = CGCMOVERRIDER$PAINT_CONTEXT.get().peek();
         if (context == null) {
             return original;
@@ -96,7 +96,7 @@ public abstract class PaintAttachmentRenderMixin {
                     target = "Ldev/xcolorful/customgun/client/resource/assets/display/_LodDisplay;getTextureLocation()Lnet/minecraft/resources/ResourceLocation;"),
             remap = false)
     private static ResourceLocation cgcmoverrider$paintAttachmentLodTexture(_LodDisplay display) {
-        ResourceLocation original = display.getTextureLocation();
+        var original = display.getTextureLocation();
         Context context = CGCMOVERRIDER$PAINT_CONTEXT.get().peek();
         if (context == null) {
             return original;

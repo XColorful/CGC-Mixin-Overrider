@@ -77,9 +77,9 @@ public final class SoundReplacementHooks {
         if (original == null) {
             return null;
         }
-        ResourceLocation current = resolveUnderBarrelSound(original, entity);
+        var current = resolveUnderBarrelSound(original, entity);
         for (SoundReplacement replacement : REPLACEMENTS) {
-            ResourceLocation replaced = replacement.replace(current, entity);
+            var replaced = replacement.replace(current, entity);
             if (replaced != null) {
                 current = replaced;
             }
@@ -110,16 +110,16 @@ public final class SoundReplacementHooks {
         if (current == null) {
             return original;
         }
-        ResourceLocation originalDisplayLocation = GunUnderBarrelResolver.getOriginalDisplayLocation(item);
+        var originalDisplayLocation = GunUnderBarrelResolver.getOriginalDisplayLocation(item);
         GunDisplayInstance originalDisplay = ClientResourceApi.getGunDisplayInstance(
                 originalDisplayLocation, GunUnderBarrelResolver.getBaseGunLocation(item));
         if (originalDisplay == null || originalDisplay == current) {
             return original;
         }
         for (GunSoundType type : GunSoundType.values()) {
-            ResourceLocation currentSound = current.getGunSound(type);
+            var currentSound = current.getGunSound(type);
             if (original.equals(currentSound)) {
-                ResourceLocation replacement = originalDisplay.getGunSound(type);
+                var replacement = originalDisplay.getGunSound(type);
                 return replacement != null ? replacement : original;
             }
         }

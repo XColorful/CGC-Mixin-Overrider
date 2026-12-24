@@ -123,11 +123,11 @@ public final class DynamicSoundManager {
 
     @NeedHumanReview
     @PureAiGenerated
-    private static boolean hasSoundResource(Minecraft minecraft, ResourceLocation soundId) {
-        boolean exists = RESOURCE_EXISTS_CACHE.computeIfAbsent(soundId,
+    private static boolean hasSoundResource(Minecraft minecraft, ResourceLocation soundLocation) {
+        boolean exists = RESOURCE_EXISTS_CACHE.computeIfAbsent(soundLocation,
                 id -> ResourceSoundInstance.getPathLocation(id) != null);
-        if (!exists && MISSING_SOUND_WARNED.add(soundId)) {
-            CgcmOverrider.LOGGER.warn("[cgcmoverrider-sound] Missing CGC sound resource, skipped. sound={}", soundId);
+        if (!exists && MISSING_SOUND_WARNED.add(soundLocation)) {
+            CgcmOverrider.LOGGER.warn("[cgcmoverrider-sound] Missing CGC sound resource, skipped. sound={}", soundLocation);
         }
         return exists;
     }

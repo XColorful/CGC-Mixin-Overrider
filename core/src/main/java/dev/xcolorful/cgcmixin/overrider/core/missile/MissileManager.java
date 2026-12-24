@@ -15,8 +15,8 @@ import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
 import dev.xcolorful.cgcmixin.overrider.core.extras.MissileData;
 import dev.xcolorful.cgcmixin.overrider.core.hud.HudManager;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageMissileControl;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageMissileSync;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.projectile.C2SMessageMissileControl;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.projectile.S2CMessageMissileSync;
 import dev.xcolorful.cgcmixin.overrider.core.underbarrel.GunUnderBarrelResolver;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.core.api.entity.IGunProjectile;
@@ -30,7 +30,7 @@ import dev.xcolorful.customgun.core.projectile.impact._TempExplode;
 import dev.xcolorful.customgun.core.resource.data.data.GunData;
 import dev.xcolorful.customgun.core.resource.data.data.gun._BulletData;
 import dev.xcolorful.customgun.core.resource.instance.data.GunIndexInstance;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -1149,7 +1149,7 @@ public final class MissileManager {
     @PureAiGenerated
     private static boolean matchesEntityType(Entity entity, String line) {
         boolean tag = line.startsWith("#");
-        ResourceLocation id = ResourceLocation.tryParse(tag ? line.substring(1) : line);
+        var id = ResourceLocation.tryParse(tag ? line.substring(1) : line);
         if (id == null) {
             return false;
         }

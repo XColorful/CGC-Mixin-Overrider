@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.core.ammo;
 
+import org.jetbrains.annotations.Nullable;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.item.IAmmo;
@@ -30,7 +31,7 @@ public final class GunAmmoInventory {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static Result countAmmo(Player player, ResourceLocation ammoId) {
+    public static Result countAmmo(Player player, ResourceLocation ammoLocation) {
         Inventory inventory = player.getInventory();
         long total = 0L;
         for (int i = 0; i < inventory.getContainerSize(); i++) {
@@ -38,12 +39,12 @@ public final class GunAmmoInventory {
             if (stack.isEmpty()) {
                 continue;
             }
-            IAmmoBox iAmmoBox = IAmmoBoxGetter.fromItemStack(stack);
+            @Nullable IAmmoBox iAmmoBox = IAmmoBoxGetter.fromItemStack(stack);
             if (iAmmoBox != null) {
                 if (iAmmoBox.isAlmightyAmmo(stack) && iAmmoBox.hasInfiniteFeed(stack)) {
                     return new Result(INFINITE_AMOUNT, true);
                 }
-                if (ammoId.equals(iAmmoBox.getAmmoLocation(stack))) {
+                if (ammoLocation.equals(iAmmoBox.getAmmoLocation(stack))) {
                     if (iAmmoBox.hasInfiniteFeed(stack)) {
                         return new Result(INFINITE_AMOUNT, false);
                     }
@@ -51,14 +52,14 @@ public final class GunAmmoInventory {
                 }
                 continue;
             }
-            IAmmo iAmmo = IAmmoGetter.fromItemStack(stack);
+            @Nullable IAmmo iAmmo = IAmmoGetter.fromItemStack(stack);
             if (iAmmo == null) {
                 continue;
             }
             if (iAmmo.isAlmightyAmmo(stack) && iAmmo.hasInfiniteFeed(stack)) {
                 return new Result(INFINITE_AMOUNT, true);
             }
-            if (ammoId.equals(iAmmo.getAmmoLocation(stack))) {
+            if (ammoLocation.equals(iAmmo.getAmmoLocation(stack))) {
                 if (iAmmo.hasInfiniteFeed(stack)) {
                     return new Result(INFINITE_AMOUNT, false);
                 }

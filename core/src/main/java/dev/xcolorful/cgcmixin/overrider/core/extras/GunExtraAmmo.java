@@ -25,7 +25,7 @@ public record GunExtraAmmo(
         boolean inherit,
         boolean overrideGunBaseAmmo,
         boolean triggerBaseAmmoReloadEvent,
-        @Nullable ResourceLocation ammoId,
+        @Nullable ResourceLocation ammoLocation,
         int ammoAmount,
         int @Nullable [] extendedMagAmmoAmount,
         @Nullable _BulletData bulletData,
