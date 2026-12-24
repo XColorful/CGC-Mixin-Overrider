@@ -32,6 +32,7 @@ import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSendVaria
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageStopShake;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSudoAction;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSyncPlayerStorage;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSurfaceCamera;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageTVOverlay;
 import dev.xcolorful.customgun.core.api.network.INetworkAdapter;
 import dev.xcolorful.customgun.core.api.network.MessageDirection;
@@ -41,7 +42,7 @@ import dev.xcolorful.customgun.forge.CustomGunForge;
  * 复用 CGC 的 {@link INetworkAdapter} 与既有通道注册本模组的 S2C 消息。
  * <p>
  * CGC 当前未公开扩展模组消息注册入口，这里直接使用 CGC Forge 入口暴露的
- * networkAdapter 字段注册；消息 ID 使用 1000-1030（F18 复用原版实体同步未占用 ID，F09 新增 1023/1024，F25 新增 1025，F14 新增 1026/1027，F22 新增 1028/1029，F20 新增 1030），避开 CGC 内部从 0 递增的 ID。
+ * networkAdapter 字段注册；消息 ID 使用 1000-1031（F18 复用原版实体同步未占用 ID，F09 新增 1023/1024，F25 新增 1025，F14 新增 1026/1027，F22 新增 1028/1029，F20 新增 1030，F21 新增 1031），避开 CGC 内部从 0 递增的 ID。
  * 待 CGC 提供公开注册 API 后应改为走官方入口。
  */
 @NeedHumanReview
@@ -79,6 +80,7 @@ public final class ForgeNetworkRegistry {
     private static final int C2S_TOGGLE_FLASHLIGHT_MESSAGE_ID = 1028;
     private static final int S2C_FLASHLIGHT_STATE_MESSAGE_ID = 1029;
     private static final int C2S_PAINT_UPDATE_MESSAGE_ID = 1030;
+    private static final int S2C_SURFACE_CAMERA_MESSAGE_ID = 1031;
 
     private static boolean registered;
 
@@ -126,6 +128,7 @@ public final class ForgeNetworkRegistry {
         adapter.registerMessage(C2S_TOGGLE_FLASHLIGHT_MESSAGE_ID, C2SMessageToggleFlashlight.class, C2SMessageToggleFlashlight::decode, MessageDirection.CLIENT_TO_SERVER);
         adapter.registerMessage(S2C_FLASHLIGHT_STATE_MESSAGE_ID, S2CMessageFlashlightState.class, S2CMessageFlashlightState::decode, MessageDirection.SERVER_TO_CLIENT);
         adapter.registerMessage(C2S_PAINT_UPDATE_MESSAGE_ID, C2SMessagePaintUpdate.class, C2SMessagePaintUpdate::decode, MessageDirection.CLIENT_TO_SERVER);
+        adapter.registerMessage(S2C_SURFACE_CAMERA_MESSAGE_ID, S2CMessageSurfaceCamera.class, S2CMessageSurfaceCamera::decode, MessageDirection.SERVER_TO_CLIENT);
         registered = true;
     }
 }

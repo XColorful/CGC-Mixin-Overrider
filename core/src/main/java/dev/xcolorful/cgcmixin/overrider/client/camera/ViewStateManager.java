@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.camera;
 
+import dev.xcolorful.cgcmixin.overrider.client.render.surface.SurfaceRenderer;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageViewState;
@@ -30,7 +31,7 @@ public final class ViewStateManager {
     @NeedHumanReview
     @PureAiGenerated
     public static void onRenderLevelStage(IRenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStage.AFTER_ENTITIES) {
+        if (event.getStage() != RenderLevelStage.AFTER_ENTITIES || SurfaceRenderer.isWorldPass()) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();

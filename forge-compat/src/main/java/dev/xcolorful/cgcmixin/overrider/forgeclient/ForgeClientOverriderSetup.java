@@ -11,6 +11,7 @@ import dev.xcolorful.cgcmixin.overrider.client.event.GunSwitchClientEventHandler
 import dev.xcolorful.cgcmixin.overrider.client.event.HudClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.RotationClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.paint.PaintClient;
+import dev.xcolorful.cgcmixin.overrider.client.render.surface.SurfaceResources;
 import dev.xcolorful.cgcmixin.overrider.client.event.ScopeClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
@@ -20,6 +21,7 @@ import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.loading.FMLPaths;
 
 /**
  * 客户端加载阶段注册 CGC 客户端事件处理器（相机角度、客户端 tick）。
@@ -38,6 +40,7 @@ public final class ForgeClientOverriderSetup {
     @SubscribeEvent
     public static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            SurfaceResources.setConfigDirectory(FMLPaths.CONFIGDIR.get());
             ClientOverriderEventHandlers.registerAll(CustomGun.getEventRegister());
             GunExtrasClientEventHandlers.registerAll(CustomGun.getEventRegister());
             ActionLockClientEventHandlers.registerAll(CustomGun.getEventRegister());

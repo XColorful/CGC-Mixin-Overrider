@@ -14,7 +14,7 @@ import java.util.function.Consumer;
  */
 @NeedHumanReview
 @PureAiGenerated
-public record S2CMessageConfig(boolean defaultBlockAimWhileReloading, boolean enablePaintSystem) implements IMessage<S2CMessageConfig> {
+public record S2CMessageConfig(boolean defaultBlockAimWhileReloading, boolean enablePaintSystem, boolean enableSurfaceSystem) implements IMessage<S2CMessageConfig> {
 
     @Override
     @NeedHumanReview
@@ -22,12 +22,13 @@ public record S2CMessageConfig(boolean defaultBlockAimWhileReloading, boolean en
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeBoolean(this.defaultBlockAimWhileReloading);
         buffer.writeBoolean(this.enablePaintSystem);
+        buffer.writeBoolean(this.enableSurfaceSystem);
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public static S2CMessageConfig decode(FriendlyByteBuf buffer) {
-        return new S2CMessageConfig(buffer.readBoolean(), buffer.readBoolean());
+        return new S2CMessageConfig(buffer.readBoolean(), buffer.readBoolean(), buffer.readBoolean());
     }
 
     @Override

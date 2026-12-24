@@ -29,6 +29,7 @@ public final class ServerConfig {
     public static IModConfigSpec<Boolean> DEFAULT_BLOCK_AIM_WHILE_RELOADING;
     public static IModConfigSpec<Boolean> RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX;
     public static IModConfigSpec<Boolean> ENABLE_PAINT_SYSTEM;
+    public static IModConfigSpec<Boolean> ENABLE_SURFACE_SYSTEM;
 
     private ServerConfig() {
     }
@@ -78,6 +79,9 @@ public final class ServerConfig {
 
         builder.addComment("Allow clients to apply MODULE paint updates (server-side validation toggle for F20 paint system)");
         ENABLE_PAINT_SYSTEM = builder.addConfig("enablePaintSystem", true);
+
+        builder.addComment("Allow surface camera overrides and surface feed sync (server-side validation toggle for F21 surface system)");
+        ENABLE_SURFACE_SYSTEM = builder.addConfig("enableSurfaceSystem", true);
 
         builder.finishBuild();
     }
@@ -240,6 +244,22 @@ public final class ServerConfig {
         }
         try {
             return ENABLE_PAINT_SYSTEM.get();
+        } catch (IllegalStateException notLoaded) {
+            return true;
+        }
+    }
+
+    /**
+     * 读取 enableSurfaceSystem，配置尚未加载时回退到默认值 true。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getEnableSurfaceSystem() {
+        if (ENABLE_SURFACE_SYSTEM == null) {
+            return true;
+        }
+        try {
+            return ENABLE_SURFACE_SYSTEM.get();
         } catch (IllegalStateException notLoaded) {
             return true;
         }

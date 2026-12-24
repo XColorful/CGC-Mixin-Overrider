@@ -6,6 +6,7 @@ import dev.xcolorful.cgcmixin.overrider.core.config.ServerConfig;
 import dev.xcolorful.cgcmixin.overrider.core.hud.HudManager;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageConfig;
 import dev.xcolorful.cgcmixin.overrider.core.storage.PlayerExtrasServer;
+import dev.xcolorful.cgcmixin.overrider.core.surface.SurfaceCameraService;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.core.util.SendUtils;
 import net.minecraft.server.MinecraftServer;
@@ -26,7 +27,8 @@ public final class OverriderSyncService {
     public static void syncConfig(ServerPlayer player) {
         SendUtils.sendMessageToPlayer(player, new S2CMessageConfig(
                 ServerConfig.getDefaultBlockAimWhileReloading(),
-                ServerConfig.getEnablePaintSystem()));
+                ServerConfig.getEnablePaintSystem(),
+                ServerConfig.getEnableSurfaceSystem()));
     }
 
     /**
@@ -38,6 +40,7 @@ public final class OverriderSyncService {
         syncConfig(player);
         PlayerExtrasServer.notify(player);
         HudManager.syncPlayer(player);
+        SurfaceCameraService.syncPlayer(player);
     }
 
     @NeedHumanReview

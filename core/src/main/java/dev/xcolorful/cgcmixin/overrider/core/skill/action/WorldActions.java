@@ -26,6 +26,8 @@ import dev.xcolorful.cgcmixin.overrider.core.skill.expression.ExpressionHelper;
 import dev.xcolorful.cgcmixin.overrider.core.skill.expression.SelectorData;
 import dev.xcolorful.cgcmixin.overrider.core.skill.expression.SelectorInstance;
 import dev.xcolorful.cgcmixin.overrider.core.skill.yaml.YamlNode;
+import dev.xcolorful.cgcmixin.overrider.core.surface.SurfaceCameraService;
+import dev.xcolorful.cgcmixin.overrider.core.surface.SurfaceCameraUpdate;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.core.api.entity.IGunProjectile;
 import dev.xcolorful.customgun.core.api.entity.ShooterProperty;
@@ -884,19 +886,41 @@ public final class WorldActions {
         private final @Nullable String identifier;
         private final @Nullable String space;
         private final @Nullable String bone;
+        private final @Nullable SelectorData anchorSelector;
+        private final @Nullable String x;
+        private final @Nullable String y;
+        private final @Nullable String z;
+        private final @Nullable String yaw;
+        private final @Nullable String pitch;
+        private final @Nullable String roll;
+        private final @Nullable String durationMillis;
+        private final @Nullable String fov;
+        private final @Nullable String distance;
+        private final @Nullable String vision;
+        private final @Nullable String shaders;
         private final SelectorData selector;
         private final boolean remove;
         private final int delay;
-        private boolean warnedLimitation;
 
         public SetSurfaceCamera(@Nullable YamlNode config) {
             this.identifier = ActionSupport.stringOrNull(config, "identifier");
             this.space = ActionSupport.stringOrNull(config, "space");
             this.bone = ActionSupport.stringOrNull(config, "bone");
+            this.anchorSelector = ActionSupport.selectorOrNull(config, "anchor");
+            this.x = ActionSupport.stringOrNull(config, "x");
+            this.y = ActionSupport.stringOrNull(config, "y");
+            this.z = ActionSupport.stringOrNull(config, "z");
+            this.yaw = ActionSupport.stringOrNull(config, "yaw");
+            this.pitch = ActionSupport.stringOrNull(config, "pitch");
+            this.roll = ActionSupport.stringOrNull(config, "roll");
+            this.durationMillis = ActionSupport.stringOrNull(config, "durationMillis");
+            this.fov = ActionSupport.stringOrNull(config, "fov");
+            this.distance = ActionSupport.stringOrNull(config, "distance");
+            this.vision = ActionSupport.stringOrNull(config, "vision");
+            this.shaders = ActionSupport.stringOrNull(config, "shaders");
             this.remove = ActionSupport.boolField(config, "remove", false);
             this.selector = ActionSupport.selector(config, "selector");
             this.delay = ActionSupport.intField(config, "delay", 0);
-            SelectorData anchor = ActionSupport.selectorOrNull(config, "anchor");
             if (!this.remove && this.identifier == null) {
                 throw new IllegalArgumentException("SetSurfaceCamera requires an identifier");
             }
@@ -906,7 +930,7 @@ public final class WorldActions {
             if (this.space != null && !java.util.Set.of("world", "player", "entity", "bone").contains(this.space)) {
                 throw new IllegalArgumentException("Invalid surface camera space");
             }
-            if (anchor != null && this.space != null && !"entity".equals(this.space)) {
+            if (this.anchorSelector != null && this.space != null && !"entity".equals(this.space)) {
                 throw new IllegalArgumentException("anchor belongs to entity space");
             }
             if (this.bone != null && (this.bone.isBlank() || (this.space != null && !"bone".equals(this.space)))) {
@@ -925,11 +949,81 @@ public final class WorldActions {
         @NeedHumanReview
         @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
-            if (!this.warnedLimitation) {
-                this.warnedLimitation = true;
-                CustomGun.LOGGER.warn("[cgcmoverrider] SetSurfaceCamera '{}' parsed but F21 surface camera system is not implemented; action ignored",
-                        this.identifier);
+            SelectorInstance selectorInstance = new SelectorInstance(this.selector);
+            selectorInstance.prepare(context);
+            SelectorInstance anchorInstance = null;
+            if (this.anchorSelector != null) {
+                anchorInstance = new SelectorInstance(this.anchorSelector);
+                anchorInstance.prepare(context);
             }
+            for (Entity target : selectorInstance.getTargets(context)) {
+                if (!(target instanceof ServerPlayer recipient)) {
+                    continue;
+                }
+                if (this.remove) {
+                    SurfaceCameraService.remove(recipient, this.identifier);
+                    continue;
+                }
+                if (this.identifier == null) {
+                    continue;
+                }
+                Integer anchor = null;
+                if (anchorInstance != null) {
+                    Entity anchorEntity = anchorInstance.getTarget(context);
+                    anchor = anchorEntity == null ? -1 : anchorEntity.getId();
+                }
+                SurfaceCameraUpdate update;
+                try {
+                    update = new SurfaceCameraUpdate(
+                            this.space,
+                            anchor,
+                            ActionSupport.evaluateDoubleOrNull(this.x, context, recipient),
+                            ActionSupport.evaluateDoubleOrNull(this.y, context, recipient),
+                            ActionSupport.evaluateDoubleOrNull(this.z, context, recipient),
+                            ActionSupport.evaluateFloatOrNull(this.yaw, context, recipient),
+                            ActionSupport.evaluateFloatOrNull(this.pitch, context, recipient),
+                            ActionSupport.evaluateFloatOrNull(this.roll, context, recipient),
+                            ActionSupport.evaluateLongOrNull(this.durationMillis, context, recipient),
+                            ActionSupport.evaluateFloatOrNull(this.fov, context, recipient),
+                            ActionSupport.evaluateFloatOrNull(this.distance, context, recipient),
+                            this.evaluateVision(context, recipient),
+                            this.evaluateBoolean(this.shaders, context, recipient),
+                            this.bone);
+                } catch (IllegalArgumentException error) {
+                    CustomGun.LOGGER.warn("[cgcmoverrider-debug] surface op=action_rejected id={} reason={}",
+                            this.identifier, error.getMessage());
+                    continue;
+                }
+                SurfaceCameraService.apply(recipient, this.identifier, update);
+            }
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        private @Nullable String evaluateVision(SkillContext context, Entity recipient) {
+            if (this.vision == null) {
+                return null;
+            }
+            if (java.util.Set.of("normal", "night", "thermal").contains(this.vision)) {
+                return this.vision;
+            }
+            return ActionSupport.evaluateString(this.vision, context, recipient);
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        private @Nullable Boolean evaluateBoolean(@Nullable String expression, SkillContext context, Entity recipient) {
+            if (expression == null) {
+                return null;
+            }
+            String evaluated = ActionSupport.evaluateString(expression, context, recipient).trim();
+            if ("true".equalsIgnoreCase(evaluated)) {
+                return Boolean.TRUE;
+            }
+            if ("false".equalsIgnoreCase(evaluated)) {
+                return Boolean.FALSE;
+            }
+            throw new IllegalArgumentException("Invalid surface camera boolean expression: " + evaluated);
         }
     }
 

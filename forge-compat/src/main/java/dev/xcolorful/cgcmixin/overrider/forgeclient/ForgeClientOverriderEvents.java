@@ -25,6 +25,8 @@ import dev.xcolorful.cgcmixin.overrider.client.render.BeamRendererOverride;
 import dev.xcolorful.cgcmixin.overrider.client.render.flashlight.FlashlightClientState;
 import dev.xcolorful.cgcmixin.overrider.client.render.flashlight.FlashlightGlareOverlay;
 import dev.xcolorful.cgcmixin.overrider.client.render.flashlight.FlashlightLodRenderer;
+import dev.xcolorful.cgcmixin.overrider.client.render.surface.SurfaceClient;
+import dev.xcolorful.cgcmixin.overrider.client.render.surface.SurfaceCommand;
 import dev.xcolorful.cgcmixin.overrider.client.scope.ScopeLensComposition;
 import dev.xcolorful.cgcmixin.overrider.client.scope.ScopeManager;
 import dev.xcolorful.cgcmixin.overrider.client.scope.ScopeShaderSupport;
@@ -41,6 +43,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
@@ -95,6 +98,14 @@ public final class ForgeClientOverriderEvents {
         TooltipExtensionHelper.clearCache();
         PaintInteractionGuard.reset();
         PaintClient.onLogout();
+        SurfaceClient.onLogout();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @SubscribeEvent
+    public static void onRegisterClientCommands(RegisterClientCommandsEvent event) {
+        SurfaceCommand.register(event.getDispatcher());
     }
 
     @NeedHumanReview
@@ -128,6 +139,7 @@ public final class ForgeClientOverriderEvents {
             return;
         }
         PaintClient.onLogin();
+        SurfaceClient.onLogin();
         if (!ClientConfig.getEnableRenderFunc()) {
             player.sendSystemMessage(Component.translatable("message.cgcmoverrider.advanced_rendering_notify"));
         }

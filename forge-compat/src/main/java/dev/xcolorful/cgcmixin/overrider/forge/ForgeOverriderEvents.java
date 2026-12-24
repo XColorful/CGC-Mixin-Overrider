@@ -25,6 +25,7 @@ import dev.xcolorful.cgcmixin.overrider.core.skill.action.IgniteManager;
 import dev.xcolorful.cgcmixin.overrider.core.skill.action.SummonOwnerManager;
 import dev.xcolorful.cgcmixin.overrider.core.skill.SkillPlayerTracker;
 import dev.xcolorful.cgcmixin.overrider.core.skill.reload.SkillReloadCoordinator;
+import dev.xcolorful.cgcmixin.overrider.core.surface.SurfaceCameraService;
 import dev.xcolorful.cgcmixin.overrider.core.skill.reload.SkillReloadResult;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -83,6 +84,7 @@ public final class ForgeOverriderEvents {
             HudManager.discardPlayer(player);
             MissileManager.discardPlayer(player);
             SkillPlayerTracker.onPlayerLoggedOut(player);
+            SurfaceCameraService.discardPlayer(player);
         }
     }
 
@@ -103,6 +105,7 @@ public final class ForgeOverriderEvents {
         ActionLockManager.clear();
         RotationManager.clearAll();
         CameraViewStateManager.clearAll();
+        SurfaceCameraService.clearAll();
         CustomDisplayManager.clear();
         HudManager.clear();
         MissileManager.clear();
