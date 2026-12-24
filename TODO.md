@@ -39,8 +39,8 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 | F13 | [条件系统与表达式引擎](docs/todo/F13-conditions-and-expressions.md) | ⚠️ 待办 | 条件列表、EvalEx 表达式、变量与选择器、相机射线追踪条件 |
 | F14 | [技能动作库](docs/todo/F14-skill-actions.md) | ⚠️ 待办 | Dash / ForceFire / ForceRotation / GenerateBullet / SetAmmoType / SetHUD / NBTEdit / RunCommand / Summon 等动作 |
 | F15 | [动作锁与输入/交互禁用](docs/todo/F15-action-lock-and-input-disable.md) | 🚧 部分完成 | 已实现 `ActionLockManager` 定时/状态/内部锁、`S2CActionLockState`（1006）revision 同步、客户端输入屏蔽与服务端丢弃/背包/交互拦截、`DisableItem` 物品冷却及 F11/F14/F16 接口；`MISSILE_FIRE` 仅保留枚举，F10 钩爪锁字段待消费，未做运行时验证 |
-| F16 | [视角旋转限制与强制转向](docs/todo/F16-rotation-limits-and-force-rotation.md) | ⚠️ 待办 | `RotationLimit`、`RotationManager`、强制转向动作与旋转状态同步 |
-| F17 | [镜头路径、远程相机与视角状态](docs/todo/F17-camera-path-and-view-state.md) | ⚠️ 待办 | `CameraPath`、远程相机会话、视角插值与 `C2SViewState` / `CameraViewStateManager` |
+| F16 | [视角旋转限制与强制转向](docs/todo/F16-rotation-limits-and-force-rotation.md) | 🚧 部分完成 | 已实现 `RotationLimit`/`RotationMath`/`RotationSpec`/`ForceRotationSpec`、服务端 `RotationManager` 定时/状态限制与平滑强制转向、`S2CMessageRotationState`（1010）/`S2CMessageForceRotation`（1011）同步、客户端 `RotationController` 输入钳制与强制转向、F15 `ROTATE`/状态锁联动及 `/cgcmoverrider rotation` 调试指令；F12/F14 动作配置与技能触发仅提供接口未接入，未做运行时验证 |
+| F17 | [镜头路径、远程相机与视角状态](docs/todo/F17-camera-path-and-view-state.md) | 🚧 部分完成 | 已实现 `CameraPath`/`CoordinateType`/`CameraInterpolation`、服务端 `CameraPathSession`/`CameraViewStateManager`/`CameraRaycastService` 与远程相机、`S2CMessageCameraPath`（1013）等 4 个网络包、客户端 `CameraManager` 路径插值（`CameraAccessMixin`）/远程相机/视角采样及 `/cgcmoverrider camera` 调试指令；F21 `SurfaceCamera` 屏幕相机未实现，F09 TV/无人机绑定与 F12/F14 `SetCamera` 动作未接入，未做运行时验证 |
 | F18 | [自定义展示实体](docs/todo/F18-custom-display-entity.md) | ⚠️ 待办 | `CustomDisplayEntity` 注册、渲染、免疫表、tick/死亡委托与控制动作 |
 
 ## 客户端视觉、音频与交互
