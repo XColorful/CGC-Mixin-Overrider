@@ -6,6 +6,7 @@
 ## 基本信息
 
 - 分支：`fix/review-infrastructure`（基于 `core1.20.1` 最新 `63896b1 Merge pull request #20 from XColorful/feature/iris-compat`）
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/21（待审查）
 - 基线：`63896b1`
 - 参考：`D:\Github\CGC-Mixin-Addon`（`9525afe`，只读）、`D:\Github\CGC-Tactical-Addon`、`D:\Github\Custom-Gun-Continued`（`core1.20.1`）、`.claude/skills/ai-generation-convention/SKILL.md`、CGC `resource-location-usage-convention`
 - 范围：14 类基础设施检查项、同类全局问题清理、平台隔离与 AI 标注规则同步
