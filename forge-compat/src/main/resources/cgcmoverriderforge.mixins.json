@@ -1,0 +1,10 @@
+{
+  "package": "dev.xcolorful.cgcmixin.overrider.forge.mixin",
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "cgcmoverrider.refmap.json",
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
