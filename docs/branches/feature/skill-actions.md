@@ -19,7 +19,8 @@
 - AI 标记统计（本次改动，文档提交前）：净新增 `@PureAiGenerated` 230、`@NeedHumanReview` 230；所有新增类型/方法均成对标注，构造器未标注（注解目标仅 TYPE/METHOD）
 - 未新增美术/音频二进制资产与第三方依赖；`core` 新增代码未 import 平台类（已检查 `net.minecraftforge.*`、`net.neoforged.*`、Bukkit/Paper）；平台代码仅位于 `forge-compat`
 - 网络消息：未占用 1000–1025；新增 `S2CMessageAnimation`（ID **1026**）与 `S2CMessageSudoAction`（ID **1027**），在 `ForgeNetworkRegistry` 注册
-- 推送状态：未推送（等待用户审查/测试）
+- 推送状态：已推送 `feature/skill-actions` 与本地 wiki
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/14（待审查）
 
 ## 实现摘要
 
