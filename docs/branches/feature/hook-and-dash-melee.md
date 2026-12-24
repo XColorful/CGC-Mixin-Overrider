@@ -41,8 +41,8 @@
     - `LivingEntityBlindMixin`：`LivingEntity#hasLineOfSight` HEAD（refmap 映射）
     - `MobBlindMixin`：`Mob#setTarget` HEAD（refmap 映射）
   - 上述 API 是否需要兼容封装请审查确认
-- 推送状态：未推送
-- PR：未创建
+- 推送状态：已推送 `feature/hook-and-dash-melee` 与本地 wiki
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/7（待审查）
 
 ## 提交记录
 
