@@ -28,7 +28,7 @@
 3. **配置**
    - 已修：core 配置已使用 CGC `IModConfigSpecBuilder`/`ModConfigType`，全仓 core/forge-compat 无裸 `ForgeConfigSpec`。
    - 已修：`ServerConfig`、`ClientConfig`、`PreLoadConfig`、`PaintUiConfig`、`ScopeShaderConfig` 的配置路径、键与注释集中到 `core/api/config/ModConfigTag`、`ClientModConfigTag`。
-   - 保持：Forge 侧 `ForgeOverriderConfig.register(mcSide)` 仍需在模组构造阶段完成配置注册（与 Tactical/Addon 及 CGC 注册模式一致），配置加载/重载监听放在 `forge/init/ForgeModConfigEvent`。
+   - 保持/已修：review 提交 `a2cca72` 指出平台侧 `ForgeOverriderConfig` 注册方式与 CGC 不一致；已改为 core `core/init/ModConfig` 与 `client/init/ClientModConfig` 在核心初始化阶段注册（见下节），删除 `ForgeOverriderConfig`，配置加载/重载监听保留在 `forge/init/ForgeModConfigEvent` 并委托 core `ModConfig.Event`。
 
 4. **按键**
    - 已修：删除旧 Forge `KeyMapping` 逻辑类 `OverriderKeyMappings`。
@@ -92,6 +92,26 @@
 - 其它静态检查：`LogUtils.getLogger` 仅 `CgcmOverrider`；`inventory.selected`、`ForgeConfigSpec`、core 内 `SubscribeEvent`/`RegisterKeyMappingsEvent`/`SimpleChannel`/`NetworkRegistry`/`IItemHandler` 均为 `0` 处；`@NeedHumanReview(todo` 为 `0` 处。
 - 资源变更：仅修改 `core/src/main/resources/assets/cgcmoverrider/lang/{en_us,zh_cn}.json`（替换键分类键名），未新增贴图/模型/音频资源。
 - 新增 AI 标记统计：新增代码共 `@PureAiGenerated` 30 处、`@NeedHumanReview` 30 处（25 个新顶层类型 + 4 个新内部/嵌套类型各 1 对，加 `CgcmOverrider` 类级新增 1 对）；迁移的既有文件保留原有注解不变。
+
+## Review 提交 a2cca72 处理与全仓同类自查
+
+- 处理 `ForgeOverriderConfig` 上 `@NeedHumanReview(todo = "注册方式跟CGC不一致")`：
+  - 新增 `core/init/ModConfig`（SERVER 配置）与 `client/init/ClientModConfig`（CLIENT 配置），使用 `CustomGun.getModConfigSpecBuilder()` / `IModConfigSpecBuilder` / `ModConfigType` 在核心初始化流程中注册；`CgcmOverrider.init` 调用 `ModConfig.init()`，`CgcmOverriderClient.init` 调用 `ClientModConfig.init()`，配置项、键与生成文件保持不变。
+  - 删除 `forge/ForgeOverriderConfig.java`；`ForgeModConfigEvent` 改用 CGC `ModConfigTypeHelper.convert(...)` 并将加载/重载委托给 core `ModConfig.Event`（保持 modid 与逻辑服务端过滤，仅 SERVER 配置触发在线玩家重发），平台层不再手动 `buildAndRegister`。
+  - `ServerConfig` 类注释同步为由 core `ModConfig` 注册。
+- 全仓同类自查结论：
+  - `forge-compat` 根包仅保留模组入口 `CgcmOverriderForge`，`forgeclient` 根包仅保留 `CgcmOverriderForgeClient`；事件/按键/命令/配置/兼容实现分别位于 `forge/init`、`forge/compat/**`、`forgeclient/init`；`core` 根包仅保留 `CgcmOverrider` 与 `CgcmOverriderClient`，与 CGC/Tactical/Addon 布局一致。
+  - Forge 事件监听均使用 `@Mod.EventBusSubscriber` + `@SubscribeEvent`；实体与创造页使用 CGC `IRegistrar` 并在模组构造阶段 `registerAll`，与 Tactical 主类一致；未发现模组主类散落手动事件/按键/命令/网络注册，也未发现与 core `CommonSetup`/`CgcmOverrider.init` 重复注册。
+  - 按键、命令、网络与兼容层保持上一轮修复结果不变。
+- 全仓冗余 AI 标注清理（用户追加要求）：
+  - 按 Java AST 逐文件扫描，清理 520 个文件中类级已有 `@PureAiGenerated` 的方法级冗余 `@PureAiGenerated`/`@NeedHumanReview` 共 6126 处注解节点；类级无 `@PureAiGenerated` 的 6 处方法级标注（`VariableService.VariableResolver#resolve`、`CustomDisplayEntity.EntityDelegate#accept`、`CustomDisplayEntity.BroadcastDelegate#test`）保留。
+  - 新增类型 `ModConfig`、`ModConfig.Event`、`ClientModConfig` 各按类级标注 1 对 `@NeedHumanReview` + `@PureAiGenerated`（新增 `@PureAiGenerated` 3 处、`@NeedHumanReview` 3 处），类内方法不重复标注。
+- 公开文档：配置文件路径、键与行为未变，无需同步 Wiki。
+
+## 构建与静态检查（补充）
+
+- review 处理后重跑 `:forge-compat:compileJava :forge-compat:reobfJar --offline`：退出码 `0`，`BUILD SUCCESSFUL`（`core:compileJava`、`forge-compat:compileJava`、`reobfJar` 通过；仅有既有弃用/Shadow 告警）。
+- `@NeedHumanReview(todo` 为 `0`；core 平台 import 为 `0`；无新增美术/音频资源或第三方依赖；AST 复查无类级 `@PureAiGenerated` 下的冗余方法标注（仅保留上述 6 处）。
 
 ## 未验证项与后续注意
 
