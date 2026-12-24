@@ -13,7 +13,7 @@
 - 提交：
   - `939f070` feat: implement F20 paint system with degraded paths
   - 本次文档提交：TODO / TESTING / F20 待办文档 / 分支记录 / docs/wiki 同步
-  - 本地 wiki 提交：`acf9e1c` wiki: document F20 paint system config, commands and NBT（`D:\Github\CGC-Mixin-Overrider.wiki`，未推送）
+  - 本地 wiki 提交：`acf9e1c` wiki: document F20 paint system config, commands and NBT（`D:\Github\CGC-Mixin-Overrider.wiki`，已推送）
 - 编译验证：执行 `JAVA_HOME="E:/Software/Minecraft/JDK/jdk-17" ./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline`（配合 `JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8`）
   - 结果：退出码 `0`，`BUILD SUCCESSFUL in 44s`
   - 警告：编译输出 19 条警告，其中本分支新增 9 条 `ResourceLocation(String, String)` 构造器弃用警告（与仓库既有写法一致）、以及既有的 `AttachmentCategoryMixin @Shadow`、`FMLJavaModLoadingContext.get()` 与旧文件弃用告警；无本分支编译错误
@@ -33,8 +33,8 @@
   - `core` 新代码使用的 CGC API：`IGun`/`IGunGetter`/`IAttachment`/`IAttachmentGetter`/`AttachmentCategory`、`ClientResourceApi`、`GunDisplay`/`AttachmentDisplay`/`_LodDisplay`、`ClientAttachmentIndexInstance`、`GunDisplayInstance`、`RefitScreenTransformState`、`SendUtils`、`CustomGun.getEventRegister()`、`C2S/S2C` 消息接口
   - 平台/事件/Mixin：`ForgeNetworkRegistry` 通过 `CustomGunForge.networkAdapter` 注册 1030；新增 `GunRefitScreenPaintMixin`（`@Mixin(GunRefitScreen.class, remap = false)`，实现宿主操作、焦点、指针释放、`removed` 清理）、`PaintAttachmentRenderMixin`（`AttachmentRender.renderAttachment` HEAD/RETURN + 普通/LOD 贴图 `@Redirect`）、`AssetsInstanceManagerPaintMixin`（`_AssetsInstanceManager.clear/reload` HEAD/TAIL）；修改既有 `GunItemRendererMixin` 追加 LOD `_LodDisplay.getTextureLocation()` `@Redirect`
   - 上述 API 是否需要兼容封装请审查确认
-- 推送状态：未推送（分支仅本地提交）
-- PR：未创建
+- 推送状态：已推送 `origin/feature/paint-system`
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/18（已合并）
 
 ## 提交记录
 
