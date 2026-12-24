@@ -127,6 +127,19 @@ public final class ClientConfig {
     }
 
     /**
+     * 安全读取默认高级渲染开关，配置尚未加载时回退 false（F23 瞄具高级渲染回退值）。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getEnableAdvancedRenderingByDefault() {
+        try {
+            return ENABLE_ADVANCED_RENDERING_BY_DEFAULT != null && ENABLE_ADVANCED_RENDERING_BY_DEFAULT.get();
+        } catch (RuntimeException error) {
+            return false;
+        }
+    }
+
+    /**
      * 安全读取模组兼容性检查开关，配置尚未加载时回退 true（F25 登录提示使用）。
      */
     @NeedHumanReview

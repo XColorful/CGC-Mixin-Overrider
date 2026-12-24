@@ -102,5 +102,6 @@
   "message.cgcmoverrider.skill.actions": "Registered actions: %s",
   "key.cgcmoverrider.toggle_flashlight": "Toggle Flashlight",
   "message.cgcmoverrider.gun.flashlight.success": "Flashlight: %s. ",
-  "message.cgcmoverrider.gun.flashlight.rejected": "Cannot switch flashlight state. "
+  "message.cgcmoverrider.gun.flashlight.rejected": "Cannot switch flashlight state. ",
+  "message.cgcmoverrider.gun.scope.success": "Scope override %1$s=%2$s set. "
 }

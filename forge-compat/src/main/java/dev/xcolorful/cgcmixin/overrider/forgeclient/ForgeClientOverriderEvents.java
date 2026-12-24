@@ -24,6 +24,9 @@ import dev.xcolorful.cgcmixin.overrider.client.render.BeamRendererOverride;
 import dev.xcolorful.cgcmixin.overrider.client.render.flashlight.FlashlightClientState;
 import dev.xcolorful.cgcmixin.overrider.client.render.flashlight.FlashlightGlareOverlay;
 import dev.xcolorful.cgcmixin.overrider.client.render.flashlight.FlashlightLodRenderer;
+import dev.xcolorful.cgcmixin.overrider.client.scope.ScopeLensComposition;
+import dev.xcolorful.cgcmixin.overrider.client.scope.ScopeManager;
+import dev.xcolorful.cgcmixin.overrider.client.scope.ScopeShaderSupport;
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientGunSwitchState;
 import dev.xcolorful.cgcmixin.overrider.client.rotation.RotationController;
 import dev.xcolorful.cgcmixin.overrider.client.shake.ShakeManager;
@@ -85,6 +88,9 @@ public final class ForgeClientOverriderEvents {
         FlashlightClientState.reset();
         FlashlightGlareOverlay.reset();
         FlashlightLodRenderer.clearCache();
+        ScopeManager.reset();
+        ScopeLensComposition.reset();
+        ScopeShaderSupport.reset();
         TooltipExtensionHelper.clearCache();
         PaintInteractionGuard.reset();
     }

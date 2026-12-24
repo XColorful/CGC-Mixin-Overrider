@@ -21,6 +21,8 @@ import java.util.List;
 @PureAiGenerated
 public final class FlashlightGlareOverlay {
 
+    @NeedHumanReview
+    @PureAiGenerated
     private record Flare(float x, float y, float radius, float alpha) {
     }
 

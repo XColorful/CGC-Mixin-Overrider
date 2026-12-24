@@ -102,5 +102,6 @@
   "message.cgcmoverrider.skill.actions": "已注册动作：%s",
   "key.cgcmoverrider.toggle_flashlight": "切换手电筒",
   "message.cgcmoverrider.gun.flashlight.success": "手电筒状态：%s. ",
-  "message.cgcmoverrider.gun.flashlight.rejected": "无法切换手电筒状态. "
+  "message.cgcmoverrider.gun.flashlight.rejected": "无法切换手电筒状态. ",
+  "message.cgcmoverrider.gun.scope.success": "已写入瞄具覆盖 %1$s=%2$s. "
 }
