@@ -1,6 +1,8 @@
 package dev.xcolorful.cgcmixin.overrider.forge;
 
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
+import dev.xcolorful.cgcmixin.overrider.core.compat.bukkit.BukkitHelper;
+import dev.xcolorful.cgcmixin.overrider.forge.compat.bukkit.ForgeBukkitPlatform;
 import dev.xcolorful.cgcmixin.overrider.forgeclient.CgcmOverriderForgeClient;
 import dev.xcolorful.customgun.core.api.common.McSide;
 import net.minecraftforge.api.distmarker.Dist;
@@ -15,6 +17,7 @@ public class CgcmOverriderForge {
         McSide mcSide = dist.isClient() ? McSide.CLIENT : McSide.DEDICATED_SERVER;
 
         CgcmOverrider.init();
+        BukkitHelper.init(new ForgeBukkitPlatform());
 
         if (mcSide == McSide.CLIENT) {
             _CgcmOverriderForgeClient.init();

@@ -7,7 +7,7 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 状态说明：
 
 - **⚠️ 待办**：尚未在 CGC Mixin Overrider 实现；CGC 侧具备对应结构，可通过 CGC 公开 API/事件或 Mixin CGC 内部实现接入。
-- **✅ 已完成**：已在 CGC Mixin Overrider 实现（当前无已完成项）。
+- **✅ 已完成**：已在 CGC Mixin Overrider 实现。
 - **✅ CGC 已内置**：CGC 本体已提供等价功能，无需迁移。
 - **❌ 阻塞**：不能直接接到 CGC，已在文档中留下说明，暂不研究适配方式。
 - **❌ 不适用**：仅服务于 TaCZ 版本 / 其他模组生态适配，不属于 CGC 迁移范围。
@@ -66,4 +66,4 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 | F31 | [核心加载器与混合包构建](docs/todo/F31-coremod-loader-hybrid.md) | ❌ 不适用 | ASM coremod transformers、`ModLocator`、`zHybrid` 混合 jar 构建；面向 TaCZ 类结构 |
 | F32 | [Iris / 光影兼容](docs/todo/F32-iris-integration.md) | ⚠️ 待办 | 渲染能力探测与契约、涂装/屏幕/手电筒/瞄具管线接入 Iris，`MixinIris` 适配 |
 | F33 | [TaCZ 生态兼容](docs/todo/F33-tacz-ecosystem-compat.md) | ❌ 不适用 | TaCZ Addon / TaCZ Tweaks / SimpleBedrockModel / SuperbWarfare 兼容钩子 |
-| F34 | [Bukkit / MythicMobs / PlaceholderAPI 集成](docs/todo/F34-bukkit-mythicmobs-placeholderapi.md) | ⚠️ 待办 | 反射调用 MythicMobs 技能与 PlaceholderAPI 变量、Bukkit 环境探测 |
+| F34 | [Bukkit / MythicMobs / PlaceholderAPI 集成](docs/todo/F34-bukkit-mythicmobs-placeholderapi.md) | ✅ 已完成 | 反射调用 MythicMobs 技能与 PlaceholderAPI 变量、Bukkit 环境探测 |
