@@ -99,9 +99,11 @@ public final class SkillEventHandlers {
         OverriderEventBus.subscribe(MeleeHitEvent.class, event -> {
             if (event.getUser() instanceof ServerPlayer player) {
                 SkillContext context = new SkillContext(player).setTarget(event.getTarget())
-                        .setDamageAmount(event.getDamage()).setSourceEvent(event);
+                        .setDamageAmount(event.getDamage()).setSourceEvent(event)
+                        .captureModifyBaseDamage(event.getDamage());
                 SkillManager.trigger(TriggerType.ON_MELEE_HIT, context);
-                event.setDamage(context.getDamageAmount());
+                event.setDamage(context.hasModifyBaseDamage()
+                        ? context.getModifyBaseDamage() : context.getDamageAmount());
             }
         });
         OverriderEventBus.subscribe(MeleeKillEvent.class, event -> {

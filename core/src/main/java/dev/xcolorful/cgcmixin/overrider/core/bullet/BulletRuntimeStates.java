@@ -48,6 +48,15 @@ public final class BulletRuntimeStates {
 
     @NeedHumanReview
     @PureAiGenerated
+    public static void markSpawnEventFired(Entity gunProjectile, int penetration) {
+        if (gunProjectile == null) {
+            return;
+        }
+        getOrCreate(gunProjectile, penetration).spawnEventFired = true;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
     public static void remove(Entity gunProjectile) {
         synchronized (STATES) {
             STATES.remove(gunProjectile);

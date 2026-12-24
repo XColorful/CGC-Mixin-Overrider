@@ -36,6 +36,9 @@ public final class GunKeys {
     public static final String MISSILE_FLIGHT_PROFILE_TYPE = "MissileFlightProfileType";
     public static final String ENFORCING_SIMPLE_LOCK_MODE = "EnforcingSimpleLockMode";
     public static final String OVERRIDE_TEXTURE = "OverrideTexture";
+    public static final String OVERRIDE_NIGHT_VISION = "OverrideNightVision";
+    public static final String OVERRIDE_THERMAL_IMAGING = "OverrideThermalImaging";
+    public static final String OVERRIDE_MONOCHROME = "OverrideMonochrome";
 
     public static final String RECOIL_SUFFIX = "RecoilModifier";
     public static final String SPREAD_SUFFIX = "SpreadModifier";

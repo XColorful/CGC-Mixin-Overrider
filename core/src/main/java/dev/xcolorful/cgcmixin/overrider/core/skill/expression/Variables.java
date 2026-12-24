@@ -394,9 +394,21 @@ public final class Variables {
             }
             return ExpressionValue.of(false);
         });
-        register("GunMonochrome", (context, target) -> ExpressionValue.of(-1));
-        register("GunThermalImaging", (context, target) -> ExpressionValue.of(-1));
-        register("GunNightVision", (context, target) -> ExpressionValue.of(-1));
+        register("GunMonochrome", (context, target) -> {
+            ItemStack gunItem = mainHand(context, target);
+            Boolean value = IGunGetter.fromItemStack(gunItem) == null ? null : GunExtrasNbt.getOverrideMonochrome(gunItem);
+            return ExpressionValue.of(value == null ? -1 : value ? 1 : 0);
+        });
+        register("GunThermalImaging", (context, target) -> {
+            ItemStack gunItem = mainHand(context, target);
+            Boolean value = IGunGetter.fromItemStack(gunItem) == null ? null : GunExtrasNbt.getOverrideThermalImaging(gunItem);
+            return ExpressionValue.of(value == null ? -1 : value ? 1 : 0);
+        });
+        register("GunNightVision", (context, target) -> {
+            ItemStack gunItem = mainHand(context, target);
+            Boolean value = IGunGetter.fromItemStack(gunItem) == null ? null : GunExtrasNbt.getOverrideNightVision(gunItem);
+            return ExpressionValue.of(value == null ? -1 : value ? 1 : 0);
+        });
         register("GunShieldBlockingPower", (context, target) -> {
             ItemStack gunItem = mainHand(context, target);
             if (IGunGetter.fromItemStack(gunItem) == null) {
@@ -469,7 +481,7 @@ public final class Variables {
         });
         register("GunBaseRecoil", (context, target) -> ExpressionValue.mapOf(Map.of()));
         register("GunBaseInaccuracy", (context, target) -> ExpressionValue.mapOf(Map.of()));
-        register("BulletFlightProfileType", (context, target) -> ExpressionValue.of(-1));
+        register("BulletFlightProfileType", (context, target) -> ExpressionValue.of(MissileManager.getBulletFlightProfileType(context.getBullet())));
         register("BulletSpeed", (context, target) -> bulletFloat(context, (projectile, bullet) -> projectile.getBulletSpeed(bullet)));
         register("BulletDeltaSpeed", (context, target) -> {
             Entity bullet = context.getBullet();

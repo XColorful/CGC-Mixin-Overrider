@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.overrider.core.skill.context;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.skill.expression.CameraTraceEvaluationScope;
+import dev.xcolorful.cgcmixin.overrider.core.skill.expression.ExpressionValue;
 import dev.xcolorful.customgun.CustomGun;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -10,9 +11,14 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * 技能触发上下文（对应上游 {@code Context} 及其各子类）。
@@ -45,11 +51,95 @@ public class SkillContext {
     private int hitPart;
     private @Nullable Object sourceEvent;
     private @Nullable CameraTraceEvaluationScope cameraTraceEvaluationScope;
+    private @Nullable ItemStack gun;
+    private final Map<String, ExpressionValue> variables = new LinkedHashMap<>();
+    private boolean modifyBaseDamageCaptured;
+    private float modifyBaseDamageOriginal;
+    private float modifyBaseDamageAmount;
 
     public SkillContext(ServerPlayer self) {
         this.self = self;
         MinecraftServer server = CustomGun.getMinecraftServer();
         this.serverTick = server == null ? 0 : server.getTickCount();
+        this.gun = self.getMainHandItem();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable ItemStack getGun() {
+        return this.gun == null ? this.self.getMainHandItem() : this.gun;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public SkillContext setGun(@Nullable ItemStack gun) {
+        this.gun = gun;
+        return this;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public Map<String, ExpressionValue> getVariables() {
+        return Collections.unmodifiableMap(this.variables);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public SkillContext putVariable(String name, @Nullable ExpressionValue value) {
+        if (name != null) {
+            if (value == null) {
+                this.variables.remove(name);
+            } else {
+                this.variables.put(name, value);
+            }
+        }
+        return this;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public SkillContext removeVariable(String name) {
+        this.variables.remove(name);
+        return this;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public boolean hasModifyBaseDamage() {
+        return this.modifyBaseDamageCaptured;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public float getModifyBaseDamage() {
+        return this.modifyBaseDamageAmount;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public SkillContext captureModifyBaseDamage(float damageAmount) {
+        if (!this.modifyBaseDamageCaptured) {
+            this.modifyBaseDamageCaptured = true;
+            this.modifyBaseDamageOriginal = damageAmount;
+            this.modifyBaseDamageAmount = damageAmount;
+        }
+        return this;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public SkillContext setModifyBaseDamage(float damageAmount) {
+        this.modifyBaseDamageCaptured = true;
+        this.modifyBaseDamageAmount = damageAmount;
+        return this;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public SkillContext resetModifyBaseDamage() {
+        this.modifyBaseDamageCaptured = true;
+        this.modifyBaseDamageAmount = this.modifyBaseDamageOriginal;
+        return this;
     }
 
     @NeedHumanReview

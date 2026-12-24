@@ -350,3 +350,21 @@
 - [ ] 登录提示：客户端 `enableRenderFunc: false` 时登录收到 `message.cgcmoverrider.advanced_rendering_notify` 提示，`true` 时不提示；`enableModsCompatibilityCheck: true` 且安装 `tacztweaks` 主版本 ≥3 时登录收到 `incompatible.downgrade` 提示，未安装或主版本 <3 时不提示，`false` 时始终不提示
 - [ ] 贴图覆盖：对主手枪械写入 NBT `Extras.OverrideTexture` 为已存在的贴图资源位置，物品栏/第一人称/基模型渲染使用覆盖贴图；资源不存在或格式非法时保留原贴图且不崩溃；资源重载后缓存刷新、断开连接清理；LOD 独立贴图/涂装/附件贴图不受影响
 - [ ] 启动与重载：客户端启动日志无 `Mixin apply failed`（尤其 `ObjectAnimationRunnerMixin`、`AnimationStateContextMixin`、`GunAnimationStateContextMixin`、`SoundPlayManagerMixin`、`GunDisplayInstanceMixin`、`GunItemRendererMixin`）；资源重载监听器成功注册并执行缓存清理；退出重载/断开世界无残留音效或覆盖缓存；`core` 无平台 import
+
+### F14 技能动作库（待测试）
+
+> 需要服务端与客户端同时使用本分支构建；准备 `config/cgcmoverrider/skills/` 示例 YAML 与可触发的测试枪械/目标生物，调试/技能指令需要权限等级 2。以下全部仅完成编译与静态检查，**未运行时验证**。
+
+- [ ] `/cgcmoverrider skill actions` 列出全部 40 个已注册动作类型（含 `ChainAction` 别名）；未知动作类型在执行时输出 `[cgcmoverrider] Action '...' is not implemented yet (F14 ...)` 告警且不崩溃
+- [ ] `/cgcmoverrider skill trigger <player> <trigger> [magicNum]` 触发技能时动作上下文包含来源枪械（主手或 `magicNum` 槽位）、射手、目标与变量；`Chain`/`ChainAction` 引用、`Branch`、`Timer`、`InvalidateCache` 组合执行符合配置
+- [ ] `Modify`：验证 `Damage`（set/reset、`entities` 类型过滤、命中实体/近战伤害写回）、`HP`、`MaxHP`、`Hunger`、`DeltaSpeed`、`AmmoCount`，以及 RPM/Recoil/Spread/JumpSpread/Reload/Aim/Draw/Bolt 修饰键、GunNightVision/ThermalImaging/Monochrome、GunFlightProfileType、GunEnforcingSimpleLocking、GunBulletAmount、GunShieldBlockingPower、子弹物理/爆炸字段、MovementSpeed、Locking/LockingTime、CurrentDurabilityDamage、IsBlocked、BlockingFactor、`VarFloat_`/`VarString_`/`Var_` 写入；未知/只读变量产生告警
+- [ ] `Dash` 各模式、`ForceRotation`（绝对/相对/平滑）、`CancelAction`（定时/状态/移除、Rotate 限制）、`DisableItem`、`Frostbite`、`FlashEmitter` 与 F15/F16/F24 状态同步正确且能恢复
+- [ ] `ForceFire`（SHOOT/MELEE_ATTACK）在 CGC 枪械上触发开火/近战；`triggerAnimation=false` 首次告警一次并仍走正常路径；`GenerateBullet` 按坐标/角度/散布/速度/曳光生成弹丸，音效、`bypassSpawnTrigger`、TV 引导与锁定目标参数生效，不破坏 CGC 冷却/状态机
+- [ ] `Hurt`（VALUE/PERCENTAGE、伤害类型、direct/indirect 来源、按组 tick 冷却）与 `Ignite`（燃烧 tick + 额外燃烧伤害在 `baseTick` 生效）符合预期，服务端停止后记录清理
+- [ ] `Summon` 生成指定实体并合并 NBT、主人视为盟友不主动攻击；`Effect` GIVE/CLEAR 与带时间周期清除正确；`MythicMobsSkill` 在 MythicMobs 不可用时告警跳过、可用时调用
+- [ ] `SetAmmoType`（`index`、`ammoType`、`preserveLoadedAmmo`、`triggerSwitchAmmoEvent`）与 `SetAttachment`（各槽位校验、remove/enforce、旧件回背包、弹匣卸弹、改装缓存事件）行为符合预期
+- [ ] `SetLockingPos`（`clear`、`fromSimpleMode`、坐标表达式）与 `SetLockingTarget`（raw/simple/selector）在 `/cgcmoverrider missile lock` 中可见对应技能锁定状态
+- [ ] `Animation`（PLAY/STOP/ADD_REDIRECT/REMOVE_REDIRECT、track/playMode/transitionTime）客户端动画正确且 `volatile` 作用域符合预期；`SetHUD`、`SetCamera`、`Shake`、`Sound`、`RenderUtil`、`SudoAction` 与 F17/F24/F25 联动正常，消息 ID 1026/1027 无编解码错误；`SudoAction` 的 BindCamera/BindTarget/BindLockingTime/BindCurrentLockingTime/Hook 首次告警并忽略
+- [ ] `CustomDisplay` 生成展示实体并应用模型/贴图/动画/寿命/尺寸/血量/名称/免疫表/观看者过滤/死亡动作；坐标在生成时静态求值、`ambientSound` 首次告警忽略
+- [ ] `SetTexture` 仅对主手整枪 `Extras.OverrideTexture` 生效并首次告警限制；`SetSurfaceCamera`（F21）、`ParticleEmitter`/`ParticleUpdate`（F19）可解析并注册，执行时首次告警忽略且服务端不崩溃
+- [ ] 启动日志无 `EntitySkillCompatMixin` 等新增 Mixin 失败；`core` 无平台 import；消息 ID 1026/1027 与 `ForgeNetworkRegistry` 一致；无既有 Mixin/事件重复注入冲突

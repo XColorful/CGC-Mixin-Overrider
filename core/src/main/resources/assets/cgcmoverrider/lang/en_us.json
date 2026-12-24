@@ -85,5 +85,5 @@
   "message.cgcmoverrider.skill.cancelled": "Skill %s cancelled for %s (duration=%s). ",
   "message.cgcmoverrider.skill.eval": "Expression result: %s",
   "message.cgcmoverrider.skill.conditions": "Loaded conditions: %s",
-  "message.cgcmoverrider.skill.actions": "Loaded actions: %s"
+  "message.cgcmoverrider.skill.actions": "Registered actions: %s"
 }

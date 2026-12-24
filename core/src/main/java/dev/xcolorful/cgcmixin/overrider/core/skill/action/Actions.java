@@ -5,6 +5,9 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunKeys;
+import dev.xcolorful.cgcmixin.overrider.core.melee.MeleeHitEvent;
+import dev.xcolorful.cgcmixin.overrider.core.missile.MissileManager;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSudoAction;
 import dev.xcolorful.cgcmixin.overrider.core.signal.SignalManager;
 import dev.xcolorful.cgcmixin.overrider.core.skill.DefinitionScope;
 import dev.xcolorful.cgcmixin.overrider.core.skill.Skill;
@@ -19,21 +22,40 @@ import dev.xcolorful.cgcmixin.overrider.core.skill.expression.ExpressionInstance
 import dev.xcolorful.cgcmixin.overrider.core.skill.expression.ExpressionValue;
 import dev.xcolorful.cgcmixin.overrider.core.skill.expression.SelectorData;
 import dev.xcolorful.cgcmixin.overrider.core.skill.expression.SelectorInstance;
+import dev.xcolorful.cgcmixin.overrider.core.skill.expression.Variables;
 import dev.xcolorful.cgcmixin.overrider.core.skill.yaml.YamlNode;
+import dev.xcolorful.cgcmixin.overrider.core.storage.DataStorage;
+import dev.xcolorful.cgcmixin.overrider.core.storage.DataType;
+import dev.xcolorful.cgcmixin.overrider.core.storage.FloatScoreData;
+import dev.xcolorful.cgcmixin.overrider.core.storage.StringScoreData;
 import dev.xcolorful.customgun.CustomGun;
+import dev.xcolorful.customgun.core.api.entity.IGunProjectile;
+import dev.xcolorful.customgun.core.api.entity.ShootState;
+import dev.xcolorful.customgun.core.api.entity.projectile.IGunProjectileGetter;
+import dev.xcolorful.customgun.core.api.event.projectile.ProjectileHitEntityEvent;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
+import dev.xcolorful.customgun.core.resource.data.data.gun.bullet._ExplosionData;
+import dev.xcolorful.customgun.core.util.SendUtils;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.Score;
+import net.minecraft.world.scores.Scoreboard;
+import net.minecraft.world.scores.criteria.ObjectiveCriteria;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -42,13 +64,13 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.UUID;
 
 /**
- * F12 可执行动作子集与 YAML 动作解析器（对应上游 {@code config/action} 的基础实现）。
+ * F12/F14 技能动作库与 YAML 动作解析器（对应上游 {@code config/action}）。
  * <p>
- * 当前实现 {@code TriggerSignal}/{@code Message}/{@code RunCommand}/{@code Modify}/{@code CancelSkill}/
- * {@code Chain}/{@code Branch}/{@code Timer}；其余上游动作在 F14 接入前降级为 {@link UnsupportedAction}
- * 并输出告警。
+ * 注册全部 F14 动作类型；{@link UnsupportedAction} 仅用于未知动作类型并输出告警。
+ * F19/F21/F23/F26 等尚未接入子系统的动作保留解析与注册，执行时记录限制告警。
  */
 @NeedHumanReview
 @PureAiGenerated
@@ -64,6 +86,38 @@ public final class Actions {
         ActionManager.register("ChainAction", Chain::new);
         ActionManager.register("Branch", Branch::new);
         ActionManager.register("Timer", Timer::new);
+
+        ActionManager.register("Animation", DisplayActions.Animation::new);
+        ActionManager.register("CancelAction", CombatActions.CancelAction::new);
+        ActionManager.register("CustomDisplay", DisplayActions.CustomDisplay::new);
+        ActionManager.register("Dash", CombatActions.Dash::new);
+        ActionManager.register("DisableItem", CombatActions.DisableItem::new);
+        ActionManager.register("Effect", WorldActions.Effect::new);
+        ActionManager.register("FlashEmitter", CombatActions.FlashEmitter::new);
+        ActionManager.register("ForceFire", CombatActions.ForceFire::new);
+        ActionManager.register("ForceRotation", CombatActions.ForceRotation::new);
+        ActionManager.register("Frostbite", CombatActions.Frostbite::new);
+        ActionManager.register("GenerateBullet", CombatActions.GenerateBullet::new);
+        ActionManager.register("Hurt", CombatActions.Hurt::new);
+        ActionManager.register("Ignite", CombatActions.Ignite::new);
+        ActionManager.register("InvalidateCache", DisplayActions.InvalidateCache::new);
+        ActionManager.register("MythicMobsSkill", WorldActions.MythicMobsSkill::new);
+        ActionManager.register("NBTEdit", WorldActions.NBTEdit::new);
+        ActionManager.register("ParticleEmitter", WorldActions.ParticleEmitter::new);
+        ActionManager.register("ParticleUpdate", WorldActions.ParticleUpdate::new);
+        ActionManager.register("RenderUtil", DisplayActions.RenderUtil::new);
+        ActionManager.register("SetAmmoType", WorldActions.SetAmmoType::new);
+        ActionManager.register("SetAttachment", WorldActions.SetAttachment::new);
+        ActionManager.register("SetCamera", DisplayActions.SetCamera::new);
+        ActionManager.register("SetHUD", DisplayActions.SetHUD::new);
+        ActionManager.register("SetLockingPos", WorldActions.SetLockingPos::new);
+        ActionManager.register("SetLockingTarget", WorldActions.SetLockingTarget::new);
+        ActionManager.register("SetSurfaceCamera", WorldActions.SetSurfaceCamera::new);
+        ActionManager.register("SetTexture", WorldActions.SetTexture::new);
+        ActionManager.register("Shake", DisplayActions.Shake::new);
+        ActionManager.register("Sound", DisplayActions.Sound::new);
+        ActionManager.register("SudoAction", DisplayActions.SudoAction::new);
+        ActionManager.register("Summon", WorldActions.Summon::new);
     }
 
     private Actions() {
@@ -326,7 +380,7 @@ public final class Actions {
                     List<Action> followUp = result > 0 ? this.succeeded : this.failed;
                     if (followUp != null) {
                         for (Action action : followUp) {
-                            action.perform(skill, context);
+                            ActionManager.performAction(action, skill, context);
                         }
                     }
                 }
@@ -335,12 +389,15 @@ public final class Actions {
     }
 
     /**
-     * 参数修改动作的可执行子集：HP/MaxHP/Hunger/AmmoCount 与 GunExtrasNbt 修饰乘数键；
-     * 其余上游参数（子弹物理属性、锁定/护盾状态等）暂未实现，执行时记录告警。
+     * 参数修改动作（对应上游 {@code Modify}）：覆盖 Damage、实体/枪械/子弹状态、枪械扩展键与
+     * VarFloat_/VarString_/Var_ 持久化变量；未知参数与只读内置变量记录告警。
      */
     @NeedHumanReview
     @PureAiGenerated
     public static final class ModifyAction implements Action {
+        private static final UUID MOVEMENT_SPEED_MODIFIER_UUID =
+                UUID.fromString("0aa62249-9247-4d11-968a-6aa04c97fd8b");
+
         private final List<Parameter> parameters;
         private final int delay;
 
@@ -381,105 +438,424 @@ public final class Actions {
         @PureAiGenerated
         public static final class Parameter {
             private final String name;
+            private final String action;
             private final SelectorData selector;
             private final ExpressionData expression;
+            private final @Nullable List<String> entities;
 
-            Parameter(String name, SelectorData selector, ExpressionData expression) {
+            Parameter(String name, String action, SelectorData selector, ExpressionData expression,
+                      @Nullable List<String> entities) {
                 this.name = name;
+                this.action = action;
                 this.selector = selector;
                 this.expression = expression;
+                this.entities = entities;
             }
 
+            @NeedHumanReview
+            @PureAiGenerated
             static Parameter parse(YamlNode node) {
                 if (node == null || !node.isMap()) {
                     throw new IllegalArgumentException("Modify parameter must be a map");
                 }
                 String name = stringField(node, "name", "");
+                if (name.isEmpty()) {
+                    throw new IllegalArgumentException("Modify parameter requires name");
+                }
                 String action = stringField(node, "action", "set");
-                if (!"set".equalsIgnoreCase(action)) {
-                    throw new IllegalArgumentException("Unknown Modify action " + action);
+                if (!"set".equalsIgnoreCase(action)
+                        && !("reset".equalsIgnoreCase(action) && "Damage".equals(name))) {
+                    throw new IllegalArgumentException("Unknown Modify action " + action
+                            + " (only Damage supports reset)");
                 }
                 SelectorData selector = SelectorData.orDefault(SelectorData.fromYaml(field(node, "selector")), SelectorData.SELF);
                 ExpressionData expression = ExpressionData.fromYaml(field(node, "expression"));
-                return new Parameter(name, selector, expression);
+                YamlNode entitiesNode = field(node, "entities");
+                List<String> entities = null;
+                if (entitiesNode != null && !entitiesNode.isNull()) {
+                    if (!entitiesNode.isList()) {
+                        throw new IllegalArgumentException("Modify entities must be a list");
+                    }
+                    entities = new ArrayList<>();
+                    for (YamlNode item : entitiesNode.asList()) {
+                        entities.add(item.asString());
+                    }
+                }
+                return new Parameter(name, action.toLowerCase(Locale.ROOT), selector, expression, entities);
             }
 
+            @NeedHumanReview
+            @PureAiGenerated
             void execute(Skill skill, SkillContext context) {
                 SelectorInstance selectorInstance = new SelectorInstance(this.selector);
                 selectorInstance.prepare(context);
                 ExpressionInstance expressionInstance = this.expression.create(context);
                 for (Entity target : selectorInstance.getTargets(context)) {
-                    double value = expressionInstance.get(context, target).asDouble();
-                    applyParameter(this.name, target, value, context);
+                    ExpressionValue value = expressionInstance.get(context, target);
+                    applyParameter(this.name, this.action, target, value, context, this.entities);
                 }
             }
 
+            /**
+             * 兼容 F11 脚本 API 的数值入口：等价于 action=set 且无实体类型过滤。
+             */
+            @NeedHumanReview
+            @PureAiGenerated
             static void applyParameter(String name, Entity target, double value, @Nullable SkillContext context) {
-                if (context == null && ("IsBlocked".equals(name) || "BlockingFactor".equals(name))) {
-                    return;
-                }
+                applyParameter(name, "set", target, ExpressionValue.of(value), context, null);
+            }
+
+            @NeedHumanReview
+            @PureAiGenerated
+            static void applyParameter(String name, String action, Entity target, ExpressionValue value,
+                                       @Nullable SkillContext context, @Nullable List<String> entityTypes) {
+                double numberValue = value.asDouble();
                 switch (name) {
+                    case "Damage" -> applyDamage(action, value, context, entityTypes);
                     case "HP" -> {
                         if (target instanceof LivingEntity living) {
-                            living.setHealth((float) Math.max(0.0, Math.min(value, living.getMaxHealth())));
+                            living.setHealth((float) numberValue);
                         }
                     }
                     case "MaxHP" -> {
                         if (target instanceof LivingEntity living) {
                             var attribute = living.getAttribute(Attributes.MAX_HEALTH);
                             if (attribute != null) {
-                                attribute.setBaseValue(Math.max(1.0, value));
+                                attribute.setBaseValue(numberValue);
+                            }
+                        }
+                    }
+                    case "Hunger" -> {
+                        if (target instanceof ServerPlayer player) {
+                            player.getFoodData().setFoodLevel((int) numberValue);
+                        }
+                    }
+                    case "DeltaSpeed" -> {
+                        Vec3 movement = target.getDeltaMovement();
+                        target.hasImpulse = true;
+                        Vec3 delta = movement.lengthSqr() < 1.0e-12 ? Vec3.ZERO : movement.normalize().scale(numberValue);
+                        target.setDeltaMovement(delta);
+                        if (target instanceof ServerPlayer player) {
+                            SendUtils.sendMessageToPlayer(player,
+                                    S2CMessageSudoAction.velocity(delta.x, delta.y, delta.z));
+                        }
+                    }
+                    case "AmmoCount" -> {
+                        if (target instanceof LivingEntity living) {
+                            ItemStack gunItem = living.getMainHandItem();
+                            IGun iGun = IGunGetter.fromItemStack(gunItem);
+                            if (iGun != null) {
+                                iGun.setMagAmmoCount(gunItem, (int) numberValue);
+                                broadcast(living);
+                            }
+                        }
+                    }
+                    case "RPMModifier", "ReloadTimeModifier", "AimTimeModifier", "DrawTimeModifier",
+                            "BoltTimeModifier", "JumpSpreadModifier" -> {
+                        if (target instanceof LivingEntity living) {
+                            setGunFloat(living, gunFloatKey(name), (float) numberValue);
+                        }
+                    }
+                    case "AllRecoilModifier", "StandRecoilModifier", "MoveRecoilModifier",
+                            "SneakRecoilModifier", "LieRecoilModifier", "AimRecoilModifier" -> {
+                        if (target instanceof LivingEntity living) {
+                            String key = GunKeys.getRecoilKey(stateForModifier(name));
+                            setGunFloat(living, key, (float) numberValue);
+                        }
+                    }
+                    case "AllSpreadModifier", "StandSpreadModifier", "MoveSpreadModifier",
+                            "SneakSpreadModifier", "LieSpreadModifier", "AimSpreadModifier" -> {
+                        if (target instanceof LivingEntity living) {
+                            String key = GunKeys.getSpreadKey(stateForModifier(name));
+                            setGunFloat(living, key, (float) numberValue);
+                        }
+                    }
+                    case "GunNightVision" -> {
+                        if (target instanceof LivingEntity living) {
+                            setGunBooleanNullable(living, GunKeys.OVERRIDE_NIGHT_VISION,
+                                    optionalBoolean(numberValue));
+                        }
+                    }
+                    case "GunThermalImaging" -> {
+                        if (target instanceof LivingEntity living) {
+                            setGunBooleanNullable(living, GunKeys.OVERRIDE_THERMAL_IMAGING,
+                                    optionalBoolean(numberValue));
+                        }
+                    }
+                    case "GunMonochrome" -> {
+                        if (target instanceof LivingEntity living) {
+                            setGunBooleanNullable(living, GunKeys.OVERRIDE_MONOCHROME,
+                                    optionalBoolean(numberValue));
+                        }
+                    }
+                    case "GunFlightProfileType" -> {
+                        if (target instanceof LivingEntity living) {
+                            ItemStack gunItem = living.getMainHandItem();
+                            if (IGunGetter.fromItemStack(gunItem) != null) {
+                                GunExtrasNbt.setMissileFlightProfileType(gunItem, (int) numberValue);
+                                broadcast(living);
+                            }
+                        }
+                    }
+                    case "GunEnforcingSimpleLocking" -> {
+                        if (target instanceof LivingEntity living) {
+                            ItemStack gunItem = living.getMainHandItem();
+                            if (IGunGetter.fromItemStack(gunItem) != null) {
+                                GunExtrasNbt.setEnforcingSimpleLocking(gunItem, numberValue != 0.0);
+                                broadcast(living);
+                            }
+                        }
+                    }
+                    case "GunBulletAmount" -> {
+                        if (target instanceof LivingEntity living) {
+                            ItemStack gunItem = living.getMainHandItem();
+                            if (IGunGetter.fromItemStack(gunItem) != null) {
+                                int intValue = (int) numberValue;
+                                GunExtrasNbt.setOverrideBulletAmount(gunItem, intValue < 0 ? null : intValue);
+                                broadcast(living);
+                            }
+                        }
+                    }
+                    case "GunShieldBlockingPower" -> {
+                        if (target instanceof LivingEntity living) {
+                            ItemStack gunItem = living.getMainHandItem();
+                            if (IGunGetter.fromItemStack(gunItem) != null) {
+                                if (numberValue < 0.0) {
+                                    GunExtrasNbt.removeGunKey(gunItem, GunKeys.OVERRIDE_BLOCKING_POWER);
+                                } else {
+                                    GunExtrasNbt.setGunFloat(gunItem, GunKeys.OVERRIDE_BLOCKING_POWER,
+                                            (float) numberValue);
+                                }
+                                broadcast(living);
+                            }
+                        }
+                    }
+                    case "BulletLife" -> {
+                        Entity bullet = context == null ? null : context.getBullet();
+                        if (bullet != null) {
+                            bullet.tickCount = (int) numberValue;
+                        }
+                    }
+                    case "BulletSpeed" -> {
+                        Entity bullet = context == null ? null : context.getBullet();
+                        IGunProjectile projectile = IGunProjectileGetter.fromEntity(bullet);
+                        if (bullet != null && projectile != null) {
+                            projectile.setBulletSpeed(bullet, (float) numberValue);
+                        }
+                    }
+                    case "BulletDeltaSpeed" -> {
+                        Entity bullet = context == null ? null : context.getBullet();
+                        if (bullet != null) {
+                            Vec3 movement = bullet.getDeltaMovement();
+                            bullet.setDeltaMovement(movement.lengthSqr() < 1.0e-12
+                                    ? Vec3.ZERO : movement.normalize().scale(numberValue));
+                        }
+                    }
+                    case "BulletGravity" -> {
+                        Entity bullet = context == null ? null : context.getBullet();
+                        IGunProjectile projectile = IGunProjectileGetter.fromEntity(bullet);
+                        if (bullet != null && projectile != null) {
+                            projectile.setGravity(bullet, (float) numberValue);
+                        }
+                    }
+                    case "BulletFriction" -> {
+                        Entity bullet = context == null ? null : context.getBullet();
+                        IGunProjectile projectile = IGunProjectileGetter.fromEntity(bullet);
+                        if (bullet != null && projectile != null) {
+                            projectile.setFriction(bullet, (float) numberValue);
+                        }
+                    }
+                    case "BulletExplosion" -> {
+                        Entity bullet = context == null ? null : context.getBullet();
+                        _ExplosionData explosion = explosionData(bullet);
+                        if (explosion != null) {
+                            explosion.setEnableExplode(numberValue != 0.0);
+                        }
+                    }
+                    case "BulletExplosionDamage" -> {
+                        Entity bullet = context == null ? null : context.getBullet();
+                        _ExplosionData explosion = explosionData(bullet);
+                        if (explosion != null) {
+                            explosion.setExplodeDamage((float) numberValue);
+                        }
+                    }
+                    case "BulletExplosionRadius" -> {
+                        Entity bullet = context == null ? null : context.getBullet();
+                        _ExplosionData explosion = explosionData(bullet);
+                        if (explosion != null) {
+                            explosion.setExplodeScale((float) numberValue);
+                        }
+                    }
+                    case "BulletExplosionDelay" -> {
+                        Entity bullet = context == null ? null : context.getBullet();
+                        _ExplosionData explosion = explosionData(bullet);
+                        if (explosion != null) {
+                            // 上游 explosionDelayCount = value * 20 tick；CGC 以 maxDelaySeconds * 20 换算，
+                            // 因此这里直接把秒值写入 maxDelaySeconds。
+                            explosion.setMaxDelaySeconds((float) numberValue);
+                        }
+                    }
+                    case "BulletFlightProfileType" -> {
+                        Entity bullet = context == null ? null : context.getBullet();
+                        if (bullet != null && !MissileManager.setBulletFlightProfileType(bullet, (int) numberValue)) {
+                            CustomGun.LOGGER.warn("[cgcmoverrider] Modify BulletFlightProfileType invalid index {}",
+                                    (int) numberValue);
+                        }
+                    }
+                    case "MovementSpeed" -> {
+                        if (target instanceof LivingEntity living) {
+                            var attribute = living.getAttribute(Attributes.MOVEMENT_SPEED);
+                            if (attribute != null) {
+                                attribute.removeModifier(MOVEMENT_SPEED_MODIFIER_UUID);
+                                attribute.addTransientModifier(new AttributeModifier(
+                                        MOVEMENT_SPEED_MODIFIER_UUID, "cgcmoverrider_modify",
+                                        numberValue, AttributeModifier.Operation.MULTIPLY_BASE));
+                            }
+                        }
+                    }
+                    case "Locking" -> {
+                        if (target instanceof ServerPlayer player) {
+                            Entity lockingTarget = player.level().getEntity((int) numberValue);
+                            MissileManager.setLockingTargetState(player, lockingTarget);
+                        }
+                    }
+                    case "LockingTime" -> {
+                        if (target instanceof ServerPlayer player) {
+                            int lockingTime = Math.max(0, (int) numberValue);
+                            MissileManager.setLockingTimeState(player, lockingTime);
+                            SendUtils.sendMessageToPlayer(player, S2CMessageSudoAction.of(
+                                    S2CMessageSudoAction.Action.BIND_CURRENT_LOCKING_TIME, lockingTime));
+                        }
+                    }
+                    case "CurrentDurabilityDamage" -> {
+                        if (target instanceof LivingEntity living) {
+                            ItemStack gunItem = living.getMainHandItem();
+                            if (IGunGetter.fromItemStack(gunItem) != null) {
+                                GunExtrasNbt.setDurabilityDamage(gunItem, (int) numberValue);
+                                broadcast(living);
                             }
                         }
                     }
                     case "IsBlocked" -> {
                         if (context != null) {
-                            context.setBlocked(value != 0.0);
+                            context.setBlocked((int) numberValue == 1);
                         }
                     }
                     case "BlockingFactor" -> {
                         if (context != null) {
-                            context.setBlockingFactor((float) value);
+                            context.setBlockingFactor((float) numberValue);
                         }
                     }
-                    case "Hunger" -> {
-                        if (target instanceof ServerPlayer player) {
-                            player.getFoodData().setFoodLevel((int) Math.max(0, Math.min(value, 20)));
-                        }
-                    }
-                    case "AmmoCount" -> {
-                        if (target instanceof ServerPlayer player) {
-                            ItemStack gunItem = player.getMainHandItem();
-                            IGun iGun = IGunGetter.fromItemStack(gunItem);
-                            if (iGun != null) {
-                                iGun.setMagAmmoCount(gunItem, (int) Math.max(0, value));
-                            }
-                        }
-                    }
-                    case "RPMModifier", "ReloadTimeModifier", "AimTimeModifier", "DrawTimeModifier",
-                            "BoltTimeModifier", "JumpSpreadModifier", "AllRecoilModifier",
-                            "StandRecoilModifier", "MoveRecoilModifier", "SneakRecoilModifier",
-                            "LieRecoilModifier", "AimRecoilModifier", "AllSpreadModifier",
-                            "StandSpreadModifier", "MoveSpreadModifier", "SneakSpreadModifier",
-                            "LieSpreadModifier", "AimSpreadModifier" -> {
-                        if (target instanceof LivingEntity living) {
-                            String key = modifierKey(name);
-                            GunExtrasNbt.setPlayerFloat(living, key, (float) value);
-                        }
-                    }
-                    case "MovementSpeedModifier" -> {
-                        if (target instanceof LivingEntity living) {
-                            var attribute = living.getAttribute(Attributes.MOVEMENT_SPEED);
-                            if (attribute != null) {
-                                attribute.setBaseValue(attribute.getBaseValue() * value);
-                            }
-                        }
-                    }
-                    default -> CustomGun.LOGGER.warn("[cgcmoverrider] Modify parameter '{}' is not implemented in F12 subset", name);
+                    default -> applyVariable(name, target, value);
                 }
             }
 
-            private static String modifierKey(String name) {
+            @NeedHumanReview
+            @PureAiGenerated
+            private static void applyDamage(String action, ExpressionValue value,
+                                            @Nullable SkillContext context, @Nullable List<String> entityTypes) {
+                if (context == null || context.getSourceEvent() == null) {
+                    return;
+                }
+                if (entityTypes != null && !entityTypes.isEmpty()) {
+                    if (!passesEntityFilter(entityTypes, context)) {
+                        return;
+                    }
+                }
+                if ("set".equalsIgnoreCase(action)) {
+                    context.setModifyBaseDamage((float) value.asDouble());
+                } else {
+                    context.resetModifyBaseDamage();
+                }
+            }
+
+            @NeedHumanReview
+            @PureAiGenerated
+            private static boolean passesEntityFilter(List<String> entityTypes, SkillContext context) {
+                Object sourceEvent = context.getSourceEvent();
+                Entity checked;
+                if (sourceEvent instanceof ProjectileHitEntityEvent hit) {
+                    Entity victim = hit.context.getVictimEntity();
+                    if (victim == null) {
+                        victim = hit.getHitResult_VictimEntity();
+                    }
+                    checked = victim == context.getSelf() ? context.getSelf() : context.getTarget();
+                } else if (sourceEvent instanceof MeleeHitEvent melee) {
+                    checked = melee.getTarget();
+                } else {
+                    return false;
+                }
+                if (checked == null) {
+                    return false;
+                }
+                EntityType<?> checkedType = checked.getType();
+                for (String id : entityTypes) {
+                    ResourceLocation location = ResourceLocation.tryParse(id);
+                    if (location == null) {
+                        throw new IllegalArgumentException("Unknown target entity type " + id);
+                    }
+                    EntityType<?> resolved = CustomGun.getMcRegistry().getEntityType(location);
+                    if (resolved == null) {
+                        throw new IllegalArgumentException("Unknown target entity type " + location);
+                    }
+                    if (resolved == checkedType) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            @NeedHumanReview
+            @PureAiGenerated
+            private static void setGunFloat(LivingEntity living, String key, float value) {
+                ItemStack gunItem = living.getMainHandItem();
+                if (IGunGetter.fromItemStack(gunItem) == null) {
+                    return;
+                }
+                GunExtrasNbt.setGunFloat(gunItem, key, value);
+                GunExtrasNbt.refreshModifierCache(gunItem, living);
+                broadcast(living);
+            }
+
+            @NeedHumanReview
+            @PureAiGenerated
+            private static void setGunBooleanNullable(LivingEntity living, String key, @Nullable Boolean value) {
+                ItemStack gunItem = living.getMainHandItem();
+                if (IGunGetter.fromItemStack(gunItem) == null) {
+                    return;
+                }
+                if (value == null) {
+                    GunExtrasNbt.removeGunKey(gunItem, key);
+                } else {
+                    GunExtrasNbt.setGunBoolean(gunItem, key, value);
+                }
+                broadcast(living);
+            }
+
+            @NeedHumanReview
+            @PureAiGenerated
+            private static void broadcast(LivingEntity living) {
+                if (living instanceof ServerPlayer player) {
+                    player.inventoryMenu.broadcastChanges();
+                }
+            }
+
+            @NeedHumanReview
+            @PureAiGenerated
+            private static @Nullable Boolean optionalBoolean(double numberValue) {
+                int intValue = (int) numberValue;
+                if (intValue == 0) {
+                    return Boolean.FALSE;
+                }
+                if (intValue > 0) {
+                    return Boolean.TRUE;
+                }
+                return null;
+            }
+
+            @NeedHumanReview
+            @PureAiGenerated
+            private static String gunFloatKey(String name) {
                 return switch (name) {
                     case "RPMModifier" -> GunKeys.RPM_MODIFIER;
                     case "ReloadTimeModifier" -> GunKeys.RELOAD_TIME_MODIFIER;
@@ -489,6 +865,70 @@ public final class Actions {
                     case "JumpSpreadModifier" -> GunKeys.JUMP_SPREAD_MODIFIER;
                     default -> name;
                 };
+            }
+
+            @NeedHumanReview
+            @PureAiGenerated
+            private static @Nullable ShootState stateForModifier(String name) {
+                return switch (name) {
+                    case "StandRecoilModifier", "StandSpreadModifier" -> ShootState.STAND;
+                    case "MoveRecoilModifier", "MoveSpreadModifier" -> ShootState.MOVE;
+                    case "SneakRecoilModifier", "SneakSpreadModifier" -> ShootState.SNEAK;
+                    case "LieRecoilModifier", "LieSpreadModifier" -> ShootState.PRONE;
+                    case "AimRecoilModifier", "AimSpreadModifier" -> ShootState.AIM;
+                    default -> null;
+                };
+            }
+
+            @NeedHumanReview
+            @PureAiGenerated
+            private static @Nullable _ExplosionData explosionData(@Nullable Entity bullet) {
+                if (bullet == null) {
+                    return null;
+                }
+                IGunProjectile projectile = IGunProjectileGetter.fromEntity(bullet);
+                return projectile == null ? null : projectile.getExplosionData(bullet);
+            }
+
+            @NeedHumanReview
+            @PureAiGenerated
+            private static void applyVariable(String name, Entity target, ExpressionValue value) {
+                if (name.startsWith("VarFloat_")) {
+                    String objectiveName = name.substring("VarFloat_".length());
+                    FloatScoreData scoreData = DataStorage.get().getOrCreateScore(DataType.FLOAT, objectiveName);
+                    scoreData.setValue(target, (float) value.asDouble());
+                    return;
+                }
+                if (name.startsWith("VarString_")) {
+                    String objectiveName = name.substring("VarString_".length());
+                    StringScoreData scoreData = DataStorage.get().getOrCreateScore(DataType.STRING, objectiveName);
+                    scoreData.setValue(target, value.asString());
+                    return;
+                }
+                if (name.startsWith("Var_")) {
+                    MinecraftServer server = CustomGun.getMinecraftServer();
+                    if (server == null) {
+                        return;
+                    }
+                    Scoreboard scoreboard = server.getScoreboard();
+                    String objectiveName = "tacz_" + name.substring("Var_".length());
+                    if (!scoreboard.hasObjective(objectiveName)) {
+                        scoreboard.addObjective(objectiveName, ObjectiveCriteria.DUMMY,
+                                Component.literal(objectiveName), ObjectiveCriteria.DUMMY.getDefaultRenderType());
+                    }
+                    Objective objective = scoreboard.getOrCreateObjective(objectiveName);
+                    if (objective != null) {
+                        Score score = scoreboard.getOrCreatePlayerScore(target.getScoreboardName(), objective);
+                        score.setScore(value.asInt());
+                    }
+                    return;
+                }
+                if (Variables.has(name)) {
+                    CustomGun.LOGGER.warn("[cgcmoverrider] Modify builtin variable '{}' is read-only in CGC F14; "
+                            + "cannot be changed through Modify", name);
+                    return;
+                }
+                CustomGun.LOGGER.warn("[cgcmoverrider] Modify unknown variable '{}'", name);
             }
         }
     }
@@ -567,13 +1007,13 @@ public final class Actions {
         public void execute(Skill skill, SkillContext context) {
             Runnable block = () -> {
                 for (Action action : this.actions) {
-                    action.perform(skill, context);
+                    ActionManager.performAction(action, skill, context);
                 }
                 if (this.from != null) {
                     ActionConfig config = SkillManager.resolveChainAction(this.from, this.definitionScope);
                     if (config != null) {
                         for (Action action : config.getActions()) {
-                            action.perform(skill, context);
+                            ActionManager.performAction(action, skill, context);
                         }
                     }
                 }
@@ -644,7 +1084,7 @@ public final class Actions {
             List<Action> branch = this.condition.check(context) ? this.succeeded : this.failed;
             if (branch != null) {
                 for (Action action : branch) {
-                    action.perform(skill, context);
+                    ActionManager.performAction(action, skill, context);
                 }
             }
         }
@@ -694,7 +1134,7 @@ public final class Actions {
                             return;
                         }
                         int next = Math.max(0, (int) expressionInstance.get(context, target).asDouble());
-                        this.action.perform(skill, context);
+                        ActionManager.performAction(action, skill, context);
                         if (next > 0 && skill.isActive()) {
                             SkillScheduler.schedule(skill, context.getSelf(), next, runner[0]);
                         }
@@ -704,7 +1144,7 @@ public final class Actions {
                     }
                     SkillScheduler.schedule(skill, context.getSelf(), until, runner[0]);
                 } else {
-                    SkillScheduler.schedule(skill, context.getSelf(), until, () -> this.action.perform(skill, context));
+                    SkillScheduler.schedule(skill, context.getSelf(), until, () -> ActionManager.performAction(this.action, skill, context));
                 }
             }
         }

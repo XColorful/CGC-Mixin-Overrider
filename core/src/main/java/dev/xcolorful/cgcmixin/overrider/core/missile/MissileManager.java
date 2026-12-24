@@ -168,10 +168,93 @@ public final class MissileManager {
         getPlayerState(player).skillLockingPos = position;
     }
 
+    /**
+     * 供 F14 GenerateBullet(isTV=true) 使用：校验当前 TV 引导状态并在需要时创建新的相机状态。
+     *
+     * @return true 表示可以继续生成 TV 导弹；false 表示已有活跃/等待中的 TV 相机，应跳过本次生成
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean beginTvGuidance(ServerPlayer player) {
+        if (player == null) {
+            return false;
+        }
+        CameraData existing = TV_GUIDANCE_PLAYERS.get(player.getUUID());
+        if (existing != null) {
+            if (existing.bullet == null || !existing.bullet.isRemoved()) {
+                return false;
+            }
+            TV_GUIDANCE_PLAYERS.remove(player.getUUID());
+        }
+        CameraData cameraData = new CameraData();
+        cameraData.createdTick = currentTick(player);
+        TV_GUIDANCE_PLAYERS.put(player.getUUID(), cameraData);
+        return true;
+    }
+
+    /**
+     * F14 Modify(Locking) 支持：直接写入当前锁定目标（不改变锁定计时以外的客户端绑定流程）。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setLockingTargetState(ServerPlayer player, @Nullable Entity target) {
+        if (player == null) {
+            return;
+        }
+        getPlayerState(player).lockingTarget = target;
+    }
+
+    /**
+     * F14 Modify(LockingTime) 支持：写入锁定计时。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setLockingTimeState(ServerPlayer player, int lockingTime) {
+        if (player == null) {
+            return;
+        }
+        getPlayerState(player).lockingTime = Math.max(0, lockingTime);
+    }
+
     @NeedHumanReview
     @PureAiGenerated
     public static void storeScriptLockingTarget(ServerPlayer player, @Nullable Entity target) {
         getPlayerState(player).scriptStoredTarget = target;
+    }
+
+    /**
+     * F14 Modify(BulletFlightProfileType)：设置单枚导弹的运行时飞行剖面。
+     *
+     * @return true 表示索引有效并已写入；false 表示导弹为空或索引越界
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean setBulletFlightProfileType(@Nullable Entity missile, int index) {
+        if (missile == null) {
+            return false;
+        }
+        FlightProfileType[] values = FlightProfileType.values();
+        if (index < 0 || index >= values.length) {
+            return false;
+        }
+        getOrCreateState(missile).flightProfileType = values[index];
+        return true;
+    }
+
+    /**
+     * F14/F13 表达式变量 BulletFlightProfileType：读取导弹当前运行时飞行剖面索引，未知返回 -1。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getBulletFlightProfileType(@Nullable Entity missile) {
+        if (missile == null) {
+            return -1;
+        }
+        MissileRuntimeState state = STATES.get(missile);
+        if (state == null || state.flightProfileType == null) {
+            return -1;
+        }
+        return state.flightProfileType.ordinal();
     }
 
     @NeedHumanReview
