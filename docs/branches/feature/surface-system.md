@@ -13,7 +13,7 @@
   - `06fc0c2` feat: implement F21 surface system with degraded rendering paths
   - `851f82e` fix: bind framebuffer read/draw targets before surface blit（审查时修正 `RenderTarget.bindRead` 误用，改用 GL30 READ/DRAW framebuffer 绑定后 blit）
   - `bada4f3` docs: record F21 surface system status, tests and wiki
-  - 本地 wiki 提交：`73c35b8` wiki: document F21 surface system config, commands and files（`D:\Github\CGC-Mixin-Overrider.wiki`，未推送）
+  - 本地 wiki 提交：`73c35b8` wiki: document F21 surface system config, commands and files（`D:\Github\CGC-Mixin-Overrider.wiki`，已推送）
 - 编译验证：执行 `JAVA_HOME="E:/Software/Minecraft/JDK/jdk-17" JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8 ./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline`
   - 结果：退出码 `0`，`BUILD SUCCESSFUL in 48s`（修正 blit 绑定后再次执行通过；修正前为 47s）
   - 警告：编译输出 22 条警告（本分支新增 3 条 `ResourceLocation(String, String)` 构造器弃用警告，与仓库既有写法一致；其余为既有告警），无本分支编译错误；Mixin 注解处理器未报告新增 Mixin 目标错误，refmap 已映射 `GameRendererSurfaceMixin`/`MinecraftSurfaceMixin`/`LevelRendererSurfaceMixin` 的 vanilla 目标；`LightTextureAccessMixin` 的 `@Shadow` 字段映射落在生成的 `compileJava-mappings.tsrg`（与仓库既有 `EntitySkillCompatMixin` 等 `@Shadow` 字段一致）
@@ -33,8 +33,8 @@
   - `core` 新代码使用的 CGC API：`IMessage`/`NetworkContext`、`SendUtils`、`ClientResourceApi`、`GunDisplayInstance`/`ClientAttachmentIndexInstance`、`GunModelObject`/`AttachmentModelObject`/`ModelObject`/`BedrockPart`/`BedrockPolygon`/`BedrockVertex`、`BedrockCubeBox`/`BedrockCubePerFace`/`StaticBake`、`IGun`/`IGunGetter`/`IAttachment`/`IAttachmentGetter`/`AttachmentCategory`、`GunItemRenderer`/`GunModelObject.render`、`_AssetsInstanceManager`、`IrisCompat`、`HudElement`
   - 平台/事件/Mixin：新增 `GameRendererSurfaceMixin`（`GameRenderer.render` 注入主 `renderLevel` 调用前、`getMainCamera`/`getRenderDistance`）、`MinecraftSurfaceMixin`（`getMainRenderTarget`/`useShaderTransparency`）、`LevelRendererSurfaceMixin`（`shouldShowEntityOutlines`）、`LightTextureAccessMixin`（`LightTexture.updateLightTexture` Shadow 字段）；vanilla Mixin 使用默认 remap 与 refmap；CGC Mixin 沿用 `remap=false`。平台 client 指令通过 `ForgeClientOverriderEvents` 监听 `RegisterClientCommandsEvent` 调用 core 的 `SurfaceCommand.register`；配置目录通过 `FMLPaths.CONFIGDIR` 传入 `SurfaceResources.setConfigDirectory`
   - 上述 API 是否需要兼容封装请审查确认
-- 推送状态：未推送（按要求仅本地提交）
-- PR：未创建
+- 推送状态：已推送 `origin/feature/surface-system`
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/19（已合并）
 
 ## 提交记录
 
