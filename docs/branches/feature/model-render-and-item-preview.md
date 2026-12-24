@@ -36,7 +36,8 @@
     - F26 新增 Mixin（`remap = false`，目标为 CGC 类）：`ClientResourceApiMixin`、`ModelObjectMixin`、`BedrockPartMixin`、`FunctionalBedrockPartMixin`、`BedrockCubeBoxMixin`、`BedrockCubePerFaceMixin`、`AnimatedModelObjectMixin`、`BeamRenderMixin`、`MuzzleFlashRenderMixin`、`ShellRenderMixin`、`GunProjectileRendererMixin`、`AmmoParticleSpawnerMixin`、`AttachmentRenderMixin`、`GunFirstPersonRenderMixin`
     - F27 新增 Mixin（`remap = false`，目标为 CGC 类）：`GunTooltipMixin`、`GunStateInfoPartMixin`、`GunBaseInfoPartMixin`、`ClientGunTooltipExtensionMixin`、`AttachmentBaseInfoPartMixin`、`ClientAttachmentTooltipExtensionMixin`、`AmmoEnchantmentInfoPartMixin`、`ClientAmmoTooltipExtensionMixin`、`GunRefitScreenExtensionMixin`；其中 `GunRefitScreenExtensionMixin` 按生产 Jar 中 CGC 重写原版方法后的 SRG 名 `m_7856_`（`init`）、`m_88315_`（`render`）、`m_7379_`（`onClose`）注入，其余 CGC 自定义方法使用原名；`GunStateInfoPart`/三个 Tooltip Part 的 `build`/`measureHeight` 注入使用完整方法描述符区分桥接重载
   - 上述 API 是否需要兼容封装请审查确认
-- 推送状态：未推送远端（本分支与本地 wiki 均仅本地提交，等待用户测试与批准）；无 PR
+- 推送状态：已推送 `feature/model-render-and-item-preview` 与本地 wiki
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/15（待审查）
 
 ## 提交记录
 
