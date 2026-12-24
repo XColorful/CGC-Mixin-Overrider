@@ -7,6 +7,7 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 状态说明：
 
 - **⚠️ 待办**：尚未在 CGC Mixin Overrider 实现；CGC 侧具备对应结构，可通过 CGC 公开 API/事件或 Mixin CGC 内部实现接入。
+- **🚧 部分完成**：核心数据解析与同步挂载已实现，部分资源管理/玩法消费暂缓，详见对应文档与分支记录。
 - **✅ 已完成**：已在 CGC Mixin Overrider 实现。
 - **✅ CGC 已内置**：CGC 本体已提供等价功能，无需迁移。
 - **❌ 阻塞**：不能直接接到 CGC，已在文档中留下说明，暂不研究适配方式。
@@ -18,7 +19,7 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F01 | [扩展枪包数据解析与同步](docs/todo/F01-extras-data-sync.md) | ⚠️ 待办 | `GunExtraHolder` / `AttachmentExtraHolder` / `BulletExtraHolder` 反序列化，`AMMO_DATA`、`RESISTANCE_TABLE_DATA` 资源管理与同步 |
+| F01 | [扩展枪包数据解析与同步](docs/todo/F01-extras-data-sync.md) | 🚧 部分完成 | `GunExtraHolder` / `AttachmentExtraHolder` / `BulletExtraHolder` 与索引元数据解析、原始 JSON 保留与 CGC 同步挂载已完成；`AMMO_DATA`、`RESISTANCE_TABLE_DATA` 资源管理与双端同步暂缓（详见文档与分支记录） |
 | F02 | [模块配件与物品元数据](docs/todo/F02-module-attachment-and-item-metadata.md) | ⚠️ 待办 | 配置注入 `MODULE` 配件类型、misc/module 创造页、hidden / preview / tooltip_hide_flags 等物品元数据 |
 | F03 | [多弹种与临时切换弹药](docs/todo/F03-switch-ammo-types.md) | ⚠️ 待办 | `ammo_types` / `switch_ammo_condition`、选弹界面、切弹动作、模型控制与弹药归还 |
 | F04 | [下挂枪械切换](docs/todo/F04-under-barrel-gun.md) | ⚠️ 待办 | `under_barrel` 独立下挂枪械的状态、弹药、开火模式、显示与按键切换 |
