@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.overrider.forgeclient;
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
 import dev.xcolorful.cgcmixin.overrider.client.config.RuntimeConfig;
 import dev.xcolorful.cgcmixin.overrider.client.hook.ClientHookManager;
+import dev.xcolorful.cgcmixin.overrider.client.input.ClientActionLockState;
 import dev.xcolorful.cgcmixin.overrider.client.shake.ShakeManager;
 import dev.xcolorful.cgcmixin.overrider.client.storage.PlayerExtrasClient;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
@@ -31,5 +32,6 @@ public final class ForgeClientOverriderEvents {
         RuntimeConfig.reset();
         ShakeManager.reset();
         ClientHookManager.reset();
+        ClientActionLockState.reset();
     }
 }

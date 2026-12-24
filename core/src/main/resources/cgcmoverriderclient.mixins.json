@@ -11,7 +11,18 @@
     "LocalShooterAspectAccessor",
     "LocalShooterAimMixin",
     "LocalShooterBoltMixin",
-    "GunCameraHelperMixin"
+    "GunCameraHelperMixin",
+    "LocalShooterAimLockMixin",
+    "LocalShooterShootLockMixin",
+    "LocalShooterReloadLockMixin",
+    "LocalShooterBoltLockMixin",
+    "LocalShooterZoomLockMixin",
+    "LocalShooterInspectLockMixin",
+    "LocalShooterSprintLockMixin",
+    "KeyboardInputMixin",
+    "MinecraftKeybindMixin",
+    "InventorySwapPaintMixin",
+    "EntityTurnMixin"
   ],
   "injectors": {
     "defaultRequire": 1

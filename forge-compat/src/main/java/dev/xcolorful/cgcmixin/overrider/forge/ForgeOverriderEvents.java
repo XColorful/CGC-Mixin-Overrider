@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.overrider.forge;
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockManager;
 import dev.xcolorful.cgcmixin.overrider.core.blind.BlindManager;
 import dev.xcolorful.cgcmixin.overrider.core.breakprogress.BreakProgressManager;
 import dev.xcolorful.cgcmixin.overrider.core.bullet.BulletRuntimeStates;
@@ -35,6 +36,7 @@ public final class ForgeOverriderEvents {
     @SubscribeEvent
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            ActionLockManager.initialize(player);
             OverriderSyncService.syncPlayer(player);
         }
     }
@@ -44,6 +46,7 @@ public final class ForgeOverriderEvents {
     @SubscribeEvent
     public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            ActionLockManager.discardPlayerInstance(player);
             GunDurabilityManager.onPlayerLoggedOut(player);
             HookManager.release(player);
             DashManager.onPlayerLoggedOut(player);
@@ -61,5 +64,6 @@ public final class ForgeOverriderEvents {
         HookManager.clear();
         DashManager.clear();
         BlindManager.clear();
+        ActionLockManager.clear();
     }
 }

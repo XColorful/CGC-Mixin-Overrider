@@ -32,7 +32,10 @@
     "GunAttackManagerMixin",
     "DefaultGunActionTimingMixin",
     "LivingShooterDrawMixin",
-    "LivingShooterAimMixin"
+    "LivingShooterAimMixin",
+    "ServerGamePacketListenerImplMixin",
+    "LivingShooterZoomLockMixin",
+    "LivingShooterBoltLockMixin"
   ],
   "injectors": {
     "defaultRequire": 1

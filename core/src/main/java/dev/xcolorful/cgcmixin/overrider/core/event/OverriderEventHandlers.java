@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.core.event;
 
+import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockManager;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.network.OverriderSyncService;
@@ -53,14 +54,19 @@ public final class OverriderEventHandlers implements IEventHandler {
     @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
-            case SERVER_TICK_EVENT -> SignalManager.onServerTick();
+            case SERVER_TICK_EVENT -> {
+                SignalManager.onServerTick();
+                ActionLockManager.onServerTick();
+            }
             case PLAYER_RESPAWN_EVENT -> {
                 if (event instanceof IPlayerRespawnEvent respawnEvent && respawnEvent.getEntity() instanceof ServerPlayer player) {
+                    ActionLockManager.reinitialize(player);
                     OverriderSyncService.syncPlayer(player);
                 }
             }
             case ENTITY_TRAVEL_DIMENSION_EVENT -> {
                 if (event instanceof IEntityTravelDimensionEvent travelEvent && travelEvent.getEntity() instanceof ServerPlayer player) {
+                    ActionLockManager.reinitialize(player);
                     OverriderSyncService.syncPlayer(player);
                 }
             }

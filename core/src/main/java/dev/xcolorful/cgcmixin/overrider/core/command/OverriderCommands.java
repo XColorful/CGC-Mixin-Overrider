@@ -4,6 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.command.sub.ActionLockCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.BlindCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.DashCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.DumpCommand;
@@ -50,7 +51,8 @@ public final class OverriderCommands {
                 .then(ShakeCommand.get())
                 .then(HookCommand.get())
                 .then(DashCommand.get())
-                .then(BlindCommand.get());
+                .then(BlindCommand.get())
+                .then(ActionLockCommand.get());
     }
 
     @NeedHumanReview
