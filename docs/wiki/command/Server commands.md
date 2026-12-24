@@ -1,7 +1,7 @@
 [English](#English)
 
 # 服务端指令
-> wiki 版本：`0.0.0`.10
+> wiki 版本：`0.0.0`.11
 
 ## 根指令
 
@@ -83,11 +83,11 @@
 
 - `set`：为玩家的屏幕画面 `identifier`（合法 `namespace:path`）合并下发相机覆盖，经 `S2CMessageSurfaceCamera`（1031）同步客户端；`world` 使用世界坐标，`player`/`entity` 为锚点眼睛空间偏移（`anchor` 为实体目标，选区为空时发送 `-1`），`bone` 使用接收者主手枪械骨骼名；`vision` 为 `normal`/`night`/`thermal`；`durationMillis` 为过渡时间（0 立即生效）。
 - `remove`：移除指定屏幕画面的覆盖，客户端恢复资源定义相机；`clear`：清除该玩家全部覆盖；`state`：输出覆盖数量与 `[cgcmoverrider-debug] surface op=state ...` 日志。
-- 服务端配置 `enableSurfaceSystem=false` 时拒绝 `set`/技能动作并记录 `surface op=apply_rejected ...`；登录、重生、切换维度后自动重发已有覆盖。1.20.1 中 `night`/`thermal` 仅以 HUD 染色近似（无真实后处理），光影包启用时相机画面降级为纯色/HUD 回退。
+- 服务端配置 `enableSurfaceSystem=false` 时拒绝 `set`/技能动作并记录 `surface op=apply_rejected ...`；登录、重生、切换维度后自动重发已有覆盖。1.20.1 中 `night`/`thermal` 仅以 HUD 染色近似（无真实后处理），光影包启用时相机画面降级为纯色/HUD 回退并报告 `camera unavailable: ... (F32 degraded) ...` 原因（屏幕 PBR 自发光由 F32 注册；详见 [Iris / 光影兼容](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Iris-compatibility)）。
 
 
 # English
-> wiki version: `0.0.0`.10
+> wiki version: `0.0.0`.11
 
 ## Root command
 
@@ -169,5 +169,5 @@ String and float scoreboards share the same subcommand layout. Data is stored pe
 
 - `set`: merges a camera override for the player's surface `identifier` (valid `namespace:path`) and sends it via `S2CMessageSurfaceCamera` (1031); `world` uses world coordinates, `player`/`entity` use eye-space offsets from an anchor (`anchor` entity argument; an empty selection sends `-1`), and `bone` uses the receiver's main-hand gun bone name; `vision` is `normal`/`night`/`thermal`; `durationMillis` is the transition time (0 for immediate).
 - `remove`: removes one surface override and restores its resource camera; `clear`: removes every override for the player; `state`: prints the override count and logs `[cgcmoverrider-debug] surface op=state ...`.
-- With server `enableSurfaceSystem=false`, `set` and skill actions are rejected with `surface op=apply_rejected ...`; existing overrides are re-sent after login, respawn, and dimension changes. In 1.20.1 `night`/`thermal` vision is only approximated with a HUD tint (no real post-process), and with an Iris/Oculus shader pack active the camera view falls back to solid-color/HUD rendering.
+- With server `enableSurfaceSystem=false`, `set` and skill actions are rejected with `surface op=apply_rejected ...`; existing overrides are re-sent after login, respawn, and dimension changes. In 1.20.1 `night`/`thermal` vision is only approximated with a HUD tint (no real post-process), and with an Iris/Oculus shader pack active the camera view falls back to solid-color/HUD rendering and reports a `camera unavailable: ... (F32 degraded) ...` reason (screen PBR emission is registered by F32; see [Iris compatibility](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Iris-compatibility#English)).
 

@@ -5,6 +5,8 @@
 - [主页](https://github.com/XColorful/CGC-Mixin-Overrider/wiki)
 	- ⚙️配置
 		- [配置项](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Configuration)
+	- 🧩兼容性
+		- [Iris / 光影兼容](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Iris-compatibility)
 	- 📦枪包数据
 		- [枪包扩展数据](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Extras-data)
 		- [枪械脚本 API](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Gun-script-API)
@@ -16,6 +18,8 @@
 - [Home](https://github.com/XColorful/CGC-Mixin-Overrider/wiki#English)
 	- ⚙️Configuration
 		- [Configuration](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Configuration#English)
+	- 🧩Compatibility
+		- [Iris compatibility](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Iris-compatibility#English)
 	- 📦Gunpack data
 		- [Gunpack extras](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Extras-data#English)
 		- [Gun script API](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Gun-script-API#English)

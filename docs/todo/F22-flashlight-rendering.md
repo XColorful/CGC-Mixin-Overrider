@@ -21,6 +21,7 @@
 
 - 上游已实现；手电筒是 Arcana 独有的世界空间体积光渲染特性，包含 chunk 渲染阶段注入、深度预渲染、后处理合成与光影兼容。
 - 依赖自定义 shader 资源与 Embeddium/Iris 兼容代码；状态通过 NBT 与网络同步。
+- F32 仅提供 `client/compat/iris/FlashlightShaderState` 能力查询与降级原因（无深度视图/状态捕获），见 [F32](F32-iris-integration.md)。
 
 ## 能否接到 CGC
 

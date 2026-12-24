@@ -20,6 +20,7 @@
 
 - 上游已实现；瞄具高级渲染依赖 TaCZ 瞄具渲染流程与客户端 shader/后期管线，支持 flicker 修复与资源预加载。
 - 与 Iris 光影兼容（`ScopeShaderPipelines`）和 CGC 自身瞄具渲染（F26/F27 相关）耦合。
+- F32 仅提供 `client/compat/iris/ScopeShaderPipelines` 能力查询与降级原因（无后处理 shader 资源，保持 HUD 染色覆盖层），见 [F32](F32-iris-integration.md)。
 
 ## 能否接到 CGC
 
