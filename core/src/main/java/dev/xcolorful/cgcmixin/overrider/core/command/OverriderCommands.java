@@ -6,6 +6,7 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.DumpCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.ScoreCommand;
+import dev.xcolorful.cgcmixin.overrider.core.command.sub.ShakeCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.SignalCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.VersionCommand;
 import net.minecraft.commands.CommandSourceStack;
@@ -42,7 +43,8 @@ public final class OverriderCommands {
                 .then(VersionCommand.get())
                 .then(DumpCommand.get())
                 .then(SignalCommand.get())
-                .then(ScoreCommand.get());
+                .then(ScoreCommand.get())
+                .then(ShakeCommand.get());
     }
 
     @NeedHumanReview
