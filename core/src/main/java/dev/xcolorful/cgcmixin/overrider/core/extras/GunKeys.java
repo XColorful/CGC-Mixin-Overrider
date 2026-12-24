@@ -33,6 +33,9 @@ public final class GunKeys {
 
     public static final String DURABILITY_DAMAGE = "DurabilityDamage";
     public static final String OVERRIDE_BLOCKING_POWER = "OverrideBlockingPower";
+    public static final String MISSILE_FLIGHT_PROFILE_TYPE = "MissileFlightProfileType";
+    public static final String ENFORCING_SIMPLE_LOCK_MODE = "EnforcingSimpleLockMode";
+    public static final String OVERRIDE_TEXTURE = "OverrideTexture";
 
     public static final String RECOIL_SUFFIX = "RecoilModifier";
     public static final String SPREAD_SUFFIX = "SpreadModifier";

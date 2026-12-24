@@ -2,6 +2,7 @@ package dev.xcolorful.cgcmixin.overrider.forgeclient;
 
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
 import dev.xcolorful.cgcmixin.overrider.client.camera.CameraManager;
+import dev.xcolorful.cgcmixin.overrider.client.camera.MissileCameraController;
 import dev.xcolorful.cgcmixin.overrider.client.camera.RemoteCameraSession;
 import dev.xcolorful.cgcmixin.overrider.client.camera.ViewStateManager;
 import dev.xcolorful.cgcmixin.overrider.client.config.RuntimeConfig;
@@ -49,6 +50,7 @@ public final class ForgeClientOverriderEvents {
         RotationController.reset();
         CameraManager.reset(false);
         RemoteCameraSession.reset();
+        MissileCameraController.reset();
         ViewStateManager.reset();
         CustomDisplayClientManager.reset();
         CustomHUDOverlay.reset();

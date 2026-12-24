@@ -109,6 +109,55 @@ public final class ServerConfig {
 
 
     /**
+     * 读取 jammingCheckDelay，配置尚未加载时回退到默认值 20。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getJammingCheckDelay() {
+        if (JAMMING_CHECK_DELAY == null) {
+            return 20;
+        }
+        try {
+            return JAMMING_CHECK_DELAY.get();
+        } catch (IllegalStateException notLoaded) {
+            return 20;
+        }
+    }
+
+    /**
+     * 读取 jammingEntities，配置尚未加载时回退到空列表。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static List<String> getJammingEntities() {
+        if (JAMMING_ENTITIES == null) {
+            return Collections.emptyList();
+        }
+        try {
+            List<String> value = JAMMING_ENTITIES.get();
+            return value == null ? Collections.emptyList() : value;
+        } catch (IllegalStateException notLoaded) {
+            return Collections.emptyList();
+        }
+    }
+
+    /**
+     * 读取 radarCheckDelay，配置尚未加载时回退到默认值 5。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getRadarCheckDelay() {
+        if (RADAR_CHECK_DELAY == null) {
+            return 5;
+        }
+        try {
+            return RADAR_CHECK_DELAY.get();
+        } catch (IllegalStateException notLoaded) {
+            return 5;
+        }
+    }
+
+    /**
      * 读取 rayTraceDistance，配置尚未加载时回退到默认值 128。
      */
     @NeedHumanReview

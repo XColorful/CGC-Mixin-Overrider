@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.forgeclient.mixin;
 
 import dev.xcolorful.cgcmixin.overrider.client.camera.CameraManager;
+import dev.xcolorful.cgcmixin.overrider.client.camera.MissileCameraController;
 import dev.xcolorful.cgcmixin.overrider.client.camera.RemoteCameraSession;
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientActionLockState;
 import dev.xcolorful.cgcmixin.overrider.client.rotation.RotationController;
@@ -28,6 +29,11 @@ public abstract class EntityTurnMixin {
     @Inject(method = "turn", at = @At("HEAD"), cancellable = true)
     private void cgcmoverrider$blockLockedTurn(double yaw, double pitch, CallbackInfo ci) {
         if ((Object) this != Minecraft.getInstance().player) {
+            return;
+        }
+        if (MissileCameraController.isActive()) {
+            MissileCameraController.turn(yaw, pitch);
+            ci.cancel();
             return;
         }
         if (ClientActionLockState.isLocked(ActionLockAction.ROTATE)

@@ -61,5 +61,15 @@
   "message.cgcmoverrider.hud.frostbite": "已向 %1$s 下发 %2$s tick 的冻伤覆盖层. ",
   "message.cgcmoverrider.hud.tv_started": "已为 %1$s 启动 TV 覆盖层（yaw=%2$s）. ",
   "message.cgcmoverrider.hud.tv_stopped": "已停止 %s 的 TV 覆盖层. ",
-  "message.cgcmoverrider.hud.invalid_argument": "无效的 HUD 参数：%s. "
+  "message.cgcmoverrider.hud.invalid_argument": "无效的 HUD 参数：%s. ",
+  "message.cgcmoverrider.missile.info": "导弹信息：%s",
+  "message.cgcmoverrider.missile.lock": "导弹锁定：%s",
+  "message.cgcmoverrider.missile.cleared": "已清空 %s 的导弹锁定状态. ",
+  "message.cgcmoverrider.missile.camera": "导弹相机：%s",
+  "message.cgcmoverrider.missile.unbound": "已解绑 %s 的导弹相机. ",
+  "message.cgcmoverrider.missile.enforcing": "强制简单锁定模式：%s. ",
+  "message.cgcmoverrider.missile.profile": "导弹飞行剖面覆盖：%s（%s）. ",
+  "message.cgcmoverrider.missile.skill_target": "技能锁定目标已设为 %1$s（#%2$s）. ",
+  "message.cgcmoverrider.missile.skill_cleared": "技能锁定覆盖已清空. ",
+  "message.cgcmoverrider.missile.skill_pos": "技能锁定位置已设为 (%s, %s, %s). "
 }

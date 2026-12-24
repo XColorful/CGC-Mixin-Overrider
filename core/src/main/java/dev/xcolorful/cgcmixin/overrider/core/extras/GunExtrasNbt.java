@@ -29,6 +29,9 @@ public final class GunExtrasNbt {
     public static final String AIM_SHAKE_FREQUENCY_MODIFIER = "AimShakeFrequencyModifier";
     public static final String DURABILITY_DAMAGE = "DurabilityDamage";
     public static final String OVERRIDE_BLOCKING_POWER = "OverrideBlockingPower";
+    public static final String MISSILE_FLIGHT_PROFILE_TYPE = GunKeys.MISSILE_FLIGHT_PROFILE_TYPE;
+    public static final String ENFORCING_SIMPLE_LOCK_MODE = GunKeys.ENFORCING_SIMPLE_LOCK_MODE;
+    public static final String OVERRIDE_TEXTURE = GunKeys.OVERRIDE_TEXTURE;
 
     private GunExtrasNbt() {
     }
@@ -117,6 +120,50 @@ public final class GunExtrasNbt {
             return null;
         }
         return root.getFloat(OVERRIDE_BLOCKING_POWER);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getEnforcingSimpleLocking(ItemStack gunItem) {
+        return getGunBoolean(gunItem, ENFORCING_SIMPLE_LOCK_MODE, false);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setEnforcingSimpleLocking(ItemStack gunItem, boolean value) {
+        setGunBoolean(gunItem, ENFORCING_SIMPLE_LOCK_MODE, value);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable Integer getMissileFlightProfileType(ItemStack gunItem) {
+        CompoundTag root = getGunRootTag(gunItem);
+        if (root == null || !root.contains(MISSILE_FLIGHT_PROFILE_TYPE, Tag.TAG_INT)) {
+            return null;
+        }
+        return root.getInt(MISSILE_FLIGHT_PROFILE_TYPE);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setMissileFlightProfileType(ItemStack gunItem, int value) {
+        if (value < 0) {
+            removeGunKey(gunItem, MISSILE_FLIGHT_PROFILE_TYPE);
+        } else {
+            setGunInt(gunItem, MISSILE_FLIGHT_PROFILE_TYPE, value);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable String getOverrideTexture(ItemStack gunItem) {
+        return getGunString(gunItem, OVERRIDE_TEXTURE);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setOverrideTexture(ItemStack gunItem, @Nullable String value) {
+        setGunString(gunItem, OVERRIDE_TEXTURE, value);
     }
 
     @NeedHumanReview

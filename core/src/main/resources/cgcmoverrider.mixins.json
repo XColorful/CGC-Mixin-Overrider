@@ -39,7 +39,8 @@
     "GunExtraAmmoMixin",
     "GunProjectileConstructorMixin",
     "GunInventoryAmmoMixin",
-    "GunItemUnderBarrelMixin"
+    "GunItemUnderBarrelMixin",
+    "ProjectileMissileMixin"
   ],
   "injectors": {
     "defaultRequire": 1

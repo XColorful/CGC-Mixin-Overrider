@@ -99,6 +99,7 @@ public final class ActionLockEventHandlers implements ICustomEventHandler {
 
     private static boolean isFireLocked(ServerPlayer player) {
         return ActionLockManager.shouldCancel(player, ActionLockAction.FIRE)
-                || ActionLockManager.shouldCancel(player, ActionLockAction.SHOOT_KEY);
+                || ActionLockManager.shouldCancel(player, ActionLockAction.SHOOT_KEY)
+                || ActionLockManager.shouldCancel(player, ActionLockAction.MISSILE_FIRE);
     }
 }
