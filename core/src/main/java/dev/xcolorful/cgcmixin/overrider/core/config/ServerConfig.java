@@ -75,6 +75,22 @@ public final class ServerConfig {
     }
 
     /**
+     * 读取 shouldDestroyBlock，配置尚未加载时回退到默认值 true。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getShouldDestroyBlock() {
+        if (SHOULD_DESTROY_BLOCK == null) {
+            return true;
+        }
+        try {
+            return SHOULD_DESTROY_BLOCK.get();
+        } catch (IllegalStateException notLoaded) {
+            return true;
+        }
+    }
+
+    /**
      * 读取 defaultBlockAimWhileReloading，配置尚未加载时回退到默认值 false。
      */
     @NeedHumanReview
