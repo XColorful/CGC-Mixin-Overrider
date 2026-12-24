@@ -45,8 +45,6 @@ public final class ForgeOverriderEvents {
 
     @NeedHumanReview
     @PureAiGenerated
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
         SkillReloadResult result = SkillReloadCoordinator.onServerStarted();
