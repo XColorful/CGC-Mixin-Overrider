@@ -6,6 +6,7 @@
 ## 基本信息
 
 - 分支：`fix/mixin-config-audit`（基于 `core1.20.1` 最新 `e62515d Merge pull request #16 from XColorful/feature/flashlight-and-scope-rendering`）
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/17（已合并）
 - 基线：`e62515d`（已包含 F22/F23 `feature/flashlight-and-scope-rendering`）
 - CGC 参考：`D:\Github\Custom-Gun-Continued` 的 `core1.20.1`（`f0991ebbb`）
 - 范围：审计本仓库全部 Mixin 的模块归属、包名与 mixin 配置登记，按 CGC 的 core / forge 双侧结构修复
