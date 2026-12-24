@@ -5,6 +5,7 @@ import dev.xcolorful.cgcmixin.overrider.client.event.ActionLockClientEventHandle
 import dev.xcolorful.cgcmixin.overrider.client.event.CameraClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.ClientOverriderEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.ClientResourceReloadHooks;
+import dev.xcolorful.cgcmixin.overrider.client.event.FlashlightClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.GunExtrasClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.GunSwitchClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.HudClientEventHandlers;
@@ -42,6 +43,7 @@ public final class ForgeClientOverriderSetup {
             RotationClientEventHandlers.registerAll(CustomGun.getEventRegister());
             CameraClientEventHandlers.registerAll(CustomGun.getEventRegister());
             HudClientEventHandlers.registerAll(CustomGun.getEventRegister());
+            FlashlightClientEventHandlers.registerAll(CustomGun.getEventRegister());
         });
     }
 

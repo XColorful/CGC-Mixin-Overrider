@@ -170,6 +170,29 @@ public final class GunExtrasNbt {
 
     @NeedHumanReview
     @PureAiGenerated
+    public static boolean hasFlashlightKey(ItemStack gunItem) {
+        CompoundTag root = getGunRootTag(gunItem);
+        return root != null && root.contains(GunKeys.FLASHLIGHT, Tag.TAG_BYTE);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getFlashlight(ItemStack gunItem) {
+        CompoundTag root = getGunRootTag(gunItem);
+        if (root != null && root.contains(GunKeys.FLASHLIGHT, Tag.TAG_BYTE)) {
+            return root.getBoolean(GunKeys.FLASHLIGHT);
+        }
+        return dev.xcolorful.cgcmixin.overrider.core.config.ServerConfig.getDefaultFlashlightState();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setFlashlight(ItemStack gunItem, boolean value) {
+        setGunBoolean(gunItem, GunKeys.FLASHLIGHT, value);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
     public static @Nullable Boolean getOverrideNightVision(ItemStack gunItem) {
         return getGunBooleanOrNull(gunItem, GunKeys.OVERRIDE_NIGHT_VISION);
     }

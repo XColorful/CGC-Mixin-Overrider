@@ -99,5 +99,8 @@
   "message.cgcmoverrider.skill.cancelled": "已取消 %2$s 的技能 %1$s（duration=%3$s）. ",
   "message.cgcmoverrider.skill.eval": "表达式结果：%s",
   "message.cgcmoverrider.skill.conditions": "已加载命名条件：%s",
-  "message.cgcmoverrider.skill.actions": "已注册动作：%s"
+  "message.cgcmoverrider.skill.actions": "已注册动作：%s",
+  "key.cgcmoverrider.toggle_flashlight": "切换手电筒",
+  "message.cgcmoverrider.gun.flashlight.success": "手电筒状态：%s. ",
+  "message.cgcmoverrider.gun.flashlight.rejected": "无法切换手电筒状态. "
 }

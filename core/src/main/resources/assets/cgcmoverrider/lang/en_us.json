@@ -99,5 +99,8 @@
   "message.cgcmoverrider.skill.cancelled": "Skill %s cancelled for %s (duration=%s). ",
   "message.cgcmoverrider.skill.eval": "Expression result: %s",
   "message.cgcmoverrider.skill.conditions": "Loaded conditions: %s",
-  "message.cgcmoverrider.skill.actions": "Registered actions: %s"
+  "message.cgcmoverrider.skill.actions": "Registered actions: %s",
+  "key.cgcmoverrider.toggle_flashlight": "Toggle Flashlight",
+  "message.cgcmoverrider.gun.flashlight.success": "Flashlight: %s. ",
+  "message.cgcmoverrider.gun.flashlight.rejected": "Cannot switch flashlight state. "
 }

@@ -7,6 +7,7 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageSwitchUnderBarrel;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageToggleFlashlight;
 import dev.xcolorful.cgcmixin.overrider.core.underbarrel.GunUnderBarrelResolver;
 import dev.xcolorful.customgun.client.api.entity.shooter.ILocalShooterGetter;
 import dev.xcolorful.customgun.client.api.event.IClientTickEvent;
@@ -121,6 +122,13 @@ public final class GunSwitchClientEventHandlers implements IEventHandler {
                     && IGunGetter.fromMainHand(player) != null
                     && GunUnderBarrelResolver.getValidUnderBarrel(mainHand) != null) {
                 SendUtils.sendMessageToServer(new C2SMessageSwitchUnderBarrel());
+            }
+            return;
+        }
+        IKeyMapping toggleFlashlight = OverriderKeyMappings.getToggleFlashlight();
+        if (toggleFlashlight != null && toggleFlashlight.matches(event.getKeyEvent())) {
+            if (!ClientGunSwitchState.isLocked() && IGunGetter.fromMainHand(player) != null) {
+                SendUtils.sendMessageToServer(new C2SMessageToggleFlashlight());
             }
         }
     }

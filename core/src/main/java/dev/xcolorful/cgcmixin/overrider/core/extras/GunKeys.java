@@ -41,6 +41,7 @@ public final class GunKeys {
     public static final String OVERRIDE_NIGHT_VISION = "OverrideNightVision";
     public static final String OVERRIDE_THERMAL_IMAGING = "OverrideThermalImaging";
     public static final String OVERRIDE_MONOCHROME = "OverrideMonochrome";
+    public static final String FLASHLIGHT = "Flashlight";
 
     public static final String RECOIL_SUFFIX = "RecoilModifier";
     public static final String SPREAD_SUFFIX = "SpreadModifier";

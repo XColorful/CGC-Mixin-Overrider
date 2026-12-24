@@ -2,6 +2,7 @@ package dev.xcolorful.cgcmixin.overrider.forgeclient.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.xcolorful.cgcmixin.overrider.client.config.ClientConfig;
+import dev.xcolorful.cgcmixin.overrider.client.render.flashlight.FlashlightAttachmentRenderer;
 import dev.xcolorful.cgcmixin.overrider.client.render.hook.ModelRenderHooks;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
@@ -96,18 +97,27 @@ public abstract class AttachmentRenderMixin {
         if (instance == null) {
             return;
         }
+        AttachmentModelObject flashlightModel;
         if (transformType.firstPerson()) {
             AttachmentModelObject model = instance.getAttachmentModel();
+            flashlightModel = model;
             if (model != null) {
                 ModelRenderHooks.dispatchFirstPersonRenderAfter(model, attachmentItem,
                         poseStack, transformType, light, overlay);
             }
         } else if (state[0]) {
             AttachmentModelObject lodModel = instance.getAttachmentModelLod();
+            flashlightModel = lodModel;
             if (lodModel != null) {
                 ModelRenderHooks.dispatchLodRenderAfter(lodModel, attachmentItem,
                         poseStack, transformType, light, overlay);
             }
+        } else {
+            flashlightModel = instance.getAttachmentModel();
+        }
+        if (flashlightModel != null) {
+            FlashlightAttachmentRenderer.render(poseStack, transformType, gunItem,
+                    iAttachment, attachmentItem, flashlightModel);
         }
     }
 }

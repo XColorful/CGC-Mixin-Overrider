@@ -25,6 +25,7 @@ public final class ServerConfig {
     public static IModConfigSpec<Integer> RADAR_CHECK_DELAY;
     public static IModConfigSpec<Integer> RAY_TRACE_DISTANCE;
     public static IModConfigSpec<Boolean> DEFAULT_LASER_STATE;
+    public static IModConfigSpec<Boolean> DEFAULT_FLASHLIGHT_STATE;
     public static IModConfigSpec<Boolean> DEFAULT_BLOCK_AIM_WHILE_RELOADING;
     public static IModConfigSpec<Boolean> RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX;
 
@@ -64,6 +65,9 @@ public final class ServerConfig {
 
         builder.addComment("Enable laser by default");
         DEFAULT_LASER_STATE = builder.addConfig("defaultLaserState", false);
+
+        builder.addComment("Enable flashlight by default when the gun has no explicit Flashlight NBT value");
+        DEFAULT_FLASHLIGHT_STATE = builder.addConfig("defaultFlashlightState", false);
 
         builder.addComment("Block aim while reloading by default");
         DEFAULT_BLOCK_AIM_WHILE_RELOADING = builder.addConfig("defaultBlockAimWhileReloading", false);
@@ -170,6 +174,22 @@ public final class ServerConfig {
             return RAY_TRACE_DISTANCE.get();
         } catch (IllegalStateException notLoaded) {
             return 128.0;
+        }
+    }
+
+    /**
+     * 读取 defaultFlashlightState，配置尚未加载时回退到默认值 false。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getDefaultFlashlightState() {
+        if (DEFAULT_FLASHLIGHT_STATE == null) {
+            return false;
+        }
+        try {
+            return DEFAULT_FLASHLIGHT_STATE.get();
+        } catch (IllegalStateException notLoaded) {
+            return false;
         }
     }
 
