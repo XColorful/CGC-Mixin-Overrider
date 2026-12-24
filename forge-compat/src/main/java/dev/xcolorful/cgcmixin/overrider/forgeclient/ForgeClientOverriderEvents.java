@@ -12,8 +12,11 @@ import dev.xcolorful.cgcmixin.overrider.client.gui.CustomHUDOverlay;
 import dev.xcolorful.cgcmixin.overrider.client.gui.FlashOverlay;
 import dev.xcolorful.cgcmixin.overrider.client.gui.FrostbiteOverlay;
 import dev.xcolorful.cgcmixin.overrider.client.gui.GunContextManager;
+import dev.xcolorful.cgcmixin.overrider.client.gui.ItemPreviewManager;
 import dev.xcolorful.cgcmixin.overrider.client.gui.TVOverlay;
 import dev.xcolorful.cgcmixin.overrider.client.gui.VariableManager;
+import dev.xcolorful.cgcmixin.overrider.client.gui.refit.PaintInteractionGuard;
+import dev.xcolorful.cgcmixin.overrider.client.gui.tooltip.TooltipExtensionHelper;
 import dev.xcolorful.cgcmixin.overrider.client.hook.ClientHookManager;
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientActionLockState;
 import dev.xcolorful.cgcmixin.overrider.client.model.CoplanarFaceSeparation;
@@ -26,10 +29,12 @@ import dev.xcolorful.cgcmixin.overrider.client.storage.PlayerExtrasClient;
 import dev.xcolorful.cgcmixin.overrider.client.texture.TextureOverrideResolver;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
@@ -74,6 +79,25 @@ public final class ForgeClientOverriderEvents {
         TextureOverrideResolver.clearCache();
         CoplanarFaceSeparation.clearCache();
         BeamRendererOverride.reset();
+        TooltipExtensionHelper.clearCache();
+        PaintInteractionGuard.reset();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @SubscribeEvent
+    public static void onScreenRenderPost(ScreenEvent.Render.Post event) {
+        ItemPreviewManager.onScreenRenderPost(event.getScreen(), event.getGuiGraphics());
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @SubscribeEvent
+    public static void onScreenOpening(ScreenEvent.Opening event) {
+        if (event.getNewScreen() instanceof InventoryScreen
+                && PaintInteractionGuard.shouldBlockInventoryScreen()) {
+            event.setNewScreen(null);
+        }
     }
 
     /**

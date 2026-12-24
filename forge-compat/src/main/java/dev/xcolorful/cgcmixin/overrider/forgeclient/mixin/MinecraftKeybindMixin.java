@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.forgeclient.mixin;
 
+import dev.xcolorful.cgcmixin.overrider.client.gui.refit.PaintInteractionGuard;
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientActionLockState;
 import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockAction;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
@@ -26,7 +27,8 @@ public abstract class MinecraftKeybindMixin {
     private void cgcmoverrider$releaseLockedKeybinds(CallbackInfo ci) {
         Minecraft mc = (Minecraft) (Object) this;
         Options options = mc.options;
-        if (ClientActionLockState.isLocked(ActionLockAction.INVENTORY)) {
+        if (ClientActionLockState.isLocked(ActionLockAction.INVENTORY)
+                || PaintInteractionGuard.shouldBlockInventoryInteraction()) {
             release(options.keyInventory);
             release(options.keyPickItem);
             release(options.keySwapOffhand);

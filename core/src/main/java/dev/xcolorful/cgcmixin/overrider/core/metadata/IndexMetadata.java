@@ -3,8 +3,11 @@ package dev.xcolorful.cgcmixin.overrider.core.metadata;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.extras.Extras;
+import dev.xcolorful.cgcmixin.overrider.core.extras.IndexExtraHolder;
+import dev.xcolorful.customgun.core.api.item.IAmmo;
 import dev.xcolorful.customgun.core.api.item.IAttachment;
 import dev.xcolorful.customgun.core.api.item.IGun;
+import dev.xcolorful.customgun.core.api.item.ammo.IAmmoGetter;
 import dev.xcolorful.customgun.core.api.item.attachment.AttachmentCategory;
 import dev.xcolorful.customgun.core.api.item.attachment.IAttachmentGetter;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
@@ -69,5 +72,58 @@ public final class IndexMetadata {
     public static List<String> getGunTooltipHideFlags(ResourceLocation gunLocation) {
         GunIndex gunIndex = ResourceApi.getGunIndex(gunLocation);
         return Extras.getIndexExtras(gunIndex).tooltipHideFlags();
+    }
+
+    /**
+     * F27 物品预览展示元数据；字段由 F01/F02 解析。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public record PreviewMetadata(
+            boolean enabled,
+            float scale,
+            float offsetX,
+            float offsetY,
+            float offsetZ,
+            @Nullable String title,
+            @Nullable String detail
+    ) {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable PreviewMetadata getPreviewMetadata(@Nullable ItemStack itemStack) {
+        if (itemStack == null || itemStack.isEmpty()) {
+            return null;
+        }
+        IGun iGun = IGunGetter.fromItemStack(itemStack);
+        if (iGun != null) {
+            return fromExtras(Extras.getIndexExtras(ResourceApi.getGunIndex(iGun.getGunLocation(itemStack))));
+        }
+        IAttachment iAttachment = IAttachmentGetter.fromItemStack(itemStack);
+        if (iAttachment != null) {
+            return fromExtras(Extras.getIndexExtras(
+                    ResourceApi.getAttachmentIndex(iAttachment.getAttachmentLocation(itemStack))));
+        }
+        IAmmo iAmmo = IAmmoGetter.fromItemStack(itemStack);
+        if (iAmmo != null) {
+            return fromExtras(Extras.getIndexExtras(
+                    ResourceApi.getAmmoIndex(iAmmo.getAmmoLocation(itemStack))));
+        }
+        return null;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static PreviewMetadata fromExtras(IndexExtraHolder extras) {
+        return new PreviewMetadata(
+                extras.preview(),
+                extras.previewScale(),
+                extras.previewOffsetX(),
+                extras.previewOffsetY(),
+                extras.previewOffsetZ(),
+                extras.previewTitle(),
+                extras.previewDetail()
+        );
     }
 }

@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.forgeclient.mixin;
 
+import dev.xcolorful.cgcmixin.overrider.client.gui.refit.PaintInteractionGuard;
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientActionLockState;
 import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockAction;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
@@ -22,7 +23,8 @@ public abstract class InventorySwapPaintMixin {
     @PureAiGenerated
     @Inject(method = "swapPaint", at = @At("HEAD"), cancellable = true)
     private void cgcmoverrider$blockLockedHotbarScroll(double amount, CallbackInfo ci) {
-        if (ClientActionLockState.isLocked(ActionLockAction.INVENTORY)) {
+        if (ClientActionLockState.isLocked(ActionLockAction.INVENTORY)
+                || PaintInteractionGuard.shouldBlockInventoryInteraction()) {
             ci.cancel();
         }
     }

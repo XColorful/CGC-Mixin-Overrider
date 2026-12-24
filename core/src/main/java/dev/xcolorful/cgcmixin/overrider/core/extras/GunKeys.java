@@ -20,6 +20,8 @@ public final class GunKeys {
     public static final String USING_UNDER_BARREL = "UsingUnderBarrel";
     public static final String EXTRA_AMMO = "ExtraAmmo";
     public static final String OVERRIDE_BULLET_AMOUNT = "OverrideBulletAmount";
+    public static final String HIDE_AMMO_COUNT = "HideAmmoCount";
+    public static final String OVERRIDE_AMMO_COUNT = "OverrideAmmoCount";
 
     public static final String RPM_MODIFIER = "RPMModifier";
     public static final String AIM_SHAKE_X_MODIFIER = "AimShakeXModifier";

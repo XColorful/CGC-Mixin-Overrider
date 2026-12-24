@@ -45,7 +45,16 @@
     "GunProjectileRendererMixin",
     "AmmoParticleSpawnerMixin",
     "AttachmentRenderMixin",
-    "GunFirstPersonRenderMixin"
+    "GunFirstPersonRenderMixin",
+    "GunTooltipMixin",
+    "GunStateInfoPartMixin",
+    "GunBaseInfoPartMixin",
+    "ClientGunTooltipExtensionMixin",
+    "AttachmentBaseInfoPartMixin",
+    "ClientAttachmentTooltipExtensionMixin",
+    "AmmoEnchantmentInfoPartMixin",
+    "ClientAmmoTooltipExtensionMixin",
+    "GunRefitScreenExtensionMixin"
   ],
   "injectors": {
     "defaultRequire": 1
