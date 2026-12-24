@@ -38,8 +38,8 @@
     - `LocalShooterSwitchFireModeLockMixin`：`LocalShooterSwitchFireMode#switchFireMode` HEAD 锁定判断
     - F15 既有 `LocalShooter*LockMixin`：条件合并 `ClientGunSwitchState.isLocked()`
   - 上述 API 是否需要兼容封装请审查确认
-- 推送状态：未推送（本仓库与本地 wiki 仅提交，等待用户批准）
-- PR：暂未创建
+- 推送状态：已推送 `feature/ammo-switching-and-under-barrel` 与本地 wiki
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/9（待审查）
 
 ## 提交记录
 
