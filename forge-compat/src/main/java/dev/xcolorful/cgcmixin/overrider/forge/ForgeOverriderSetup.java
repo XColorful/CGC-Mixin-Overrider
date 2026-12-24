@@ -13,6 +13,7 @@ import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityEventHandle
 import dev.xcolorful.cgcmixin.overrider.core.event.OverriderEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.hook.HookEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.missile.MissileEventHandlers;
+import dev.xcolorful.cgcmixin.overrider.core.paint.PaintServerEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.rotation.RotationEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.shield.ShieldEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.skill.SkillEventHandlers;
@@ -60,6 +61,7 @@ public final class ForgeOverriderSetup {
             RotationEventHandlers.registerAll(CustomGun.getEventRegister());
             CameraEventHandlers.registerAll(CustomGun.getEventRegister());
             MissileEventHandlers.registerAll(CustomGun.getEventRegister());
+            PaintServerEventHandlers.registerAll(CustomGun.getEventRegister());
             SkillEventHandlers.registerAll(CustomGun.getEventRegister());
         });
     }

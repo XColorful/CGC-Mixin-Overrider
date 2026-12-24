@@ -158,6 +158,30 @@ public final class GunExtrasNbt {
 
     @NeedHumanReview
     @PureAiGenerated
+    public static @Nullable String getGunUuid(ItemStack gunItem) {
+        String value = getGunString(gunItem, GunKeys.GUN_UUID);
+        if (value != null && !value.isEmpty()) {
+            return value;
+        }
+        return getGunString(gunItem, "Gun_UUID");
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean hasGunUuidKey(ItemStack gunItem) {
+        CompoundTag root = getGunRootTag(gunItem);
+        return root != null && root.contains(GunKeys.GUN_UUID, Tag.TAG_STRING)
+                && !root.getString(GunKeys.GUN_UUID).isEmpty();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setGunUuid(ItemStack gunItem, @Nullable String value) {
+        setGunString(gunItem, GunKeys.GUN_UUID, value);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
     public static @Nullable String getOverrideTexture(ItemStack gunItem) {
         return getGunString(gunItem, OVERRIDE_TEXTURE);
     }

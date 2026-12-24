@@ -16,6 +16,7 @@ import dev.xcolorful.cgcmixin.overrider.core.hud.HudManager;
 import dev.xcolorful.cgcmixin.overrider.core.missile.MissileJammingRules;
 import dev.xcolorful.cgcmixin.overrider.core.missile.MissileManager;
 import dev.xcolorful.cgcmixin.overrider.core.network.OverriderSyncService;
+import dev.xcolorful.cgcmixin.overrider.core.paint.PaintUuidService;
 import dev.xcolorful.cgcmixin.overrider.core.rotation.RotationManager;
 import dev.xcolorful.cgcmixin.overrider.core.signal.SignalManager;
 import dev.xcolorful.cgcmixin.overrider.core.skill.SkillManager;
@@ -60,6 +61,10 @@ public final class ForgeOverriderEvents {
         if (event.getEntity() instanceof ServerPlayer player) {
             ActionLockManager.initialize(player);
             OverriderSyncService.syncPlayer(player);
+            if (PaintUuidService.ensureGunUuid(player.getMainHandItem())) {
+                player.getInventory().setChanged();
+                player.containerMenu.broadcastChanges();
+            }
             SkillPlayerTracker.onPlayerLoggedIn(player);
         }
     }

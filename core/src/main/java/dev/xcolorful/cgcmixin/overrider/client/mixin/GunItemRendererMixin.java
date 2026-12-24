@@ -1,12 +1,16 @@
 package dev.xcolorful.cgcmixin.overrider.client.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.xcolorful.cgcmixin.overrider.client.render.paint.PaintResolver;
 import dev.xcolorful.cgcmixin.overrider.client.texture.TextureOverrideResolver;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.client.api.event.IRenderHandEvent;
 import dev.xcolorful.customgun.client.renderer.item.GunItemRenderer;
+import dev.xcolorful.customgun.client.api.resource.ClientResourceApi;
 import dev.xcolorful.customgun.client.resource.assets.display.GunDisplay;
+import dev.xcolorful.customgun.client.resource.assets.display._LodDisplay;
+import dev.xcolorful.customgun.client.resource.instance.assets.GunDisplayInstance;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.ResourceLocation;
@@ -41,9 +45,13 @@ public abstract class GunItemRendererMixin {
     @Inject(method = "getTextureLocation", at = @At("RETURN"), cancellable = true, remap = false)
     private void cgcmoverrider$overrideTextureLocation(ItemStack gunItem,
                                                        CallbackInfoReturnable<ResourceLocation> cir) {
-        ResourceLocation override = TextureOverrideResolver.resolveStaticOverride(gunItem);
-        if (override != null) {
-            cir.setReturnValue(override);
+        ResourceLocation original = cir.getReturnValue();
+        GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(gunItem);
+        ResourceLocation resolved = display == null
+                ? TextureOverrideResolver.resolveStaticOverride(gunItem)
+                : PaintResolver.resolve(gunItem, display, original, false);
+        if (resolved != null) {
+            cir.setReturnValue(resolved);
         }
     }
 
@@ -72,7 +80,12 @@ public abstract class GunItemRendererMixin {
                     target = "Ldev/xcolorful/customgun/client/resource/assets/display/GunDisplay;getTextureLocation()Lnet/minecraft/resources/ResourceLocation;"),
             remap = false)
     private ResourceLocation cgcmoverrider$overrideFirstPersonTexture(GunDisplay instance) {
-        return TextureOverrideResolver.resolve(CGCMOVERRIDER$CURRENT_ITEM.get(), instance.getTextureLocation());
+        ItemStack stack = CGCMOVERRIDER$CURRENT_ITEM.get();
+        ResourceLocation original = instance.getTextureLocation();
+        GunDisplayInstance display = stack == null ? null : ClientResourceApi.getGunDisplayInstance(stack);
+        return display == null
+                ? TextureOverrideResolver.resolve(stack, original)
+                : PaintResolver.resolve(stack, display, original, false);
     }
 
     @NeedHumanReview
@@ -100,6 +113,26 @@ public abstract class GunItemRendererMixin {
                     target = "Ldev/xcolorful/customgun/client/resource/assets/display/GunDisplay;getTextureLocation()Lnet/minecraft/resources/ResourceLocation;"),
             remap = false)
     private ResourceLocation cgcmoverrider$overrideItemTexture(GunDisplay instance) {
-        return TextureOverrideResolver.resolve(CGCMOVERRIDER$CURRENT_ITEM.get(), instance.getTextureLocation());
+        ItemStack stack = CGCMOVERRIDER$CURRENT_ITEM.get();
+        ResourceLocation original = instance.getTextureLocation();
+        GunDisplayInstance display = stack == null ? null : ClientResourceApi.getGunDisplayInstance(stack);
+        return display == null
+                ? TextureOverrideResolver.resolve(stack, original)
+                : PaintResolver.resolve(stack, display, original, false);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Redirect(method = "renderByItem",
+            at = @At(value = "INVOKE",
+                    target = "Ldev/xcolorful/customgun/client/resource/assets/display/_LodDisplay;getTextureLocation()Lnet/minecraft/resources/ResourceLocation;"),
+            remap = false)
+    private ResourceLocation cgcmoverrider$overrideLodItemTexture(_LodDisplay instance) {
+        ItemStack stack = CGCMOVERRIDER$CURRENT_ITEM.get();
+        ResourceLocation original = instance.getTextureLocation();
+        GunDisplayInstance display = stack == null ? null : ClientResourceApi.getGunDisplayInstance(stack);
+        return display == null
+                ? TextureOverrideResolver.resolve(stack, original)
+                : PaintResolver.resolve(stack, display, original, true);
     }
 }
