@@ -35,8 +35,8 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
 | F11 | [枪械脚本 API 与 NBT 属性修饰](docs/todo/F11-gun-script-api-and-nbt-modifiers.md) | 🚧 部分完成 | 已实现 `GunScriptApi` Common/Client/Server 扩展方法、`GunKeys` NBT 乘数（RPM/Aim/Reload/Bolt/Draw/JumpSpread/Recoil/Spread）、五项行为开关与计分板 getter/setter（复用 F30）；F12/F13/F14 钩子为预留接口，客户端浮点/字符串变量缓存待 F13，未做运行时验证 |
-| F12 | [技能系统定义与触发](docs/todo/F12-skill-system.md) | ⚠️ 待办 | YAML 技能定义、触发类型、冷却、分组、条件匹配、重载事务与正则匹配 |
-| F13 | [条件系统与表达式引擎](docs/todo/F13-conditions-and-expressions.md) | ⚠️ 待办 | 条件列表、EvalEx 表达式、变量与选择器、相机射线追踪条件 |
+| F12 | [技能系统定义与触发](docs/todo/F12-skill-system.md) | 🚧 部分完成 | 已实现 YAML 技能/条件/动作配置与本地/资源包加载、重载事务与资源重载监听、TriggerType 与 CGC/Overrider 事件/信号/玩家 tick 触发、冷却/频率/保持检查/反向动作、SkillScheduler、动作子集（TriggerSignal/Message/RunCommand/Modify 子集/CancelSkill/Chain/Branch/Timer）与 `/cgcmoverrider skill` 指令、F11 钩子贯通；部分输入类触发（ON_ACTION_1..4/ON_WHEEL_SCROLL/FLASHLIGHT/LASER/AUTO_BURST 等）未接入来源，F14 完整动作库待后续，未运行时验证 |
+| F13 | [条件系统与表达式引擎](docs/todo/F13-conditions-and-expressions.md) | 🚧 部分完成 | 已实现自包含 YAML 子集解析器、全部上游内置条件与命名条件组、自包含表达式求值器/变量/选择器/模板、表达式数据与实例、相机追踪 fallback 与求值作用域、ModInfoProvider/Forge 适配及 F11 parseExpression/storeLockingTarget 接入；未引入 EvalEx，表达式/部分变量与上游存在语法和语义差异，未运行时验证 |
 | F14 | [技能动作库](docs/todo/F14-skill-actions.md) | ⚠️ 待办 | Dash / ForceFire / ForceRotation / GenerateBullet / SetAmmoType / SetHUD / NBTEdit / RunCommand / Summon 等动作 |
 | F15 | [动作锁与输入/交互禁用](docs/todo/F15-action-lock-and-input-disable.md) | 🚧 部分完成 | 已实现 `ActionLockManager` 定时/状态/内部锁、`S2CActionLockState`（1006）revision 同步、客户端输入屏蔽与服务端丢弃/背包/交互拦截、`DisableItem` 物品冷却及 F11/F14/F16 接口；`MISSILE_FIRE` 仅保留枚举，F10 钩爪锁字段待消费，未做运行时验证 |
 | F16 | [视角旋转限制与强制转向](docs/todo/F16-rotation-limits-and-force-rotation.md) | 🚧 部分完成 | 已实现 `RotationLimit`/`RotationMath`/`RotationSpec`/`ForceRotationSpec`、服务端 `RotationManager` 定时/状态限制与平滑强制转向、`S2CMessageRotationState`（1010）/`S2CMessageForceRotation`（1011）同步、客户端 `RotationController` 输入钳制与强制转向、F15 `ROTATE`/状态锁联动及 `/cgcmoverrider rotation` 调试指令；F12/F14 动作配置与技能触发仅提供接口未接入，未做运行时验证 |

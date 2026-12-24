@@ -27,6 +27,11 @@
 | `/cgcmoverrider camera <path\|remote\|stop\|state\|trace> ...` | 触发镜头路径/远程相机、停止并恢复视角、查询服务端解析视角、按视角射线追踪（写入 `[cgcmoverrider-debug] camera op=...` 日志） |
 | `/cgcmoverrider display <spawn\|update\|remove\|list> ...` | 生成/更新/移除/列出 F18 自定义展示实体（写入 `[cgcmoverrider-debug] display ...` 日志） |
 | `/cgcmoverrider hud <add\|remove\|clear\|flash\|frostbite\|tv\|tvstop> ...` | 下发/移除自定义 HUD 元素并触发闪光、冻伤与 TV 覆盖层（写入 `[cgcmoverrider-debug] hud ...` 日志） |
+| `/cgcmoverrider skill reload\|list` | 事务重载本地/数据包技能定义并列出已加载技能、命名条件/动作数量 |
+| `/cgcmoverrider skill trigger\|reverse <player> <trigger> [magicNum]` | 手动触发/反向触发指定玩家的技能触发器（写入 `[cgcmoverrider-debug] skill ...` 日志） |
+| `/cgcmoverrider skill cancel <player> <skill> [duration] [runRemaining]` | 取消指定玩家的技能或设置取消持续时间，可选择立即执行剩余调度任务 |
+| `/cgcmoverrider skill eval <player> <expression>` | 以指定玩家为上下文求值 F13 表达式并返回字符串结果 |
+| `/cgcmoverrider skill conditions\|actions` | 列出已加载的命名条件/动作 |
 
 ## F30 配置、指令与计分板（待测试）
 
@@ -288,6 +293,28 @@
 ## 当前测试
 
 > 本节记录 `feature/missile-and-sound-hooks` 分支新增的 F09 / F25 待测试项；均未做运行时验证。需要客户端与服务端同时使用本分支构建，服务端指令需要权限等级 2。
+
+### F12 / F13 技能系统、条件与表达式（待测试）
+
+> 需要服务端使用本分支构建；调试指令需要权限等级 2。准备 `config/cgcmoverrider/` 本地技能/条件/动作/值文件或数据包 `expansions/`/`cgcmoverrider/` 路径下的 YAML 资源包，以及可触发射击/换弹/瞄准/护盾/弹丸/近战事件的测试环境。首版动作库仅有 TriggerSignal/Message/RunCommand/Modify 子集/CancelSkill/Chain/Branch/Timer，未知动作会在首次执行时输出告警。
+
+- [ ] 服务端启动日志出现 `Initial skill reload: success=true`，无技能加载异常；无 `config/cgcmoverrider` 目录时正常空载
+- [ ] 在 `config/cgcmoverrider/skills/` 放置含 `Name`/`Trigger`/`Flags`/`Conditions`/`Actions`（如 `ON_PLAYER_TICK` + `TriggerProbability: 100` + `Message`/`TriggerSignal`）的 YAML：`/cgcmoverrider skill reload` 返回本地/数据包计数，`/cgcmoverrider skill list` 列出技能；放入非法 YAML 后重载失败并保留旧技能（事务回滚）且日志有错误来源
+- [ ] `/cgcmoverrider skill trigger <player> <trigger> [magicNum]` 与 `reverse`：手动触发目标技能与反向动作，日志出现 `[cgcmoverrider-debug] skill ...`；`cancel <player> <skill> <duration> [runRemaining]` 取消状态与调度任务符合预期
+- [ ] 可逆触发联动：`ON_AIM`、`ON_CROUCH`/`ON_STAND`、`ON_SPRINT`/`ON_STOP_SPRINT`、`ON_MOVE`/`ON_STOP_MOVE`、`ON_MAIN_HAND`、`ON_OFF_HAND`、`ON_HOT_BAR`、`ON_CHARGE`、`ON_LOCKING_TARGET` 进入触发技能、离开触发 `ReverseActions`；同时 `/cgcmoverrider actionlock statusenter/statusleave` / `get` 可观察到状态锁
+- [ ] 实际事件：射击（`ON_SHOOT`）、开火前置/换弹（`ON_PRE_RELOAD`/`ON_POST_RELOAD`/`ON_RELOAD`）、瞄准（`ON_AIM`）、切枪（`ON_SWITCH_TO_GUN`）、切弹（`REQUEST_CHANGE_AMMO` 与 `ON_SWITCH_AMMO`）、下挂切换（`ON_SWITCH_TO_UNDER_BARREL`）、切开火模式、检视、近战攻击/命中/击杀、受击/死亡、弹丸命中实体/方块/击杀、子弹生成/丢弃/穿透/偏转/爆炸命中/爆炸击杀、护盾格挡/破盾、钩爪附着/脱离、倍率切换、爬行、改装（配件缓存变化）等触发对应技能
+- [ ] `ON_SIGNAL`：`/cgcmoverrider signal test_signal 40` 后，对应快捷栏槽位持有匹配枪械的技能触发；`SignalState` 条件与 `SignalLife` 表达式读取剩余 tick 与预期一致；负时长瞬时触发后 `SignalState` 为 false
+- [ ] 冷却与频率：同一技能 `Cooldown`/`CooldownGroup` 在冷却内不重复触发；`Frequency` 与 `KeepCheckTimes` 按 tick 周期检查；`TriggerProbability` 与 `RepeatTimes`/`RepeatDelay` 行为符合配置；`ReverseTriggerConditions` 冲突配置（NEED_TRIGGER_ONCE 与 NEED_NO_FAIL 同时存在）加载时报错
+- [ ] 条件匹配：`Guns`/`Attachments`/`Lore`/`Name`（含 `UseRegex: true` 正则）分别匹配对应枪械、配件、描述文本与 `gunpack_skills.json` 映射；`StrictSourceMode` 对子弹来源枪械的判定与主手一致
+- [ ] 内置条件：逐个验证 `AmmoCount`、`AmmoType`、`ArmorType`、`Biome`、`BulletFlyingTime`、`Chain`、`DamageType`、`EntityInRange`、`HasAttachment`、`HasEffect`、`HasItem`/`ConsumeItem`、`HasMod`、`HasNBT`、`HasPermission`、`HitBlockType`、`IsBraced`、`IsChangeAttachment`、`SelfStandsOn`、`SignalState`、`TargetIsEntities`、`TargetIsPlayer`、`Time`、`Variables`、`Weather`、`WorldType`；缺失上下文时返回 false 不抛异常
+- [ ] `ConditionExpression`：`ALL_TRUE`、`ALL_FALSE` 与自定义 `C1 && !C2` 等组合表达式结果正确，条件结果通过 `C1..Cn` 注入
+- [ ] 表达式求值：`/cgcmoverrider skill eval <player> "<expression>"` 验证算术/比较/逻辑/三目/字符串/函数（`str/double/int/bool/signalLife/getMainHandNBT/getSelfNBT/genUUID` 等）与变量前缀优先级（`Val_`、`VarFloat_`/`VarString_`、`Var_`、`PAPI_`/`VarPAPI_`、`Self`/`Target`/`VarSelf`/`VarTarget`/`Var`/裸变量）；模板 `$1..$n` 替换正确
+- [ ] 选择器：`self`/`raw_target`/`target`/`bullet`/`raycast`/`entity`/`fixed_pos`/`vanilla`/`locking_target` 在有/无相机状态与目标上下文下返回预期实体列表；无相机状态时按玩家/实体视角 fallback 的射线追踪结果合理
+- [ ] `values.json` / `values.yml` 的 `Val_` 值生效，资源包优先级与本地覆盖符合预期；`volatile_variables.yml` 可被解析且无异常
+- [ ] F11 脚本 API 贯通：枪械脚本调用 `parseExpression` 返回求值结果、`modify` 修改 `HP`/`MaxHP`/`Hunger`/`AmmoCount` 或修饰键可观测、`storeLockingTarget` 后在 `/cgcmoverrider missile lock` 出现技能锁定目标
+- [ ] 资源重载：运行中修改/新增本地技能或资源包 `expansions/{skills,conditions,actions}`/`cgcmoverrider/{skills,conditions,actions}` YAML 后触发 `/reload` 或数据包重载，服务端在下一 tick 事务重载且无异常；客户端无新增消息/解码错误
+- [ ] 登出/重生/切换维度/服务端停止后技能冷却、反向动作、保持检查、调度任务与 `ActionLockManager` 状态清理正常；重进后登录主/副手/快捷栏技能按配置触发
+- [ ] 启动日志无本分支新增 Mixin 失败；`core` 无平台 import；无新增网络消息 ID 冲突；未知动作出现 `[cgcmoverrider] Action '...' is not implemented yet (F14 ...)` 告警且服务端不崩溃
 
 ### F09 导弹制导与锁定对抗
 

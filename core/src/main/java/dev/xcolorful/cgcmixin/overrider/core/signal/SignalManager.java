@@ -2,8 +2,12 @@ package dev.xcolorful.cgcmixin.overrider.core.signal;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.skill.SkillManager;
+import dev.xcolorful.cgcmixin.overrider.core.skill.TriggerType;
+import dev.xcolorful.cgcmixin.overrider.core.skill.context.SkillContext;
 import dev.xcolorful.customgun.CustomGun;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -11,8 +15,8 @@ import java.util.Map;
 /**
  * 全局信号状态管理（对应上游 SignalManager）。
  * <p>
- * 当前仅维护信号过期时间与查询；触发技能（F12 的 ON_SIGNAL 等）尚未实现，
- * 后续由技能系统调用 {@link #dispatchSignal(String, int)} 与 {@link #isSignalActive(String)}。
+ * 维护信号过期时间与查询；{@link #dispatchSignal(String, int)} 会按玩家背包槽位触发
+ * F12 {@code ON_SIGNAL} 技能（对应上游 SignalManager 行为）。
  */
 @NeedHumanReview
 @PureAiGenerated
@@ -32,6 +36,16 @@ public final class SignalManager {
                 return;
             }
             SIGNAL_MAP.put(signal, server.getTickCount() + duration);
+        }
+        MinecraftServer server = CustomGun.getMinecraftServer();
+        if (server != null) {
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                int containerSize = player.getInventory().getContainerSize();
+                for (int index = 0; index < containerSize; index++) {
+                    SkillManager.trigger(TriggerType.ON_SIGNAL,
+                            new SkillContext(player).setSignal(signal), index);
+                }
+            }
         }
     }
 

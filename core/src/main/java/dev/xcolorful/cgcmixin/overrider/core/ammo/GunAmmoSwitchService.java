@@ -11,6 +11,9 @@ import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
 import dev.xcolorful.cgcmixin.overrider.core.extras.SwitchAmmoCondition;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageGunSwitchState;
+import dev.xcolorful.cgcmixin.overrider.core.skill.SkillManager;
+import dev.xcolorful.cgcmixin.overrider.core.skill.TriggerType;
+import dev.xcolorful.cgcmixin.overrider.core.skill.context.SkillContext;
 import dev.xcolorful.customgun.core.api.entity.ILivingShooter;
 import dev.xcolorful.customgun.core.api.entity.ShooterProperty;
 import dev.xcolorful.customgun.core.api.entity.shooter.ILivingShooterGetter;
@@ -56,6 +59,8 @@ public final class GunAmmoSwitchService {
         if (player == null || ammoId == null) {
             return false;
         }
+        SkillManager.trigger(TriggerType.REQUEST_CHANGE_AMMO,
+                new SkillContext(player).setRequestedAmmoId(ammoId));
         ItemStack gunItem = player.getMainHandItem();
         IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
