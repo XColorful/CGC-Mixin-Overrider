@@ -37,8 +37,8 @@
     - `CgcmOverriderForge`：在模组构造阶段调用 `CustomDisplayEntities.registerAll(FMLJavaModLoadingContext.get().getModEventBus())`（`IRegistrar.registerEntity` 黑魔法仅支持 `GunProjectile`，故直接使用 `ENTITY_TYPES.register(...)` + `registerAll`）
     - `DefaultGunHudMixin`：`@Mixin(value = DefaultGunHud.class, remap = false)`，`@Inject` 到私有方法 `onPrepareRenderGui(IPrepareRenderGuiEvent)` 与 `onRenderGui(IRenderGuiEvent)` 的 HEAD，主手枪械 `extras.show_hud == false` 时 cancel；refmap 不参与 CGC 类重映射
   - 上述 API 是否需要兼容封装请审查确认
-- 推送状态：未推送（本地分支与本地 wiki 提交）
-- PR：未创建（待审查与测试通过后由用户决定）
+- 推送状态：已推送 `feature/custom-display-and-hud-overlays` 与本地 wiki
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/11（待审查）
 
 ## 提交记录
 
