@@ -193,6 +193,22 @@ public final class GunExtrasNbt {
 
     @NeedHumanReview
     @PureAiGenerated
+    public static int getOverrideBulletAmount(ItemStack gunItem) {
+        return getGunInt(gunItem, GunKeys.OVERRIDE_BULLET_AMOUNT, -1);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setOverrideBulletAmount(ItemStack gunItem, @Nullable Integer value) {
+        if (value == null || value < 0) {
+            removeGunKey(gunItem, GunKeys.OVERRIDE_BULLET_AMOUNT);
+        } else {
+            setGunInt(gunItem, GunKeys.OVERRIDE_BULLET_AMOUNT, value);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
     public static boolean getGunBoolean(ItemStack gunItem, String key, boolean defaultValue) {
         CompoundTag root = getGunRootTag(gunItem);
         if (root == null || !root.contains(key, Tag.TAG_BYTE)) {

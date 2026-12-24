@@ -27,5 +27,12 @@
   "tooltip.cgcmoverrider.durability": "耐久：%s / %s",
   "itemGroup.cgcmoverrider.misc": "杂项",
   "itemGroup.cgcmoverrider.module": "模块",
-  "customgun.attachmentcategory.module": "模块"
+  "customgun.attachmentcategory.module": "模块",
+  "key.cgcmoverrider": "CGC Mixin Overrider",
+  "key.cgcmoverrider.switch_ammo": "切换弹种",
+  "screen.cgcmoverrider.select_ammo": "选择弹种",
+  "message.cgcmoverrider.gun.no_gun": "主手不是枪械. ",
+  "message.cgcmoverrider.gun.info": "枪械信息：%s",
+  "message.cgcmoverrider.gun.switch_ammo.success": "已切换弹种为 %s. ",
+  "message.cgcmoverrider.gun.switch_ammo.rejected": "无法切换弹种为 %s. "
 }

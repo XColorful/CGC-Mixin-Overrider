@@ -122,4 +122,20 @@ public final class ServerConfig {
             return false;
         }
     }
+
+    /**
+     * 读取 returnAmmoAllTypeCreativeAmmoBox，配置尚未加载时回退到默认值 false。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getReturnAmmoAllTypeCreativeAmmoBox() {
+        if (RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX == null) {
+            return false;
+        }
+        try {
+            return RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX.get();
+        } catch (IllegalStateException notLoaded) {
+            return false;
+        }
+    }
 }

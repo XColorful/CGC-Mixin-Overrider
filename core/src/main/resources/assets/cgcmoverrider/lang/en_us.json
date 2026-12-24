@@ -27,5 +27,12 @@
   "tooltip.cgcmoverrider.durability": "Durability: %s / %s",
   "itemGroup.cgcmoverrider.misc": "Misc",
   "itemGroup.cgcmoverrider.module": "Module",
-  "customgun.attachmentcategory.module": "Module"
+  "customgun.attachmentcategory.module": "Module",
+  "key.cgcmoverrider": "CGC Mixin Overrider",
+  "key.cgcmoverrider.switch_ammo": "Switch Ammo Type",
+  "screen.cgcmoverrider.select_ammo": "Select Ammo",
+  "message.cgcmoverrider.gun.no_gun": "Main hand is not a gun. ",
+  "message.cgcmoverrider.gun.info": "Gun Info: %s",
+  "message.cgcmoverrider.gun.switch_ammo.success": "Switched ammo type to %s. ",
+  "message.cgcmoverrider.gun.switch_ammo.rejected": "Cannot switch ammo type to %s. "
 }

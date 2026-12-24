@@ -5,9 +5,11 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import dev.xcolorful.customgun.core.api.resource.ResourceApi;
+import dev.xcolorful.customgun.core.resource.instance.data.AttachmentIndexInstance;
 import dev.xcolorful.customgun.core.resource.instance.data.GunIndexInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * 从 CGC 物品与服务端/客户端资源索引中读取扩展数据的查询入口。
@@ -37,5 +39,15 @@ public final class ExtrasLookup {
             return Extras.getGunExtras(null);
         }
         return Extras.getGunExtras(gunIndexInstance.getGunData());
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static AttachmentExtraHolder getAttachmentExtras(@Nullable ResourceLocation attachmentLocation) {
+        AttachmentIndexInstance attachmentIndexInstance = ResourceApi.getAttachmentIndexInstance(attachmentLocation);
+        if (attachmentIndexInstance == null) {
+            return Extras.getAttachmentExtras(null);
+        }
+        return Extras.getAttachmentExtras(attachmentIndexInstance.getAttachmentData());
     }
 }

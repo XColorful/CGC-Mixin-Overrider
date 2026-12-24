@@ -326,6 +326,55 @@ public abstract class GunScriptApiMixin {
     @NeedHumanReview
     @PureAiGenerated
     @Unique
+    public String getCurrentAmmoId() {
+        return GunScriptApiCommon.getCurrentAmmoId(this.gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Unique
+    public int getCurrentAmmoAmount() {
+        return GunScriptApiCommon.getCurrentAmmoAmount(this.gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Unique
+    public @Nullable Object getAvailableAmmoIds() {
+        return GunScriptApiCommon.getAvailableAmmoIdsLuaTable(this.gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Unique
+    public int getConsumableAmmoCount() {
+        return GunScriptApiCommon.getConsumableAmmoCount(this.iLivingShooter, this.livingShooter, this.iGun, this.gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Unique
+    public int consumeAmmoOnce() {
+        return GunScriptApiCommon.consumeAmmoOnce(this.iLivingShooter, this.livingShooter, this.iGun, this.gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Unique
+    public int getOverrideBulletAmount() {
+        return GunScriptApiCommon.getOverrideBulletAmount(this.gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Unique
+    public void setOverrideBulletAmount(int value) {
+        GunScriptApiCommon.setOverrideBulletAmount(this.livingShooter, this.gunItem, value);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Unique
     public CompoundTag getUnderBarrelRootTag() {
         return GunScriptApiCommon.getUnderBarrelRootTag(this.gunItem);
     }

@@ -97,4 +97,40 @@ public record GunExtraAmmo(
             return null;
         }
     }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public boolean isInherit() {
+        return inherit;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public boolean isOverrideGunBaseAmmo() {
+        return overrideGunBaseAmmo;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public boolean isTriggerBaseAmmoReloadEvent() {
+        return triggerBaseAmmoReloadEvent;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public boolean isHide() {
+        return hide || overrideGunBaseAmmo;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public boolean isAutoModelControl() {
+        return autoModelControl;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public float getChangeModelDelay() {
+        return changeModelDelay;
+    }
 }

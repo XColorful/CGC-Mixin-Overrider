@@ -2,9 +2,12 @@ package dev.xcolorful.cgcmixin.overrider.core.script;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunKeys;
+import dev.xcolorful.customgun.core.api.entity.ILivingShooter;
 import dev.xcolorful.customgun.core.api.entity.ShootState;
+import dev.xcolorful.customgun.core.api.item.IGun;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
@@ -500,5 +503,86 @@ public final class GunScriptApiCommon {
             case "JumpSpread" -> GunKeys.JUMP_SPREAD_MODIFIER;
             default -> name;
         };
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static String getCurrentAmmoId(ItemStack gunItem) {
+        ResourceLocation ammoId = GunExtraAmmoResolver.getCurrentAmmoId(gunItem);
+        return ammoId == null ? "" : ammoId.toString();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getCurrentAmmoAmount(ItemStack gunItem) {
+        return GunExtraAmmoResolver.getCurrentAmmoAmount(GunExtraAmmoResolver.getGunData(gunItem), gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static java.util.List<ResourceLocation> getAvailableAmmoIds(ItemStack gunItem) {
+        return GunExtraAmmoResolver.getSelectableAmmoIds(gunItem);
+    }
+
+    /**
+     * 通过反射构造 LuaJ 1-based 字符串表，避免 Overrider 编译期引入 LuaJ 第三方依赖；
+     * LuaJ 由 CGC 脚本引擎在运行时提供。返回类型为 Object，实际值为 LuaTable。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable Object getAvailableAmmoIdsLuaTable(ItemStack gunItem) {
+        java.util.List<ResourceLocation> ammoIds = getAvailableAmmoIds(gunItem);
+        try {
+            Class<?> luaValueClass = Class.forName("org.luaj.vm2.LuaValue");
+            Class<?> luaTableClass = Class.forName("org.luaj.vm2.LuaTable");
+            Object table = luaTableClass.getDeclaredConstructor().newInstance();
+            java.lang.reflect.Method valueOf = luaValueClass.getMethod("valueOf", String.class);
+            java.lang.reflect.Method set = luaTableClass.getMethod("set", int.class, luaValueClass);
+            for (int i = 0; i < ammoIds.size(); i++) {
+                Object value = valueOf.invoke(null, ammoIds.get(i).toString());
+                set.invoke(table, i + 1, value);
+            }
+            return table;
+        } catch (ReflectiveOperationException e) {
+            dev.xcolorful.cgcmixin.overrider.CgcmOverrider.LOGGER.warn("Failed to create LuaTable for available ammo ids", e);
+            return null;
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getConsumableAmmoCount(@Nullable ILivingShooter iLivingShooter,
+                                             @Nullable LivingEntity livingShooter,
+                                             @Nullable IGun iGun, ItemStack gunItem) {
+        if (iGun == null || livingShooter == null) {
+            return 0;
+        }
+        return iGun.getConsumableAmmoCount(livingShooter, gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int consumeAmmoOnce(@Nullable ILivingShooter iLivingShooter,
+                                      @Nullable LivingEntity livingShooter,
+                                      @Nullable IGun iGun, ItemStack gunItem) {
+        if (iGun == null || livingShooter == null) {
+            return 0;
+        }
+        return iGun.consumeAmmoOnce(livingShooter, gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getOverrideBulletAmount(ItemStack gunItem) {
+        return GunExtrasNbt.getOverrideBulletAmount(gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setOverrideBulletAmount(@Nullable LivingEntity shooter, ItemStack gunItem, int value) {
+        GunExtrasNbt.setOverrideBulletAmount(gunItem, value < 0 ? null : value);
+        if (shooter != null) {
+            GunExtrasNbt.refreshModifierCache(gunItem, shooter);
+        }
     }
 }
