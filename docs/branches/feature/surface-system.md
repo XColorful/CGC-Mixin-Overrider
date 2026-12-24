@@ -11,10 +11,11 @@
 - 范围：`TODO.md` 中 F21 屏幕画面与监控台系统（尽可能完整，受限制能力降级并明确记录）
 - 提交：
   - `06fc0c2` feat: implement F21 surface system with degraded rendering paths
-  - 本次文档提交：TODO / TESTING / F21 待办文档 / 分支记录 / docs/wiki 同步
+  - `851f82e` fix: bind framebuffer read/draw targets before surface blit（审查时修正 `RenderTarget.bindRead` 误用，改用 GL30 READ/DRAW framebuffer 绑定后 blit）
+  - `bada4f3` docs: record F21 surface system status, tests and wiki
   - 本地 wiki 提交：`73c35b8` wiki: document F21 surface system config, commands and files（`D:\Github\CGC-Mixin-Overrider.wiki`，未推送）
 - 编译验证：执行 `JAVA_HOME="E:/Software/Minecraft/JDK/jdk-17" JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8 ./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline`
-  - 结果：退出码 `0`，`BUILD SUCCESSFUL in 47s`
+  - 结果：退出码 `0`，`BUILD SUCCESSFUL in 48s`（修正 blit 绑定后再次执行通过；修正前为 47s）
   - 警告：编译输出 22 条警告（本分支新增 3 条 `ResourceLocation(String, String)` 构造器弃用警告，与仓库既有写法一致；其余为既有告警），无本分支编译错误；Mixin 注解处理器未报告新增 Mixin 目标错误，refmap 已映射 `GameRendererSurfaceMixin`/`MinecraftSurfaceMixin`/`LevelRendererSurfaceMixin` 的 vanilla 目标；`LightTextureAccessMixin` 的 `@Shadow` 字段映射落在生成的 `compileJava-mappings.tsrg`（与仓库既有 `EntitySkillCompatMixin` 等 `@Shadow` 字段一致）
   - `reobfJar` 产出的 `forge-compat/build/libs/cgcmoverrider-0.0.0-forge-1.20.1.jar` 已包含 F21 新增类与更新后的 `cgcmoverriderclient.mixins.json`
 - 静态检查：
@@ -28,7 +29,7 @@
   - `forge-compat`：`ForgeNetworkRegistry`（注册 ID 1031）、`ForgeOverriderEvents`（登出/停服清理相机覆盖）、`ForgeClientOverriderSetup`（注入配置目录、调用 `SurfaceClient` 初始化链）、`ForgeClientOverriderEvents`（注册客户端 `cgcmoverrider_surface` 指令、登录刷新/登出清理）
 - 依赖与资产：无新增编译期/运行时第三方依赖；未新增 shader/贴图/模型/音频资源；新增 1 个服务端配置项 `enableSurfaceSystem`（默认 `true`），计入既有 `S2CMessageConfig` 同步并新增客户端运行时 `RuntimeConfig.enableSurfaceSystem`
 - 待审查平台 API 使用：
-  - `core` 新代码使用的 Minecraft 原版 API：`FriendlyByteBuf`、`ResourceLocation`、`ServerPlayer`、`Minecraft`/`ClientLevel`/`Camera`/`GameRenderer`/`LevelRenderer`/`LightTexture`、`TextureTarget`/`RenderTarget`/`GlStateManager._glBlitFrameBuffer`、`RenderSystem`/`VertexSorting`/`Matrix4f`/`Matrix3f`/`Vector4f`/`Quaternionf`、`PoseStack`/`BufferBuilder`/`VertexConsumer`/`MultiBufferSource`、`RenderType`/`RenderStateShard`/`DefaultVertexFormat`、`AbstractTexture`/`TextureManager`、`GuiGraphics`/`Component`、`ResourceManager`/`Resource`、`CommandDispatcher`/`Commands`、`EntityArgument`/`StringArgumentType` 等
+  - `core` 新代码使用的 Minecraft 原版 API：`FriendlyByteBuf`、`ResourceLocation`、`ServerPlayer`、`Minecraft`/`ClientLevel`/`Camera`/`GameRenderer`/`LevelRenderer`/`LightTexture`、`TextureTarget`/`RenderTarget`/`GlStateManager._glBlitFrameBuffer`/`_glBindFramebuffer`（GL30 READ/DRAW framebuffer）、`RenderSystem`/`VertexSorting`/`Matrix4f`/`Matrix3f`/`Vector4f`/`Quaternionf`、`PoseStack`/`BufferBuilder`/`VertexConsumer`/`MultiBufferSource`、`RenderType`/`RenderStateShard`/`DefaultVertexFormat`、`AbstractTexture`/`TextureManager`、`GuiGraphics`/`Component`、`ResourceManager`/`Resource`、`CommandDispatcher`/`Commands`、`EntityArgument`/`StringArgumentType` 等
   - `core` 新代码使用的 CGC API：`IMessage`/`NetworkContext`、`SendUtils`、`ClientResourceApi`、`GunDisplayInstance`/`ClientAttachmentIndexInstance`、`GunModelObject`/`AttachmentModelObject`/`ModelObject`/`BedrockPart`/`BedrockPolygon`/`BedrockVertex`、`BedrockCubeBox`/`BedrockCubePerFace`/`StaticBake`、`IGun`/`IGunGetter`/`IAttachment`/`IAttachmentGetter`/`AttachmentCategory`、`GunItemRenderer`/`GunModelObject.render`、`_AssetsInstanceManager`、`IrisCompat`、`HudElement`
   - 平台/事件/Mixin：新增 `GameRendererSurfaceMixin`（`GameRenderer.render` 注入主 `renderLevel` 调用前、`getMainCamera`/`getRenderDistance`）、`MinecraftSurfaceMixin`（`getMainRenderTarget`/`useShaderTransparency`）、`LevelRendererSurfaceMixin`（`shouldShowEntityOutlines`）、`LightTextureAccessMixin`（`LightTexture.updateLightTexture` Shadow 字段）；vanilla Mixin 使用默认 remap 与 refmap；CGC Mixin 沿用 `remap=false`。平台 client 指令通过 `ForgeClientOverriderEvents` 监听 `RegisterClientCommandsEvent` 调用 core 的 `SurfaceCommand.register`；配置目录通过 `FMLPaths.CONFIGDIR` 传入 `SurfaceResources.setConfigDirectory`
   - 上述 API 是否需要兼容封装请审查确认
@@ -40,7 +41,8 @@
 | 顺序 | commit | 编号 | 功能 | 主要新增/修改 |
 | --- | --- | --- | --- | --- |
 | 1 | `06fc0c2` | F21 | 屏幕画面与监控台系统（含降级路径） | `core/surface/*`、`core/network/message/S2CMessageSurfaceCamera`(1031)、`core/command/sub/SurfaceCommand`、`client/network/message/_S2CMessageSurfaceCamera`、`client/render/surface/*`（26 个类）、4 个新客户端 Mixin、修改模型/立方体/第一人称/资源 Mixin 与配置/网络/指令/客户端生命周期、语言文件 |
-| 2 | 本次提交 | 文档 | F21 状态、测试项与 Wiki | 更新 `TODO.md`、`docs/todo/F21-surface-system.md`、`TESTING.md`，新增本分支记录，更新 `docs/wiki/Home.md`、`docs/wiki/command/Server commands.md`、`docs/wiki/command/Debug command.md`、`docs/wiki/config/Configuration.md` 并同步本地 wiki |
+| 2 | `851f82e` | F21 | 修正离屏画面 blit framebuffer 绑定 | `SurfaceRenderer.composite` 改为显式绑定 `GL_DRAW_FRAMEBUFFER`/`GL_READ_FRAMEBUFFER` 后调用 `_glBlitFrameBuffer` |
+| 3 | `bada4f3` | 文档 | F21 状态、测试项与 Wiki | 更新 `TODO.md`、`docs/todo/F21-surface-system.md`、`TESTING.md`，新增本分支记录，更新 `docs/wiki/Home.md`、`docs/wiki/command/Server commands.md`、`docs/wiki/command/Debug command.md`、`docs/wiki/config/Configuration.md` 并同步本地 wiki |
 
 ## 实现摘要
 
