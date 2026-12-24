@@ -7,6 +7,7 @@ import dev.xcolorful.cgcmixin.overrider.core.breakprogress.BreakProgressEventHan
 import dev.xcolorful.cgcmixin.overrider.core.bullet.BulletEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.event.OverriderEventHandlers;
+import dev.xcolorful.cgcmixin.overrider.core.hook.HookEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.shield.ShieldEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.util.OverriderVersion;
 import dev.xcolorful.customgun.CustomGun;
@@ -42,6 +43,7 @@ public final class ForgeOverriderSetup {
             GunDurabilityEventHandlers.registerAll(CustomGun.getEventRegister());
             BreakProgressEventHandlers.registerAll(CustomGun.getEventRegister());
             BulletEventHandlers.registerAll(CustomGun.getEventRegister());
+            HookEventHandlers.registerAll(CustomGun.getEventRegister());
         });
     }
 }

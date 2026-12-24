@@ -12,6 +12,7 @@
   "message.cgcmoverrider.dump.written": "Dump written to %s",
   "message.cgcmoverrider.shake.triggered": "Shake triggered for %s. ",
   "message.cgcmoverrider.shake.stopped": "Shake stopped for %s. ",
+  "message.cgcmoverrider.hook.released": "Released hook(s) for %1$s (%2$s). ",
   "tooltip.cgcmoverrider.durability": "Durability: %s / %s",
   "itemGroup.cgcmoverrider.misc": "Misc",
   "itemGroup.cgcmoverrider.module": "Module",
