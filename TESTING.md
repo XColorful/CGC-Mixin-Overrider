@@ -1,9 +1,9 @@
 # 测试清单（TESTING）
 
 > 本文件只列出**你可以手动在游戏中验证**的项目；日志、编译与 Mixin 注入等由 Agent 检查，不列在这里。
-> 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md) 与 [docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md)。
+> 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md)、[docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md) 与 [docs/branches/feature/aim-shake-and-gun-shield.md](docs/branches/feature/aim-shake-and-gun-shield.md)。
 > 分支处理记录、提交记录与审查状态见对应分支文档。
-> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。
+> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。
 
 ## 调试与数据指令
 
@@ -16,6 +16,8 @@
 | `/cgcmoverrider dump` | 将信号与计分板数据写入服务端工作目录 `cgcmoverrider_dump.txt`，并写入 `[cgcmoverrider-debug]` 日志 |
 | `/cgcmoverrider signal <name> <duration>` | 记录/刷新全局信号（持续 tick，负数表示瞬时，不保留状态） |
 | `/cgcmoverrider score string\|float create\|remove\|set\|get\|unset ...` | 管理字符串/浮点计分板数据 |
+| `/cgcmoverrider shake trigger <player> <amplitudeYRot> <amplitudeXRot> <durationMillis> [frequencyHz] [randomness]` | 通过 S2C 消息触发指定玩家镜头抖动（写入 `[cgcmoverrider-debug]` 日志） |
+| `/cgcmoverrider shake stop <player>` | 通过 S2C 消息停止指定玩家的服务端触发抖动 |
 
 ## F30 配置、指令与计分板（待测试）
 
@@ -49,6 +51,28 @@
 - [ ] 枪械/配件/弹药索引加入 `misc`、`preview`、`preview_scale`、`preview_offset_x/y/z`、`preview_title`、`preview_detail`、`tooltip_hide_flags` 及 `hidden`/`hide_in_game`：服务端与客户端加载/重载无报错（展示效果待 F02/F27）
 - [ ] `ammo_types` 内嵌 `bullet` / `hidden_attachment` 与 `block_table.table` 内联条目在服务端、客户端同步解析无报错；仅填写 `reference` 的条目当前不会加载外部 `AMMO_DATA`/`RESISTANCE_TABLE_DATA` 文件（暂缓项）
 - [ ] 服务端执行资源重载或客户端重连后，客户端通过 CGC 数据包同步获得 extras 且无解析错误/无 `extras` 丢失告警
+
+## F06 瞄准抖动（待测试）
+
+> 需要含 `extras.aim_shake` 的枪械数据，例如 `amplitude_y_rot: 2.0`、`amplitude_x_rot: 1.5`、`frequency_hz: 0.5`、`randomness: 0.1`、`delay: 0`。服务端与客户端均需加载同一枪包。
+
+- [ ] 手持含 `aim_shake` 的枪械并进入瞄准状态：镜头开始按配置幅度/频率持续抖动，停止瞄准或切到手枪后抖动立即停止；再次瞄准会重新等待 `delay` 后开始抖动
+- [ ] 修改 `aim_shake` 的 `delay` / `frequency_hz` / `randomness` / `dynamic_phase_offset` / `phase_offset_*` 后重载资源：瞄准抖动时序与幅度符合配置，无报错
+- [ ] 在开镜/机瞄与第三人称视角下抖动均只影响镜头画面，不改变玩家实际开火方向与 CGC 归零/后坐力计算；启用光影或 F3 调试界面时无崩溃/渲染异常
+- [ ] 使用带 `Extras.AimShakeXModifier` / `AimShakeYModifier` / `AimShakeFrequencyModifier` 浮点标签的枪械（或玩家扩展数据）：对应方向幅度/频率按 枪械倍率 × 玩家倍率 叠加（当前玩家扩展数据写入待 F11，可先验证枪械 NBT 或直接修改数据文件）
+- [ ] 服务端执行 `/cgcmoverrider shake trigger <player> 2 1 1500 0.5 0.1`：目标客户端看到约 1.5 秒抖动，日志出现 `[cgcmoverrider-debug] shake trigger ...`；执行 `/cgcmoverrider shake stop <player>` 后抖动立即停止，日志出现 `shake stop`；瞄准抖动不受 `shake stop` 影响
+- [ ] 抖动期间退出世界/重新连接：客户端无残留抖动或异常，日志无解码错误
+
+## F07 枪械护盾（待测试）
+
+> 需要含 `extras.shield`（以及 `durability`、`aim_shake` 等测试项按需）与 `extras.penetration` 的枪械/子弹数据。
+
+- [ ] `blocking_condition: when_aiming`：仅完全进入瞄准时正面受击被格挡（受击者不受伤；近战/箭矢/火焰弹等可拦截伤害来源）；未瞄准或来自背后的攻击正常受伤；格挡方向角度随 `blocking_angle` 变化
+- [ ] `blocking_condition: when_not_aiming` 与 `always`：分别在未瞄准/任意状态触发格挡，行为与配置一致
+- [ ] 枪械 `Extras.OverrideBlockingPower`（浮点）覆盖 `shield.blocking_power`：带不同 `extras.penetration` 的子弹命中时，穿透值低于有效威力上限被格挡、达到或超过上限不格挡；`penetration` 位于 `[0.5 × 上限, 上限)` 时按上游公式不取消伤害但仍触发格挡与耐久扣除
+- [ ] 格挡后枪械 NBT `Extras.DurabilityDamage` 增加 `base_durability_damage + extra_durability_damage_on_blocked`（有格挡因子）或 `base_durability_damage`（因子为 0）；达到 `extras.durability` 上限后护盾失效不再格挡（后续技能系统可通过 `ON_SHIELD_BREAK` 接收）
+- [ ] 斧类（玩家或生物手持斧）在格挡正面近战且 `can_be_disabled_by_axes: true` 时：枪械进入 `cooldown` tick 物品冷却，冷却期间无法格挡；`can_be_disabled_by_axes: false` 时不进入冷却；投射物攻击不会触发破盾冷却
+- [ ] 服务端/客户端无异常日志，近战、箭矢、CGC 子弹、爆炸/自定义来源伤害均按上述规则拦截，未被格挡的伤害数值与未装护盾时一致
 
 ## 搁置测试
 

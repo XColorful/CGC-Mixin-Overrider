@@ -24,8 +24,8 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 | F03 | [多弹种与临时切换弹药](docs/todo/F03-switch-ammo-types.md) | ⚠️ 待办 | `ammo_types` / `switch_ammo_condition`、选弹界面、切弹动作、模型控制与弹药归还 |
 | F04 | [下挂枪械切换](docs/todo/F04-under-barrel-gun.md) | ⚠️ 待办 | `under_barrel` 独立下挂枪械的状态、弹药、开火模式、显示与按键切换 |
 | F05 | [枪械耐久与损坏](docs/todo/F05-gun-durability.md) | ⚠️ 待办 | `durability` / `damage_probability` / `remove_on_damaged` / 原版耐久条显示 |
-| F06 | [瞄准抖动](docs/todo/F06-aim-shake.md) | ⚠️ 待办 | `aim_shake` 数据、服务端/客户端 `ShakeManager` 同步与 NBT 乘数 |
-| F07 | [枪械护盾](docs/todo/F07-gun-shield.md) | ⚠️ 待办 | `shield` 格挡条件、角度、威力、冷却、耐久与斧破坏、护盾事件触发 |
+| F06 | [瞄准抖动](docs/todo/F06-aim-shake.md) | 🚧 部分完成 | 已完成 `aim_shake` 客户端瞄准抖动、CGC 相机事件叠加、枪械/玩家 NBT 倍率读取、S2C 抖动网络同步与调试指令；NBT/脚本写入接口待 F11，服务端自动瞄准触发无需网络（按上游客户端计算） |
+| F07 | [枪械护盾](docs/todo/F07-gun-shield.md) | 🚧 部分完成 | 已完成 `shield` 格挡条件、角度、威力上限与覆盖值、冷却、耐久扣除与斧破盾、原版/枪射物伤害拦截、Overrider 事件总线触发器；技能消费（F12/F14）、HUD/状态同步（F24）、完整耐久系统（F05）与穿透衰减（F08）待后续接入 |
 | F08 | [子弹扩展弹道与命中效果](docs/todo/F08-bullet-ballistics-and-hit-effects.md) | ⚠️ 待办 | 穿透与衰减、抗性表、方块累积破坏、偏转、近炸引信、弹孔开关 |
 | F09 | [导弹制导与锁定对抗](docs/todo/F09-missile-guidance-and-locking.md) | ⚠️ 待办 | `MissileData` 制导、飞行剖面、TV/无人机/雷达、锁定与干扰、`TVOverlay` |
 | F10 | [抓钩弹与拉拽](docs/todo/F10-hook-projectile.md) | ⚠️ 待办 | `HookData` / `HookType`、实体与方块抓捕、拉拽锁定、客户端钩爪渲染 |
