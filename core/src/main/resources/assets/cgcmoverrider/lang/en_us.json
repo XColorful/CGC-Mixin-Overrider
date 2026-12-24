@@ -9,5 +9,7 @@
   "message.cgcmoverrider.score.removed": "Score %s removed. ",
   "message.cgcmoverrider.score.value": "Score %s for player %s is %s",
   "message.cgcmoverrider.player_not_found": "Player not found. ",
-  "message.cgcmoverrider.dump.written": "Dump written to %s"
+  "message.cgcmoverrider.dump.written": "Dump written to %s",
+  "message.cgcmoverrider.shake.triggered": "Shake triggered for %s. ",
+  "message.cgcmoverrider.shake.stopped": "Shake stopped for %s. "
 }
