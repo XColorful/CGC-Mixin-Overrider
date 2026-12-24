@@ -1,12 +1,14 @@
 package dev.xcolorful.cgcmixin.overrider.client.event;
 
 import dev.xcolorful.cgcmixin.overrider.client.durability.DurabilityTooltipHandler;
+import dev.xcolorful.cgcmixin.overrider.client.hook.ClientHookManager;
 import dev.xcolorful.cgcmixin.overrider.client.shake.ShakeManager;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.client.api.event.IClientTickEvent;
 import dev.xcolorful.customgun.client.api.event.IComputeCameraAnglesEvent;
 import dev.xcolorful.customgun.client.api.event.IItemTooltipEvent;
+import dev.xcolorful.customgun.client.api.event.IRenderLevelStageEvent;
 import dev.xcolorful.customgun.core.api.event.EventPriority;
 import dev.xcolorful.customgun.core.api.event.EventType;
 import dev.xcolorful.customgun.core.api.event.IEvent;
@@ -32,6 +34,7 @@ public final class ClientOverriderEventHandlers implements IEventHandler {
         register.register(INSTANCE, EventType.CLIENT_TICK_EVENT, EventPriority.NORMAL, false);
         register.register(INSTANCE, EventType.COMPUTE_CAMERA_ANGLES_EVENT, EventPriority.LOW, false);
         register.register(INSTANCE, EventType.ITEM_TOOLTIP_EVENT, EventPriority.NORMAL, false);
+        register.register(INSTANCE, EventType.RENDER_LEVEL_STAGE_EVENT, EventPriority.NORMAL, false);
     }
 
     @Override
@@ -59,6 +62,11 @@ public final class ClientOverriderEventHandlers implements IEventHandler {
             case ITEM_TOOLTIP_EVENT -> {
                 if (event instanceof IItemTooltipEvent tooltipEvent) {
                     DurabilityTooltipHandler.appendTooltip(tooltipEvent);
+                }
+            }
+            case RENDER_LEVEL_STAGE_EVENT -> {
+                if (event instanceof IRenderLevelStageEvent renderEvent) {
+                    ClientHookManager.render(renderEvent);
                 }
             }
             default -> {

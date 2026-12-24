@@ -30,3 +30,11 @@
 - 钩爪拉拽属于独立服务端逻辑，可迁移 `HookManager` 并用 `IServerTickEvent` 更新受力；客户端渲染可挂 `IRenderLevelStageEvent` / 自定义几何提交（`client/api/event/*`、`ClientRenderRegistry`）绘制绳索，或复用 CGC 的 `BeamRender` 风格渲染器。
 - `HookData` / `HookType` 数据字段由 F01 扩展；触发事件可走 Overrider 自定义事件系统。
 - 风险：绳索渲染需要与 CGC 的渲染管线/光影配合；与 F08 的子弹命中处理顺序需协调；未做运行时验证。
+
+
+## 实现进度（feature/hook-and-dash-melee）
+
+- 已实现：`core/hook/` 下的 `HookInstance`、`HookTriggerType`、`HookEvent`、`HookManager`、`HookProjectileEventHandler`、`HookTickHandler`、`HookEventHandlers`；通过 CGC `PROJECTILE_HIT_ENTITY_EVENT` / `PROJECTILE_HIT_BLOCK_EVENT` 最高优先级接管钩爪弹命中并取消默认效果；`HookManager` 在 CGC `SERVER_TICK_EVENT` 更新拉拽、距离/视线/接触断开并发布 `ON_HOOK_ATTACH_ENTITY` / `ON_HOOK_ATTACH_BLOCK` / `ON_HOOK_DETACH_ENTITY` / `ON_HOOK_DETACH_BLOCK`。
+- 同步与渲染：新增 S2C 1005 `S2CMessageHook` 与 C2S 1004 `C2SMessageReleaseHook`；客户端 `ClientHookManager` 在 CGC `RENDER_LEVEL_STAGE_EVENT` 的 `AFTER_ENTITIES` 绘制原版 `leash` 绳索与 `lines` 线框钩头；调试指令 `/cgcmoverrider hook release <player>`。
+- 未完成/限制：锁定字段（`run_lock`/`jump_lock`/`reload_lock`/`inspect_lock`/`move_lock`/`inventory_lock`）随连接同步保留但消费待 F14/F15；`acceleration` 当前不参与拉拽；客户端起点为实体绳索持有点而非第一人称枪口，未绘制飞行中子弹绳索，钩头为线框；无按键绑定调用 `ClientHookManager.requestRelease()`；连接不持久化，断线/停服不补发包；未做游戏内运行时验证。
+- 分支记录：[feature/hook-and-dash-melee.md](../branches/feature/hook-and-dash-melee.md)。

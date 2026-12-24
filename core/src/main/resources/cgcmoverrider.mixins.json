@@ -20,7 +20,13 @@
     "ProjectilePhysicsManagerMixin",
     "ProjectileImpactManagerMixin",
     "TempExplodeMixin",
-    "TempExplodeProjectileExplosionMixin"
+    "TempExplodeProjectileExplosionMixin",
+    "DefaultGunAttackMixin",
+    "LivingShooterAspectAccessor",
+    "LivingShooterProneMixin",
+    "LivingShooterZoomMixin",
+    "LivingEntityBlindMixin",
+    "MobBlindMixin"
   ],
   "injectors": {
     "defaultRequire": 1

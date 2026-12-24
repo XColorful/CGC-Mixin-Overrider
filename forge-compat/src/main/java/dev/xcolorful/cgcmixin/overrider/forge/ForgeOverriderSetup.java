@@ -5,8 +5,10 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.breakprogress.BreakProgressEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.bullet.BulletEventHandlers;
+import dev.xcolorful.cgcmixin.overrider.core.dash.DashEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.event.OverriderEventHandlers;
+import dev.xcolorful.cgcmixin.overrider.core.hook.HookEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.shield.ShieldEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.util.OverriderVersion;
 import dev.xcolorful.customgun.CustomGun;
@@ -42,6 +44,8 @@ public final class ForgeOverriderSetup {
             GunDurabilityEventHandlers.registerAll(CustomGun.getEventRegister());
             BreakProgressEventHandlers.registerAll(CustomGun.getEventRegister());
             BulletEventHandlers.registerAll(CustomGun.getEventRegister());
+            HookEventHandlers.registerAll(CustomGun.getEventRegister());
+            DashEventHandlers.registerAll(CustomGun.getEventRegister());
         });
     }
 }

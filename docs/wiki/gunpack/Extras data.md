@@ -1,9 +1,9 @@
 [English](#English)
 
 # 枪包扩展数据
-> wiki 版本：`0.0.0`.6
+> wiki 版本：`0.0.0`.7
 
-本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与方块破坏进度、以及索引元数据的 `misc` / `tooltip_hide_flags` / `module` 分类行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随 F03–F10 等后续功能接入生效。
+本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与钩爪（`hook`）、以及索引元数据的 `misc` / `tooltip_hide_flags` / `module` 分类行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随 F03–F09 等后续功能接入生效。
 
 字段类型错误时会在日志输出 `[cgcmoverrider] Malformed extras field ...` 警告并回退默认值，其余字段与整个枪包仍会继续加载。原始 JSON 会保留并随资源同步原样回传。
 
@@ -123,6 +123,14 @@
 - 进度打满时破坏方块并清理进度；超过 100 tick 未再受击的进度每 50 tick 检查并清除一次；服务端停止时清空全部进度。进度不持久化，重进世界或重启服务器后从零开始。
 - `shouldDestroyBlock: false` 时不会累积或破坏方块（`bypass_global_destroy_limit: true` 的内联抗性条目除外）。
 
+### 钩爪弹 `hook`
+
+- 子弹 `extras.hook.is_hook: true` 时成为抓钩：命中生物会取消 CGC 本次命中伤害并丢弃子弹，按 `type` 建立连接（`pulling` 将目标拉向射手，`chasing` 将射手拉向目标，`converging` 双方以半力相向拉拽）；命中方块时 `chasing` / `converging` 建立方块锚点连接并将射手拉向命中点，`pulling` 不建立方块连接；子弹同样被丢弃并取消默认方块命中效果。
+- 连接每服务端 tick 更新：距离超过 `max_length`、视线被方块阻挡、目标死亡/移除/跨维度、接触目标（目标包围盒膨胀 2 格与射手相交）、锚点方块变为空气/液体或主动释放时自动断开；`force` 控制拉拽力度，`acceleration` 字段虽保留同步但当前不参与拉拽计算。
+- 连接的建立与断开通过 S2C 消息同步附近及射手本人客户端，客户端绘制绳索与线框钩头；绳索起点使用实体绳索持有点（非第一人称枪口），且不绘制仍在飞行的子弹绳索。
+- 连接建立/断开通过 Overrider 事件总线发布 `HookEvent`（`HookTriggerType`：`ON_HOOK_ATTACH_ENTITY` / `ON_HOOK_ATTACH_BLOCK` / `ON_HOOK_DETACH_ENTITY` / `ON_HOOK_DETACH_BLOCK`），供后续技能系统订阅。
+- `run_lock` / `jump_lock` / `reload_lock` / `inspect_lock` / `move_lock` / `inventory_lock` 随连接数据同步保留，输入与背包锁定随 F14/F15 接入；释放动作接口为服务端 `HookManager.release` 与客户端 `ClientHookManager.requestRelease()`，当前未绑定按键。
+
 ## 索引元数据
 
 枪械索引、配件索引与弹药索引支持以下顶层字段：
@@ -148,9 +156,9 @@
 - `preview`、`preview_scale`、`preview_offset_x/y/z`、`preview_title`、`preview_detail` 仅解析与同步，预览界面与 Tooltip 定制随 F27 接入。
 
 # English
-> wiki version: `0.0.0`.6
+> wiki version: `0.0.0`.7
 
-This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and block break progress), and the index metadata `misc` / `tooltip_hide_flags` / `module` category is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as F03–F10 and related features are ported.
+This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and hook), and the index metadata `misc` / `tooltip_hide_flags` / `module` category is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as F03–F09 and related features are ported.
 
 Fields with a wrong type log a `[cgcmoverrider] Malformed extras field ...` warning and fall back to their defaults; other fields and the whole pack still load. The original JSON is preserved and sent back as-is through resource sync.
 
@@ -269,6 +277,14 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
 - When bullets accumulate damage on a destroyable block, the server syncs crack stages 0–9 to players tracking the chunk using the vanilla block destruction progress protocol; no custom network message is added.
 - Reaching full progress breaks the block and clears its progress; progress untouched for more than 100 ticks is checked every 50 ticks and cleared; all progress is cleared when the server stops. Progress is not persisted and starts from zero after rejoining or restarting the server.
 - With `shouldDestroyBlock: false`, progress is not accumulated and blocks are not destroyed (except inline resistance entries with `bypass_global_destroy_limit: true`).
+
+### Hook projectile `hook`
+
+- A bullet with `extras.hook.is_hook: true` becomes a hook. On an entity hit, CGC's normal hit damage is cancelled and the bullet is discarded; a link is created according to `type` (`pulling` pulls the target toward the shooter, `chasing` pulls the shooter toward the target, `converging` pulls both toward each other with half force). On a block hit, `chasing` / `converging` create a block anchor link and pull the shooter toward the hit point while `pulling` does not create a block link; the bullet is discarded and the default block hit is cancelled as well.
+- Links update every server tick and detach when distance exceeds `max_length`, line of sight is blocked by blocks, the target dies/is removed/changes dimension, the shooter touches the target (target bounding box inflated by 2 blocks intersecting the shooter), the anchor block becomes air/liquid, or the link is released. `force` controls pull strength; `acceleration` is kept in sync but is not consumed by the current pull calculation.
+- Link attach/detach is synced through an S2C message to nearby players and the shooter, and clients draw a rope and a wireframe hook head. The rope starts at the entity rope-hold position (not the first-person gun muzzle), and ropes for in-flight bullets are not drawn.
+- Attach/detach events are published on the Overrider event bus as `HookEvent` (`HookTriggerType`: `ON_HOOK_ATTACH_ENTITY` / `ON_HOOK_ATTACH_BLOCK` / `ON_HOOK_DETACH_ENTITY` / `ON_HOOK_DETACH_BLOCK`) for future skill subscriptions.
+- `run_lock` / `jump_lock` / `reload_lock` / `inspect_lock` / `move_lock` / `inventory_lock` are synced with the link data; input and inventory locks are wired with F14/F15. Release entry points are server `HookManager.release` and client `ClientHookManager.requestRelease()`; no key binding is assigned yet.
 
 ## Index metadata
 
