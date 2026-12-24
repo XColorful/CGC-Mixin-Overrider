@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.client.scope;
 
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
+import dev.xcolorful.cgcmixin.overrider.client.compat.iris.ScopeShaderPipelines;
 import dev.xcolorful.cgcmixin.overrider.client.config.ScopeShaderConfig;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
@@ -69,7 +70,7 @@ public final class ScopeShaderSupport {
     @NeedHumanReview
     @PureAiGenerated
     public static boolean areShaderResourcesAvailable() {
-        return false;
+        return ScopeShaderPipelines.hasShaderResources();
     }
 
     @NeedHumanReview

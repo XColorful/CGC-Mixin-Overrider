@@ -13,6 +13,7 @@ import dev.xcolorful.cgcmixin.overrider.client.event.RotationClientEventHandlers
 import dev.xcolorful.cgcmixin.overrider.client.paint.PaintClient;
 import dev.xcolorful.cgcmixin.overrider.client.render.surface.SurfaceResources;
 import dev.xcolorful.cgcmixin.overrider.client.event.ScopeClientEventHandlers;
+import dev.xcolorful.cgcmixin.overrider.client.compat.iris.IrisClientCompat;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.CustomGun;
@@ -41,6 +42,7 @@ public final class ForgeClientOverriderSetup {
     public static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             SurfaceResources.setConfigDirectory(FMLPaths.CONFIGDIR.get());
+            IrisClientCompat.init();
             ClientOverriderEventHandlers.registerAll(CustomGun.getEventRegister());
             GunExtrasClientEventHandlers.registerAll(CustomGun.getEventRegister());
             ActionLockClientEventHandlers.registerAll(CustomGun.getEventRegister());
