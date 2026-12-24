@@ -38,5 +38,9 @@
   "key.cgcmoverrider.switch_under_barrel": "切换下挂枪",
   "message.cgcmoverrider.gun.underbarrel.success": "下挂枪状态：%s. ",
   "message.cgcmoverrider.gun.underbarrel.rejected": "无法切换下挂枪状态. ",
-  "message.cgcmoverrider.gun.underbarrel.usage": "用法：/cgcmoverrider gun underbarrel <on|off|toggle>"
+  "message.cgcmoverrider.gun.underbarrel.usage": "用法：/cgcmoverrider gun underbarrel <on|off|toggle>",
+  "message.cgcmoverrider.rotation.limit_applied": "已对 %1$s 应用视角范围限制（%2$s，标识=%3$s）. ",
+  "message.cgcmoverrider.rotation.removed": "已移除 %1$s 的视角范围限制（标识=%2$s）. ",
+  "message.cgcmoverrider.rotation.force_applied": "已为 %1$s 启动强制转向（yaw=%2$s，pitch=%3$s，tick=%4$s）. ",
+  "message.cgcmoverrider.rotation.state": "%1$s 的旋转状态：限制=%2$s 强制转向中=%3$s"
 }
