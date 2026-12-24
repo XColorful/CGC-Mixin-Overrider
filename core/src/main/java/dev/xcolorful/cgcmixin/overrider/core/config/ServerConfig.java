@@ -107,6 +107,23 @@ public final class ServerConfig {
         }
     }
 
+
+    /**
+     * 读取 rayTraceDistance，配置尚未加载时回退到默认值 128。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static double getRayTraceDistance() {
+        if (RAY_TRACE_DISTANCE == null) {
+            return 128.0;
+        }
+        try {
+            return RAY_TRACE_DISTANCE.get();
+        } catch (IllegalStateException notLoaded) {
+            return 128.0;
+        }
+    }
+
     /**
      * 读取 defaultBlockAimWhileReloading，配置尚未加载时回退到默认值 false。
      */

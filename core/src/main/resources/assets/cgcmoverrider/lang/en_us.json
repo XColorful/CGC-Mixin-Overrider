@@ -42,5 +42,10 @@
   "message.cgcmoverrider.rotation.limit_applied": "Rotation range applied to %1$s (%2$s, id=%3$s). ",
   "message.cgcmoverrider.rotation.removed": "Rotation range removed for %1$s (id=%2$s). ",
   "message.cgcmoverrider.rotation.force_applied": "Force rotation started for %1$s (yaw=%2$s, pitch=%3$s, ticks=%4$s). ",
-  "message.cgcmoverrider.rotation.state": "Rotation state for %1$s: limits=%2$s forcing=%3$s"
+  "message.cgcmoverrider.rotation.state": "Rotation state for %1$s: limits=%2$s forcing=%3$s",
+  "message.cgcmoverrider.camera.path_started": "Camera path started for %1$s (session=%2$s, duration=%3$s ms). ",
+  "message.cgcmoverrider.camera.remote_started": "Remote camera started for %1$s (entity=%2$s, duration=%3$s ticks). ",
+  "message.cgcmoverrider.camera.stopped": "Camera stopped for %s. ",
+  "message.cgcmoverrider.camera.state": "Camera state for %1$s: pathSession=%2$s remoteEntity=%3$s view=%4$s",
+  "message.cgcmoverrider.camera.trace": "Camera trace for %1$s: type=%2$s distance=%3$s entity=%4$s block=%5$s"
 }

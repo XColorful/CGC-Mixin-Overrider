@@ -7,6 +7,7 @@ import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockManager;
 import dev.xcolorful.cgcmixin.overrider.core.blind.BlindManager;
 import dev.xcolorful.cgcmixin.overrider.core.breakprogress.BreakProgressManager;
 import dev.xcolorful.cgcmixin.overrider.core.bullet.BulletRuntimeStates;
+import dev.xcolorful.cgcmixin.overrider.core.camera.CameraViewStateManager;
 import dev.xcolorful.cgcmixin.overrider.core.dash.DashManager;
 import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityManager;
 import dev.xcolorful.cgcmixin.overrider.core.hook.HookManager;
@@ -49,6 +50,7 @@ public final class ForgeOverriderEvents {
         if (event.getEntity() instanceof ServerPlayer player) {
             ActionLockManager.discardPlayerInstance(player);
             RotationManager.discardPlayer(player);
+            CameraViewStateManager.discardPlayer(player);
             GunDurabilityManager.onPlayerLoggedOut(player);
             HookManager.release(player);
             DashManager.onPlayerLoggedOut(player);
@@ -68,5 +70,6 @@ public final class ForgeOverriderEvents {
         BlindManager.clear();
         ActionLockManager.clear();
         RotationManager.clearAll();
+        CameraViewStateManager.clearAll();
     }
 }

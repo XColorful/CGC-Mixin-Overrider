@@ -42,5 +42,10 @@
   "message.cgcmoverrider.rotation.limit_applied": "已对 %1$s 应用视角范围限制（%2$s，标识=%3$s）. ",
   "message.cgcmoverrider.rotation.removed": "已移除 %1$s 的视角范围限制（标识=%2$s）. ",
   "message.cgcmoverrider.rotation.force_applied": "已为 %1$s 启动强制转向（yaw=%2$s，pitch=%3$s，tick=%4$s）. ",
-  "message.cgcmoverrider.rotation.state": "%1$s 的旋转状态：限制=%2$s 强制转向中=%3$s"
+  "message.cgcmoverrider.rotation.state": "%1$s 的旋转状态：限制=%2$s 强制转向中=%3$s",
+  "message.cgcmoverrider.camera.path_started": "已为 %1$s 启动镜头路径（会话=%2$s，时长=%3$s ms）. ",
+  "message.cgcmoverrider.camera.remote_started": "已为 %1$s 启动远程相机（实体=%2$s，时长=%3$s tick）. ",
+  "message.cgcmoverrider.camera.stopped": "已停止 %s 的相机. ",
+  "message.cgcmoverrider.camera.state": "%1$s 的相机状态：路径会话=%2$s 远程实体=%3$s 视角=%4$s",
+  "message.cgcmoverrider.camera.trace": "%1$s 的相机射线：类型=%2$s 距离=%3$s 实体=%4$s 方块=%5$s"
 }

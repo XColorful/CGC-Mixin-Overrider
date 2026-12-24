@@ -1,6 +1,9 @@
 package dev.xcolorful.cgcmixin.overrider.forgeclient;
 
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
+import dev.xcolorful.cgcmixin.overrider.client.camera.CameraManager;
+import dev.xcolorful.cgcmixin.overrider.client.camera.RemoteCameraSession;
+import dev.xcolorful.cgcmixin.overrider.client.camera.ViewStateManager;
 import dev.xcolorful.cgcmixin.overrider.client.config.RuntimeConfig;
 import dev.xcolorful.cgcmixin.overrider.client.hook.ClientHookManager;
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientActionLockState;
@@ -37,5 +40,8 @@ public final class ForgeClientOverriderEvents {
         ClientActionLockState.reset();
         ClientGunSwitchState.reset();
         RotationController.reset();
+        CameraManager.reset(false);
+        RemoteCameraSession.reset();
+        ViewStateManager.reset();
     }
 }

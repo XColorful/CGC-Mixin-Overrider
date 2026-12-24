@@ -1,5 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.forgeclient.mixin;
 
+import dev.xcolorful.cgcmixin.overrider.client.camera.CameraManager;
+import dev.xcolorful.cgcmixin.overrider.client.camera.RemoteCameraSession;
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientActionLockState;
 import dev.xcolorful.cgcmixin.overrider.client.rotation.RotationController;
 import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockAction;
@@ -28,7 +30,9 @@ public abstract class EntityTurnMixin {
         if ((Object) this != Minecraft.getInstance().player) {
             return;
         }
-        if (ClientActionLockState.isLocked(ActionLockAction.ROTATE)) {
+        if (ClientActionLockState.isLocked(ActionLockAction.ROTATE)
+                || CameraManager.isRotateLocked()
+                || RemoteCameraSession.isRotateLocked()) {
             ci.cancel();
             return;
         }

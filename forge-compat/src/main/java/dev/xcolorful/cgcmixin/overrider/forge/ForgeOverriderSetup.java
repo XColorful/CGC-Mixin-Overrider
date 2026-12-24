@@ -7,6 +7,7 @@ import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockInteractionEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.breakprogress.BreakProgressEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.bullet.BulletEventHandlers;
+import dev.xcolorful.cgcmixin.overrider.core.camera.CameraEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.dash.DashEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.event.OverriderEventHandlers;
@@ -52,6 +53,7 @@ public final class ForgeOverriderSetup {
             ActionLockEventHandlers.registerAll(CustomGun.getEventRegister());
             ActionLockInteractionEventHandlers.registerAll(CustomGun.getEventRegister());
             RotationEventHandlers.registerAll(CustomGun.getEventRegister());
+            CameraEventHandlers.registerAll(CustomGun.getEventRegister());
         });
     }
 }
