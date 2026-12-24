@@ -30,8 +30,6 @@ public final class ActionLockInteractionEventHandlers implements IEventHandler {
     private ActionLockInteractionEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(IEventRegister register) {
         register.register(INSTANCE, EventType.RIGHT_CLICK_ITEM_EVENT, EventPriority.HIGHEST, false);
         register.register(INSTANCE, EventType.RIGHT_CLICK_BLOCK_EVENT, EventPriority.HIGHEST, false);
@@ -39,15 +37,11 @@ public final class ActionLockInteractionEventHandlers implements IEventHandler {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-action-lock-interact";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         Player player;
         ItemStack stack;

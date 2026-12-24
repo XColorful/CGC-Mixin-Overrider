@@ -4,9 +4,9 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.camera.CameraInterpolation;
 import dev.xcolorful.cgcmixin.overrider.core.camera.CameraPath;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageCameraControl;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.C2SMessageCameraControl;
 import dev.xcolorful.customgun.client.api.event.IComputeCameraAnglesEvent;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.client.Camera;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
@@ -48,8 +48,6 @@ public final class CameraManager {
     private CameraManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void start(List<CameraPath> paths, boolean allowMove, boolean allowRotate, long newSessionId) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
@@ -77,8 +75,6 @@ public final class CameraManager {
         modified = true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset(boolean notifyServer) {
         boolean wasActive = modified || sessionId != 0L || !PATHS.isEmpty();
         modified = false;
@@ -139,8 +135,6 @@ public final class CameraManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void applyToCamera(IComputeCameraAnglesEvent event) {
         if (!modified || RESOLVED_POSITIONS.isEmpty()) {
             return;
@@ -204,8 +198,6 @@ public final class CameraManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onClientTick() {
         if (modified) {
             Minecraft mc = Minecraft.getInstance();
@@ -215,26 +207,18 @@ public final class CameraManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isModified() {
         return modified;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isMoveLocked() {
         return modified && moveLock;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isRotateLocked() {
         return modified && rotateLock;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long getSessionId() {
         return sessionId;
     }

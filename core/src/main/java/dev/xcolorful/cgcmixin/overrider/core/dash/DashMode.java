@@ -16,8 +16,6 @@ public enum DashMode {
     /** 无碰撞位移，结束时关闭 {@code noPhysics} 并清空速度。 */
     BLINK;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static DashMode fromString(String value) {
         for (DashMode mode : values()) {
             if (mode.name().equalsIgnoreCase(value)) {

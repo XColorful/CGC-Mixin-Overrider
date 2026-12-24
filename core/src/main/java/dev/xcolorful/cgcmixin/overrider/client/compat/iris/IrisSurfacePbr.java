@@ -43,8 +43,6 @@ public final class IrisSurfacePbr {
     private IrisSurfacePbr() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static synchronized void register() {
         if (attempted) {
             return;
@@ -86,14 +84,10 @@ public final class IrisSurfacePbr {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isAvailable() {
         return RendererCapabilities.current().surfacePbr();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isRegistered() {
         return registered;
     }
@@ -101,8 +95,6 @@ public final class IrisSurfacePbr {
     /**
      * 在渲染线程分配/重建 Feed 颜色纹理后登记到 Iris 纹理跟踪器。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void track(SurfaceFeed feed) {
         if (feed == null || !isAvailable() || trackingFailed) {
             return;
@@ -132,8 +124,6 @@ public final class IrisSurfacePbr {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Object invoke(Object proxy, Method method, Object[] args) {
         return switch (method.getName()) {
             case "load" -> {
@@ -150,8 +140,6 @@ public final class IrisSurfacePbr {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void load(Object consumer) {
         NativeImage image = new NativeImage(1, 1, false);
         DynamicTexture emission = null;
@@ -172,8 +160,6 @@ public final class IrisSurfacePbr {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void logFailure(Throwable failure) {
         if (FAILURE_LOGGED.compareAndSet(false, true)) {
             CgcmOverrider.LOGGER.warn(

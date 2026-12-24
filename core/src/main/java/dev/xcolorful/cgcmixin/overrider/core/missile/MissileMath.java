@@ -16,8 +16,6 @@ public final class MissileMath {
     private MissileMath() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double angleBetweenRad(Vec3 v1, Vec3 v2) {
         if (v1.lengthSqr() < 0.001 || v2.lengthSqr() < 0.001) {
             return 0.0;
@@ -28,8 +26,6 @@ public final class MissileMath {
         return Math.acos(dot);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double degToRad(double degrees) {
         return degrees * Math.PI / 180.0;
     }
@@ -39,8 +35,6 @@ public final class MissileMath {
      *
      * @return {@code [yaw, pitch]}
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static float[] vecToYawPitch(Vec3 direction) {
         double x = direction.x;
         double y = direction.y;
@@ -66,8 +60,6 @@ public final class MissileMath {
     /**
      * 相机 pitch/yaw 转方向向量（与上游 calculateViewVector 一致）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Vec3 calculateViewVector(float xRot, float yRot) {
         float f = xRot * ((float) Math.PI / 180.0f);
         float f1 = -yRot * ((float) Math.PI / 180.0f);
@@ -81,8 +73,6 @@ public final class MissileMath {
     /**
      * 固定视线方向（对应上游 Entity.getFixedLookAngle 对子弹的适配）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Vec3 fixedLookAngle(float xRot, float yRot) {
         double xRotRad = Math.toRadians(xRot);
         double yRotRad = Math.toRadians(yRot);
@@ -96,8 +86,6 @@ public final class MissileMath {
     /**
      * 球面插值，用于 TV 相机偏转钳制。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Vec3 slerp(Vec3 start, Vec3 end, double t) {
         double dot = Mth.clamp(start.dot(end), -1.0, 1.0);
         double theta = Math.acos(dot);

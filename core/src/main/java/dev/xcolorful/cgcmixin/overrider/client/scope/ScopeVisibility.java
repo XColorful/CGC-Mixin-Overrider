@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.scope;
 
+import org.jetbrains.annotations.Nullable;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.client.api.entity.shooter.ILocalShooterGetter;
@@ -28,16 +29,12 @@ public final class ScopeVisibility {
     private ScopeVisibility() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean visible() {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         return player != null && visible(player, minecraft);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean gate(boolean advanced) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -52,11 +49,11 @@ public final class ScopeVisibility {
             return false;
         }
         ItemStack stack = player.getMainHandItem();
-        IGun gun = IGunGetter.fromItemStack(stack);
+        @Nullable IGun gun = IGunGetter.fromItemStack(stack);
         if (gun == null) {
             return false;
         }
-        ResourceLocation location = gun.getAttachmentLocation(stack, AttachmentCategory.SCOPE);
+        var location = gun.getAttachmentLocation(stack, AttachmentCategory.SCOPE);
         if (location.equals(ResourceTag.NULL_LOCATION)) {
             location = gun.getBuiltinAttachmentLocation(stack, AttachmentCategory.SCOPE);
         }
@@ -71,8 +68,6 @@ public final class ScopeVisibility {
         return scopeData != null && scopeData.getEnableScope();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean visible(LocalPlayer player, Minecraft minecraft) {
         return ILocalShooterGetter.fromLocalPlayer(player)
                 .cgc$getRenderAimingProgress(minecraft.getFrameTime()) > 0.0f;

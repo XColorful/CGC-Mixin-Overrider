@@ -18,22 +18,16 @@ public final class BreakProgressTickHandler implements IEventHandler {
     private BreakProgressTickHandler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static BreakProgressTickHandler get() {
         return INSTANCE;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-break-progress";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.SERVER_TICK_EVENT) {
             BreakProgressManager.onServerTick();

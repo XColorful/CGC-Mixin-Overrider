@@ -31,20 +31,16 @@ public final class IndexMetadata {
     private IndexMetadata() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isMiscGun(ItemStack gunItem) {
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
             return false;
         }
         return Extras.getIndexExtras(ResourceApi.getGunIndex(iGun.getGunLocation(gunItem))).misc();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isMiscAttachment(ItemStack attachmentItem) {
-        IAttachment iAttachment = IAttachmentGetter.fromItemStack(attachmentItem);
+        @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(attachmentItem);
         if (iAttachment == null) {
             return false;
         }
@@ -54,21 +50,15 @@ public final class IndexMetadata {
     /**
      * 获取由 {@code AttachmentCategoryMixin} 注入的 {@code MODULE} 分类；Mixin 未生效时返回 null。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable AttachmentCategory getModuleCategory() {
         return AttachmentCategory.fromString(MODULE_CATEGORY_NAME);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isModuleCategory(@Nullable AttachmentCategory category) {
         AttachmentCategory module = getModuleCategory();
         return module != null && category == module;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<String> getGunTooltipHideFlags(ResourceLocation gunLocation) {
         GunIndex gunIndex = ResourceApi.getGunIndex(gunLocation);
         return Extras.getIndexExtras(gunIndex).tooltipHideFlags();
@@ -90,22 +80,20 @@ public final class IndexMetadata {
     ) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable PreviewMetadata getPreviewMetadata(@Nullable ItemStack itemStack) {
         if (itemStack == null || itemStack.isEmpty()) {
             return null;
         }
-        IGun iGun = IGunGetter.fromItemStack(itemStack);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(itemStack);
         if (iGun != null) {
             return fromExtras(Extras.getIndexExtras(ResourceApi.getGunIndex(iGun.getGunLocation(itemStack))));
         }
-        IAttachment iAttachment = IAttachmentGetter.fromItemStack(itemStack);
+        @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(itemStack);
         if (iAttachment != null) {
             return fromExtras(Extras.getIndexExtras(
                     ResourceApi.getAttachmentIndex(iAttachment.getAttachmentLocation(itemStack))));
         }
-        IAmmo iAmmo = IAmmoGetter.fromItemStack(itemStack);
+        @Nullable IAmmo iAmmo = IAmmoGetter.fromItemStack(itemStack);
         if (iAmmo != null) {
             return fromExtras(Extras.getIndexExtras(
                     ResourceApi.getAmmoIndex(iAmmo.getAmmoLocation(itemStack))));
@@ -113,8 +101,6 @@ public final class IndexMetadata {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static PreviewMetadata fromExtras(IndexExtraHolder extras) {
         return new PreviewMetadata(
                 extras.preview(),

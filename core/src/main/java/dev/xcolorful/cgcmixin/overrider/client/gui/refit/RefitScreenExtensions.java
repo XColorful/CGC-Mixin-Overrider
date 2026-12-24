@@ -47,14 +47,10 @@ public final class RefitScreenExtensions {
     @NeedHumanReview
     @PureAiGenerated
     public interface SlotOffsetProvider {
-        @NeedHumanReview
-        @PureAiGenerated
         default SlotOffset categorySlotOffset(AttachmentCategory category) {
             return SlotOffset.ZERO;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default SlotOffset inventorySlotOffset(AttachmentCategory category, int slotIndex) {
             return SlotOffset.ZERO;
         }
@@ -66,24 +62,16 @@ public final class RefitScreenExtensions {
     @NeedHumanReview
     @PureAiGenerated
     public interface PaintEditorEntry {
-        @NeedHumanReview
-        @PureAiGenerated
         default void onRefitInit(Screen screen, ItemStack gunItem) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void onRefitRender(Screen screen, GuiGraphics graphics,
                                    int mouseX, int mouseY, float partialTick) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void beforeRefit(Screen screen, int gunSlot, AttachmentCategory category) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void onRefitClose(Screen screen, ItemStack gunItem) {
         }
     }
@@ -94,44 +82,30 @@ public final class RefitScreenExtensions {
     private RefitScreenExtensions() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerSlotOffsetProvider(SlotOffsetProvider provider) {
         SLOT_OFFSET_PROVIDERS.add(provider);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void unregisterSlotOffsetProvider(SlotOffsetProvider provider) {
         SLOT_OFFSET_PROVIDERS.remove(provider);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerPaintEditor(PaintEditorEntry entry) {
         PAINT_EDITORS.add(entry);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void unregisterPaintEditor(PaintEditorEntry entry) {
         PAINT_EDITORS.remove(entry);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasPaintEditor() {
         return !PAINT_EDITORS.isEmpty();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static PaintUiConfig.Layout getPaintEditorLayout() {
         return PaintUiConfig.layout();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static PaintUiConfig.Style getPaintEditorStyle() {
         return PaintUiConfig.style();
     }
@@ -139,8 +113,6 @@ public final class RefitScreenExtensions {
     /**
      * 改装界面 {@code init} 完成后调用：先应用槽位偏移，再通知涂装编辑器入口。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onRefitInit(Screen screen) {
         applySlotOffsets(screen);
         ItemStack gunItem = mainHandItem();
@@ -157,8 +129,6 @@ public final class RefitScreenExtensions {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onRefitRender(Screen screen, GuiGraphics graphics,
                                      int mouseX, int mouseY, float partialTick) {
         for (PaintEditorEntry entry : PAINT_EDITORS) {
@@ -171,8 +141,6 @@ public final class RefitScreenExtensions {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void dispatchBeforeRefit(Screen screen, int gunSlot, AttachmentCategory category) {
         for (PaintEditorEntry entry : PAINT_EDITORS) {
             try {
@@ -184,8 +152,6 @@ public final class RefitScreenExtensions {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onRefitClose(Screen screen) {
         ItemStack gunItem = mainHandItem();
         for (PaintEditorEntry entry : PAINT_EDITORS) {
@@ -198,8 +164,6 @@ public final class RefitScreenExtensions {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void applySlotOffsets(Screen screen) {
         AttachmentCategory currentCategory = RefitScreenTransformState.get().getCurrentTransformType();
         for (GuiEventListener child : screen.children()) {
@@ -219,8 +183,6 @@ public final class RefitScreenExtensions {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static SlotOffset resolveCategoryOffset(AttachmentCategory category) {
         int x = 0;
         int y = 0;
@@ -234,8 +196,6 @@ public final class RefitScreenExtensions {
         return new SlotOffset(x, y);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static SlotOffset resolveInventoryOffset(AttachmentCategory category, int slotIndex) {
         int x = 0;
         int y = 0;
@@ -249,8 +209,6 @@ public final class RefitScreenExtensions {
         return new SlotOffset(x, y);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ItemStack mainHandItem() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {

@@ -27,22 +27,16 @@ public final class ShieldAttackEventHandler implements IEventHandler {
     private ShieldAttackEventHandler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ShieldAttackEventHandler get() {
         return INSTANCE;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-shield-attack";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType != EventType.LIVING_ATTACK_EVENT || !(event instanceof ILivingAttackEvent attack)) {
             onReceiveWrongEvent(eventType);

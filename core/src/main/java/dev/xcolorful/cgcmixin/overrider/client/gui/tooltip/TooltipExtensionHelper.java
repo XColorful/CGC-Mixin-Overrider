@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.overrider.client.gui.tooltip;
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.api.text.tooltip.TooltipTag;
 import dev.xcolorful.cgcmixin.overrider.core.extras.AttachmentExtraHolder;
 import dev.xcolorful.cgcmixin.overrider.core.extras.ExtrasLookup;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmo;
@@ -58,8 +59,6 @@ public final class TooltipExtensionHelper {
     private TooltipExtensionHelper() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void buildGunBaseInfo(ClientGunTooltip.Context context, Font font) {
         try {
             List<FormattedCharSequence> lines = new ArrayList<>();
@@ -69,18 +68,18 @@ public final class TooltipExtensionHelper {
                     : GunExtraAmmoResolver.getGunData(gunItem);
             _BulletData bullet = GunExtraAmmoResolver.getCurrentBulletData(gunData, gunItem);
             if (bullet != null) {
-                appendSplit(lines, Component.translatable("tooltip.cgcmoverrider.bullet.damage",
+                appendSplit(lines, Component.translatable(TooltipTag.BULLET_DAMAGE,
                         formatFloat(bullet.getDisplayDamage())), font);
                 int overrideAmount = GunExtrasNbt.getOverrideBulletAmount(gunItem);
                 int bulletAmount = overrideAmount > 0 ? overrideAmount : bullet.getBulletSplitAmount();
-                appendSplit(lines, Component.translatable("tooltip.cgcmoverrider.bullet.amount",
+                appendSplit(lines, Component.translatable(TooltipTag.BULLET_AMOUNT,
                         bulletAmount), font);
-                appendSplit(lines, Component.translatable("tooltip.cgcmoverrider.bullet.speed",
+                appendSplit(lines, Component.translatable(TooltipTag.BULLET_SPEED,
                         formatFloat(bullet.getBulletSpeed())), font);
-                appendSplit(lines, Component.translatable("tooltip.cgcmoverrider.bullet.pierce",
+                appendSplit(lines, Component.translatable(TooltipTag.BULLET_PIERCE,
                         bullet.getPierceCount()), font);
                 if (bullet.isFireAspect()) {
-                    appendSplit(lines, Component.translatable("tooltip.cgcmoverrider.bullet.fire_aspect",
+                    appendSplit(lines, Component.translatable(TooltipTag.BULLET_FIRE_ASPECT,
                             bullet.getFireAspectSeconds()), font);
                 }
             }
@@ -92,8 +91,6 @@ public final class TooltipExtensionHelper {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void buildAttachmentBaseInfo(ClientAttachmentTooltip.Context context, Font font) {
         try {
             List<FormattedCharSequence> lines = new ArrayList<>();
@@ -102,18 +99,18 @@ public final class TooltipExtensionHelper {
             if (extras.ammoTypes() != null && !extras.ammoTypes().isEmpty()) {
                 List<String> ammoIds = new ArrayList<>();
                 for (GunExtraAmmo entry : extras.ammoTypes()) {
-                    if (entry != null && entry.ammoId() != null) {
-                        ammoIds.add(entry.ammoId().toString());
+                    if (entry != null && entry.ammoLocation() != null) {
+                        ammoIds.add(entry.ammoLocation().toString());
                     }
                 }
                 if (!ammoIds.isEmpty()) {
-                    appendSplit(lines, Component.translatable("tooltip.cgcmoverrider.attachment.ammo_types",
+                    appendSplit(lines, Component.translatable(TooltipTag.ATTACHMENT_AMMO_TYPES,
                             String.join(", ", ammoIds)), font);
                 }
             }
             SwitchAmmoCondition condition = extras.switchAmmoCondition();
             if (condition != null && condition != SwitchAmmoCondition.NONE) {
-                appendSplit(lines, Component.translatable("tooltip.cgcmoverrider.attachment.switch_ammo_condition",
+                appendSplit(lines, Component.translatable(TooltipTag.ATTACHMENT_SWITCH_AMMO_CONDITION,
                         condition.name().toLowerCase(Locale.ROOT)), font);
             }
             put(context, lines);
@@ -124,30 +121,28 @@ public final class TooltipExtensionHelper {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void buildAmmoEnchantmentInfo(ClientAmmoTooltip.Context context, Font font) {
         try {
             List<FormattedCharSequence> lines = new ArrayList<>();
             AmmoTooltip ammoTooltip = context.ammoTooltip;
-            IAmmo iAmmo = ammoTooltip.iAmmo();
+            @Nullable IAmmo iAmmo = ammoTooltip.iAmmo();
             ItemStack ammoItem = ammoTooltip.ammoItem();
-            appendSplit(lines, Component.translatable("tooltip.cgcmoverrider.ammo.count",
+            appendSplit(lines, Component.translatable(TooltipTag.AMMO_COUNT,
                     ammoTooltip.ammoCount()), font);
             if (ammoTooltip.ammoLevel() > 0) {
-                appendSplit(lines, Component.translatable("tooltip.cgcmoverrider.ammo.level",
+                appendSplit(lines, Component.translatable(TooltipTag.AMMO_LEVEL,
                         ammoTooltip.ammoLevel()), font);
             }
             int maxStack = iAmmo.getAmmoMaxStackSize(ammoItem);
             if (maxStack > 0) {
-                appendSplit(lines, Component.translatable("tooltip.cgcmoverrider.ammo.max_stack",
+                appendSplit(lines, Component.translatable(TooltipTag.AMMO_MAX_STACK,
                         maxStack), font);
             }
             if (iAmmo.hasInfiniteFeed(ammoItem)) {
-                appendSplit(lines, Component.translatable("tooltip.cgcmoverrider.ammo.infinite_feed"), font);
+                appendSplit(lines, Component.translatable(TooltipTag.AMMO_INFINITE_FEED), font);
             }
             if (iAmmo.isAlmightyAmmo(ammoItem)) {
-                appendSplit(lines, Component.translatable("tooltip.cgcmoverrider.ammo.almighty"), font);
+                appendSplit(lines, Component.translatable(TooltipTag.AMMO_ALMIGHTY), font);
             }
             put(context, lines);
         } catch (RuntimeException error) {
@@ -157,8 +152,6 @@ public final class TooltipExtensionHelper {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getHeight(Object context, BaseTooltipContext<?> tooltipContext) {
         List<FormattedCharSequence> lines = getLines(context);
         if (lines.isEmpty()) {
@@ -171,26 +164,18 @@ public final class TooltipExtensionHelper {
         return lines.size() * (LINE_HEIGHT + LINE_SPACING);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void renderGunBaseInfo(ClientGunTooltip.Context context, int startX, int startY) {
         render(context, context, startX, startY, GUN_COLOR);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void renderAttachmentBaseInfo(ClientAttachmentTooltip.Context context, int startX, int startY) {
         render(context, context, startX, startY, ATTACHMENT_COLOR);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void renderAmmoEnchantmentInfo(ClientAmmoTooltip.Context context, int startX, int startY) {
         render(context, context, startX, startY, AMMO_COLOR);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void render(Object context, BaseTooltipContext<?> tooltipContext,
                                int startX, int startY, int color) {
         List<FormattedCharSequence> lines = getLines(context);
@@ -202,27 +187,19 @@ public final class TooltipExtensionHelper {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearCache() {
         LINES.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<FormattedCharSequence> getLines(Object context) {
         List<FormattedCharSequence> lines = LINES.get(context);
         return lines == null ? List.of() : lines;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void put(Object context, List<FormattedCharSequence> lines) {
         LINES.put(context, List.copyOf(lines));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void appendSplit(List<FormattedCharSequence> lines, Component component, Font font) {
         List<FormattedCharSequence> split = font.split(component, MAX_LINE_WIDTH);
         if (!split.isEmpty()) {
@@ -230,8 +207,6 @@ public final class TooltipExtensionHelper {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String formatFloat(float value) {
         if (Math.abs(value - Math.rint(value)) < 0.0001f) {
             return String.valueOf((int) Math.rint(value));

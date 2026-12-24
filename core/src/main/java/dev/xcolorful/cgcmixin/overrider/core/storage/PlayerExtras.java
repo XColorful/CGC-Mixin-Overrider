@@ -21,20 +21,14 @@ public final class PlayerExtras {
     private PlayerExtras() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setServerDelegate(Function<LivingEntity, CompoundTag> delegate) {
         serverGetPlayerExtraDataDelegate = delegate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setClientDelegate(Function<LivingEntity, CompoundTag> delegate) {
         clientGetPlayerExtraDataDelegate = delegate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable CompoundTag getPlayerExtraData(LivingEntity player) {
         if (!player.level().isClientSide) {
             return serverGetPlayerExtraDataDelegate == null ? null : serverGetPlayerExtraDataDelegate.apply(player);

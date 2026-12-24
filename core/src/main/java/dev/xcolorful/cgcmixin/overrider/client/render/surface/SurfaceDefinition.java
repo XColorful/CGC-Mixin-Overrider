@@ -16,8 +16,6 @@ public record SurfaceDefinition(int width, int height, int fps, Camera camera, H
     @PureAiGenerated
     public record Camera(String space, double x, double y, double z, float yaw, float pitch,
                          float roll, float fov, float distance, String vision, boolean shaders) {
-        @NeedHumanReview
-        @PureAiGenerated
         static Camera copyOf(SurfaceConfig.Camera source) {
             if (source == null) {
                 return null;
@@ -28,8 +26,6 @@ public record SurfaceDefinition(int width, int height, int fps, Camera camera, H
                     source.vision, source.shaders);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public Camera withValues(String space, Double x, Double y, Double z, Float yaw, Float pitch,
                                  Float roll, Float fov, Float distance, String vision, Boolean shaders) {
             return new Camera(
@@ -61,8 +57,6 @@ public record SurfaceDefinition(int width, int height, int fps, Camera camera, H
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SurfaceDefinition fromConfig(String id, SurfaceConfig.Feed source) {
         SurfaceConfig.validateFeed(id, source);
         var hud = source.hud;

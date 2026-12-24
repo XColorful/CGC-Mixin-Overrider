@@ -127,8 +127,6 @@ public final class SkillManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         for (List<Skill> skills : LOADED_SKILLS.values()) {
             skills.forEach(Skill::deactivate);
@@ -146,15 +144,11 @@ public final class SkillManager {
         NamedConditionStore.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void beginReload() {
         discardReload();
         reloadCandidate = new SkillReloadCandidate();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void beginOptionalSource(SkillDefinitionSourceGroup group, String description) {
         SkillReloadCandidate candidate = requireCandidate();
         if (optionalSourceCheckpoint != null) {
@@ -164,8 +158,6 @@ public final class SkillManager {
         appendSource = new SkillDefinitionSource(group, description);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void commitOptionalSource() {
         if (optionalSourceCheckpoint == null) {
             throw new IllegalStateException("No optional skill source is active");
@@ -174,8 +166,6 @@ public final class SkillManager {
         appendSource = new SkillDefinitionSource(SkillDefinitionSourceGroup.LOCAL, "local:api");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void rollbackOptionalSource() {
         SkillReloadCandidate checkpoint = optionalSourceCheckpoint;
         if (checkpoint == null) {
@@ -197,8 +187,6 @@ public final class SkillManager {
         appendSource = new SkillDefinitionSource(SkillDefinitionSourceGroup.LOCAL, "local:api");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> T withAppendSource(SkillDefinitionSourceGroup group, String description,
                                          java.util.function.Supplier<T> block) {
         SkillDefinitionSource previous = appendSource;
@@ -210,8 +198,6 @@ public final class SkillManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void appendPlainData(int type, byte[] data, SkillDefinitionSourceGroup group, String description) {
         SkillDefinitionSource source = new SkillDefinitionSource(group, description);
         SkillReloadCandidate candidate = requireCandidate();
@@ -222,20 +208,14 @@ public final class SkillManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasReloadErrors() {
         return reloadCandidate != null && !reloadCandidate.errors.isEmpty();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<String> getReloadErrors() {
         return reloadCandidate == null ? List.of() : List.copyOf(reloadCandidate.errors);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SkillReloadCounts publishReload() {
         SkillReloadCandidate candidate = requireCandidate();
         if (!candidate.errors.isEmpty()) {
@@ -263,8 +243,6 @@ public final class SkillManager {
         return new SkillReloadCounts(serverSkills, packSkills);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void discardReload() {
         if (reloadCandidate != null) {
             for (List<Skill> skills : reloadCandidate.skills.values()) {
@@ -276,8 +254,6 @@ public final class SkillManager {
         appendSource = new SkillDefinitionSource(SkillDefinitionSourceGroup.LOCAL, "local:api");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void appendData(int type, byte[] data) {
         try {
             if (reloadCandidate == null) {
@@ -290,20 +266,14 @@ public final class SkillManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reportReloadError(String source, Exception exception) {
         reportLoadError(source, exception, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reportDefinitionError(String source, Exception exception) {
         reportLoadError(source, exception, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reportCurrentSourceError(String entry, Exception exception) {
         reportDefinitionError(appendSource.description + ":" + entry, exception);
     }
@@ -432,8 +402,6 @@ public final class SkillManager {
         return new String[]{scope, reference};
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ActionConfig resolveChainAction(String reference, @Nullable String scope) {
         String[] parts = resolveDefinitionName(reference, scope);
         if (parts[0] != null) {
@@ -453,20 +421,14 @@ public final class SkillManager {
         return matches == 1 ? match : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ConditionConfig resolveChainCondition(String reference, @Nullable String scope) {
         return NamedConditionStore.resolve(reference, scope);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerSkill(Skill skill) {
         LOADED_SKILLS.get(skill.getTrigger()).add(skill);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerCondition(ConditionConfig condition) {
         String scope = DefinitionScope.getCurrent() == null ? "local" : DefinitionScope.getCurrent();
         ScopedDefinitionName key = new ScopedDefinitionName(scope, condition.getName());
@@ -474,21 +436,15 @@ public final class SkillManager {
         NamedConditionStore.put(key, condition);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAction(ActionConfig action) {
         String scope = DefinitionScope.getCurrent() == null ? "local" : DefinitionScope.getCurrent();
         LOADED_CHAIN_ACTIONS.put(new ScopedDefinitionName(scope, action.getName()), action);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void trigger(TriggerType type, SkillContext context) {
         trigger(type, context, -1);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void trigger(TriggerType type, SkillContext context, int magicNum) {
         triggerSpecificType(type, context, magicNum);
         for (TriggerType superType : type.getSuperTypes()) {
@@ -496,8 +452,6 @@ public final class SkillManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void triggerSpecificType(TriggerType type, SkillContext context, int magicNum) {
         if (type.isReversible()) {
             ActionLockManager.notifyStatusEntry(context.getSelf(), type.name());
@@ -534,8 +488,6 @@ public final class SkillManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void triggerFrequentAction(SkillContext context, Skill skill, int magicNum) {
         if (!skill.isActive()) {
             return;
@@ -547,8 +499,6 @@ public final class SkillManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void triggerActionDirectly(SkillContext context, Skill skill, int magicNum) {
         boolean triggered = skill.triggerAction(context, magicNum);
         if (!skill.isActive()) {
@@ -561,8 +511,6 @@ public final class SkillManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void triggerActionFailed(SkillContext context, Skill skill, int magicNum) {
         if (!skill.isActive()) {
             return;
@@ -616,14 +564,10 @@ public final class SkillManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void triggerReverse(TriggerType type, SkillContext context) {
         triggerReverse(type, context, -1);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void triggerReverse(TriggerType type, SkillContext context, int magicNum) {
         if (type.isReversible()) {
             ActionLockManager.notifyStatusLeave(context.getSelf(), type.name());
@@ -646,8 +590,6 @@ public final class SkillManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void cancelSkill(ServerPlayer player, String skillName, int duration, boolean runRemainingTasks) {
         if (duration > 0) {
             List<SkillCancelStatus> cancelList = CANCEL_SKILL_MAP.computeIfAbsent(player, key -> new ArrayList<>());
@@ -661,27 +603,19 @@ public final class SkillManager {
         SkillScheduler.cancelForPlayer(player, skillName, runRemainingTasks);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldCancel(ServerPlayer player, Skill skill) {
         List<SkillCancelStatus> list = CANCEL_SKILL_MAP.get(player);
         return list != null && list.stream().anyMatch(status -> status.skill.equals(skill.getConfig().getName()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getGlobalCooldownUntil(ServerPlayer player, String group) {
         return GLOBAL_COOLDOWN_GROUP_MAP.getOrDefault(new CooldownKey(player.getUUID(), group), 0);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void putGlobalCooldownUntil(ServerPlayer player, String group, int until) {
         GLOBAL_COOLDOWN_GROUP_MAP.put(new CooldownKey(player.getUUID(), group), until);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onServerTick() {
         for (int i = KEEP_CHECK_LIST.size() - 1; i >= 0; i--) {
             if (i >= KEEP_CHECK_LIST.size()) {
@@ -739,8 +673,6 @@ public final class SkillManager {
         SkillScheduler.onServerTick();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onPlayerLoggedOut(ServerPlayer player) {
         List<ReverseContext> reverseList = REVERSE_CHECK_MAP.remove(player);
         if (reverseList != null) {
@@ -778,8 +710,6 @@ public final class SkillManager {
         SkillScheduler.cancelForPlayer(player, null, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void resetPlayer(ServerPlayer player) {
         KEEP_CHECK_LIST.removeIf(pair -> pair.context().getSelf() == player);
         KEEP_TRIGGER_MAP.remove(player);
@@ -789,28 +719,20 @@ public final class SkillManager {
         SkillScheduler.cancelForPlayer(player, null, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Map<TriggerType, List<Skill>> snapshotSkills() {
         EnumMap<TriggerType, List<Skill>> snapshot = new EnumMap<>(TriggerType.class);
         LOADED_SKILLS.forEach((type, list) -> snapshot.put(type, List.copyOf(list)));
         return snapshot;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<String> conditionNames() {
         return NamedConditionStore.names();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<String> actionNames() {
         return LOADED_CHAIN_ACTIONS.keySet().stream().map(ScopedDefinitionName::toString).toList();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Map<ScopedDefinitionName, ConditionConfig> loadedConditions() {
         return Collections.unmodifiableMap(LOADED_CHAIN_CONDITIONS);
     }

@@ -1,9 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.core.command.sub;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandArgument;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -20,7 +18,6 @@ import dev.xcolorful.cgcmixin.overrider.core.missile.MissileJammingRules;
 import dev.xcolorful.cgcmixin.overrider.core.missile.MissileManager;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -39,8 +36,6 @@ public final class MissileCommand {
     private MissileCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("missile")
                 .then(Commands.literal("info").executes(MissileCommand::info))
@@ -49,25 +44,23 @@ public final class MissileCommand {
                 .then(Commands.literal("camera").executes(MissileCommand::camera))
                 .then(Commands.literal("unbind").executes(MissileCommand::unbind))
                 .then(Commands.literal("enforcing")
-                        .then(Commands.argument("value", BoolArgumentType.bool())
+                        .then(Commands.argument("value", CommandArgument._bool())
                                 .executes(MissileCommand::enforcing)))
                 .then(Commands.literal("profile")
-                        .then(Commands.argument("index", IntegerArgumentType.integer(-1, 3))
+                        .then(Commands.argument("index", CommandArgument._int(-1, 3))
                                 .executes(MissileCommand::profile)))
                 .then(Commands.literal("skilltarget")
                         .then(Commands.literal("clear").executes(MissileCommand::clearSkillTarget))
-                        .then(Commands.argument("entity", EntityArgument.entity())
+                        .then(Commands.argument("entity", CommandArgument._entity())
                                 .executes(MissileCommand::skillTarget)))
                 .then(Commands.literal("skillpos")
                         .then(Commands.literal("clear").executes(MissileCommand::clearSkillPos))
-                        .then(Commands.argument("x", DoubleArgumentType.doubleArg())
-                                .then(Commands.argument("y", DoubleArgumentType.doubleArg())
-                                        .then(Commands.argument("z", DoubleArgumentType.doubleArg())
+                        .then(Commands.argument("x", CommandArgument._double())
+                                .then(Commands.argument("y", CommandArgument._double())
+                                        .then(Commands.argument("z", CommandArgument._double())
                                                 .executes(MissileCommand::skillPos)))));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int info(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack mainHand = player.getMainHandItem();
@@ -93,8 +86,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int lock(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         Entity raw = LockingTargetResolver.resolve(player, LockingTargetResolver.Mode.RAW, false);
@@ -110,8 +101,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clear(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         MissileManager.clearLocking(player);
@@ -122,8 +111,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int camera(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         String camera = MissileManager.describeCamera(player);
@@ -134,8 +121,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int unbind(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         MissileManager.unbindCamera(player);
@@ -146,11 +131,9 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int enforcing(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
-        boolean value = BoolArgumentType.getBool(context, "value");
+        boolean value = CommandArgument.getBool(context, "value");
         GunExtrasNbt.setEnforcingSimpleLocking(player.getMainHandItem(), value);
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] missile enforcing player={} value={}",
                 player.getGameProfile().getName(), value);
@@ -159,11 +142,9 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int profile(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
-        int index = IntegerArgumentType.getInteger(context, "index");
+        int index = CommandArgument.getInteger(context, "index");
         GunExtrasNbt.setMissileFlightProfileType(player.getMainHandItem(), index);
         String name = index >= 0 && index < FlightProfileType.values().length
                 ? FlightProfileType.values()[index].name() : "none";
@@ -174,11 +155,9 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int skillTarget(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
-        Entity entity = EntityArgument.getEntity(context, "entity");
+        Entity entity = CommandArgument.getEntity(context, "entity");
         MissileManager.setSkillLockingTarget(player, entity);
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] missile skilltarget player={} entity={} entityId={}",
                 player.getGameProfile().getName(), entity.getName().getString(), entity.getId());
@@ -187,8 +166,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clearSkillTarget(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         MissileManager.setSkillLockingTarget(player, null);
@@ -198,13 +175,11 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int skillPos(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
-        Vec3 pos = new Vec3(DoubleArgumentType.getDouble(context, "x"),
-                DoubleArgumentType.getDouble(context, "y"),
-                DoubleArgumentType.getDouble(context, "z"));
+        Vec3 pos = new Vec3(CommandArgument.getDouble(context, "x"),
+                CommandArgument.getDouble(context, "y"),
+                CommandArgument.getDouble(context, "z"));
         MissileManager.setSkillLockingPosition(player, pos);
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] missile skillpos player={} pos=({},{},{})",
                 player.getGameProfile().getName(), pos.x, pos.y, pos.z);
@@ -213,8 +188,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clearSkillPos(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         MissileManager.setSkillLockingPosition(player, null);
@@ -224,8 +197,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String describeEntity(Entity entity) {
         return entity == null ? "none" : entity.getName().getString() + "#" + entity.getId();
     }

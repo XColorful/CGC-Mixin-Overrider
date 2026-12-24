@@ -21,15 +21,11 @@ public final class AmmoVariables {
     private AmmoVariables() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue requestedAmmoId(SkillContext context, @Nullable Entity target) {
-        ResourceLocation id = context.getRequestedAmmoId();
-        return ExpressionValue.of(id == null ? "" : id.toString());
+        var ammoLocation = context.getRequestedAmmoLocation();
+        return ExpressionValue.of(ammoLocation == null ? "" : ammoLocation.toString());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue bulletAmmoId(SkillContext context, @Nullable Entity target) {
         Entity bullet = context.getBullet();
         if (bullet == null) {
@@ -39,7 +35,7 @@ public final class AmmoVariables {
         if (projectile == null) {
             return ExpressionValue.of("");
         }
-        ResourceLocation ammoId = projectile.getAmmoLocation(bullet);
-        return ExpressionValue.of(ammoId == null || ammoId.equals(ResourceTag.NULL_LOCATION) ? "" : ammoId.toString());
+        var ammoLocation = projectile.getAmmoLocation(bullet);
+        return ExpressionValue.of(ammoLocation == null || ammoLocation.equals(ResourceTag.NULL_LOCATION) ? "" : ammoLocation.toString());
     }
 }

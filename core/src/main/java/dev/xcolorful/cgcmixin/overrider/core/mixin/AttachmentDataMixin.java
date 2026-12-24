@@ -19,22 +19,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = AttachmentData.class, remap = false)
 public abstract class AttachmentDataMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "fromJsonReader", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$pushFrame(CallbackInfo ci) {
         ExtrasCapture.push(ExtrasKind.ATTACHMENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "fromJsonReader", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$completeFrame(CallbackInfoReturnable<AttachmentData> cir) {
         ExtrasCapture.completeAttachment(cir.getReturnValue());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "copyTo", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$copyExtras(CallbackInfoReturnable<AttachmentData> cir) {
         ExtrasCapture.copyExtras(this, cir.getReturnValue());

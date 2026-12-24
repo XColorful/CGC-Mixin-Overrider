@@ -49,74 +49,50 @@ public final class SkillConfig {
         this.reverseActions = reverseActions == null ? null : Collections.unmodifiableList(new ArrayList<>(reverseActions));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getName() {
         return this.name;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getLore() {
         return this.lore;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable List<String> getGuns() {
         return this.guns;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable List<String> getAttachments() {
         return this.attachments;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getTrigger() {
         return this.trigger;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillFlags getFlags() {
         return this.flags;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<SkillCondition> getConditions() {
         return this.conditions;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<Action> getActions() {
         return this.actions;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable List<Action> getReverseActions() {
         return this.reverseActions;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean hasReverseAction() {
         return this.reverseActions != null && !this.reverseActions.isEmpty();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean has(ReverseTriggerCondition condition) {
         return this.flags.getReverseTriggerConditions().contains(condition);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SkillConfig fromYaml(YamlNode node) {
         if (node == null || !node.isMap()) {
             throw new IllegalArgumentException("Skill definition must be a map");
@@ -145,8 +121,6 @@ public final class SkillConfig {
         return new SkillConfig(name, lore, guns, attachments, trigger, flags, conditions, actions, reverseActions);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SkillConfig parse(String yaml) {
         return fromYaml(YamlParser.parse(yaml));
     }

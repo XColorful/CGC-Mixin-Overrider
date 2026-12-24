@@ -22,22 +22,16 @@ public final class RotationClientEventHandlers implements IEventHandler {
     private RotationClientEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(IEventRegister register) {
         register.register(INSTANCE, EventType.CLIENT_TICK_EVENT, EventPriority.NORMAL, false);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-client-rotation";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.CLIENT_TICK_EVENT && event instanceof IClientTickEvent) {
             RotationController.onClientTick();

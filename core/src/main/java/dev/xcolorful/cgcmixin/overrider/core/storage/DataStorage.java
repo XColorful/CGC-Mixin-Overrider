@@ -38,15 +38,11 @@ public class DataStorage extends SavedData {
     public DataStorage() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static DataStorage get(MinecraftServer server) {
         Objects.requireNonNull(server, "server");
         return server.overworld().getDataStorage().computeIfAbsent(DataStorage::load, DataStorage::create, STORAGE_ID);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static DataStorage get() {
         MinecraftServer server = CustomGun.getMinecraftServer();
         if (server == null) {
@@ -55,14 +51,10 @@ public class DataStorage extends SavedData {
         return get(server);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static DataStorage create() {
         return new DataStorage();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static DataStorage load(CompoundTag tag) {
         DataStorage dataStorage = new DataStorage();
         DATA_TYPE_REGISTRY.forEach((type, loadFunction) -> {
@@ -80,8 +72,6 @@ public class DataStorage extends SavedData {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public CompoundTag save(CompoundTag tag) {
         allScores.forEach((type, categoryMap) -> {
             ListTag listTag = new ListTag();
@@ -92,20 +82,14 @@ public class DataStorage extends SavedData {
     }
 
     @SuppressWarnings("unchecked")
-    @NeedHumanReview
-    @PureAiGenerated
     public <T, S extends ScoreData<T>> Map<String, S> getCategory(DataType<T, S> type) {
         return (Map<String, S>) (Map<?, ?>) allScores.computeIfAbsent(type, k -> new HashMap<>());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public <T, S extends ScoreData<T>> boolean hasScore(DataType<T, S> type, String name) {
         return getCategory(type).containsKey(name);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public <T, S extends ScoreData<T>> S getOrCreateScore(DataType<T, S> type, String name) {
         S score = getScore(type, name);
         if (score != null) {
@@ -114,14 +98,10 @@ public class DataStorage extends SavedData {
         return addScore(type, name);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public <T, S extends ScoreData<T>> S getScore(DataType<T, S> type, String name) {
         return getCategory(type).get(name);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public <T, S extends ScoreData<T>> S addScore(DataType<T, S> type, String name) {
         if (hasScore(type, name)) {
             return null;
@@ -132,8 +112,6 @@ public class DataStorage extends SavedData {
         return scoreData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public <T, S extends ScoreData<T>> boolean removeScore(DataType<T, S> type, String name) {
         if (!hasScore(type, name)) {
             return false;

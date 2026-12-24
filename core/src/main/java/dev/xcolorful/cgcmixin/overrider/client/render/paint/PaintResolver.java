@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.render.paint;
 
+import org.jetbrains.annotations.Nullable;
 import dev.xcolorful.cgcmixin.overrider.client.paint.PaintConfig;
 import dev.xcolorful.cgcmixin.overrider.client.paint.PaintParameters;
 import dev.xcolorful.cgcmixin.overrider.client.texture.TextureOverrideResolver;
@@ -32,17 +33,15 @@ public final class PaintResolver {
     private PaintResolver() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation resolve(ItemStack stack, GunDisplayInstance display,
                                            ResourceLocation original, boolean useGunLod) {
         if (display == null || original == null) {
             return original;
         }
-        IGun iGun = IGunGetter.fromItemStack(stack);
-        ResourceLocation displayId = iGun == null ? null : iGun.getGunDisplayLocation(stack);
-        PaintResources.Gun gun = displayId == null ? null : PaintResources.gun(displayId);
-        ResourceLocation override = TextureOverrideResolver.resolveStaticOverride(stack);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(stack);
+        var displayLocation = iGun == null ? null : iGun.getGunDisplayLocation(stack);
+        PaintResources.Gun gun = displayLocation == null ? null : PaintResources.gun(displayLocation);
+        var override = TextureOverrideResolver.resolveStaticOverride(stack);
         boolean independent = independentLod(display, gun, original, useGunLod);
         // 与上游一致：独立 LOD UV 表面上的旧静态覆盖会被抑制，保留原贴图。
         if (override != null) {
@@ -56,15 +55,13 @@ public final class PaintResolver {
         if (surface == null || !surface.original().equals(original)) {
             return original;
         }
-        return painted(stack, "gun", displayId, independent ? gun.lodModel() : gun.model(),
+        return painted(stack, "gun", displayLocation, independent ? gun.lodModel() : gun.model(),
                 gun.config(), surface, recipe, original);
     }
 
     /**
      * 解析配件贴图；CGC 没有配件变体/槽位适配器索引，直接按配件位置查表面。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation resolveAttachment(ItemStack gun, ResourceLocation attachmentLocation,
                                                      ResourceLocation original, boolean useLod) {
         if (original == null) {
@@ -83,13 +80,11 @@ public final class PaintResolver {
             return original;
         }
         boolean independent = useLod && attachment.far() != attachment.near();
-        return painted(gun, attachment.kind(), attachment.displayId(),
+        return painted(gun, attachment.kind(), attachment.displayLocation(),
                 independent ? attachment.lodModel() : attachment.model(), attachment.config(),
                 surface, recipe, original);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ResourceLocation painted(ItemStack stack, String kind, ResourceLocation display,
                                             ResourceLocation model, PaintConfig.Surface config,
                                             PaintResources.Surface surface, PaintResources.Recipe recipe,
@@ -97,7 +92,7 @@ public final class PaintResolver {
         if (!PaintResources.ready(surface, recipe)) {
             return original;
         }
-        IGun item = IGunGetter.fromItemStack(stack);
+        @Nullable IGun item = IGunGetter.fromItemStack(stack);
         AttachmentCategory module = IndexMetadata.getModuleCategory();
         if (item == null || module == null) {
             return original;
@@ -123,11 +118,9 @@ public final class PaintResolver {
         return PaintPreviewCache.matches(stack)
                 ? PaintPreviewCache.resolve(kind, display, model, original, surface.mask(), input)
                 : PaintTextureCache.resolve(kind, display, model, original, surface.mask(),
-                        recipe.displayId(), input);
+                        recipe.displayLocation(), input);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean independentLod(GunDisplayInstance display, PaintResources.Gun gun,
                                           ResourceLocation original, boolean useGunLod) {
         if (!useGunLod) {
@@ -144,8 +137,6 @@ public final class PaintResolver {
                 && !Objects.equals(display.getPojo().getModelLocation(), lod.getModelLocation());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void clear() {
         // 静态覆盖缓存由 F25 TextureOverrideResolver 统一在资源重载/登出时清理。
     }

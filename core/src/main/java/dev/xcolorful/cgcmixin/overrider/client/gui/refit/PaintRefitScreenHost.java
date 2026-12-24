@@ -12,19 +12,11 @@ import net.minecraft.client.gui.components.AbstractWidget;
 @PureAiGenerated(comments = {"F20 涂装系统：改装界面宿主操作抽象，避免核心逻辑直接访问 protected Screen 方法"})
 public interface PaintRefitScreenHost {
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cgcmoverrider$invalidatePaint();
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cgcmoverrider$addPaintWidget(AbstractWidget widget);
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cgcmoverrider$removePaintWidget(AbstractWidget widget);
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cgcmoverrider$rebuildPaintWidgets();
 }

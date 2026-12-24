@@ -28,8 +28,6 @@ public final class ModVersionRange {
         this.exact = exact;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ModVersionRange parse(String spec) {
         if (spec == null) {
             throw new IllegalArgumentException("Version range must not be null");
@@ -64,8 +62,6 @@ public final class ModVersionRange {
         return new ModVersionRange(lower, upper, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean contains(@Nullable String version) {
         if (version == null) {
             return false;
@@ -86,14 +82,10 @@ public final class ModVersionRange {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isExact() {
         return this.exact;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int compareVersions(String left, String right) {
         List<String> leftParts = tokenize(left);
         List<String> rightParts = tokenize(right);
@@ -120,8 +112,6 @@ public final class ModVersionRange {
         return 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<String> tokenize(String version) {
         List<String> result = new ArrayList<>();
         StringBuilder current = new StringBuilder();
@@ -142,8 +132,6 @@ public final class ModVersionRange {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isNumeric(String text) {
         if (text.isEmpty()) {
             return false;
@@ -156,8 +144,6 @@ public final class ModVersionRange {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static long parseLong(String text) {
         try {
             return Long.parseLong(text);

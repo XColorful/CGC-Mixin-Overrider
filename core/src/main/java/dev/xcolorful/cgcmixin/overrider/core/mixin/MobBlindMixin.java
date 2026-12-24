@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Mob.class)
 public abstract class MobBlindMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "setTarget", at = @At("HEAD"), cancellable = true)
     private void cgcmoverrider$blockTargetWhenBlind(LivingEntity target, CallbackInfo ci) {
         if (target == null) {

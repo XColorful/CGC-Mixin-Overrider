@@ -29,8 +29,6 @@ public final class RenderOverrideHooks {
     @NeedHumanReview
     @PureAiGenerated
     public interface ProjectileRenderHook {
-        @NeedHumanReview
-        @PureAiGenerated
         default boolean beforeProjectileRender(GunProjectile projectile,
                                                float entityYaw,
                                                float partialTicks,
@@ -40,8 +38,6 @@ public final class RenderOverrideHooks {
             return false;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void afterProjectileRender(GunProjectile projectile,
                                            float entityYaw,
                                            float partialTicks,
@@ -54,8 +50,6 @@ public final class RenderOverrideHooks {
     @NeedHumanReview
     @PureAiGenerated
     public interface AmmoParticleHook {
-        @NeedHumanReview
-        @PureAiGenerated
         default boolean beforeAmmoParticle(IGunProjectile gunProjectile, Projectile projectile) {
             return false;
         }
@@ -69,32 +63,22 @@ public final class RenderOverrideHooks {
     private RenderOverrideHooks() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerProjectileHook(ProjectileRenderHook hook) {
         PROJECTILE_HOOKS.add(hook);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean unregisterProjectileHook(ProjectileRenderHook hook) {
         return PROJECTILE_HOOKS.removeIf(entry -> entry == hook);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAmmoParticleHook(AmmoParticleHook hook) {
         AMMO_PARTICLE_HOOKS.add(hook);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean unregisterAmmoParticleHook(AmmoParticleHook hook) {
         return AMMO_PARTICLE_HOOKS.removeIf(entry -> entry == hook);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean dispatchProjectileRenderBefore(GunProjectile projectile,
                                                          float entityYaw,
                                                          float partialTicks,
@@ -113,8 +97,6 @@ public final class RenderOverrideHooks {
         return cancel;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void dispatchProjectileRenderAfter(GunProjectile projectile,
                                                      float entityYaw,
                                                      float partialTicks,
@@ -131,8 +113,6 @@ public final class RenderOverrideHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean dispatchAmmoParticle(IGunProjectile gunProjectile, Projectile projectile) {
         boolean cancel = false;
         for (AmmoParticleHook hook : AMMO_PARTICLE_HOOKS) {
@@ -145,8 +125,6 @@ public final class RenderOverrideHooks {
         return cancel;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void warnHook(Object hook, RuntimeException error) {
         if (WARNED_HOOKS.add(hook)) {
             CgcmOverrider.LOGGER.warn("[cgcmoverrider] Render override hook {} failed: {}",

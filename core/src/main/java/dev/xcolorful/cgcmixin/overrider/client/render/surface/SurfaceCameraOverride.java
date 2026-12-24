@@ -23,14 +23,10 @@ final class SurfaceCameraOverride {
         this.durationMillis = duration;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean enabled() {
         return this.values != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     SurfaceCameraPose interpolate(SurfaceCameraPose target, long now) {
         if (target == null || this.start == null || this.durationMillis == 0) {
             return target;
@@ -39,8 +35,6 @@ final class SurfaceCameraOverride {
         return progress >= 1.0 ? target : target.blendFrom(this.start, (float) progress);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static SurfaceCameraUpdate fromConfig(SurfaceConfig.Camera source) {
         SurfaceConfig.validateCamera(source);
         return new SurfaceCameraUpdate(source.space, null,
@@ -49,8 +43,6 @@ final class SurfaceCameraOverride {
                 source.fov, source.distance, source.vision, source.shaders);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static SurfaceDefinition.Camera settings(SurfaceCameraUpdate values, SurfaceDefinition.Camera resource) {
         SurfaceDefinition.Camera base = resource == null
                 ? SurfaceDefinition.Camera.copyOf(new SurfaceConfig.Camera()) : resource;

@@ -29,8 +29,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = _GunProjectileConstructor.class, remap = false)
 public abstract class GunProjectileConstructorMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "constructInitData", at = @At("HEAD"), remap = false)
     private static void cgcmoverrider$pushBulletData(GunProjectile projectile,
                                                      @Nullable ShooterGunModifierCache shooterGunModifierCache,
@@ -47,8 +45,6 @@ public abstract class GunProjectileConstructorMixin {
         GunAmmoScopes.pushBulletData(override);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "constructInitData", at = @At("RETURN"), remap = false)
     private static void cgcmoverrider$popBulletData(GunProjectile projectile,
                                                     @Nullable ShooterGunModifierCache shooterGunModifierCache,
@@ -56,8 +52,6 @@ public abstract class GunProjectileConstructorMixin {
         GunAmmoScopes.popBulletData();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "constructInitData",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/resource/data/data/GunData;getBulletData()Ldev/xcolorful/customgun/core/resource/data/data/gun/_BulletData;"),

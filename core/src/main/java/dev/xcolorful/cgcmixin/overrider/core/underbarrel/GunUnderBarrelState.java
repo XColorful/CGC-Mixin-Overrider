@@ -27,8 +27,6 @@ public final class GunUnderBarrelState {
     private GunUnderBarrelState() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable CompoundTag getStateRoot(ItemStack gunItem, boolean create) {
         if (GunUnderBarrelResolver.isUsingUnderBarrel(gunItem)) {
             return create ? GunExtrasNbt.getOrCreateUnderBarrelRootTag(gunItem)
@@ -37,8 +35,6 @@ public final class GunUnderBarrelState {
         return create ? gunItem.getOrCreateTag() : gunItem.getTag();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String getString(ItemStack gunItem, String key, @Nullable String defaultValue) {
         CompoundTag root = getStateRoot(gunItem, false);
         if (root == null || !root.contains(key)) {
@@ -47,15 +43,11 @@ public final class GunUnderBarrelState {
         return root.getString(key);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setString(ItemStack gunItem, String key, @Nullable String value) {
         CompoundTag root = getStateRoot(gunItem, true);
         NBTUtils.setString(root, key, value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getInt(ItemStack gunItem, String key, int defaultValue) {
         CompoundTag root = getStateRoot(gunItem, false);
         if (root == null || !root.contains(key)) {
@@ -64,14 +56,10 @@ public final class GunUnderBarrelState {
         return root.getInt(key);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setInt(ItemStack gunItem, String key, int value) {
         NBTUtils.setInt(getStateRoot(gunItem, true), key, value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float getFloat(ItemStack gunItem, String key, float defaultValue) {
         CompoundTag root = getStateRoot(gunItem, false);
         if (root == null || !root.contains(key)) {
@@ -80,14 +68,10 @@ public final class GunUnderBarrelState {
         return root.getFloat(key);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setFloat(ItemStack gunItem, String key, float value) {
         NBTUtils.setFloat(getStateRoot(gunItem, true), key, value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getBoolean(ItemStack gunItem, String key, boolean defaultValue) {
         CompoundTag root = getStateRoot(gunItem, false);
         if (root == null || !root.contains(key)) {
@@ -96,21 +80,15 @@ public final class GunUnderBarrelState {
         return root.getBoolean(key);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setBoolean(ItemStack gunItem, String key, boolean value) {
         NBTUtils.setBoolean(getStateRoot(gunItem, true), key, value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasKey(ItemStack gunItem, String key) {
         CompoundTag root = getStateRoot(gunItem, false);
         return root != null && root.contains(key);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void removeKey(ItemStack gunItem, String key) {
         CompoundTag root = getStateRoot(gunItem, false);
         if (root != null) {
@@ -118,15 +96,11 @@ public final class GunUnderBarrelState {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable CompoundTag getCompoundTag(ItemStack gunItem, String key) {
         CompoundTag root = getStateRoot(gunItem, false);
         return NBTUtils.getCompoundTag(root, key);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setCompoundTag(ItemStack gunItem, String key, @Nullable CompoundTag value) {
         NBTUtils.setCompoundTag(getStateRoot(gunItem, true), key, value);
     }
@@ -134,11 +108,9 @@ public final class GunUnderBarrelState {
     /**
      * 首次启用下挂时初始化独立开火模式：保留有效旧值，否则使用下挂枪默认/首个可用模式。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void ensureInitialized(ItemStack gunItem, UnderBarrel underBarrel) {
         CompoundTag root = GunExtrasNbt.getOrCreateUnderBarrelRootTag(gunItem);
-        GunIndexInstance gunIndexInstance = ResourceApi.getGunIndexInstance(underBarrel.gunId());
+        GunIndexInstance gunIndexInstance = ResourceApi.getGunIndexInstance(underBarrel.gunLocation());
         if (gunIndexInstance == null) {
             return;
         }

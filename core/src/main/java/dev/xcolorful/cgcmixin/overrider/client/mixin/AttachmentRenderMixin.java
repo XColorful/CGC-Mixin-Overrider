@@ -38,8 +38,6 @@ public abstract class AttachmentRenderMixin {
     private static final ThreadLocal<ArrayDeque<boolean[]>> CGCMOVERRIDER$STATE_STACK =
             ThreadLocal.withInitial(ArrayDeque::new);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderAttachment", at = @At("HEAD"), remap = false)
     private static void cgcmoverrider$beforeAttachmentRender(PoseStack poseStack,
                                                              ItemDisplayContext transformType,
@@ -74,8 +72,6 @@ public abstract class AttachmentRenderMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderAttachment", at = @At("RETURN"), remap = false)
     private static void cgcmoverrider$afterAttachmentRender(PoseStack poseStack,
                                                             ItemDisplayContext transformType,

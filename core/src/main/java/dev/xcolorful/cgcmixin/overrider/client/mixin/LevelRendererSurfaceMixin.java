@@ -17,8 +17,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(LevelRenderer.class)
 public abstract class LevelRendererSurfaceMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "shouldShowEntityOutlines", at = @At("HEAD"), cancellable = true)
     private void cgcmoverrider$surfaceEntityOutlines(CallbackInfoReturnable<Boolean> cir) {
         if (SurfaceRenderer.isWorldPass()) {

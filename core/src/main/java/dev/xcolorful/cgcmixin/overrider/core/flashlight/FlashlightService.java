@@ -1,18 +1,19 @@
 package dev.xcolorful.cgcmixin.overrider.core.flashlight;
 
+import org.jetbrains.annotations.Nullable;
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.event.OverriderEventBus;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageFlashlightState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.gun.S2CMessageFlashlightState;
 import dev.xcolorful.cgcmixin.overrider.core.skill.SkillManager;
 import dev.xcolorful.cgcmixin.overrider.core.skill.TriggerType;
 import dev.xcolorful.cgcmixin.overrider.core.skill.context.SkillContext;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import dev.xcolorful.customgun.core.entity.shooter.modifier.ShooterGunModifierManager;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -30,8 +31,6 @@ public final class FlashlightService {
     private FlashlightService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean toggleFlashlight(ServerPlayer player) {
         if (player == null) {
             return false;
@@ -39,14 +38,12 @@ public final class FlashlightService {
         return setFlashlight(player, !GunExtrasNbt.getFlashlight(player.getMainHandItem()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean setFlashlight(ServerPlayer player, boolean enabled) {
         if (player == null) {
             return false;
         }
         ItemStack gunItem = player.getMainHandItem();
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
             return false;
         }
@@ -59,7 +56,7 @@ public final class FlashlightService {
         SendUtils.sendMessageToPlayer(player, new S2CMessageFlashlightState(player.getId(), enabled));
         OverriderEventBus.post(new FlashlightSwitchEvent(player, gunItem, enabled));
         SkillManager.trigger(TriggerType.ON_SWITCH_FLASHLIGHT, new SkillContext(player));
-        ResourceLocation attachmentLocation = FlashlightResolver.getFlashlightLocation(gunItem);
+        var attachmentLocation = FlashlightResolver.getFlashlightLocation(gunItem);
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] switch flashlight player={} enabled={} gun={} attachment={}",
                 player.getGameProfile().getName(), enabled, iGun.getGunLocation(gunItem), attachmentLocation);
         return true;

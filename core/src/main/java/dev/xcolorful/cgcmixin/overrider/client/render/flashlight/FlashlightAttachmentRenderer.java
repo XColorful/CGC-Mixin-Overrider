@@ -28,8 +28,6 @@ public final class FlashlightAttachmentRenderer {
     private FlashlightAttachmentRenderer() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void render(PoseStack poseStack,
                               ItemDisplayContext transformType,
                               ItemStack gunItem,
@@ -47,7 +45,7 @@ public final class FlashlightAttachmentRenderer {
                 && transformType != ItemDisplayContext.THIRD_PERSON_RIGHT_HAND) {
             return;
         }
-        ResourceLocation flashlightLocation = FlashlightResolver.getFlashlightLocation(gunItem);
+        var flashlightLocation = FlashlightResolver.getFlashlightLocation(gunItem);
         if (flashlightLocation == null) {
             return;
         }

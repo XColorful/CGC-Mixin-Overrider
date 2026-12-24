@@ -48,20 +48,14 @@ public final class Shake {
         this.lastFrameTime = this.startTime;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setAmplitudeYRot(float amplitudeYRot) {
         this.amplitudeYRot = amplitudeYRot;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setAmplitudeXRot(float amplitudeXRot) {
         this.amplitudeXRot = amplitudeXRot;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setFrequencyHz(float frequencyHz) {
         this.frequencyHz = frequencyHz;
     }
@@ -71,8 +65,6 @@ public final class Shake {
      *
      * @return {@code [pitchOffset, yawOffset]}；抖动已结束时返回 {@code null}；等待延迟期间返回零偏移
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public float @Nullable [] sample(long frameCurrentTimeMillis) {
         if (frameCurrentTimeMillis > this.endTime) {
             return null;

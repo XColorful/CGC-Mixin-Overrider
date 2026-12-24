@@ -26,14 +26,10 @@ public final class ValuesConfig {
     private ValuesConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         ExpressionHelper.clearGlobalValues();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void appendData(byte[] data) {
         String text = new String(data, StandardCharsets.UTF_8);
         YamlNode root = YamlParser.parse(text);

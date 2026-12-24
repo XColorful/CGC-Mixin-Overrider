@@ -1,10 +1,8 @@
 package dev.xcolorful.cgcmixin.overrider.core.command.sub;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandArgument;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.ArgumentType;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -19,7 +17,6 @@ import dev.xcolorful.cgcmixin.overrider.core.dash.DashSpec;
 import dev.xcolorful.customgun.CustomGun;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -42,8 +39,6 @@ public final class DashCommand {
     private DashCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("dash")
                 .then(Commands.literal("omni_directional")
@@ -55,15 +50,15 @@ public final class DashCommand {
     }
 
     private static ArgumentBuilder<CommandSourceStack, ?> args(DashMode mode) {
-        ArgumentBuilder<CommandSourceStack, ?> builder = required("selfImpactDamage", FloatArgumentType.floatArg(0.0f), null, mode);
-        builder = required("impactDamage", FloatArgumentType.floatArg(0.0f), builder, mode);
-        builder = required("drag", DoubleArgumentType.doubleArg(0.0, 1.0), builder, mode);
-        builder = required("cooldownTicks", IntegerArgumentType.integer(0), builder, mode);
-        builder = required("durationTicks", IntegerArgumentType.integer(0), builder, mode);
-        builder = required("speed", DoubleArgumentType.doubleArg(0.01), builder, mode);
-        builder = required("pitch", FloatArgumentType.floatArg(), builder, mode);
-        builder = required("yaw", FloatArgumentType.floatArg(), builder, mode);
-        return required("entity", EntityArgument.entity(), builder, mode);
+        ArgumentBuilder<CommandSourceStack, ?> builder = required("selfImpactDamage", CommandArgument._float(0.0f), null, mode);
+        builder = required("impactDamage", CommandArgument._float(0.0f), builder, mode);
+        builder = required("drag", CommandArgument._double(0.0, 1.0), builder, mode);
+        builder = required("cooldownTicks", CommandArgument._int(0), builder, mode);
+        builder = required("durationTicks", CommandArgument._int(0), builder, mode);
+        builder = required("speed", CommandArgument._double(0.01), builder, mode);
+        builder = required("pitch", CommandArgument._float(), builder, mode);
+        builder = required("yaw", CommandArgument._float(), builder, mode);
+        return required("entity", CommandArgument._entity(), builder, mode);
     }
 
     private static ArgumentBuilder<CommandSourceStack, ?> required(String name, ArgumentType<?> type,
@@ -77,25 +72,23 @@ public final class DashCommand {
         return argument;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int execute(CommandContext<CommandSourceStack> context, DashMode mode) throws CommandSyntaxException {
-        Entity target = EntityArgument.getEntity(context, "entity");
+        Entity target = CommandArgument.getEntity(context, "entity");
         if (!(target instanceof LivingEntity living)) {
             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.target_not_living");
             return 0;
         }
-        float yaw = FloatArgumentType.getFloat(context, "yaw");
-        float pitch = FloatArgumentType.getFloat(context, "pitch");
-        double speed = DoubleArgumentType.getDouble(context, "speed");
-        int durationTicks = IntegerArgumentType.getInteger(context, "durationTicks");
+        float yaw = CommandArgument.getFloat(context, "yaw");
+        float pitch = CommandArgument.getFloat(context, "pitch");
+        double speed = CommandArgument.getDouble(context, "speed");
+        int durationTicks = CommandArgument.getInteger(context, "durationTicks");
         int cooldownTicks = getOptionalInt(context, "cooldownTicks", 0);
         double drag = getOptionalDouble(context, "drag", DEFAULT_DRAG);
         float impactDamage = getOptionalFloat(context, "impactDamage", 0.0f);
         float selfImpactDamage = getOptionalFloat(context, "selfImpactDamage", 0.0f);
 
         Vec3 direction = DashManager.getDashDirection(mode, yaw, pitch);
-        ResourceLocation damageType = CustomGun.getMcRegistry().createResourceLocation(DEFAULT_DAMAGE_TYPE_ID);
+        var damageType = CustomGun.getMcRegistry().createResourceLocation(DEFAULT_DAMAGE_TYPE_ID);
         boolean started = DashManager.startDash(living, new DashSpec(
                 mode,
                 direction,
@@ -119,7 +112,7 @@ public final class DashCommand {
 
     private static int getOptionalInt(CommandContext<CommandSourceStack> context, String name, int defaultValue) {
         try {
-            return IntegerArgumentType.getInteger(context, name);
+            return CommandArgument.getInteger(context, name);
         } catch (IllegalArgumentException ignored) {
             return defaultValue;
         }
@@ -127,7 +120,7 @@ public final class DashCommand {
 
     private static double getOptionalDouble(CommandContext<CommandSourceStack> context, String name, double defaultValue) {
         try {
-            return DoubleArgumentType.getDouble(context, name);
+            return CommandArgument.getDouble(context, name);
         } catch (IllegalArgumentException ignored) {
             return defaultValue;
         }
@@ -135,7 +128,7 @@ public final class DashCommand {
 
     private static float getOptionalFloat(CommandContext<CommandSourceStack> context, String name, float defaultValue) {
         try {
-            return FloatArgumentType.getFloat(context, name);
+            return CommandArgument.getFloat(context, name);
         } catch (IllegalArgumentException ignored) {
             return defaultValue;
         }

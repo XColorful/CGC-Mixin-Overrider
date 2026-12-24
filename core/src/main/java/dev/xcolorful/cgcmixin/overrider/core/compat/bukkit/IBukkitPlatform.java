@@ -11,16 +11,10 @@ import org.jetbrains.annotations.Nullable;
 @PureAiGenerated
 public interface IBukkitPlatform {
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean isBukkitAvailable();
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean isPluginEnabled(String pluginName);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable
     ClassLoader getPluginClassLoader(String pluginName);
 }

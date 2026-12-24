@@ -14,8 +14,6 @@ public enum ShieldBlockCondition {
     WHEN_NOT_AIMING,
     ALWAYS;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ShieldBlockCondition fromString(String value) {
         return switch (value) {
             case "when_aiming" -> WHEN_AIMING;

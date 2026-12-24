@@ -30,8 +30,6 @@ public final class BulletVisuals {
     /**
      * 在命中位置发送 CGC 弹孔粒子；目标方块声明不显示受弹视觉效果时跳过（与 CGC 默认弹孔逻辑一致）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void sendBulletHole(ServerLevel level, BlockHitResult hitResult,
                                       IGunProjectile iGunProjectile, Entity gunProjectile) {
         BlockPos blockPos = hitResult.getBlockPos();
@@ -51,8 +49,6 @@ public final class BulletVisuals {
     /**
      * 计算已穿透方块背面的出口命中点（对应上游射线反向 {@code getBlockHitResult}）；方块已消失或无碰撞形状时返回 null。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable BlockHitResult findExitHit(ServerLevel level, BlockHitResult entryHit,
                                                        Vec3 segmentStart, Vec3 segmentEnd, Entity gunProjectile) {
         BlockPos blockPos = entryHit.getBlockPos();

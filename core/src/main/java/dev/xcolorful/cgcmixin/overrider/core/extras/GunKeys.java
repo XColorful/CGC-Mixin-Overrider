@@ -50,14 +50,10 @@ public final class GunKeys {
     private GunKeys() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String getRecoilKey(@Nullable ShootState state) {
         return getStatePrefix(state) + RECOIL_SUFFIX;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String getSpreadKey(@Nullable ShootState state) {
         return getStatePrefix(state) + SPREAD_SUFFIX;
     }
@@ -66,8 +62,6 @@ public final class GunKeys {
      * 状态前缀使用上游 TaCZ 名称（{@code Lie} 对应 CGC {@code PRONE}），
      * {@code RIDE}/{@code LEVITATE} 没有独立上游键，回退到 {@code All}。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static String getStatePrefix(@Nullable ShootState state) {
         if (state == null) {
             return "All";

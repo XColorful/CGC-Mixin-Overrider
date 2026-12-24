@@ -42,21 +42,15 @@ public final class PlainSkillDefinitionManager extends SimplePreparableReloadLis
     private PlainSkillDefinitionManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static PlainSkillDefinitionManager get() {
         return INSTANCE;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static ResourceLocation listenerId() {
+    public static ResourceLocation listenerLocation() {
         return new ResourceLocation("cgcmoverrider", "skill_definitions");
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected List<PlainSkillDefinition> prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
         Map<String, PlainSkillDefinition> definitions = new LinkedHashMap<>();
         for (PlainSkillDefinitionType type : PlainSkillDefinitionType.values()) {
@@ -65,7 +59,7 @@ public final class PlainSkillDefinitionManager extends SimplePreparableReloadLis
                 Map<ResourceLocation, Resource> found = resourceManager.listResources(prefix,
                         location -> isYamlPath(location.getPath()));
                 for (Map.Entry<ResourceLocation, Resource> entry : found.entrySet()) {
-                    ResourceLocation location = entry.getKey();
+                    var location = entry.getKey();
                     String source = "resource:" + location;
                     if (definitions.containsKey(source)) {
                         continue;
@@ -84,15 +78,11 @@ public final class PlainSkillDefinitionManager extends SimplePreparableReloadLis
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void apply(List<PlainSkillDefinition> definitions, ResourceManager resourceManager, ProfilerFiller profiler) {
         resourceDefinitions = List.copyOf(definitions);
         SkillReloadCoordinator.requestResourceReload();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SkillReloadResult reloadNow() {
         SkillManager.beginReload();
         ValuesConfig.clear();
@@ -181,8 +171,6 @@ public final class PlainSkillDefinitionManager extends SimplePreparableReloadLis
         return path.endsWith(".yml") || path.endsWith(".yaml");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void resetResourceDefinitionsForTest() {
         resourceDefinitions = List.of();
     }

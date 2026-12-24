@@ -14,21 +14,15 @@ public final class CameraInterpolation {
     private CameraInterpolation() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float smoothstep(float progress) {
         float t = Mth.clamp(progress, 0.0f, 1.0f);
         return t * t * (3.0f - 2.0f * t);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float rotation(float progress, float from, float to) {
         return Mth.rotLerp(progress, from, to);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double catmullRom(float t, double p0, double p1, double p2, double p3) {
         double t2 = (double) t * t;
         double t3 = t2 * t;

@@ -10,7 +10,5 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 @PureAiGenerated(comments = {"F21 屏幕画面系统：LightTexture 更新标记访问接口"})
 public interface LightTextureAccess {
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cgcmoverrider$setUpdateLightTexture();
 }

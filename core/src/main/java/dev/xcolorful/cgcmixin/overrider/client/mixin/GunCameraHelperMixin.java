@@ -42,8 +42,6 @@ public abstract class GunCameraHelperMixin {
     @Unique
     private static float cgcmoverrider$recoilModifier = 1.0f;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "_initCameraRecoil", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$captureRecoilContext(ShooterGunModifierCache shooterGunModifierCache,
                                                     ILivingShooter iLivingShooter, LivingEntity livingShooter,
@@ -57,8 +55,6 @@ public abstract class GunCameraHelperMixin {
         cgcmoverrider$recoilModifier = GunExtrasNbt.getRecoilModifier(livingShooter, gunItem, state);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "_initCameraRecoil",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/api/item/gun/modifier/IRecoilDataModifier;getValue(Ldev/xcolorful/customgun/core/api/entity/shooter/modifier/ShooterGunModifierCache;Ldev/xcolorful/customgun/core/api/item/gun/modifier/IGunModifierHolder;)Ldev/xcolorful/customgun/core/resource/data/data/gun/_RecoilData;"),
@@ -67,8 +63,6 @@ public abstract class GunCameraHelperMixin {
         return cgcmoverrider$scaleRecoilData(IRecoilDataModifier.getValue(cache, modifierType));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "_initCameraRecoil",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/resource/data/data/GunData;getRecoilData()Ldev/xcolorful/customgun/core/resource/data/data/gun/_RecoilData;"),

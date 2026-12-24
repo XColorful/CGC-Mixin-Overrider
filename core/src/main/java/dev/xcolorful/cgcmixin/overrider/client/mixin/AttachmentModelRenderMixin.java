@@ -30,8 +30,6 @@ import java.util.List;
 @Mixin(value = _AttachmentModelRender.class, remap = false)
 public abstract class AttachmentModelRenderMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "render", at = @At("HEAD"), remap = false)
     private static void cgcmoverrider$beforeAttachmentModelRender(AttachmentModelObject _this,
                                                                   PoseStack matrixStack,
@@ -44,8 +42,6 @@ public abstract class AttachmentModelRenderMixin {
         ScopeManager.onAttachmentRender(_this, gunItem, attachmentItem, transformType);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderOcularAndDivision", at = @At("HEAD"), remap = false)
     private static void cgcmoverrider$beforeOcularAndDivision(AttachmentModelObject _this,
                                                               PoseStack matrixStack,
@@ -57,8 +53,6 @@ public abstract class AttachmentModelRenderMixin {
         ScopeLensComposition.beginComposition();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderOcularAndDivision", at = @At("RETURN"), remap = false)
     private static void cgcmoverrider$afterOcularAndDivision(AttachmentModelObject _this,
                                                              PoseStack matrixStack,
@@ -70,8 +64,6 @@ public abstract class AttachmentModelRenderMixin {
         ScopeLensComposition.endComposition();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderDivisionOnly", at = @At("HEAD"), remap = false)
     private static void cgcmoverrider$beforeDivisionOnly(AttachmentModelObject _this,
                                                          PoseStack matrixStack,
@@ -82,8 +74,6 @@ public abstract class AttachmentModelRenderMixin {
         ScopeLensComposition.beginComposition();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderDivisionOnly", at = @At("RETURN"), remap = false)
     private static void cgcmoverrider$afterDivisionOnly(AttachmentModelObject _this,
                                                         PoseStack matrixStack,
@@ -94,8 +84,6 @@ public abstract class AttachmentModelRenderMixin {
         ScopeLensComposition.endComposition();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderDivision", at = @At("HEAD"), remap = false)
     private static void cgcmoverrider$beforeDivision(AttachmentModelObject _this,
                                                      PoseStack matrixStack,
@@ -107,8 +95,6 @@ public abstract class AttachmentModelRenderMixin {
         ScopeLensComposition.beginDivisionDraw();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderDivision", at = @At("RETURN"), remap = false)
     private static void cgcmoverrider$afterDivision(AttachmentModelObject _this,
                                                     PoseStack matrixStack,

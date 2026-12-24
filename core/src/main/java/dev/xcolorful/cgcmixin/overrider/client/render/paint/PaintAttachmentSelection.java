@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.render.paint;
 
+import org.jetbrains.annotations.Nullable;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.item.IAttachment;
@@ -26,10 +27,8 @@ public final class PaintAttachmentSelection {
     private PaintAttachmentSelection() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static List<ResourceLocation> installedAttachments(ItemStack gun) {
-        IGun accessor = IGunGetter.fromItemStack(gun);
+        @Nullable IGun accessor = IGunGetter.fromItemStack(gun);
         if (accessor == null) {
             return List.of();
         }
@@ -45,11 +44,11 @@ public final class PaintAttachmentSelection {
             if (attachmentItem.isEmpty()) {
                 continue;
             }
-            IAttachment attachment = IAttachmentGetter.fromItemStack(attachmentItem);
+            @Nullable IAttachment attachment = IAttachmentGetter.fromItemStack(attachmentItem);
             if (attachment == null) {
                 continue;
             }
-            ResourceLocation location = attachment.getAttachmentLocation(attachmentItem);
+            var location = attachment.getAttachmentLocation(attachmentItem);
             if (location != null) {
                 result.add(location);
             }

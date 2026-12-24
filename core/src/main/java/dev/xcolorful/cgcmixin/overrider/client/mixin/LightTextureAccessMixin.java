@@ -19,8 +19,6 @@ public abstract class LightTextureAccessMixin implements LightTextureAccess {
     private boolean updateLightTexture;
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void cgcmoverrider$setUpdateLightTexture() {
         this.updateLightTexture = true;
     }

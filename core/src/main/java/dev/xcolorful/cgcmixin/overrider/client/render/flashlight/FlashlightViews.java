@@ -28,8 +28,6 @@ public final class FlashlightViews {
         this.planes = planes;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable FlashlightViews captureCurrent() {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.gameRenderer == null) {
@@ -45,8 +43,6 @@ public final class FlashlightViews {
         return new FlashlightViews(minecraft.gameRenderer.getMainCamera().getPosition(), planes);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean affects(Vec3 lightOrigin, Vector3f direction, float range, float angle) {
         Vec3 relative = lightOrigin.subtract(this.origin);
         double cosine = Math.cos(Math.toRadians(angle));

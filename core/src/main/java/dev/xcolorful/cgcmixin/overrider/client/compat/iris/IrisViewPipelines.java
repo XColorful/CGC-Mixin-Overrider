@@ -21,14 +21,10 @@ public final class IrisViewPipelines {
     private IrisViewPipelines() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isAvailable() {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String unavailableReason() {
         RendererCapabilities.Result capabilities = RendererCapabilities.current();
         if (capabilities.packagePrefix() == null) {

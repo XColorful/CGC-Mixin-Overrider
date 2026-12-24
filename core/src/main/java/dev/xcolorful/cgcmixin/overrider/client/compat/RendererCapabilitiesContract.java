@@ -19,8 +19,6 @@ public final class RendererCapabilitiesContract {
     @NeedHumanReview
     @PureAiGenerated
     public interface Classes {
-        @NeedHumanReview
-        @PureAiGenerated
         ClassNode read(String name) throws Exception;
     }
 
@@ -32,8 +30,6 @@ public final class RendererCapabilitiesContract {
         this.classes = classes;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String irisApi() {
         try {
             String api = IRIS_API + "api.v0.IrisApi";
@@ -58,8 +54,6 @@ public final class RendererCapabilitiesContract {
     /**
      * Oculus/Iris 的 PBR 加载器注册接口（1.7.0 与旧版 1.6.13 结构一致，仅包前缀不同）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public String paintPbr(String packagePrefix) {
         try {
             String registry = packagePrefix + "texture.pbr.loader.PBRTextureLoaderRegistry";
@@ -96,8 +90,6 @@ public final class RendererCapabilitiesContract {
     /**
      * 屏幕 Feed 纹理跟踪（Framebuffer 纹理绕过 AbstractTexture 自动跟踪，需手动登记与删除）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public String surfacePbr(String packagePrefix) {
         try {
             String tracker = packagePrefix + "texture.TextureTracker";
@@ -116,8 +108,6 @@ public final class RendererCapabilitiesContract {
     /**
      * Oculus/Iris 世界管线开关契约（仅用于诊断；Overrider 当前不创建辅助世界管线）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public String views(String packagePrefix) {
         try {
             String manager = packagePrefix + "pipeline.PipelineManager";
@@ -150,8 +140,6 @@ public final class RendererCapabilitiesContract {
     /**
      * Iris 扩展顶点格式与扩展地形格式开关契约（仅用于诊断；Overrider 当前不切换地形程序）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public String terrain(String packagePrefix) {
         try {
             for (String name : new String[]{"ATTRIBUTE_POSITION_ID", "ATTRIBUTE_COLOR",
@@ -177,8 +165,6 @@ public final class RendererCapabilitiesContract {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void method(String owner, String name, String descriptor) throws Exception {
         if (classes.read(owner).methods.stream()
                 .noneMatch(method -> method.name.equals(name) && method.desc.equals(descriptor))) {
@@ -186,8 +172,6 @@ public final class RendererCapabilitiesContract {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void publicInstanceMethod(String owner, String name, String descriptor) throws Exception {
         if (classes.read(owner).methods.stream().noneMatch(method -> method.name.equals(name)
                 && method.desc.equals(descriptor)

@@ -38,15 +38,11 @@ public final class CustomDisplayEntityRenderer extends EntityRenderer<CustomDisp
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected boolean shouldShowName(CustomDisplayEntity entity) {
         return false;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getTextureLocation(CustomDisplayEntity entity) {
         CustomDisplayClientInstance instance = CustomDisplayClientManager.getInstance(entity);
         if (instance != null && instance.getTextureLocation() != null) {
@@ -56,8 +52,6 @@ public final class CustomDisplayEntityRenderer extends EntityRenderer<CustomDisp
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void render(CustomDisplayEntity entity, float entityYaw, float partialTick,
                        PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
         if (!entity.isRenderVisible()) {
@@ -66,7 +60,7 @@ public final class CustomDisplayEntityRenderer extends EntityRenderer<CustomDisp
         float scale = entity.getRenderScale();
         CustomDisplayClientInstance instance = CustomDisplayClientManager.getInstance(entity);
         GunModelObject model = instance == null ? null : instance.getModel();
-        ResourceLocation texture = instance == null || instance.getTextureLocation() == null
+        var texture = instance == null || instance.getTextureLocation() == null
                 ? FALLBACK_TEXTURE : instance.getTextureLocation();
 
         poseStack.pushPose();

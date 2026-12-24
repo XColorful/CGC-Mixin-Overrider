@@ -13,7 +13,5 @@ import java.util.ArrayList;
 @PureAiGenerated
 public interface AnimationStateContextAccess {
 
-    @NeedHumanReview
-    @PureAiGenerated
     ArrayList<Integer> cgcmoverrider$getExtraTracks();
 }

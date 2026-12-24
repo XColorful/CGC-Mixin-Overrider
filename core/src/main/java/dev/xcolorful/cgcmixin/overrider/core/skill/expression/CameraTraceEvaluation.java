@@ -26,28 +26,20 @@ public final class CameraTraceEvaluation {
     private CameraTraceEvaluation() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setEntityTracer(Function<Entity, CameraTraceResult> tracer) {
         entityTracer = tracer == null ? CameraRaycastService::trace : tracer;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static CameraTraceResult traceEntity(Entity viewer) {
         return entityTracer.apply(viewer);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static CameraTraceResult trace(SkillContext context, @Nullable Entity target) {
         Entity viewer = target != null ? target : context.getSelf();
         CameraTraceEvaluationScope scope = context.getCameraTraceEvaluationScope();
         return scope != null ? scope.trace(viewer) : traceEntity(viewer);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> T withFreshScope(SkillContext context, Supplier<T> block) {
         CameraTraceEvaluationScope previous = context.getCameraTraceEvaluationScope();
         CameraTraceEvaluationScope scope = new CameraTraceEvaluationScope();
@@ -63,8 +55,6 @@ public final class CameraTraceEvaluation {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void withFreshScope(SkillContext context, Runnable block) {
         withFreshScope(context, () -> {
             block.run();
@@ -72,8 +62,6 @@ public final class CameraTraceEvaluation {
         });
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> T withScope(SkillContext context, Supplier<T> block) {
         if (context.getCameraTraceEvaluationScope() != null) {
             return block.get();
@@ -81,8 +69,6 @@ public final class CameraTraceEvaluation {
         return withFreshScope(context, block);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> T withScope(SkillContext context, CameraTraceEvaluationScope scope, Supplier<T> block) {
         CameraTraceEvaluationScope previous = context.getCameraTraceEvaluationScope();
         context.setCameraTraceEvaluationScope(scope);

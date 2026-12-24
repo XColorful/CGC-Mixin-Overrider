@@ -36,8 +36,6 @@ public final class SurfaceRenderer {
     private SurfaceRenderer() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void installBackend(SurfaceBackend integration) {
         if (active != null) {
             throw new IllegalStateException("Cannot replace backend during a surface draw");
@@ -45,56 +43,38 @@ public final class SurfaceRenderer {
         backend = Objects.requireNonNull(integration);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void configureCameraViews(boolean enabled) {
         backend.configureCameraViews(enabled);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void releaseViews() {
         backend.release();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SurfaceFeed activeFeed() {
         return active;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isRendering() {
         return active != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean secondaryPass() {
         return isRendering() || SurfaceIrisPbr.isShadowPass();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isWorldPass() {
         return worldPass;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SurfaceCamera camera() {
         return CAMERA;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static RenderTarget target() {
         return active == null ? null : worldPass ? active.viewTarget() : active.target();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void endView() {
         active = null;
         worldPass = false;
@@ -103,50 +83,34 @@ public final class SurfaceRenderer {
         activeCamera = null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isCameraView() {
         return cameraView;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isShaderView() {
         return shaderView;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean cameraPass() {
         return cameraView && !SurfaceHud.isDrawing();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shaderPass() {
         return worldPass && shaderView;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float cameraDistance() {
         return activeCamera == null ? 0.0f : activeCamera.distance();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String vision() {
         return cameraPass() && activeCamera != null ? activeCamera.vision() : "normal";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String activeVision() {
         return activeCamera == null ? "normal" : activeCamera.vision();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void prepare(SurfaceFeed feed, float partialTick, long now) {
         feed.resolveCamera(partialTick, now);
         if (feed.cameraPose() != null) {
@@ -158,16 +122,12 @@ public final class SurfaceRenderer {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void updateLight(float partialTick) {
         var light = Minecraft.getInstance().gameRenderer.lightTexture();
         ((LightTextureAccess) light).cgcmoverrider$setUpdateLightTexture();
         light.updateLightTexture(partialTick);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void update(SurfaceFeed feed, float partialTick, long nanos, Set<String> feedIds) {
         if (active != null) {
             throw new IllegalStateException("Nested surface render");
@@ -202,8 +162,6 @@ public final class SurfaceRenderer {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderWorld(SurfaceFeed feed, float partialTick, long nanos) {
         Minecraft mc = Minecraft.getInstance();
         SurfaceCameraPose spec = activeCamera;
@@ -245,8 +203,6 @@ public final class SurfaceRenderer {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void composite(SurfaceFeed feed, boolean renderCamera, Set<String> feedIds) {
         worldPass = false;
         feed.target().bindWrite(true);
@@ -282,8 +238,6 @@ public final class SurfaceRenderer {
         private GlStateManagerHelper() {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static void blitColor(RenderTarget source, RenderTarget destination) {
             com.mojang.blaze3d.platform.GlStateManager._glBindFramebuffer(
                     GL30.GL_DRAW_FRAMEBUFFER, destination.frameBufferId);

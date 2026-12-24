@@ -18,14 +18,10 @@ public final class BukkitHelper {
     private BukkitHelper() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init(IBukkitPlatform bukkitPlatform) {
         platform = bukkitPlatform;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasBukkit() {
         IBukkitPlatform current = platform;
         if (current == null) return false;
@@ -37,8 +33,6 @@ public final class BukkitHelper {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isPluginEnabled(@Nullable String pluginName) {
         if (pluginName == null || pluginName.isEmpty()) return false;
         IBukkitPlatform current = platform;
@@ -51,8 +45,6 @@ public final class BukkitHelper {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable
     public static ClassLoader getPluginClassLoader(@Nullable String pluginName) {
         if (pluginName == null || pluginName.isEmpty()) return null;

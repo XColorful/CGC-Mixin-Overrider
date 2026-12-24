@@ -31,8 +31,6 @@ public final class FlashlightGlareOverlay {
     private FlashlightGlareOverlay() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void submit(Vector3f centerView, Matrix4f projection, float radius, float alpha) {
         if (QUEUE.size() >= 8 || projection == null) {
             return;
@@ -50,14 +48,10 @@ public final class FlashlightGlareOverlay {
         QUEUE.add(new Flare(x, y, r, Math.min(1.0f, Math.max(0.0f, alpha))));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void beginFrame() {
         QUEUE.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void render(GuiGraphics graphics, int screenWidth, int screenHeight) {
         if (QUEUE.isEmpty()) {
             return;
@@ -83,15 +77,11 @@ public final class FlashlightGlareOverlay {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int alphaColor(float alpha) {
         int alphaInt = Math.max(0, Math.min(255, (int) (alpha * 255.0f)));
         return (alphaInt << 24) | (255 << 16) | (251 << 8) | 244;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void fillEllipse(GuiGraphics graphics, float cx, float cy, float rx, float ry, int argb) {
         if (((argb >>> 24) & 0xFF) <= 0 || rx <= 0.0f || ry <= 0.0f) {
             return;
@@ -112,8 +102,6 @@ public final class FlashlightGlareOverlay {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         QUEUE.clear();
     }

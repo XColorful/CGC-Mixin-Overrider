@@ -39,25 +39,21 @@ public final class BulletResistanceResolver {
      */
     @NeedHumanReview
     @PureAiGenerated
-    private record ResolvedEntry(@Nullable ResourceLocation blockId,
+    private record ResolvedEntry(@Nullable ResourceLocation blockLocation,
                                  @Nullable TagKey<Block> tag,
                                  BlockResistanceData data) {
 
-        @NeedHumanReview
-        @PureAiGenerated
         private boolean matches(BlockState state) {
             if (this.tag != null) {
                 return state.is(this.tag);
             }
-            if (this.blockId != null) {
-                return this.blockId.equals(CustomGun.getMcRegistry().getBlockRl(state.getBlock()));
+            if (this.blockLocation != null) {
+                return this.blockLocation.equals(CustomGun.getMcRegistry().getBlockRl(state.getBlock()));
             }
             return false;
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable BlockResistanceData resolve(BulletExtraHolder extras, BlockState state) {
         for (BlockEntry entry : extras.resistanceTable().entries()) {
             ResolvedEntry resolved = resolveEntry(entry.key(), entry.resistance(), entry.destroyable(),
@@ -74,8 +70,6 @@ public final class BulletResistanceResolver {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<ResolvedEntry> getGlobalEntries() {
         List<String> source = ServerConfig.getBlockResistanceTable();
         List<String> cachedSource = cachedConfigSource;
@@ -117,8 +111,6 @@ public final class BulletResistanceResolver {
         return cachedGlobalEntries;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable ResolvedEntry resolveEntry(@Nullable String key, int resistance,
                                                         boolean destroyable, boolean showParticle,
                                                         boolean accumulateDamage, boolean deflectable,
@@ -132,7 +124,7 @@ public final class BulletResistanceResolver {
         }
         boolean isTag = trimmed.startsWith("#");
         String identifier = isTag ? trimmed.substring(1) : trimmed;
-        ResourceLocation location = CustomGun.getMcRegistry().createResourceLocation(identifier);
+        var location = CustomGun.getMcRegistry().createResourceLocation(identifier);
         if (location == null) {
             return null;
         }
@@ -144,8 +136,6 @@ public final class BulletResistanceResolver {
         return new ResolvedEntry(location, null, data);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Integer parseIntOrNull(String value) {
         try {
             return Integer.parseInt(value);
@@ -154,8 +144,6 @@ public final class BulletResistanceResolver {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Boolean parseStrictBoolean(String value) {
         if ("true".equals(value)) {
             return Boolean.TRUE;

@@ -21,15 +21,11 @@ final class PaintMaterialKeys {
 
     private PaintMaterialKeys() {}
 
-    @NeedHumanReview
-    @PureAiGenerated
     static ResourceLocation resolve(List<ResourceLocation> materials) {
         return keys.computeIfAbsent(List.copyOf(materials), ignored ->
                 new ResourceLocation("cgcmoverrider", "paint/material/" + sequence++));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void trim() {
         if (keys.size() <= MAX_ENTRIES) return;
         PaintExternalOwners.clear();
@@ -40,16 +36,12 @@ final class PaintMaterialKeys {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void removeTextures(Collection<PaintEntry> entries) {
         Set<ResourceLocation> removed = new HashSet<>();
         entries.forEach(entry -> removed.add(entry.location()));
         keys.keySet().removeIf(materials -> materials.stream().anyMatch(removed::contains));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void clear() {
         if (!keys.isEmpty()) PaintExternalOwners.clear();
         keys.clear();

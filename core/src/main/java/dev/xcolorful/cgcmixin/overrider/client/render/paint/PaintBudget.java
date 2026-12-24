@@ -18,14 +18,10 @@ public final class PaintBudget {
 
     private PaintBudget() {}
 
-    @NeedHumanReview
-    @PureAiGenerated
     static long frame() {
         return frame;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void endFrame() {
         PaintResources.endFrame();
         var formal = PaintTextureCache.entries();

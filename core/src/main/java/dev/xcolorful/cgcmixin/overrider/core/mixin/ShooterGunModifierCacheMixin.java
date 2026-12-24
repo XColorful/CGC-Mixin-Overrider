@@ -24,8 +24,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = ShooterGunModifierCache.class, remap = false)
 public abstract class ShooterGunModifierCacheMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "initAttachmentModifiers",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/api/item/IGun;getBuiltinAttachmentLocation(Lnet/minecraft/world/item/ItemStack;Ldev/xcolorful/customgun/core/api/item/attachment/AttachmentCategory;)Lnet/minecraft/resources/ResourceLocation;"),

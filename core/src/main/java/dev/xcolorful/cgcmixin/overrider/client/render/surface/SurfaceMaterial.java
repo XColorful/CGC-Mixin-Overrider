@@ -21,8 +21,6 @@ public final class SurfaceMaterial extends RenderStateShard {
         });
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static RenderType create(ResourceLocation texture) {
         return RenderType.create(
                 "cgcmoverrider_surface",

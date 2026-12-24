@@ -25,8 +25,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = FunctionalBedrockPart.class, remap = false)
 public abstract class FunctionalBedrockPartMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "render", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$beforeFunctionalRender(PoseStack poseStack,
                                                       ItemDisplayContext transformType,
@@ -40,8 +38,6 @@ public abstract class FunctionalBedrockPartMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "render", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$afterFunctionalRender(PoseStack poseStack,
                                                      ItemDisplayContext transformType,
@@ -53,8 +49,6 @@ public abstract class FunctionalBedrockPartMixin {
                 poseStack, transformType, light, overlay);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderStatus", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$beforeFunctionalStatus(PoseStack poseStack,
                                                       ItemDisplayContext transformType,
@@ -66,8 +60,6 @@ public abstract class FunctionalBedrockPartMixin {
                 poseStack, transformType, light, overlay);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderStatus", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$afterFunctionalStatus(PoseStack poseStack,
                                                      ItemDisplayContext transformType,
@@ -79,8 +71,6 @@ public abstract class FunctionalBedrockPartMixin {
                 poseStack, transformType, light, overlay);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderGeometry", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$beforeFunctionalGeometry(PoseStack poseStack,
                                                         ItemDisplayContext transformType,
@@ -92,8 +82,6 @@ public abstract class FunctionalBedrockPartMixin {
                 poseStack, transformType, light, overlay);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderGeometry", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$afterFunctionalGeometry(PoseStack poseStack,
                                                        ItemDisplayContext transformType,

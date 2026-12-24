@@ -26,8 +26,6 @@ final class PaintTextureCache {
                        ResourceLocation original, ResourceLocation mask, ResourceLocation recipe,
                        PaintParameters.Resolved parameters) {}
 
-    @NeedHumanReview
-    @PureAiGenerated
     static ResourceLocation resolve(String kind, ResourceLocation display, ResourceLocation model,
                                     ResourceLocation original, ResourceLocation mask,
                                     ResourceLocation recipe, PaintInput input) {
@@ -38,14 +36,10 @@ final class PaintTextureCache {
         return entry.location();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static Collection<PaintEntry> entries() {
         return entries.values();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void remove(Collection<PaintEntry> expired) {
         if (expired.isEmpty()) return;
         PaintExternalOwners.clear();
@@ -54,8 +48,6 @@ final class PaintTextureCache {
         PaintMaterialKeys.removeTextures(expired);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void clear() {
         remove(new ArrayList<>(entries.values()));
         sequence = 0;
@@ -65,16 +57,12 @@ final class PaintTextureCache {
 @NeedHumanReview
 @PureAiGenerated
 record PaintEntry(ResourceLocation location, PaintTexture texture) {
-    @NeedHumanReview
-    @PureAiGenerated
     static PaintEntry create(ResourceLocation location, PaintInput input) {
         PaintTexture texture = new PaintTexture(input);
         Minecraft.getInstance().getTextureManager().register(location, texture);
         return new PaintEntry(location, texture);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void close() {
         texture.close();
         Minecraft.getInstance().getTextureManager().release(location);

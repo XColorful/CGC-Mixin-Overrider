@@ -27,20 +27,16 @@ public final class PackValuesManager extends SimplePreparableReloadListener<Map<
     private static final PackValuesManager INSTANCE = new PackValuesManager();
     private static final String FILE_NAME = "values.json";
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static PackValuesManager get() {
         return INSTANCE;
     }
     private static final Map<String, Map<String, Object>> DATA_MAP = new LinkedHashMap<>();
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected Map<String, Map<String, Object>> prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
         Map<String, Map<String, Object>> output = new LinkedHashMap<>();
         for (String namespace : resourceManager.getNamespaces()) {
-            ResourceLocation location = new ResourceLocation(namespace, FILE_NAME);
+            var location = new ResourceLocation(namespace, FILE_NAME);
             try {
                 var optional = resourceManager.getResource(location);
                 if (optional.isEmpty()) {
@@ -83,15 +79,11 @@ public final class PackValuesManager extends SimplePreparableReloadListener<Map<
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void apply(Map<String, Map<String, Object>> prepared, ResourceManager resourceManager, ProfilerFiller profiler) {
         DATA_MAP.clear();
         DATA_MAP.putAll(prepared);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Object getValue(String key) {
         for (Map<String, Object> namespaceMap : DATA_MAP.values()) {
             if (namespaceMap.containsKey(key)) {
@@ -101,9 +93,7 @@ public final class PackValuesManager extends SimplePreparableReloadListener<Map<
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static ResourceLocation listenerId() {
+    public static ResourceLocation listenerLocation() {
         return new ResourceLocation("cgcmoverrider", "pack_values");
     }
 }

@@ -32,7 +32,7 @@ import java.util.Set;
  * <p>
  * 字段优先级对应上游 TaCZ Arcana：非继承的当前 extra -> 覆盖基础弹种的 base override ->
  * {@code GunData} 默认值。{@code reference} 指向的外部 {@code AMMO_DATA} 尚未解析，
- * 因此 {@code ammoId == null} 的条目会被跳过。
+ * 因此 {@code ammoLocation == null} 的条目会被跳过。
  */
 @NeedHumanReview
 @PureAiGenerated
@@ -41,10 +41,8 @@ public final class GunExtraAmmoResolver {
     private GunExtraAmmoResolver() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunData getGunData(ItemStack gunItem) {
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
             return null;
         }
@@ -52,17 +50,15 @@ public final class GunExtraAmmoResolver {
         return gunIndexInstance == null ? null : gunIndexInstance.getGunData();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<GunExtraAmmo> getExtraAmmoList(@Nullable GunData gunData, ItemStack gunItem) {
         List<GunExtraAmmo> result = new ArrayList<>();
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun != null) {
             for (AttachmentCategory category : AttachmentCategory.values()) {
                 if (category == AttachmentCategory.NONE) {
                     continue;
                 }
-                ResourceLocation attachmentLocation = iGun.getAttachmentLocation(gunItem, category);
+                var attachmentLocation = iGun.getAttachmentLocation(gunItem, category);
                 if (attachmentLocation.equals(ResourceTag.NULL_LOCATION)) {
                     attachmentLocation = iGun.getBuiltinAttachmentLocation(gunItem, category);
                 }
@@ -78,30 +74,26 @@ public final class GunExtraAmmoResolver {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void appendValidAmmo(List<GunExtraAmmo> result, @Nullable List<GunExtraAmmo> ammoTypes) {
         if (ammoTypes == null) {
             return;
         }
         for (GunExtraAmmo ammo : ammoTypes) {
-            if (ammo != null && ammo.ammoId() != null) {
+            if (ammo != null && ammo.ammoLocation() != null) {
                 result.add(ammo);
             }
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SwitchAmmoCondition getSwitchAmmoCondition(@Nullable GunData gunData, ItemStack gunItem) {
         SwitchAmmoCondition result = SwitchAmmoCondition.NONE;
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun != null) {
             for (AttachmentCategory category : AttachmentCategory.values()) {
                 if (category == AttachmentCategory.NONE) {
                     continue;
                 }
-                ResourceLocation attachmentLocation = iGun.getAttachmentLocation(gunItem, category);
+                var attachmentLocation = iGun.getAttachmentLocation(gunItem, category);
                 if (attachmentLocation.equals(ResourceTag.NULL_LOCATION)) {
                     attachmentLocation = iGun.getBuiltinAttachmentLocation(gunItem, category);
                 }
@@ -115,8 +107,6 @@ public final class GunExtraAmmoResolver {
         return maxCondition(result, gunExtras.switchAmmoCondition());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static SwitchAmmoCondition maxCondition(SwitchAmmoCondition a, @Nullable SwitchAmmoCondition b) {
         if (a == null) {
             a = SwitchAmmoCondition.NONE;
@@ -127,15 +117,13 @@ public final class GunExtraAmmoResolver {
         return a.ordinal() >= b.ordinal() ? a : b;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunExtraAmmo getExtraAmmo(@Nullable GunData gunData, ItemStack gunItem,
-                                                      @Nullable ResourceLocation ammoId, boolean includeBaseOverride) {
-        if (ammoId == null) {
+                                                      @Nullable ResourceLocation ammoLocation, boolean includeBaseOverride) {
+        if (ammoLocation == null) {
             return null;
         }
         for (GunExtraAmmo entry : getExtraAmmoList(gunData, gunItem)) {
-            if (!ammoId.equals(entry.ammoId())) {
+            if (!ammoLocation.equals(entry.ammoLocation())) {
                 continue;
             }
             if (entry.overrideGunBaseAmmo() && !includeBaseOverride) {
@@ -146,18 +134,14 @@ public final class GunExtraAmmoResolver {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunExtraAmmo getCurrentExtraAmmo(@Nullable GunData gunData, ItemStack gunItem) {
-        ResourceLocation currentExtraAmmoId = GunExtrasNbt.getCurrentExtraAmmoId(gunItem);
-        if (currentExtraAmmoId == null) {
+        var currentExtraAmmoLocation = GunExtrasNbt.getCurrentExtraAmmoLocation(gunItem);
+        if (currentExtraAmmoLocation == null) {
             return null;
         }
-        return getExtraAmmo(gunData, gunItem, currentExtraAmmoId, false);
+        return getExtraAmmo(gunData, gunItem, currentExtraAmmoLocation, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunExtraAmmo getCurrentBaseAmmo(@Nullable GunData gunData, ItemStack gunItem) {
         if (GunUnderBarrelResolver.isUsingUnderBarrel(gunItem)) {
             return null;
@@ -170,34 +154,26 @@ public final class GunExtraAmmoResolver {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunExtraAmmo getCurrentAmmo(@Nullable GunData gunData, ItemStack gunItem) {
         GunExtraAmmo extra = getCurrentExtraAmmo(gunData, gunItem);
         return extra != null ? extra : getCurrentBaseAmmo(gunData, gunItem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static @Nullable ResourceLocation getCurrentAmmoId(@Nullable GunData gunData, ItemStack gunItem) {
+    public static @Nullable ResourceLocation getCurrentAmmoLocation(@Nullable GunData gunData, ItemStack gunItem) {
         if (gunData == null) {
             return null;
         }
         GunExtraAmmo current = getCurrentAmmo(gunData, gunItem);
-        if (current != null && current.ammoId() != null) {
-            return current.ammoId();
+        if (current != null && current.ammoLocation() != null) {
+            return current.ammoLocation();
         }
         return gunData.getAmmoLocation();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static @Nullable ResourceLocation getCurrentAmmoId(ItemStack gunItem) {
-        return getCurrentAmmoId(getGunData(gunItem), gunItem);
+    public static @Nullable ResourceLocation getCurrentAmmoLocation(ItemStack gunItem) {
+        return getCurrentAmmoLocation(getGunData(gunItem), gunItem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getCurrentAmmoAmount(@Nullable GunData gunData, ItemStack gunItem) {
         if (gunData == null) {
             return 0;
@@ -213,8 +189,6 @@ public final class GunExtraAmmoResolver {
         return Math.max(0, gunData.getDefaultMagSize());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int @Nullable [] getCurrentExtendedMagAmmoAmount(@Nullable GunData gunData, ItemStack gunItem) {
         if (gunData == null) {
             return null;
@@ -230,8 +204,6 @@ public final class GunExtraAmmoResolver {
         return gunData.getExtendedMagAmmoSize();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable _BulletData getCurrentBulletData(@Nullable GunData gunData, ItemStack gunItem) {
         if (gunData == null) {
             return null;
@@ -247,26 +219,22 @@ public final class GunExtraAmmoResolver {
         return gunData.getBulletData();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static boolean isValidAmmoId(@Nullable GunData gunData, ItemStack gunItem, @Nullable ResourceLocation ammoId) {
-        if (gunData == null || ammoId == null) {
+    public static boolean isValidAmmoLocation(@Nullable GunData gunData, ItemStack gunItem, @Nullable ResourceLocation ammoLocation) {
+        if (gunData == null || ammoLocation == null) {
             return false;
         }
-        if (getCurrentBaseAmmo(gunData, gunItem) == null && gunData.getAmmoLocation().equals(ammoId)) {
+        if (getCurrentBaseAmmo(gunData, gunItem) == null && gunData.getAmmoLocation().equals(ammoLocation)) {
             return true;
         }
-        return getExtraAmmo(gunData, gunItem, ammoId, true) != null;
+        return getExtraAmmo(gunData, gunItem, ammoLocation, true) != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isMatchedAmmo(@Nullable IGun iGun, ItemStack gunItem, ItemStack ammoItem) {
-        IGun actualGun = iGun != null ? iGun : IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun actualGun = iGun != null ? iGun : IGunGetter.fromItemStack(gunItem);
         if (actualGun == null) {
             return false;
         }
-        IAmmo iAmmo = IAmmoGetter.fromItemStack(ammoItem);
+        @Nullable IAmmo iAmmo = IAmmoGetter.fromItemStack(ammoItem);
         if (iAmmo == null) {
             return false;
         }
@@ -279,16 +247,14 @@ public final class GunExtraAmmoResolver {
             return false;
         }
         CompoundTag customDataTag = NBTUtils.getCustomDataTag(customData);
-        ResourceLocation currentAmmoId = getCurrentAmmoId(gunData, gunItem);
-        return iAmmo.getAmmoLocation(customDataTag).equals(currentAmmoId)
+        var currentAmmoLocation = getCurrentAmmoLocation(gunData, gunItem);
+        return iAmmo.getAmmoLocation(customDataTag).equals(currentAmmoLocation)
                 || iAmmo.isAlmightyAmmo(customDataTag);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getMagAmmoLimit(IGun iGun, GunData gunData, ItemStack gunItem) {
         MagazineCategory magazineCategory = MagazineCategory.NONE;
-        ResourceLocation attachmentLocation = iGun.getAttachmentLocation(gunItem, AttachmentCategory.MAGAZINE);
+        var attachmentLocation = iGun.getAttachmentLocation(gunItem, AttachmentCategory.MAGAZINE);
         AttachmentIndexInstance attachmentIndexInstance = ResourceApi.getAttachmentIndexInstance(attachmentLocation);
         if (attachmentIndexInstance != null) {
             magazineCategory = attachmentIndexInstance.getAttachmentData().getMagazineCategory();
@@ -307,25 +273,23 @@ public final class GunExtraAmmoResolver {
         return Math.max(0, extendedMagAmmoAmount[index]);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static List<ResourceLocation> getSelectableAmmoIds(ItemStack gunItem) {
+    public static List<ResourceLocation> getSelectableAmmoLocations(ItemStack gunItem) {
         Set<ResourceLocation> result = new LinkedHashSet<>();
         GunData gunData = getGunData(gunItem);
         if (gunData == null) {
             return new ArrayList<>();
         }
         GunExtraAmmo currentBaseAmmo = getCurrentBaseAmmo(gunData, gunItem);
-        ResourceLocation baseAmmoId = currentBaseAmmo != null && currentBaseAmmo.ammoId() != null
-                ? currentBaseAmmo.ammoId() : gunData.getAmmoLocation();
-        if (baseAmmoId != null && !baseAmmoId.equals(ResourceTag.NULL_LOCATION)) {
-            result.add(baseAmmoId);
+        var baseAmmoLocation = currentBaseAmmo != null && currentBaseAmmo.ammoLocation() != null
+                ? currentBaseAmmo.ammoLocation() : gunData.getAmmoLocation();
+        if (baseAmmoLocation != null && !baseAmmoLocation.equals(ResourceTag.NULL_LOCATION)) {
+            result.add(baseAmmoLocation);
         }
         for (GunExtraAmmo entry : getExtraAmmoList(gunData, gunItem)) {
-            if (entry == null || entry.ammoId() == null || entry.isHide()) {
+            if (entry == null || entry.ammoLocation() == null || entry.isHide()) {
                 continue;
             }
-            result.add(entry.ammoId());
+            result.add(entry.ammoLocation());
         }
         return new ArrayList<>(result);
     }

@@ -42,46 +42,32 @@ public final class ExpressionHelper {
     private ExpressionHelper() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setPackValueProvider(@Nullable Function<String, ExpressionValue> provider) {
         packValueProvider = provider == null ? key -> null : provider;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void putGlobalValue(String key, @Nullable Object rawValue) {
         if (key != null) {
             GLOBAL_VALUES.put(key, ExpressionValue.ofNullable(rawValue));
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearGlobalValues() {
         GLOBAL_VALUES.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ExpressionValue getGlobalValue(String key) {
         return GLOBAL_VALUES.get(key);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue evaluate(String expression, SkillContext context) {
         return evaluate(expression, context, context.getTarget(), null, Map.of());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue evaluate(String expression, SkillContext context, @Nullable Entity target) {
         return evaluate(expression, context, target, null, Map.of());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue evaluate(String expression, SkillContext context, @Nullable Entity target,
                                            @Nullable Entity newSelf, Map<String, ExpressionValue> locals) {
         if (expression == null || expression.isBlank()) {
@@ -109,8 +95,6 @@ public final class ExpressionHelper {
     /**
      * 解析条件组合表达式（{@code ALL_TRUE}/{@code ALL_FALSE} 或自定义表达式，条件结果以 {@code C1..Cn} 注入）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean evaluateConditionExpression(String expression, List<Boolean> conditionResults,
                                                       SkillContext context, @Nullable Entity target) {
         if (expression == null || expression.isBlank() || "ALL_TRUE".equalsIgnoreCase(expression.trim())) {
@@ -136,8 +120,6 @@ public final class ExpressionHelper {
         return evaluate(expression, context, target, null, locals).asBoolean();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String parse(@Nullable String template, @Nullable List<String> args,
                                          SkillContext context, @Nullable Entity target) {
         if (template == null) {
@@ -156,8 +138,6 @@ public final class ExpressionHelper {
         return copy;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String parseNew(@Nullable String template, @Nullable List<ExpressionInstance> args,
                                             SkillContext context, @Nullable Entity target) {
         if (template == null) {
@@ -175,8 +155,6 @@ public final class ExpressionHelper {
         return copy;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue resolveVariable(String variable, SkillContext context, @Nullable Entity target,
                                                   @Nullable Entity newSelf, Map<String, ExpressionValue> locals) {
         if (variable == null) {

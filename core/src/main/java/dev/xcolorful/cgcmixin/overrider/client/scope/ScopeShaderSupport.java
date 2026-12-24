@@ -25,8 +25,6 @@ public final class ScopeShaderSupport {
     private ScopeShaderSupport() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onWorldEnter() {
         if (prewarmed) {
             return;
@@ -45,8 +43,6 @@ public final class ScopeShaderSupport {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void ensureReadyForVision() {
         if (prewarmed) {
             return;
@@ -61,20 +57,14 @@ public final class ScopeShaderSupport {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isFlickerFixEnabled() {
         return ScopeShaderConfig.current().enabled;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean areShaderResourcesAvailable() {
         return ScopeShaderPipelines.hasShaderResources();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         prewarmed = false;
     }

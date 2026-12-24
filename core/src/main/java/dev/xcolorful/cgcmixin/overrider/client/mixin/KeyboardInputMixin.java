@@ -23,8 +23,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(KeyboardInput.class)
 public abstract class KeyboardInputMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "tick", at = @At("TAIL"))
     private void cgcmoverrider$applyActionLocks(boolean isSneaking, float sneakingSpeedMultiplier, CallbackInfo ci) {
         Input input = (Input) (Object) this;

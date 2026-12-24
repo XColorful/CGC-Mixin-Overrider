@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.core.underbarrel;
 
+import org.jetbrains.annotations.Nullable;
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
@@ -7,7 +8,7 @@ import dev.xcolorful.cgcmixin.overrider.core.event.OverriderEventBus;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
 import dev.xcolorful.cgcmixin.overrider.core.extras.UnderBarrel;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageGunSwitchState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.gun.S2CMessageGunSwitchState;
 import dev.xcolorful.customgun.core.api.entity.ILivingShooter;
 import dev.xcolorful.customgun.core.api.entity.ShooterProperty;
 import dev.xcolorful.customgun.core.api.entity.shooter.ILivingShooterGetter;
@@ -15,7 +16,7 @@ import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import dev.xcolorful.customgun.core.entity.shooter.modifier.ShooterGunModifierManager;
 import dev.xcolorful.customgun.core.resource.data.data.GunData;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -34,8 +35,6 @@ public final class GunUnderBarrelService {
     private GunUnderBarrelService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean switchUnderBarrel(ServerPlayer player) {
         if (player == null) {
             return false;
@@ -43,14 +42,12 @@ public final class GunUnderBarrelService {
         return setUsingUnderBarrel(player, !GunUnderBarrelResolver.isUsingUnderBarrel(player.getMainHandItem()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean setUsingUnderBarrel(ServerPlayer player, boolean usingUnderBarrel) {
         if (player == null) {
             return false;
         }
         ItemStack gunItem = player.getMainHandItem();
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
             return false;
         }
@@ -79,22 +76,22 @@ public final class GunUnderBarrelService {
         player.inventoryMenu.broadcastChanges();
 
         GunData activeGunData = GunUnderBarrelResolver.getActiveGunData(gunItem);
-        ResourceLocation currentAmmoId = GunExtraAmmoResolver.getCurrentAmmoId(activeGunData, gunItem);
+        var currentAmmoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(activeGunData, gunItem);
         float animationLockTime = usingUnderBarrel && underBarrel != null
                 ? Math.max(0.0f, underBarrel.animationLockTime()) : 0.0f;
         SendUtils.sendMessageToPlayer(player, new S2CMessageGunSwitchState(
                 player.getId(),
                 usingUnderBarrel,
-                currentAmmoId == null ? "" : currentAmmoId.toString(),
+                currentAmmoLocation == null ? "" : currentAmmoLocation.toString(),
                 animationLockTime));
         OverriderEventBus.post(new UnderBarrelSwitchEvent(
                 player, gunItem, usingUnderBarrel,
-                usingUnderBarrel && underBarrel != null ? underBarrel.gunId() : null));
+                usingUnderBarrel && underBarrel != null ? underBarrel.gunLocation() : null));
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] switch underbarrel player={} using={} gun={} underBarrelGun={} animationLockTime={}",
                 player.getGameProfile().getName(),
                 usingUnderBarrel,
                 GunUnderBarrelResolver.getActiveGunLocation(gunItem),
-                underBarrel != null ? underBarrel.gunId() : null,
+                underBarrel != null ? underBarrel.gunLocation() : null,
                 animationLockTime);
         return true;
     }

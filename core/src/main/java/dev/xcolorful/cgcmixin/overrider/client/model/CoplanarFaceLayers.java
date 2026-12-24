@@ -59,8 +59,6 @@ public final class CoplanarFaceLayers {
     private record Plane(int x, int y, int z, long distance) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<Conflict> conflicts(List<Box> boxes) {
         List<Conflict> conflicts = new ArrayList<>();
         Map<Plane, List<Face>> planes = new HashMap<>();
@@ -84,8 +82,6 @@ public final class CoplanarFaceLayers {
      * 每个盒子每个面索引的抬升层数（0 表示不移动）。按体积排序让细节面浮在基础面之上，
      * 每个面位于其重叠的较大盒子面中的最高层之上；层数按平面分别计算。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int[][] lifts(List<Box> boxes) {
         Integer[] order = new Integer[boxes.size()];
         Arrays.setAll(order, i -> i);
@@ -112,21 +108,15 @@ public final class CoplanarFaceLayers {
         return lifts;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Plane plane(Vector3f normal, long distance) {
         return new Plane(Math.round(normal.x * 1e4f), Math.round(normal.y * 1e4f), Math.round(normal.z * 1e4f), distance);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double volume(Box box) {
         Vector3f size = new Vector3f(box.max).sub(box.min);
         return (double) size.x * size.y * size.z;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<Face> faces(int index, Box box) {
         List<Face> faces = new ArrayList<>(6);
         float[] min = {box.min.x, box.min.y, box.min.z};
@@ -157,8 +147,6 @@ public final class CoplanarFaceLayers {
     }
 
     /** 对两个矩形按边方向做分离轴检测；仅在边缘接触不算重叠。 */
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean overlap(Face a, Face b) {
         for (Face face : new Face[]{a, b}) {
             for (int edge = 1; edge <= 3; edge += 2) {
@@ -177,8 +165,6 @@ public final class CoplanarFaceLayers {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float[] project(Face face, Vector3f axis) {
         float low = Float.POSITIVE_INFINITY;
         float high = Float.NEGATIVE_INFINITY;

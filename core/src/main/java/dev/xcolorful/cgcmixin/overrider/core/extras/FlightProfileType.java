@@ -15,8 +15,6 @@ public enum FlightProfileType {
     PROPORTIONAL_NAVIGATION,
     TOP_ATTACK;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable FlightProfileType fromString(String value) {
         return switch (value) {
             case "pure_pursuit" -> PURE_PURSUIT;

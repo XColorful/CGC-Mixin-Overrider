@@ -1,10 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.core.command.sub;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandArgument;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.LongArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -16,7 +13,6 @@ import dev.xcolorful.cgcmixin.overrider.core.surface.SurfaceCameraService;
 import dev.xcolorful.cgcmixin.overrider.core.surface.SurfaceCameraUpdate;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
@@ -39,8 +35,6 @@ public final class SurfaceCommand {
     private SurfaceCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("surface")
                 .then(Commands.literal("camera")
@@ -50,57 +44,49 @@ public final class SurfaceCommand {
                                 .then(entityBranch())
                                 .then(boneBranch()))
                         .then(Commands.literal("remove")
-                                .then(Commands.argument("player", EntityArgument.player())
-                                        .then(Commands.argument("identifier", StringArgumentType.string())
+                                .then(Commands.argument("player", CommandArgument._player())
+                                        .then(Commands.argument("identifier", CommandArgument._string())
                                                 .executes(SurfaceCommand::remove))))
                         .then(Commands.literal("clear")
-                                .then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("player", CommandArgument._player())
                                         .executes(SurfaceCommand::clear)))
                         .then(Commands.literal("state")
-                                .then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("player", CommandArgument._player())
                                         .executes(SurfaceCommand::state))));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static LiteralArgumentBuilder<CommandSourceStack> worldBranch() {
         return Commands.literal("world")
-                .then(Commands.argument("player", EntityArgument.player())
-                        .then(Commands.argument("identifier", StringArgumentType.string())
+                .then(Commands.argument("player", CommandArgument._player())
+                        .then(Commands.argument("identifier", CommandArgument._string())
                                 .then(coordinates(ctx -> set(ctx, "world", null, null)))));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static LiteralArgumentBuilder<CommandSourceStack> playerBranch() {
         return Commands.literal("player")
-                .then(Commands.argument("player", EntityArgument.player())
-                        .then(Commands.argument("identifier", StringArgumentType.string())
+                .then(Commands.argument("player", CommandArgument._player())
+                        .then(Commands.argument("identifier", CommandArgument._string())
                                 .then(coordinates(ctx -> set(ctx, "player", null, null)))));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static LiteralArgumentBuilder<CommandSourceStack> entityBranch() {
         return Commands.literal("entity")
-                .then(Commands.argument("player", EntityArgument.player())
-                        .then(Commands.argument("identifier", StringArgumentType.string())
-                                .then(Commands.argument("anchor", EntityArgument.entity())
+                .then(Commands.argument("player", CommandArgument._player())
+                        .then(Commands.argument("identifier", CommandArgument._string())
+                                .then(Commands.argument("anchor", CommandArgument._entity())
                                         .then(coordinates(ctx -> {
-                                            Entity anchor = EntityArgument.getEntity(ctx, "anchor");
+                                            Entity anchor = CommandArgument.getEntity(ctx, "anchor");
                                             return set(ctx, "entity", anchor.getId(), null);
                                         })))));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static LiteralArgumentBuilder<CommandSourceStack> boneBranch() {
         return Commands.literal("bone")
-                .then(Commands.argument("player", EntityArgument.player())
-                        .then(Commands.argument("identifier", StringArgumentType.string())
-                                .then(Commands.argument("bone", StringArgumentType.word())
+                .then(Commands.argument("player", CommandArgument._player())
+                        .then(Commands.argument("identifier", CommandArgument._string())
+                                .then(Commands.argument("bone", CommandArgument._word())
                                         .then(coordinates(ctx -> set(ctx, "bone", null,
-                                                StringArgumentType.getString(ctx, "bone")))))));
+                                                CommandArgument.getString(ctx, "bone")))))));
     }
 
     @NeedHumanReview
@@ -109,45 +95,41 @@ public final class SurfaceCommand {
         int execute(CommandContext<CommandSourceStack> context) throws CommandSyntaxException;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, Double> coordinates(
             SetExecutor terminal) {
-        return Commands.argument("x", DoubleArgumentType.doubleArg())
-                .then(Commands.argument("y", DoubleArgumentType.doubleArg())
-                        .then(Commands.argument("z", DoubleArgumentType.doubleArg())
-                                .then(Commands.argument("yaw", FloatArgumentType.floatArg())
-                                        .then(Commands.argument("pitch", FloatArgumentType.floatArg())
-                                                .then(Commands.argument("roll", FloatArgumentType.floatArg())
-                                                        .then(Commands.argument("fov", FloatArgumentType.floatArg())
-                                                                .then(Commands.argument("distance", FloatArgumentType.floatArg())
-                                                                        .then(Commands.argument("vision", StringArgumentType.word())
-                                                                                .then(Commands.argument("durationMillis", LongArgumentType.longArg(0L))
+        return Commands.argument("x", CommandArgument._double())
+                .then(Commands.argument("y", CommandArgument._double())
+                        .then(Commands.argument("z", CommandArgument._double())
+                                .then(Commands.argument("yaw", CommandArgument._float())
+                                        .then(Commands.argument("pitch", CommandArgument._float())
+                                                .then(Commands.argument("roll", CommandArgument._float())
+                                                        .then(Commands.argument("fov", CommandArgument._float())
+                                                                .then(Commands.argument("distance", CommandArgument._float())
+                                                                        .then(Commands.argument("vision", CommandArgument._word())
+                                                                                .then(Commands.argument("durationMillis", CommandArgument._long(0L))
                                                                                         .executes(terminal::execute))))))))));
     }
 
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int set(CommandContext<CommandSourceStack> context, String space, Integer anchor, String bone)
             throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        String identifier = StringArgumentType.getString(context, "identifier");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        String identifier = CommandArgument.getString(context, "identifier");
         SurfaceCameraUpdate update;
         try {
             update = new SurfaceCameraUpdate(
                     space,
                     anchor,
-                    DoubleArgumentType.getDouble(context, "x"),
-                    DoubleArgumentType.getDouble(context, "y"),
-                    DoubleArgumentType.getDouble(context, "z"),
-                    FloatArgumentType.getFloat(context, "yaw"),
-                    FloatArgumentType.getFloat(context, "pitch"),
-                    FloatArgumentType.getFloat(context, "roll"),
-                    LongArgumentType.getLong(context, "durationMillis"),
-                    FloatArgumentType.getFloat(context, "fov"),
-                    FloatArgumentType.getFloat(context, "distance"),
-                    StringArgumentType.getString(context, "vision"),
+                    CommandArgument.getDouble(context, "x"),
+                    CommandArgument.getDouble(context, "y"),
+                    CommandArgument.getDouble(context, "z"),
+                    CommandArgument.getFloat(context, "yaw"),
+                    CommandArgument.getFloat(context, "pitch"),
+                    CommandArgument.getFloat(context, "roll"),
+                    CommandArgument.getLong(context, "durationMillis"),
+                    CommandArgument.getFloat(context, "fov"),
+                    CommandArgument.getFloat(context, "distance"),
+                    CommandArgument.getString(context, "vision"),
                     null,
                     bone);
         } catch (IllegalArgumentException error) {
@@ -165,11 +147,9 @@ public final class SurfaceCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int remove(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        String identifier = StringArgumentType.getString(context, "identifier");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
+        String identifier = CommandArgument.getString(context, "identifier");
         if (!SurfaceCameraService.validateIdentifier(identifier)) {
             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.surface.camera.failed");
             return 0;
@@ -180,20 +160,16 @@ public final class SurfaceCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clear(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         SurfaceCameraService.remove(player, null);
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.surface.camera.cleared",
                 player.getDisplayName());
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int state(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        ServerPlayer player = CommandArgument.getPlayer(context, "player");
         Map<String, SurfaceCameraUpdate> overrides = SurfaceCameraService.snapshot(player);
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] surface op=state player={} count={}",
                 player.getGameProfile().getName(), overrides.size());

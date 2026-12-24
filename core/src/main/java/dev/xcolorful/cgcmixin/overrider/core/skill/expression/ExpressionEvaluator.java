@@ -45,8 +45,6 @@ public final class ExpressionEvaluator {
         this.locals = locals;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ExpressionValue evaluate() {
         this.skipWhitespace();
         if (this.atEnd()) {
@@ -60,8 +58,6 @@ public final class ExpressionEvaluator {
         return value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue parseTernary() {
         ExpressionValue condition = this.parseOr();
         this.skipWhitespace();
@@ -77,8 +73,6 @@ public final class ExpressionEvaluator {
         return condition;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue parseOr() {
         ExpressionValue left = this.parseAnd();
         while (true) {
@@ -91,8 +85,6 @@ public final class ExpressionEvaluator {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue parseAnd() {
         ExpressionValue left = this.parseEquality();
         while (true) {
@@ -105,8 +97,6 @@ public final class ExpressionEvaluator {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue parseEquality() {
         ExpressionValue left = this.parseRelational();
         while (true) {
@@ -121,8 +111,6 @@ public final class ExpressionEvaluator {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue parseRelational() {
         ExpressionValue left = this.parseAdditive();
         while (true) {
@@ -155,8 +143,6 @@ public final class ExpressionEvaluator {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue parseAdditive() {
         ExpressionValue left = this.parseMultiplicative();
         while (true) {
@@ -177,8 +163,6 @@ public final class ExpressionEvaluator {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue parseMultiplicative() {
         ExpressionValue left = this.parseUnary();
         while (true) {
@@ -199,8 +183,6 @@ public final class ExpressionEvaluator {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue parseUnary() {
         this.skipWhitespace();
         if (this.match("!")) {
@@ -215,8 +197,6 @@ public final class ExpressionEvaluator {
         return this.parsePower();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue parsePower() {
         ExpressionValue base = this.parsePrimary();
         this.skipWhitespace();
@@ -227,8 +207,6 @@ public final class ExpressionEvaluator {
         return base;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue parsePrimary() {
         this.skipWhitespace();
         if (this.atEnd()) {
@@ -277,8 +255,6 @@ public final class ExpressionEvaluator {
         return this.parsePostfix(value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue parsePostfix(ExpressionValue base) {
         ExpressionValue value = base;
         while (true) {
@@ -307,8 +283,6 @@ public final class ExpressionEvaluator {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue resolveIdentifier(String identifier) {
         ExpressionValue local = this.locals.get(identifier);
         if (local != null) {
@@ -336,8 +310,6 @@ public final class ExpressionEvaluator {
         return ExpressionHelper.resolveVariable(identifier, this.context, this.target, this.newSelf, this.locals);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue parseNumber() {
         int start = this.pos;
         boolean hasDot = false;
@@ -370,8 +342,6 @@ public final class ExpressionEvaluator {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private String parseString() {
         char quote = this.source.charAt(this.pos++);
         StringBuilder builder = new StringBuilder();
@@ -398,8 +368,6 @@ public final class ExpressionEvaluator {
         throw this.error("Unterminated string literal");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private String parseIdentifier() {
         int start = this.pos;
         while (this.pos < this.source.length()) {
@@ -416,8 +384,6 @@ public final class ExpressionEvaluator {
         return this.source.substring(start, this.pos);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue callFunction(String name, List<ExpressionValue> args) {
         String function = name.toLowerCase(Locale.ROOT);
         switch (function) {
@@ -575,8 +541,6 @@ public final class ExpressionEvaluator {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue getNbt(List<ExpressionValue> args, boolean saveEntity) {
         if (args.size() < 2) {
             return ExpressionValue.nullValue();
@@ -621,22 +585,16 @@ public final class ExpressionEvaluator {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue arg(List<ExpressionValue> args, int index) {
         return index < args.size() ? args.get(index) : ExpressionValue.nullValue();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void skipWhitespace() {
         while (this.pos < this.source.length() && Character.isWhitespace(this.source.charAt(this.pos))) {
             this.pos++;
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean match(String token) {
         if (this.source.startsWith(token, this.pos)) {
             this.pos += token.length();
@@ -645,20 +603,14 @@ public final class ExpressionEvaluator {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean atEnd() {
         return this.pos >= this.source.length();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private char peek() {
         return this.source.charAt(this.pos);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private IllegalArgumentException error(String message) {
         return new IllegalArgumentException(message + " at position " + this.pos + " in expression: " + this.source);
     }
@@ -666,8 +618,6 @@ public final class ExpressionEvaluator {
     /**
      * 供条件/动作复用的模板参数替换（对应上游 {@code ExpressionHelper.parse}）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String parseTemplate(@Nullable String template, @Nullable List<String> args,
                                                  SkillContext context, @Nullable Entity target) {
         if (template == null) {

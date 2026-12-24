@@ -49,50 +49,34 @@ public final class ExpressionValue {
         this.value = value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue nullValue() {
         return NULL;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue of(double value) {
         return new ExpressionValue(Type.NUMBER, value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue of(long value) {
         return new ExpressionValue(Type.NUMBER, (double) value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue of(String value) {
         return new ExpressionValue(Type.STRING, value == null ? "" : value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue of(boolean value) {
         return value ? TRUE : FALSE;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue arrayOf(List<ExpressionValue> values) {
         return new ExpressionValue(Type.ARRAY, Collections.unmodifiableList(new ArrayList<>(values)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue mapOf(Map<String, ExpressionValue> values) {
         return new ExpressionValue(Type.MAP, Collections.unmodifiableMap(new LinkedHashMap<>(values)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue ofNullable(@Nullable Object raw) {
         if (raw == null) {
             return NULL;
@@ -139,8 +123,6 @@ public final class ExpressionValue {
         return of(String.valueOf(raw));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue fromTag(Tag tag) {
         if (tag instanceof NumericTag numericTag) {
             if (tag instanceof ByteTag) {
@@ -171,44 +153,30 @@ public final class ExpressionValue {
         return of(tag.getAsString());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Type getType() {
         return this.type;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isNull() {
         return this.type == Type.NULL;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isNumber() {
         return this.type == Type.NUMBER;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isString() {
         return this.type == Type.STRING;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isBoolean() {
         return this.type == Type.BOOLEAN;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isArray() {
         return this.type == Type.ARRAY;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double asDouble() {
         return switch (this.type) {
             case NUMBER -> (Double) this.value;
@@ -219,8 +187,6 @@ public final class ExpressionValue {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double parseDoubleOrZero(String text) {
         try {
             return Double.parseDouble(text.trim());
@@ -229,20 +195,14 @@ public final class ExpressionValue {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public long asLong() {
         return (long) this.asDouble();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int asInt() {
         return (int) this.asDouble();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean asBoolean() {
         return switch (this.type) {
             case BOOLEAN -> Boolean.TRUE.equals(this.value);
@@ -259,8 +219,6 @@ public final class ExpressionValue {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String asString() {
         return switch (this.type) {
             case NULL -> "";
@@ -283,8 +241,6 @@ public final class ExpressionValue {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String formatNumber(double value) {
         if (Double.isNaN(value) || Double.isInfinite(value)) {
             return String.valueOf(value);
@@ -299,8 +255,6 @@ public final class ExpressionValue {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<ExpressionValue> asList() {
         if (this.type != Type.ARRAY) {
             throw new UnsupportedOperationException("Value is not an array: " + this.type);
@@ -310,8 +264,6 @@ public final class ExpressionValue {
         return list;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public Map<String, ExpressionValue> asMap() {
         if (this.type != Type.MAP) {
@@ -320,8 +272,6 @@ public final class ExpressionValue {
         return (Map<String, ExpressionValue>) this.value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Object unwrap() {
         return switch (this.type) {
             case NULL -> null;
@@ -344,8 +294,6 @@ public final class ExpressionValue {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean equalsValue(ExpressionValue other) {
         if (other == null) {
             return false;
@@ -396,14 +344,10 @@ public final class ExpressionValue {
         return this.asString().equals(other.asString());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean isNumericString() {
         return this.type == Type.NUMBER || (this.type == Type.STRING && tryParseDouble((String) this.value) != null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Double tryParse(ExpressionValue value) {
         if (value.type == Type.NUMBER) {
             return value.asDouble();
@@ -414,8 +358,6 @@ public final class ExpressionValue {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Double tryParseDouble(String text) {
         try {
             return Double.parseDouble(text.trim());
@@ -427,8 +369,6 @@ public final class ExpressionValue {
     /**
      * 比较数值或字符串返回负/零/正；不可比较时返回 {@link Double#NaN}。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public double compareTo(ExpressionValue other) {
         if (other == null) {
             return Double.NaN;
@@ -445,8 +385,6 @@ public final class ExpressionValue {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String toString() {
         return this.asString();
     }

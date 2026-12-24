@@ -40,8 +40,6 @@ public final class MissileRuntimeState {
     /**
      * 近炸引信是否已解除保险（对应上游 {@code BulletExtraData#isProximityFuzeArmed}）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     boolean isProximityFuzeArmed(Entity missile, BulletExtraHolder extras, int missileArmingTicks,
                                  float missileArmingDistance) {
         if (this.proximityFuzeArmed) {

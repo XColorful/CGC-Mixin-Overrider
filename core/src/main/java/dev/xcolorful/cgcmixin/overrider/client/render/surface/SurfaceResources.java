@@ -48,23 +48,17 @@ public final class SurfaceResources {
     private SurfaceResources() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setConfigDirectory(Path directory) {
         if (directory != null) {
             configDirectory = directory;
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         resources = Map.of();
         ModelTargets.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reload() {
         if (!RenderSystem.isOnRenderThreadOrInit()) {
             Minecraft.getInstance().execute(SurfaceResources::reload);
@@ -77,7 +71,7 @@ public final class SurfaceResources {
             Map<ResourceLocation, Resource> found = manager.listResources(root,
                     location -> location.getPath().endsWith(".json"));
             for (Map.Entry<ResourceLocation, Resource> entry : found.entrySet()) {
-                ResourceLocation file = entry.getKey();
+                var file = entry.getKey();
                 String path = file.getPath();
                 String relative = path.substring(root.length() + 1, path.length() - ".json".length());
                 String id = file.getNamespace() + ":" + relative;
@@ -102,8 +96,6 @@ public final class SurfaceResources {
                 combined.feeds.size(), resources.size(), SurfaceBackend.shaderPackActive());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void loadLocalOverrides(SurfaceConfig combined) {
         Path local = configDirectory.resolve("cgcmoverrider-surfaces.json");
         if (!Files.exists(local)) {
@@ -128,8 +120,6 @@ public final class SurfaceResources {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void addDefinition(SurfaceConfig target, String id, JsonElement json, String source) {
         try {
             SurfaceConfig.Feed definition = GSON.fromJson(json, SurfaceConfig.Feed.class);
@@ -141,8 +131,6 @@ public final class SurfaceResources {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void loadFaces(ResourceManager manager) {
         Map<ResourceLocation, List<SurfaceConfig.Face>> guns = new HashMap<>();
         for (Map.Entry<ResourceLocation, GunDisplayInstance> entry : ClientResourceApi.getAllGunDisplayInstance()) {
@@ -154,13 +142,13 @@ public final class SurfaceResources {
         Map<ResourceLocation, List<SurfaceConfig.Face>> attachments = new HashMap<>();
         for (Map.Entry<ResourceLocation, ClientAttachmentIndexInstance> entry
                 : ClientResourceApi.getAllClientAttachmentIndexInstance()) {
-            ResourceLocation displayId = entry.getValue().getPojo().getDisplayIndexLocation();
-            if (displayId == null || attachments.containsKey(displayId)) {
+            var displayLocation = entry.getValue().getPojo().getDisplayIndexLocation();
+            if (displayLocation == null || attachments.containsKey(displayLocation)) {
                 continue;
             }
-            List<SurfaceConfig.Face> faces = readFaces(manager, "attachments", displayId);
+            List<SurfaceConfig.Face> faces = readFaces(manager, "attachments", displayLocation);
             if (!faces.isEmpty()) {
-                attachments.put(displayId, faces);
+                attachments.put(displayLocation, faces);
             }
         }
         ModelTargets.setFaces(guns, attachments);
@@ -171,17 +159,15 @@ public final class SurfaceResources {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<SurfaceConfig.Face> readFaces(ResourceManager manager, String folder,
-                                                      ResourceLocation displayId) {
+                                                      ResourceLocation displayLocation) {
         JsonElement display = readJson(manager,
-                new ResourceLocation(displayId.getNamespace(),
-                        "cgc_display/" + folder + "/" + displayId.getPath() + ".json"));
+                new ResourceLocation(displayLocation.getNamespace(),
+                        "cgc_display/" + folder + "/" + displayLocation.getPath() + ".json"));
         if (display == null) {
             display = readJson(manager,
-                    new ResourceLocation(displayId.getNamespace(),
-                            "display/" + folder + "/" + displayId.getPath() + ".json"));
+                    new ResourceLocation(displayLocation.getNamespace(),
+                            "display/" + folder + "/" + displayLocation.getPath() + ".json"));
         }
         if (display == null || !display.isJsonObject()) {
             return List.of();
@@ -195,13 +181,11 @@ public final class SurfaceResources {
             return SurfaceConfig.parseFaces(definitions);
         } catch (JsonParseException | IllegalArgumentException exception) {
             CgcmOverrider.LOGGER.warn("[cgcmoverrider-debug] surface: invalid faces in {} {}: {}",
-                    folder, displayId, exception.getMessage());
+                    folder, displayLocation, exception.getMessage());
             return List.of();
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static JsonElement readJson(ResourceManager manager, ResourceLocation file) {
         var resource = manager.getResource(file);
         if (resource.isEmpty()) {
@@ -210,8 +194,6 @@ public final class SurfaceResources {
         return readResource(resource.get(), file);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static JsonElement readResource(Resource resource, ResourceLocation file) {
         try (Reader reader = resource.openAsReader()) {
             JsonReader json = new JsonReader(reader);

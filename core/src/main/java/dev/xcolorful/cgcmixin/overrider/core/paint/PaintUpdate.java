@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.core.paint;
 
+import dev.xcolorful.customgun.core.util.NetworkUtils;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import io.netty.buffer.Unpooled;
@@ -14,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
  */
 @NeedHumanReview
 @PureAiGenerated(comments = {"F20 涂装系统：涂装更新协议 record（type 3 / protocol v2）"})
-public record PaintUpdate(int slot, String gunUuid, ResourceLocation moduleId, PaintState state) {
+public record PaintUpdate(int slot, String gunUuid, ResourceLocation moduleLocation, PaintState state) {
 
     public static final int TYPE_PAINT_UPDATE = 3;
     public static final int PROTOCOL_VERSION = 2;
@@ -28,22 +29,20 @@ public record PaintUpdate(int slot, String gunUuid, ResourceLocation moduleId, P
                 || gunUuid == null
                 || gunUuid.isEmpty()
                 || gunUuid.length() > MAX_UUID_CHARS
-                || moduleId == null
-                || moduleId.toString().length() > MAX_ID_CHARS
+                || moduleLocation == null
+                || moduleLocation.toString().length() > MAX_ID_CHARS
                 || state == null) {
             throw new IllegalArgumentException("Paint target");
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public byte[] encode() {
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         try {
             buffer.writeByte(PROTOCOL_VERSION);
             buffer.writeByte(this.slot);
             buffer.writeUtf(this.gunUuid, MAX_UUID_CHARS);
-            buffer.writeResourceLocation(this.moduleId);
+            NetworkUtils.writeResourceLocation(buffer, this.moduleLocation);
             for (int q : this.state.values()) {
                 buffer.writeInt(q);
             }
@@ -55,8 +54,6 @@ public record PaintUpdate(int slot, String gunUuid, ResourceLocation moduleId, P
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static PaintUpdate decode(byte[] bytes) {
         if (bytes == null
                 || bytes.length < PaintState.SIZE * Integer.BYTES + 4
@@ -70,7 +67,7 @@ public record PaintUpdate(int slot, String gunUuid, ResourceLocation moduleId, P
             }
             int slot = buffer.readUnsignedByte();
             String uuid = buffer.readUtf(MAX_UUID_CHARS);
-            ResourceLocation module = buffer.readResourceLocation();
+            var module = NetworkUtils.readResourceLocation(buffer);
             if (buffer.readableBytes() != PaintState.SIZE * Integer.BYTES) {
                 return null;
             }

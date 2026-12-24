@@ -20,22 +20,16 @@ public final class GunDurabilityTickHandler implements IEventHandler {
     private GunDurabilityTickHandler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static GunDurabilityTickHandler get() {
         return INSTANCE;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-durability-tick";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
             case SERVER_TICK_EVENT -> GunDurabilityManager.onServerTick();

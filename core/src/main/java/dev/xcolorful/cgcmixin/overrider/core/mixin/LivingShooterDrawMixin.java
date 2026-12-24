@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = LivingShooterDraw.class, remap = false)
 public abstract class LivingShooterDrawMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "_calculatePutAwayTime",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/resource/data/data/GunData;getPutAwayTime()F"),
@@ -33,8 +31,6 @@ public abstract class LivingShooterDrawMixin {
         return gunData.getPutAwayTime() * GunExtrasNbt.getDrawTimeModifier(accessor.cgcmoverrider$getLivingShooter(), gunItem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "getDrawCooldown",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/resource/data/data/GunData;getDrawTime()F"),

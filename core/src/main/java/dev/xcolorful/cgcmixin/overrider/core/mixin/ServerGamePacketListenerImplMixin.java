@@ -30,8 +30,6 @@ public abstract class ServerGamePacketListenerImplMixin {
     @Shadow
     public ServerPlayer player;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "handlePlayerAction",
             at = @At(value = "INVOKE",
                     target = "Lnet/minecraft/server/level/ServerPlayer;resetLastActionTime()V",
@@ -52,8 +50,6 @@ public abstract class ServerGamePacketListenerImplMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "handleContainerClick",
             at = @At(value = "INVOKE",
                     target = "Lnet/minecraft/server/level/ServerPlayer;resetLastActionTime()V",
@@ -78,8 +74,6 @@ public abstract class ServerGamePacketListenerImplMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "handleSetCarriedItem", at = @At("HEAD"), cancellable = true)
     private void cgcmoverrider$blockLockedHotbarSwitch(ServerboundSetCarriedItemPacket packet, CallbackInfo ci) {
         if (ActionLockManager.shouldCancel(player, ActionLockAction.INVENTORY)) {

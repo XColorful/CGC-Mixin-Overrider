@@ -21,8 +21,6 @@ public record AimShake(
         @Nullable Float phaseOffsetXRot
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static AimShake parse(@Nullable JsonObject raw, String context) {
         JsonObject object = raw == null ? new JsonObject() : raw;
         return new AimShake(

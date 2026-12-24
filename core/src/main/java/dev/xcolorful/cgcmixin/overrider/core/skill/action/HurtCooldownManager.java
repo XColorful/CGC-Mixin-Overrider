@@ -24,8 +24,6 @@ public final class HurtCooldownManager {
     /**
      * @return true 表示本次可以造成伤害（已更新记录）；false 表示仍在冷却中
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean tryAcquire(Entity target, String group, int cooldown) {
         if (target == null || group == null) {
             return true;
@@ -42,8 +40,6 @@ public final class HurtCooldownManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear(Entity target) {
         if (target != null) {
             synchronized (GROUPS) {
@@ -52,8 +48,6 @@ public final class HurtCooldownManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearAll() {
         synchronized (GROUPS) {
             GROUPS.clear();

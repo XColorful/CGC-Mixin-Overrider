@@ -66,8 +66,6 @@ public final class BulletBallisticsHandler {
      * 枪射物每次流程 tick 开头（CGC {@code GunProjectile#processTick} 头部）调用：
      * 服务端初始化运行时状态、发射首个 tick 发布 {@link BulletTriggerType#ON_BULLET_SPAWN}。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onProcessTickHead(IProjectileProcessRuntime.TickContext tickContext,
                                          IGunProjectile iGunProjectile, Entity gunProjectile) {
         if (!tickContext.logicalSide.isServer()) {
@@ -90,8 +88,6 @@ public final class BulletBallisticsHandler {
      * 枪射物移除时调用（服务端，Mixin 注入 {@code Entity#remove}）：仅 {@code DISCARDED} 发布
      * {@link BulletTriggerType#ON_BULLET_DISCARD}，与上游 {@code onDiscard} 一致。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onProjectileRemoved(Entity gunProjectile, Entity.RemovalReason reason) {
         if (gunProjectile.level().isClientSide()) {
             return;
@@ -111,8 +107,6 @@ public final class BulletBallisticsHandler {
      * CGC {@code ProjectileHitEntityEvent}（伤害执行前）：标记已命中（用于
      * {@code start_explosion_delay_on_impact}），并按穿透衰减/偏转累积的伤害系数缩放基础伤害。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onEntityHitEvent(ProjectileHitEntityEvent event) {
         if (event.getLogicalSide().isClient()) {
             return;
@@ -132,8 +126,6 @@ public final class BulletBallisticsHandler {
     /**
      * CGC {@code ProjectileHitEntityFinishEvent}：只标记已命中（伤害已结算，不再缩放伤害）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onEntityHitFinishEvent(ProjectileHitEntityEvent event) {
         if (event.getLogicalSide().isClient()) {
             return;
@@ -149,8 +141,6 @@ public final class BulletBallisticsHandler {
     /**
      * CGC {@code ProjectileHitBlockEvent}：标记已命中方块（用于 {@code start_explosion_delay_on_impact}）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onBlockHitEvent(ProjectileHitBlockEvent event) {
         Level level = event.getLevel();
         Entity gunProjectile = event.getGunProjectile();
@@ -165,8 +155,6 @@ public final class BulletBallisticsHandler {
      * {@code start_explosion_delay_on_impact}：为真且尚未命中时抑制引信超时爆炸，
      * 对应上游 {@code onBulletTick} 的 {@code exploded && (impacted || !startExplosionDelayOnImpact)} 条件。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldSuppressFuseExplosion(IGunProjectile iGunProjectile, Entity gunProjectile) {
         BulletExtraHolder extras = BulletExtrasLookup.getBulletExtras(gunProjectile, iGunProjectile);
         if (!extras.startExplosionDelayOnImpact()) {
@@ -181,8 +169,6 @@ public final class BulletBallisticsHandler {
      * {@link BulletTriggerType#ON_BULLET_EXPLOSION_HURT}（可修改伤害），造成伤害后若击杀再发布
      * {@link BulletTriggerType#ON_BULLET_EXPLOSION_KILL}。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean handleExplosionHurt(Entity exploder, @Nullable Entity owner, Entity victim,
                                               DamageSource source, float amount) {
         if (!(exploder instanceof IGunProjectile) || victim.level().isClientSide()) {
@@ -206,8 +192,6 @@ public final class BulletBallisticsHandler {
     /**
      * 普通弹孔开关 {@code render_normal_bullet_hole}，供 CGC 默认方块命中弹孔重定向使用。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldRenderNormalBulletHole(IGunProjectile iGunProjectile, Entity gunProjectile) {
         return BulletExtrasLookup.getBulletExtras(gunProjectile, iGunProjectile).renderNormalBulletHole();
     }
@@ -216,8 +200,6 @@ public final class BulletBallisticsHandler {
      * CGC {@code ProjectilePhysicsManager#physicTick} 尾部调用（服务端）：在 CGC 默认方块/实体射线后
      * 处理近炸引信目标与扩展方块抗性流程。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void afterPhysicTick(IProjectileProcessRuntime.TickContext tickContext,
                                        IGunProjectile iGunProjectile, Entity gunProjectile) {
         if (!tickContext.logicalSide.isServer()) {
@@ -238,8 +220,6 @@ public final class BulletBallisticsHandler {
      * {@code proximity_fuze_min_speed} 时，在 CGC 裁剪后的本 tick 线段附近寻找最近实体并注入
      * {@code entityHitResults}，由 CGC 正常实体命中流程结算伤害与爆炸。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static void addProximityTarget(IProjectileProcessRuntime.TickContext tickContext,
                                            IGunProjectile iGunProjectile, Entity gunProjectile,
                                            BulletExtraHolder extras, BulletRuntimeState state) {
@@ -302,8 +282,6 @@ public final class BulletBallisticsHandler {
                 result.hitPos() == null ? Double.MAX_VALUE : result.hitPos().distanceToSqr(start)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isProximityFuzeArmed(BulletRuntimeState state, BulletExtraHolder extras,
                                                 Entity gunProjectile) {
         if (state.proximityFuzeArmed) {
@@ -332,8 +310,6 @@ public final class BulletBallisticsHandler {
      * 方块可偏转时按入射角与偏转次数反射速度并触发偏转事件。未处理（无抗性条目或停止）时保留
      * {@code tickContext.blockHitResult} 交由 CGC 默认方块命中流程（爆炸/普通弹孔/移除）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static void handleBlockPass(IProjectileProcessRuntime.TickContext tickContext,
                                         IGunProjectile iGunProjectile, Entity gunProjectile,
                                         BulletExtraHolder extras, BulletRuntimeState state) {
@@ -475,8 +451,6 @@ public final class BulletBallisticsHandler {
      * 反射速度（乘以 {@code deflection_speed_factor}）、按 {@code deflection_damage_factor} 降低后续伤害，
      * 将子弹移到命中点并发送偏转弹孔。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean tryDeflect(ServerLevel level, Entity gunProjectile, IGunProjectile iGunProjectile,
                                       BulletExtraHolder extras, BulletRuntimeState state,
                                       BlockHitResult hitResult, BlockResistanceData resistance) {
@@ -522,8 +496,6 @@ public final class BulletBallisticsHandler {
      * 在 {@code [start, end]} 线段上重新查找忽略已穿透/已破坏方块后的下一个方块命中
      * （替代上游自定义 {@code BlockRayTrace} 中按 {@code walkedBlocks} 过滤的逻辑）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable BlockHitResult findNextBlock(ServerLevel level, Vec3 start, Vec3 end,
                                                           Entity projectile, BulletRuntimeState state) {
         if (start.equals(end)) {
@@ -559,21 +531,15 @@ public final class BulletBallisticsHandler {
         return RayTraceUtils.BlockTrace.traverseBlocks(start, end, null, consumer, missFactory);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static BlockHitResult missHit(@Nullable Vec3 start, Vec3 end) {
         Vec3 delta = start == null ? Vec3.ZERO : start.subtract(end);
         return BlockHitResult.miss(end, Direction.getNearest(delta.x, delta.y, delta.z), BlockPos.containing(end));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Entity getOwner(Entity gunProjectile) {
         return gunProjectile instanceof Projectile projectile ? projectile.getOwner() : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean containsEntity(@Nullable List<IProjectilePhysicsRuntime.EntityHitResult> results,
                                           Entity entity) {
         if (results == null) {
@@ -587,8 +553,6 @@ public final class BulletBallisticsHandler {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double distanceToSegmentSqr(Vec3 point, Vec3 start, Vec3 end) {
         double dx = end.x - start.x;
         double dy = end.y - start.y;

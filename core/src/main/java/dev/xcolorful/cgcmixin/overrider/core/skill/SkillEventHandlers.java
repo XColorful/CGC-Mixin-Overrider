@@ -37,8 +37,6 @@ public final class SkillEventHandlers {
     private SkillEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static synchronized void registerAll(IEventRegister register) {
         if (registered) {
             return;

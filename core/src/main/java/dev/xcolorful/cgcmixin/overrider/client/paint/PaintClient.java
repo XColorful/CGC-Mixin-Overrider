@@ -28,8 +28,6 @@ public final class PaintClient implements IEventHandler {
     private PaintClient() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         if (!editorRegistered) {
             RefitScreenExtensions.registerPaintEditor(new PaintRefitEditor());
@@ -37,22 +35,16 @@ public final class PaintClient implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(IEventRegister register) {
         register.register(INSTANCE, EventType.RENDER_FRAME_EVENT, EventPriority.NORMAL, false);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-client-paint";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.RENDER_FRAME_EVENT && event instanceof IRenderFrameEvent) {
             PaintBudget.endFrame();
@@ -61,14 +53,10 @@ public final class PaintClient implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onLogout() {
         PaintResources.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onLogin() {
         PaintResources.reload();
     }

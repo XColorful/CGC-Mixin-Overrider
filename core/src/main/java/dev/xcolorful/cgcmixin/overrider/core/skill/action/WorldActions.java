@@ -14,7 +14,7 @@ import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
 import dev.xcolorful.cgcmixin.overrider.core.metadata.IndexMetadata;
 import dev.xcolorful.cgcmixin.overrider.core.missile.LockingTargetResolver;
 import dev.xcolorful.cgcmixin.overrider.core.missile.MissileManager;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSudoAction;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.skill.S2CMessageSudoAction;
 import dev.xcolorful.cgcmixin.overrider.core.skill.Skill;
 import dev.xcolorful.cgcmixin.overrider.core.skill.SkillManager;
 import dev.xcolorful.cgcmixin.overrider.core.skill.SkillScheduler;
@@ -45,7 +45,7 @@ import dev.xcolorful.customgun.core.resource.data.data.GunData;
 import dev.xcolorful.customgun.core.resource.data.data.gun._BulletData;
 import dev.xcolorful.customgun.core.resource.instance.data.AttachmentIndexInstance;
 import dev.xcolorful.customgun.core.util.NBTUtils;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.commands.arguments.NbtPathArgument;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -110,21 +110,17 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             MobEffect effect = null;
             if (this.type != null) {
-                ResourceLocation effectId = ResourceLocation.tryParse(this.type);
-                if (effectId != null) {
-                    effect = CustomGun.getMcRegistry().getMobEffect(effectId);
+                var effectLocation = ResourceLocation.tryParse(this.type);
+                if (effectLocation != null) {
+                    effect = CustomGun.getMcRegistry().getMobEffect(effectLocation);
                 }
             }
             if (this.action == EffectAction.GIVE && effect == null && !this.warnedInvalid) {
@@ -204,18 +200,14 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
-            ResourceLocation typeId = ResourceLocation.tryParse(this.type);
-            EntityType<?> entityType = typeId == null ? null : CustomGun.getMcRegistry().getEntityType(typeId);
+            var typeLocation = ResourceLocation.tryParse(this.type);
+            EntityType<?> entityType = typeLocation == null ? null : CustomGun.getMcRegistry().getEntityType(typeLocation);
             if (entityType == null) {
                 if (!this.warnedInvalid) {
                     this.warnedInvalid = true;
@@ -256,8 +248,6 @@ public final class WorldActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static double parseDoubleOr(String text, double fallback) {
             try {
                 return Double.parseDouble(text.trim());
@@ -307,15 +297,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) throws Exception {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -394,15 +380,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             if (!MythicMobsForge.isUsable()) {
                 if (!this.warnedUnavailable) {
@@ -455,15 +437,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -472,15 +450,15 @@ public final class WorldActions {
                     continue;
                 }
                 if (this.ammoType != null) {
-                    ResourceLocation ammoId = ResourceLocation.tryParse(this.ammoType);
-                    if (ammoId != null) {
-                        select(player, ammoId, context);
+                    var ammoLocation = ResourceLocation.tryParse(this.ammoType);
+                    if (ammoLocation != null) {
+                        select(player, ammoLocation, context);
                     } else {
                         CustomGun.LOGGER.warn("[cgcmoverrider] SetAmmoType invalid ammoType '{}'", this.ammoType);
                     }
                 } else if (this.index != null) {
                     ItemStack mainHand = player.getMainHandItem();
-                    IGun iGun = IGunGetter.fromItemStack(mainHand);
+                    @Nullable IGun iGun = IGunGetter.fromItemStack(mainHand);
                     if (iGun == null) {
                         continue;
                     }
@@ -496,7 +474,7 @@ public final class WorldActions {
                         if (extraAmmoList.isEmpty()) {
                             continue;
                         }
-                        ResourceLocation selected = extraAmmoList.get(realIndex % extraAmmoList.size()).ammoId();
+                        var selected = extraAmmoList.get(realIndex % extraAmmoList.size()).ammoLocation();
                         if (selected != null) {
                             select(player, selected, context);
                         }
@@ -505,33 +483,31 @@ public final class WorldActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
-        private void select(ServerPlayer player, @Nullable ResourceLocation ammoId, SkillContext context) {
-            if (ammoId == null) {
+        private void select(ServerPlayer player, @Nullable ResourceLocation ammoLocation, SkillContext context) {
+            if (ammoLocation == null) {
                 return;
             }
             if (!this.preserveLoadedAmmo) {
-                GunAmmoSwitchService.switchAmmo(player, ammoId, true);
+                GunAmmoSwitchService.switchAmmo(player, ammoLocation, true);
                 return;
             }
             ItemStack stack = player.getMainHandItem();
-            IGun iGun = IGunGetter.fromItemStack(stack);
+            @Nullable IGun iGun = IGunGetter.fromItemStack(stack);
             GunData gunData = GunExtraAmmoResolver.getGunData(stack);
             if (iGun == null || gunData == null) {
                 return;
             }
-            if (!GunExtraAmmoResolver.isValidAmmoId(gunData, stack, ammoId)) {
+            if (!GunExtraAmmoResolver.isValidAmmoLocation(gunData, stack, ammoLocation)) {
                 return;
             }
-            ResourceLocation previousId = GunExtraAmmoResolver.getCurrentAmmoId(gunData, stack);
-            GunExtrasNbt.setCurrentExtraAmmoId(stack, ammoId.equals(gunData.getAmmoLocation()) ? null : ammoId);
+            var previousLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(gunData, stack);
+            GunExtrasNbt.setCurrentExtraAmmoLocation(stack, ammoLocation.equals(gunData.getAmmoLocation()) ? null : ammoLocation);
             ShooterGunModifierManager.postChangeEvent(player, stack);
             player.inventoryMenu.broadcastChanges();
             SendUtils.sendMessageToPlayer(player, S2CMessageSudoAction.of(S2CMessageSudoAction.Action.REFRESH_CACHE, 0));
             if (!this.triggerSwitchAmmoEvent || player.getMainHandItem() != stack
-                    || java.util.Objects.equals(previousId, ammoId)
-                    || !ammoId.equals(GunExtraAmmoResolver.getCurrentAmmoId(gunData, stack))) {
+                    || java.util.Objects.equals(previousLocation, ammoLocation)
+                    || !ammoLocation.equals(GunExtraAmmoResolver.getCurrentAmmoLocation(gunData, stack))) {
                 return;
             }
             java.util.Set<ServerPlayer> active = NOTIFYING_PLAYERS.get();
@@ -586,14 +562,10 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private @Nullable AttachmentCategory category() {
             return switch (this.slot) {
                 case SCOPE -> AttachmentCategory.SCOPE;
@@ -607,8 +579,6 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             AttachmentCategory category = category();
             if (category == null) {
@@ -625,12 +595,12 @@ public final class WorldActions {
                     continue;
                 }
                 ItemStack mainHand = player.getMainHandItem();
-                IGun iGun = IGunGetter.fromItemStack(mainHand);
+                @Nullable IGun iGun = IGunGetter.fromItemStack(mainHand);
                 if (iGun == null) {
                     continue;
                 }
                 if (!this.remove && this.id != null) {
-                    ResourceLocation attachmentLocation = ResourceLocation.tryParse(this.id);
+                    var attachmentLocation = ResourceLocation.tryParse(this.id);
                     if (attachmentLocation == null) {
                         CustomGun.LOGGER.warn("[cgcmoverrider] SetAttachment invalid attachment id '{}'", this.id);
                         continue;
@@ -647,7 +617,7 @@ public final class WorldActions {
                         continue;
                     }
                     ItemStack attachmentItem = AttachmentTab.buildAttachmentItem(attachmentLocation, actualCategory);
-                    IAttachment iAttachment = IAttachmentGetter.fromItemStack(attachmentItem);
+                    @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(attachmentItem);
                     if (iAttachment == null) {
                         continue;
                     }
@@ -685,8 +655,6 @@ public final class WorldActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static void returnItem(ServerPlayer player, ItemStack itemStack) {
             if (itemStack.isEmpty()) {
                 return;
@@ -719,15 +687,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -765,8 +729,6 @@ public final class WorldActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static double parseCoordinate(@Nullable String expression, SkillContext context, ServerPlayer target) {
             if (expression == null) {
                 return 0.0;
@@ -798,15 +760,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -844,15 +802,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             if (!this.warnedLimitation) {
                 this.warnedLimitation = true;
@@ -939,15 +893,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -998,8 +948,6 @@ public final class WorldActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private @Nullable String evaluateVision(SkillContext context, Entity recipient) {
             if (this.vision == null) {
                 return null;
@@ -1010,8 +958,6 @@ public final class WorldActions {
             return ActionSupport.evaluateString(this.vision, context, recipient);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private @Nullable Boolean evaluateBoolean(@Nullable String expression, SkillContext context, Entity recipient) {
             if (expression == null) {
                 return null;
@@ -1076,15 +1022,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             if (!this.warnedLimitation) {
                 this.warnedLimitation = true;
@@ -1115,15 +1057,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             if (!this.warnedLimitation) {
                 this.warnedLimitation = true;

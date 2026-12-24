@@ -26,22 +26,16 @@ public final class CustomDisplayClientManager {
     private CustomDisplayClientManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         CustomDisplayEntity.setClientTickDelegate(CustomDisplayClientManager::tickEntity);
         CustomDisplayEntity.setClientRemoveDelegate(CustomDisplayClientManager::onRemoveEntity);
         CustomDisplayEntity.setClientDeathDelegate(CustomDisplayClientManager::onDeath);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setParticleHook(@Nullable CustomDisplayParticleHook hook) {
         particleHook = hook;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable CustomDisplayClientInstance getInstance(CustomDisplayEntity entity) {
         CustomDisplayClientInstance cached = INSTANCES.get(entity.getUUID());
         if (cached != null && cached.matches(entity.getRenderData())) {
@@ -60,14 +54,10 @@ public final class CustomDisplayClientManager {
         return created;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         INSTANCES.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void tickEntity(CustomDisplayEntity entity) {
         CustomDisplayClientInstance instance = getInstance(entity);
         if (instance != null) {
@@ -79,8 +69,6 @@ public final class CustomDisplayClientManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onRemoveEntity(CustomDisplayEntity entity) {
         INSTANCES.remove(entity.getUUID());
         CustomDisplayParticleHook hook = particleHook;
@@ -89,8 +77,6 @@ public final class CustomDisplayClientManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onDeath(CustomDisplayEntity entity) {
         CustomDisplayClientInstance instance = INSTANCES.get(entity.getUUID());
         if (instance != null) {

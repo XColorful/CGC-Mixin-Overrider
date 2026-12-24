@@ -40,34 +40,22 @@ public final class PaintCompositor {
             this.counts = counts;
             this.medians = medians;
         }
-        @NeedHumanReview
-        @PureAiGenerated
         public int width() {
             return width;
         }
-        @NeedHumanReview
-        @PureAiGenerated
         public int height() {
             return height;
         }
-        @NeedHumanReview
-        @PureAiGenerated
         public int invalidPixels() {
             return invalidPixels;
         }
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean hasRegion(int index) {
             return counts[index] > 0;
         }
-        @NeedHumanReview
-        @PureAiGenerated
         public int count(int index) {
             return counts[index];
         }
         /** -1 denotes an absent region. */
-        @NeedHumanReview
-        @PureAiGenerated
         public int median(int index) {
             return medians[index];
         }
@@ -87,18 +75,12 @@ public final class PaintCompositor {
             this.height = height;
             this.argb = argb.clone();
         }
-        @NeedHumanReview
-        @PureAiGenerated
         public int width() {
             return width;
         }
-        @NeedHumanReview
-        @PureAiGenerated
         public int height() {
             return height;
         }
-        @NeedHumanReview
-        @PureAiGenerated
         private int sample(double u, double v) {
             int x = Math.min(width - 1, (int) (fract(u) * width));
             int y = Math.min(height - 1, (int) (fract(v) * height));
@@ -106,8 +88,6 @@ public final class PaintCompositor {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Template prepare(int width, int height, int[] maskArgb) {
         checkSize(width, height, maskArgb);
         int size = maskArgb.length, invalid = 0;
@@ -155,8 +135,6 @@ public final class PaintCompositor {
     }
 
     /** A missing pattern disables its region when effective c is nonzero. */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int[] compose(int width, int height, int[] originalArgb, Template template,
                                 PaintConfig.Surface gun, PaintConfig.Recipe recipe,
                                 PaintParameters.Resolved parameters, Pattern[] patterns) {
@@ -203,8 +181,6 @@ public final class PaintCompositor {
     }
 
     /** Replaces encoded material pixels verbatim; transparent pattern texels retain the surface map. */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int[] composePbr(Template template, PaintConfig.Surface gun,
                                     PaintParameters.Resolved parameters, PaintPbr.Image background,
                                     PaintPbr.Image[] patterns, boolean normal) {
@@ -230,20 +206,14 @@ public final class PaintCompositor {
         return output;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int toSrgb(double linear) {
         linear = Math.max(0, Math.min(1, linear));
         double srgb = linear <= 0.0031308 ? 12.92 * linear : 1.055 * Math.pow(linear, 1 / 2.4) - 0.055;
         return (int) Math.round(srgb * 255);
     }
-    @NeedHumanReview
-    @PureAiGenerated
     private static double fract(double value) {
         return value - Math.floor(value);
     }
-    @NeedHumanReview
-    @PureAiGenerated
     private static void checkSize(int width, int height, int[] pixels) {
         if (width <= 0 || height <= 0 || pixels == null || (long) width * height != pixels.length)
             throw new IllegalArgumentException("Pixel dimensions do not match array length");

@@ -53,8 +53,6 @@ public final class BeamRendererOverride {
     private BeamRendererOverride() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static _LaserDisplay createDefaultDisplay() {
         _LaserDisplay display = new _LaserDisplay().applyBackCompatibility();
         display.setDefaultColor(Color.WHITE);
@@ -67,8 +65,6 @@ public final class BeamRendererOverride {
      *
      * @return {@code true} 表示已处理（或按 CGC 既有条件应跳过），调用方应取消原方法。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean render(PoseStack poseStack,
                                  ItemDisplayContext transformType,
                                  @NotNull List<BedrockPart> path,
@@ -134,8 +130,6 @@ public final class BeamRendererOverride {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderBeam(VertexConsumer consumer,
                                    PoseStack.Pose pose,
                                    float z, float width,
@@ -182,8 +176,6 @@ public final class BeamRendererOverride {
                 .normal(0.0F, 1.0F, 0.0F).endVertex();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderLaserDot(VertexConsumer consumer,
                                        PoseStack.Pose pose,
                                        float z, float width,
@@ -194,8 +186,6 @@ public final class BeamRendererOverride {
         renderQuad(consumer, pose, z + 0.005f, dotSize * 0.4f, r, g, b, 255, light);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderQuad(VertexConsumer consumer,
                                    PoseStack.Pose pose,
                                    float z, float size,
@@ -215,8 +205,6 @@ public final class BeamRendererOverride {
     /**
      * 第一人称射线检测：把手部视图空间的枪口位置与方向经 view 矩阵逆变换回世界空间。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Float getHitDistance(float maxDistance, PoseStack poseStack) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.player == null) {
@@ -257,8 +245,6 @@ public final class BeamRendererOverride {
         return (float) hit.getLocation().distanceTo(startPos);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         lastHasLaser = hasLaser;
         hasLaser = false;

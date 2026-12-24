@@ -4,8 +4,8 @@ import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.config.ServerConfig;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSurfaceCamera;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.S2CMessageSurfaceCamera;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
@@ -29,27 +29,21 @@ public final class SurfaceCameraService {
     private SurfaceCameraService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isEnabled() {
         return ServerConfig.getEnableSurfaceSystem();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean validateIdentifier(@Nullable String identifier) {
         if (!S2CMessageSurfaceCamera.isValidIdentifier(identifier) || identifier == null) {
             return false;
         }
-        ResourceLocation parsed = ResourceLocation.tryParse(identifier);
+        var parsed = ResourceLocation.tryParse(identifier);
         return parsed != null && parsed.toString().equals(identifier);
     }
 
     /**
      * 合并并发送一条相机更新；返回是否已接受并发送。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean apply(ServerPlayer player, @Nullable String identifier, SurfaceCameraUpdate update) {
         if (!isEnabled() || !validateIdentifier(identifier) || identifier == null || update == null) {
             CgcmOverrider.LOGGER.warn("[cgcmoverrider-debug] surface op=apply_rejected player={} id={} enabled={}",
@@ -70,8 +64,6 @@ public final class SurfaceCameraService {
     /**
      * 移除指定 feed 覆盖；identifier 为 null 时清除该玩家全部覆盖。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void remove(ServerPlayer player, @Nullable String identifier) {
         Map<String, SurfaceCameraUpdate> playerMap = PLAYER_OVERRIDES.get(player.getUUID());
         if (identifier == null) {
@@ -99,8 +91,6 @@ public final class SurfaceCameraService {
     /**
      * 登录、重生、切换维度后重发该玩家的全部覆盖。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void syncPlayer(ServerPlayer player) {
         Map<String, SurfaceCameraUpdate> playerMap = PLAYER_OVERRIDES.get(player.getUUID());
         if (playerMap == null || playerMap.isEmpty()) {
@@ -116,20 +106,14 @@ public final class SurfaceCameraService {
                 player.getGameProfile().getName(), playerMap.size());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void discardPlayer(ServerPlayer player) {
         PLAYER_OVERRIDES.remove(player.getUUID());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearAll() {
         PLAYER_OVERRIDES.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Map<String, SurfaceCameraUpdate> snapshot(ServerPlayer player) {
         Map<String, SurfaceCameraUpdate> playerMap = PLAYER_OVERRIDES.get(player.getUUID());
         return playerMap == null ? Collections.emptyMap() : Collections.unmodifiableMap(new LinkedHashMap<>(playerMap));

@@ -70,39 +70,27 @@ public final class Skill {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillConfig getConfig() {
         return this.config;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public TriggerType getTrigger() {
         return this.trigger;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isActive() {
         return this.active;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void deactivate() {
         this.active = false;
         this.coolDownMap.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void clearCooldown(ServerPlayer player) {
         this.coolDownMap.remove(player.getUUID());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void reportExecutionError(Throwable exception) {
         CustomGun.LOGGER.error("[cgcmoverrider] Failed to execute skill '{}' (trigger {})",
                 this.config.getName(), this.trigger, exception);
@@ -134,8 +122,6 @@ public final class Skill {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean checkMatchLore(ItemStack item) {
         if (!item.hasTag()) {
             return false;
@@ -166,13 +152,11 @@ public final class Skill {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean checkMatchGun(ItemStack item) {
         if (this.config.getGuns() == null || this.config.getGuns().isEmpty()) {
             return false;
         }
-        IGun iGun = IGunGetter.fromItemStack(item);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(item);
         if (iGun == null) {
             return false;
         }
@@ -183,13 +167,11 @@ public final class Skill {
         return this.config.getGuns().contains(gunId);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean checkMatchAttachment(ItemStack item) {
         if (this.config.getAttachments() == null || this.config.getAttachments().isEmpty()) {
             return false;
         }
-        IGun iGun = IGunGetter.fromItemStack(item);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(item);
         if (iGun == null) {
             return false;
         }
@@ -197,7 +179,7 @@ public final class Skill {
             if (category == AttachmentCategory.NONE) {
                 continue;
             }
-            for (ResourceLocation attachmentId : List.of(
+            for (var attachmentId : List.of(
                     iGun.getAttachmentLocation(item, category),
                     iGun.getBuiltinAttachmentLocation(item, category))) {
                 if (attachmentId == null || attachmentId.equals(ResourceTag.NULL_LOCATION)) {
@@ -215,10 +197,8 @@ public final class Skill {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean checkMatchConfig(ItemStack item) {
-        IGun iGun = IGunGetter.fromItemStack(item);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(item);
         if (iGun == null) {
             return false;
         }
@@ -229,8 +209,6 @@ public final class Skill {
         return skills.contains(this.config.getName());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean checkCondition(SkillContext context, int magicNum) {
         if (!this.active) {
             return false;
@@ -284,11 +262,11 @@ public final class Skill {
             if (bullet != null) {
                 IGunProjectile projectile = IGunProjectileGetter.fromEntity(bullet);
                 if (projectile != null) {
-                    ResourceLocation gunId = projectile.getGunLocation(bullet);
-                    if (gunId != null && !gunId.equals(ResourceTag.NULL_LOCATION)) {
+                    var gunLocation = projectile.getGunLocation(bullet);
+                    if (gunLocation != null && !gunLocation.equals(ResourceTag.NULL_LOCATION)) {
                         ItemStack mainHand = self.getMainHandItem();
-                        IGun iGun = IGunGetter.fromItemStack(mainHand);
-                        if (iGun != null && gunId.equals(iGun.getGunLocation(mainHand))) {
+                        @Nullable IGun iGun = IGunGetter.fromItemStack(mainHand);
+                        if (iGun != null && gunLocation.equals(iGun.getGunLocation(mainHand))) {
                             return mainHand;
                         }
                     }
@@ -298,14 +276,10 @@ public final class Skill {
         return self.getMainHandItem();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean triggerAction(SkillContext context) {
         return this.triggerAction(context, -1);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean triggerAction(SkillContext context, int magicNum) {
         if (!this.active) {
             return false;
@@ -370,8 +344,6 @@ public final class Skill {
         SkillScheduler.schedule(this, context.getSelf(), repeatDelay, runner[0]);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void triggerReverseAction(SkillContext context) {
         if (!this.active || !this.config.hasReverseAction()) {
             return;

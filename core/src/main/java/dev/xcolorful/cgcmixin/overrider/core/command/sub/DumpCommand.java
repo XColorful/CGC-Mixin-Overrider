@@ -37,14 +37,10 @@ public final class DumpCommand {
     private DumpCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("dump").executes(DumpCommand::execute);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int execute(CommandContext<CommandSourceStack> context) {
         Path file = Path.of(DUMP_FILE);
         try {
@@ -60,8 +56,6 @@ public final class DumpCommand {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String buildDump(MinecraftServer server) {
         StringBuilder sb = new StringBuilder();
         sb.append("CGC Mixin Overrider dump").append('\n');
@@ -84,8 +78,6 @@ public final class DumpCommand {
         return sb.toString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static <T, S extends ScoreData<T>> void appendCategory(StringBuilder sb, String label,
                                                                    DataStorage storage, DataType<T, S> type) {
         Map<String, S> category = storage.getCategory(type);

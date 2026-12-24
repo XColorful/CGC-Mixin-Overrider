@@ -19,8 +19,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Minecraft.class)
 public abstract class MinecraftSurfaceMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getMainRenderTarget", at = @At("HEAD"), cancellable = true)
     private void cgcmoverrider$surfaceMainRenderTarget(CallbackInfoReturnable<RenderTarget> cir) {
         RenderTarget target = SurfaceRenderer.target();
@@ -29,8 +27,6 @@ public abstract class MinecraftSurfaceMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "useShaderTransparency", at = @At("HEAD"), cancellable = true)
     private static void cgcmoverrider$surfaceShaderTransparency(CallbackInfoReturnable<Boolean> cir) {
         if (SurfaceRenderer.isRendering()) {

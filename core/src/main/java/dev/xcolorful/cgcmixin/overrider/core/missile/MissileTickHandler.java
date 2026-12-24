@@ -23,22 +23,16 @@ public final class MissileTickHandler implements IEventHandler {
     private MissileTickHandler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static MissileTickHandler get() {
         return INSTANCE;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-missile-tick";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
             case SERVER_PLAYER_TICK_EVENT -> {

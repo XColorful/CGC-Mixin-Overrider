@@ -10,10 +10,10 @@ import dev.xcolorful.cgcmixin.overrider.core.display.CustomDisplayManager;
 import dev.xcolorful.cgcmixin.overrider.core.display.CustomDisplaySpec;
 import dev.xcolorful.cgcmixin.overrider.core.hud.HudElement;
 import dev.xcolorful.cgcmixin.overrider.core.hud.HudManager;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageAnimation;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageCameraPath;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSendVariable;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSudoAction;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.skill.S2CMessageAnimation;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.S2CMessageCameraPath;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.skill.S2CMessageSendVariable;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.skill.S2CMessageSudoAction;
 import dev.xcolorful.cgcmixin.overrider.core.shake.OverriderShakeService;
 import dev.xcolorful.cgcmixin.overrider.core.shake.ShakeSpec;
 import dev.xcolorful.cgcmixin.overrider.core.skill.Skill;
@@ -24,7 +24,7 @@ import dev.xcolorful.cgcmixin.overrider.core.skill.expression.SelectorInstance;
 import dev.xcolorful.cgcmixin.overrider.core.skill.yaml.YamlNode;
 import dev.xcolorful.cgcmixin.overrider.core.sound.DynamicSoundService;
 import dev.xcolorful.customgun.CustomGun;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -83,15 +83,11 @@ public final class DisplayActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -126,15 +122,11 @@ public final class DisplayActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -171,15 +163,11 @@ public final class DisplayActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -263,15 +251,11 @@ public final class DisplayActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             if (this.hasAmbientSound && !this.warnedAmbientSound) {
                 this.warnedAmbientSound = true;
@@ -342,8 +326,6 @@ public final class DisplayActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static double parseDoubleStrict(String text, double fallback) {
             try {
                 return Double.parseDouble(text.trim());
@@ -399,30 +381,22 @@ public final class DisplayActions {
             this.delay = ActionSupport.intField(config, "delay", 0);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static ExpressionData expression(@Nullable YamlNode config, String key, String fallback) {
             YamlNode node = ActionSupport.field(config, key);
             return node == null ? ExpressionData.of(fallback) : ExpressionData.fromYaml(node);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static <E extends Enum<E>> E enumOrDefault(Class<E> type, @Nullable String value, E fallback) {
             E parsed = ActionSupport.parseEnumLoose(type, value);
             return parsed == null ? fallback : parsed;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -481,15 +455,11 @@ public final class DisplayActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -533,8 +503,6 @@ public final class DisplayActions {
                 this.coordinateType = coordinateType;
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             private static CameraPathData parse(@Nullable YamlNode node) {
                 if (node == null || !node.isMap()) {
                     throw new IllegalArgumentException("SetCamera path must be a map");
@@ -555,8 +523,6 @@ public final class DisplayActions {
                         coordinateType);
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             private CameraPath toPath(SkillContext context, ServerPlayer target) {
                 return new CameraPath(
                         this.x == null ? null : ActionSupport.evaluateDoubleOrNull(this.x, context, target),
@@ -570,8 +536,6 @@ public final class DisplayActions {
                         this.coordinateType);
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             private static long safeLong(@Nullable Long value) {
                 return value == null || value < 0L ? 0L : value;
             }
@@ -608,15 +572,11 @@ public final class DisplayActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -674,15 +634,11 @@ public final class DisplayActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -746,8 +702,6 @@ public final class DisplayActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static double parseDoubleOrNull(String text, double fallback) {
             try {
                 return Double.parseDouble(text.trim());
@@ -785,15 +739,11 @@ public final class DisplayActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);

@@ -56,8 +56,6 @@ public final class ItemPreviewManager {
     private ItemPreviewManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onScreenRenderPost(@Nullable Screen screen, GuiGraphics graphics) {
         if (!(screen instanceof AbstractContainerScreen<?> container)) {
             return;
@@ -74,8 +72,6 @@ public final class ItemPreviewManager {
         renderPreview(container, graphics, stack, metadata);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void renderPreview(AbstractContainerScreen<?> screen, GuiGraphics graphics,
                                      ItemStack itemStack, IndexMetadata.PreviewMetadata metadata) {
         int x = screen.getGuiLeft() - PANEL_WIDTH - 2;
@@ -146,8 +142,6 @@ public final class ItemPreviewManager {
         poseStack.popPose();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<FormattedCharSequence> getHardLines(@Nullable String rawText, float scale,
                                                            int maxWidth, Font font) {
         int adjustedWidth = Math.max(1, (int) (maxWidth / scale));
@@ -166,8 +160,6 @@ public final class ItemPreviewManager {
         return font.split(Component.translatable(rawText), adjustedWidth);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderLeftModel(PoseStack poseStack, ItemStack stack,
                                         int leftPos, int topPos,
                                         IndexMetadata.PreviewMetadata metadata) {

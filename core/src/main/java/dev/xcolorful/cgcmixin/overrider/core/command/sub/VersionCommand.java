@@ -16,8 +16,6 @@ public final class VersionCommand {
     private VersionCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("version")
                 .executes(context -> {

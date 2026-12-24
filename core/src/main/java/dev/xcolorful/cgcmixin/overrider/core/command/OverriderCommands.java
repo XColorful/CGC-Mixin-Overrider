@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.core.command;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandLevel;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
@@ -41,17 +42,13 @@ public final class OverriderCommands {
     private OverriderCommands() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(build());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal(ROOT)
-                .requires(source -> source.hasPermission(2))
+                .requires(CommandLevel.hasPermission(2))
                 .then(OverriderDebugCommand.debug())
                 .then(VersionCommand.get())
                 .then(DumpCommand.get())
@@ -73,8 +70,6 @@ public final class OverriderCommands {
                 .then(SurfaceCommand.get());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reply(CommandSourceStack source, String translationKey, Object... args) {
         source.sendSuccess(() -> Component.translatable("message.cgcmoverrider.prefix")
                 .append(Component.translatable(translationKey, args)), false);

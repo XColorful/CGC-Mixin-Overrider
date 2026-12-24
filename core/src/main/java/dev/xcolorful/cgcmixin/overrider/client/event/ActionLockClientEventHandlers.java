@@ -43,8 +43,6 @@ public final class ActionLockClientEventHandlers implements IEventHandler {
     private ActionLockClientEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(IEventRegister register) {
         register.register(INSTANCE, EventType.CLIENT_TICK_EVENT, EventPriority.NORMAL, false);
         register.register(INSTANCE, EventType.INPUT_KEY_EVENT, EventPriority.HIGHEST, false);
@@ -53,15 +51,11 @@ public final class ActionLockClientEventHandlers implements IEventHandler {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-client-action-lock";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
             case CLIENT_TICK_EVENT -> {

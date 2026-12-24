@@ -79,8 +79,6 @@ public final class Conditions {
     private Conditions() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<SkillCondition> parseList(@Nullable List<YamlNode> nodes) {
         if (nodes == null || nodes.isEmpty()) {
             return Collections.emptyList();
@@ -92,8 +90,6 @@ public final class Conditions {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SkillCondition parseNode(YamlNode node) {
         if (node == null || !node.isMap()) {
             throw new IllegalArgumentException("Condition entry must be a map");
@@ -221,8 +217,6 @@ public final class Conditions {
 
     // --------Parsing helpers--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String requireText(@Nullable YamlNode config, String key) {
         String value = optionalText(config, key);
         if (value == null) {
@@ -231,8 +225,6 @@ public final class Conditions {
         return value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable String optionalText(@Nullable YamlNode config, String key) {
         if (config == null || config.isNull()) {
             return null;
@@ -249,8 +241,6 @@ public final class Conditions {
         return node == null || node.isNull() ? null : node.asString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<String> textList(@Nullable YamlNode config, String key) {
         if (config == null || config.isNull()) {
             return List.of();
@@ -280,8 +270,6 @@ public final class Conditions {
         return List.of();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean boolField(@Nullable YamlNode config, String key, boolean fallback) {
         if (config == null || config.isNull()) {
             return fallback;
@@ -296,8 +284,6 @@ public final class Conditions {
         return node == null || node.isNull() ? fallback : node.asBoolean(fallback);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int intField(@Nullable YamlNode config, String key, int fallback) {
         if (config == null || config.isNull()) {
             return fallback;
@@ -312,8 +298,6 @@ public final class Conditions {
         return node == null || node.isNull() ? fallback : node.asInt(fallback);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double doubleField(@Nullable YamlNode config, String key, double fallback) {
         if (config == null || config.isNull()) {
             return fallback;
@@ -328,8 +312,6 @@ public final class Conditions {
         return node == null || node.isNull() ? fallback : node.asDouble(fallback);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<YamlNode> objectList(@Nullable YamlNode config, String key) {
         if (config == null || !config.isMap()) {
             return List.of();
@@ -343,8 +325,6 @@ public final class Conditions {
 
     // --------Common matching helpers--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean matchesPatterns(String value, List<String> patterns, boolean useRegex) {
         if (value == null) {
             return false;
@@ -366,8 +346,6 @@ public final class Conditions {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable ResourceLocation parseRl(@Nullable String text) {
         if (text == null || text.isBlank()) {
             return null;
@@ -387,11 +365,9 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             ItemStack gunItem = context.getSelf().getMainHandItem();
-            IGun iGun = IGunGetter.fromItemStack(gunItem);
+            @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
             if (iGun == null) {
                 return false;
             }
@@ -417,15 +393,13 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             ItemStack gunItem = context.getSelf().getMainHandItem();
             if (IGunGetter.fromItemStack(gunItem) == null) {
                 return false;
             }
-            ResourceLocation ammoId = GunExtraAmmoResolver.getCurrentAmmoId(gunItem);
-            return ammoId != null && matchesPatterns(ammoId.toString(), this.types, this.useRegex);
+            var ammoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(gunItem);
+            return ammoLocation != null && matchesPatterns(ammoLocation.toString(), this.types, this.useRegex);
         }
     }
 
@@ -443,8 +417,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             List<ItemStack> armor = context.getSelf().getInventory().armor;
             if (this.slot < 0 || this.slot >= armor.size()) {
@@ -454,7 +426,7 @@ public final class Conditions {
             if (stack.isEmpty()) {
                 return false;
             }
-            ResourceLocation key = CustomGun.getMcRegistry().getItemRl(stack.getItem());
+            var key = CustomGun.getMcRegistry().getItemRl(stack.getItem());
             return key != null && matchesPatterns(key.toString(), this.types, this.useRegex);
         }
     }
@@ -471,10 +443,8 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
-            ResourceLocation key = context.getSelf().level().getBiome(context.getSelf().blockPosition().below())
+            var key = context.getSelf().level().getBiome(context.getSelf().blockPosition().below())
                     .unwrapKey().map(ResourceKey::location).orElse(null);
             return key != null && matchesPatterns(key.toString(), this.biomes, this.useRegex);
         }
@@ -490,8 +460,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             Entity bullet = context.getBullet();
             return bullet != null && this.range.matches(bullet.tickCount);
@@ -512,8 +480,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             for (SkillCondition condition : this.conditions) {
                 if (!condition.check(context)) {
@@ -546,13 +512,11 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             if (context.getDamageSource() == null) {
                 return false;
             }
-            ResourceLocation key = context.getDamageSource().typeHolder().unwrapKey()
+            var key = context.getDamageSource().typeHolder().unwrapKey()
                     .map(ResourceKey::location).orElse(null);
             return key != null && matchesPatterns(key.toString(), this.types, this.useRegex);
         }
@@ -574,8 +538,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             ServerPlayer self = context.getSelf();
             double x = self.getX();
@@ -588,7 +550,7 @@ public final class Conditions {
             for (Entity entity : entities) {
                 boolean typeMatch = this.types == null;
                 if (!typeMatch) {
-                    ResourceLocation key = CustomGun.getMcRegistry().getEntityTypeRl(entity.getType());
+                    var key = CustomGun.getMcRegistry().getEntityTypeRl(entity.getType());
                     typeMatch = key != null && matchesPatterns(key.toString(), this.types, this.useRegex);
                 }
                 if (!typeMatch) {
@@ -624,11 +586,9 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             ItemStack gunItem = context.getSelf().getMainHandItem();
-            IGun iGun = IGunGetter.fromItemStack(gunItem);
+            @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
             if (iGun == null) {
                 return false;
             }
@@ -639,12 +599,12 @@ public final class Conditions {
                 if (category == AttachmentCategory.NONE) {
                     continue;
                 }
-                ResourceLocation installed = iGun.getAttachmentLocation(gunItem, category);
+                var installed = iGun.getAttachmentLocation(gunItem, category);
                 if (installed != null && !installed.equals(ResourceTag.NULL_LOCATION)
                         && matchesPatterns(installed.toString(), this.attachments, this.useRegex)) {
                     return true;
                 }
-                ResourceLocation builtin = iGun.getBuiltinAttachmentLocation(gunItem, category);
+                var builtin = iGun.getBuiltinAttachmentLocation(gunItem, category);
                 if (builtin != null && !builtin.equals(ResourceTag.NULL_LOCATION)
                         && matchesPatterns(builtin.toString(), this.attachments, this.useRegex)) {
                     return true;
@@ -666,8 +626,6 @@ public final class Conditions {
             this.effects = effects;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static HasEffect parse(@Nullable YamlNode config) {
             List<EffectEntry> entries = new ArrayList<>();
             for (YamlNode entryNode : objectList(config, "effects")) {
@@ -683,11 +641,9 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             for (EffectEntry entry : this.effects) {
-                ResourceLocation key = parseRl(entry.effect());
+                var key = parseRl(entry.effect());
                 MobEffect effect = key == null ? null : CustomGun.getMcRegistry().getMobEffect(key);
                 if (effect == null || !context.getSelf().hasEffect(effect)) {
                     return false;
@@ -716,8 +672,6 @@ public final class Conditions {
             this.dataIsExpression = dataIsExpression;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static HasNBT parse(@Nullable YamlNode config, String defaultPath) {
             if (config == null || config.isNull()) {
                 throw new IllegalArgumentException("HasNBT requires configuration");
@@ -736,14 +690,10 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             return this.checkItemStack(context, context.getSelf().getMainHandItem());
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean checkItemStack(SkillContext context, ItemStack stack) {
             if (stack == null || stack.isEmpty()) {
                 return false;
@@ -803,12 +753,10 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             Map<String, Requirement> requirements = new LinkedHashMap<>();
             for (ItemData data : this.items) {
-                ResourceLocation key = parseRl(data.item);
+                var key = parseRl(data.item);
                 Item item = key == null ? null : CustomGun.getMcRegistry().getItem(key);
                 if (item == null || data.count <= 0) {
                     return false;
@@ -851,16 +799,12 @@ public final class Conditions {
             return true;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static List<HasNBT> mergeNbt(List<HasNBT> first, List<HasNBT> second) {
             List<HasNBT> merged = new ArrayList<>(first);
             merged.addAll(second);
             return merged;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private int countMatching(SkillContext context, ServerPlayer player, Requirement requirement) {
             int count = 0;
             for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
@@ -872,8 +816,6 @@ public final class Conditions {
             return count;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private boolean matchesRequirement(SkillContext context, ItemStack stack, Requirement requirement) {
             if (stack.isEmpty() || !stack.is(requirement.template.getItem())) {
                 return false;
@@ -900,8 +842,6 @@ public final class Conditions {
             this.nbt = nbt;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static List<ItemData> parseList(@Nullable YamlNode config) {
             List<ItemData> result = new ArrayList<>();
             for (YamlNode node : objectList(config, "items")) {
@@ -936,8 +876,6 @@ public final class Conditions {
             this.useRegex = useRegex;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static HasMod parse(@Nullable YamlNode config) {
             if (config != null && config.isScalar()) {
                 return new HasMod(config.asString(), null, false);
@@ -949,8 +887,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             if (this.useRegex) {
                 for (String loaded : ModInfoProvider.getLoadedModIds()) {
@@ -980,8 +916,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             return BukkitHelper.hasBukkit() && BukkitForge.hasPermission(context.getSelf(), this.node);
         }
@@ -997,8 +931,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             if (context.getBlockPos() == null) {
                 return false;
@@ -1018,8 +950,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             ServerPlayer self = context.getSelf();
             var pos = self.blockPosition().relative(self.getDirection());
@@ -1042,8 +972,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             if (!context.isAttachmentChange()) {
                 return false;
@@ -1065,28 +993,24 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             BlockState state = context.getSelf().level().getBlockState(context.getSelf().blockPosition().below());
             return matchesBlockState(state, this.blocks);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean matchesBlockState(BlockState state, List<String> blocks) {
         for (String entry : blocks) {
             if (entry == null || entry.isEmpty()) {
                 continue;
             }
             if (entry.startsWith("#")) {
-                ResourceLocation tagRl = parseRl(entry.substring(1));
+                var tagRl = parseRl(entry.substring(1));
                 if (tagRl != null && state.is(TagKey.create(Registries.BLOCK, tagRl))) {
                     return true;
                 }
             } else {
-                ResourceLocation blockRl = parseRl(entry);
+                var blockRl = parseRl(entry);
                 Block block = blockRl == null ? null : CustomGun.getMcRegistry().getBlock(blockRl);
                 if (block != null && state.getBlock() == block) {
                     return true;
@@ -1108,8 +1032,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             return this.range.matches(SignalManager.getSignalLife(this.signal));
         }
@@ -1125,26 +1047,24 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             Entity target = context.getTarget();
             if (target == null) {
                 return false;
             }
-            ResourceLocation targetKey = CustomGun.getMcRegistry().getEntityTypeRl(target.getType());
+            var targetKey = CustomGun.getMcRegistry().getEntityTypeRl(target.getType());
             String targetKeyText = targetKey == null ? "" : targetKey.toString();
             for (String entry : this.entities) {
                 if (entry == null || entry.isEmpty()) {
                     continue;
                 }
                 if (entry.startsWith("#")) {
-                    ResourceLocation tagRl = parseRl(entry.substring(1));
+                    var tagRl = parseRl(entry.substring(1));
                     if (tagRl != null && target.getType().is(TagKey.create(Registries.ENTITY_TYPE, tagRl))) {
                         return true;
                     }
                 } else {
-                    ResourceLocation entityRl = parseRl(entry);
+                    var entityRl = parseRl(entry);
                     EntityType<?> type = entityRl == null ? null : CustomGun.getMcRegistry().getEntityType(entityRl);
                     if ((type != null && target.getType() == type)
                             || targetKeyText.equals(entry)) {
@@ -1166,8 +1086,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             Entity target = context.getTarget();
             if (target == null) {
@@ -1187,8 +1105,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             return this.range.matches(context.getSelf().level().getDayTime());
         }
@@ -1209,8 +1125,6 @@ public final class Conditions {
             this.selector = selector;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static VariablesCondition parse(@Nullable YamlNode config) {
             if (config == null || !config.isMap()) {
                 throw new IllegalArgumentException("Variables condition must be a map");
@@ -1232,8 +1146,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             Entity target = context.getSelf();
             if (this.selector != null) {
@@ -1277,8 +1189,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             var level = context.getSelf().level();
             if (level.isRaining() && !level.isThundering() && this.weathers.contains("rain")) {
@@ -1305,8 +1215,6 @@ public final class Conditions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean check(SkillContext context) {
             var level = context.getSelf().level();
             return matchesPatterns(level.dimension().location().toString(), this.names, this.useRegex)

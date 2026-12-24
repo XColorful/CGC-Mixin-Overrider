@@ -19,8 +19,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = GunRefitScreen.class, remap = false)
 public abstract class GunRefitScreenMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "_addInventoryAttachmentButtons",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/api/item/attachment/AttachmentCategory;ordinal()I"),

@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LivingShooterZoom.class, remap = false)
 public abstract class LivingShooterZoomLockMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "zoom", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$blockLockedZoom(int fromScopeViewIndex, int toScopeViewIndex, CallbackInfo ci) {
         LivingEntity livingShooter = ((LivingShooterAspectAccessor) this).cgcmoverrider$getLivingShooter();

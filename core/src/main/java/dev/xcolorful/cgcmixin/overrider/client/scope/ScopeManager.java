@@ -37,14 +37,10 @@ public final class ScopeManager {
     private ScopeManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onClientTick() {
         time++;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onAttachmentRender(@Nullable AttachmentModelObject model,
                                           @Nullable ItemStack gunItem,
                                           @Nullable ItemStack attachmentItem,
@@ -59,8 +55,6 @@ public final class ScopeManager {
         lastTransformType = transformType;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onRenderLevelStage(IRenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStage.AFTER_ENTITIES) {
             return;
@@ -70,8 +64,6 @@ public final class ScopeManager {
         lastCameraPos = event.getCamera_getPosition();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         lastScopeModel = null;
         lastScopeViewPath = null;

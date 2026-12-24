@@ -31,20 +31,16 @@ public final class PackSkillsManager extends SimplePreparableReloadListener<Map<
     private static final PackSkillsManager INSTANCE = new PackSkillsManager();
     private static final String FILE_NAME = "gunpack_skills.json";
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static PackSkillsManager get() {
         return INSTANCE;
     }
     private static final Map<String, Map<ResourceLocation, List<String>>> DATA_MAP = new LinkedHashMap<>();
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected Map<String, Map<ResourceLocation, List<String>>> prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
         Map<String, Map<ResourceLocation, List<String>>> output = new LinkedHashMap<>();
         for (String namespace : resourceManager.getNamespaces()) {
-            ResourceLocation location = new ResourceLocation(namespace, FILE_NAME);
+            var location = new ResourceLocation(namespace, FILE_NAME);
             try {
                 var optional = resourceManager.getResource(location);
                 if (optional.isEmpty()) {
@@ -58,8 +54,8 @@ public final class PackSkillsManager extends SimplePreparableReloadListener<Map<
                     Map<ResourceLocation, List<String>> parsed = new LinkedHashMap<>();
                     JsonObject object = root.getAsJsonObject();
                     for (Map.Entry<String, JsonElement> entry : object.entrySet()) {
-                        ResourceLocation gunId = ResourceLocation.tryParse(entry.getKey());
-                        if (gunId == null || !entry.getValue().isJsonArray()) {
+                        var gunLocation = ResourceLocation.tryParse(entry.getKey());
+                        if (gunLocation == null || !entry.getValue().isJsonArray()) {
                             continue;
                         }
                         List<String> skills = new ArrayList<>();
@@ -68,7 +64,7 @@ public final class PackSkillsManager extends SimplePreparableReloadListener<Map<
                                 skills.add(element.getAsString());
                             }
                         }
-                        parsed.put(gunId, skills);
+                        parsed.put(gunLocation, skills);
                     }
                     output.put(namespace, parsed);
                 }
@@ -80,23 +76,19 @@ public final class PackSkillsManager extends SimplePreparableReloadListener<Map<
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void apply(Map<String, Map<ResourceLocation, List<String>>> prepared,
                          ResourceManager resourceManager, ProfilerFiller profiler) {
         DATA_MAP.clear();
         DATA_MAP.putAll(prepared);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static List<String> getSkills(ResourceLocation gunId) {
-        if (gunId == null) {
+    public static List<String> getSkills(ResourceLocation gunLocation) {
+        if (gunLocation == null) {
             return List.of();
         }
         Set<String> result = new LinkedHashSet<>();
         for (Map<ResourceLocation, List<String>> namespaceMap : DATA_MAP.values()) {
-            List<String> skills = namespaceMap.get(gunId);
+            List<String> skills = namespaceMap.get(gunLocation);
             if (skills != null) {
                 result.addAll(skills);
             }
@@ -104,9 +96,7 @@ public final class PackSkillsManager extends SimplePreparableReloadListener<Map<
         return new ArrayList<>(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static ResourceLocation listenerId() {
+    public static ResourceLocation listenerLocation() {
         return new ResourceLocation("cgcmoverrider", "pack_skills");
     }
 }

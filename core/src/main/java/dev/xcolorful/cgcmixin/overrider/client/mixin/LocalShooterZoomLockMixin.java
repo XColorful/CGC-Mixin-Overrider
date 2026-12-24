@@ -19,8 +19,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LocalShooterZoom.class, remap = false)
 public abstract class LocalShooterZoomLockMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "zoom", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$blockLockedZoom(int offset, boolean cycle, CallbackInfo ci) {
         if (ClientActionLockState.isLocked(ActionLockAction.ZOOM) || ClientGunSwitchState.isLocked()) {

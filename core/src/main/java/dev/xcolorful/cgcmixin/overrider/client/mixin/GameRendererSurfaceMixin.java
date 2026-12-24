@@ -22,8 +22,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(GameRenderer.class)
 public abstract class GameRendererSurfaceMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "render",
             at = @At(value = "INVOKE",
                     target = "Lnet/minecraft/client/renderer/GameRenderer;renderLevel(FJLcom/mojang/blaze3d/vertex/PoseStack;)V"))
@@ -32,8 +30,6 @@ public abstract class GameRendererSurfaceMixin {
         SurfaceEngine.render(partialTicks, nanos);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getMainCamera", at = @At("HEAD"), cancellable = true)
     private void cgcmoverrider$surfaceCamera(CallbackInfoReturnable<Camera> cir) {
         if (SurfaceRenderer.isCameraView()) {
@@ -41,8 +37,6 @@ public abstract class GameRendererSurfaceMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getRenderDistance", at = @At("HEAD"), cancellable = true)
     private void cgcmoverrider$surfaceDistance(CallbackInfoReturnable<Float> cir) {
         if (SurfaceRenderer.cameraPass()) {

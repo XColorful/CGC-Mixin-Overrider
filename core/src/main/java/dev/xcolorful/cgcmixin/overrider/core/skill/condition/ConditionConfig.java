@@ -23,20 +23,14 @@ public final class ConditionConfig {
         this.conditions = Collections.unmodifiableList(conditions);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getName() {
         return this.name;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<SkillCondition> getConditions() {
         return this.conditions;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ConditionConfig fromYaml(YamlNode node) {
         if (node == null || !node.isMap()) {
             throw new IllegalArgumentException("Condition definition must be a map");
@@ -51,8 +45,6 @@ public final class ConditionConfig {
         return new ConditionConfig(name, conditions);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ConditionConfig parse(String yaml) {
         return fromYaml(YamlParser.parse(yaml));
     }

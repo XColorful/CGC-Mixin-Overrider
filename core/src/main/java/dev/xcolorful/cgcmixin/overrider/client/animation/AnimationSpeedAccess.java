@@ -10,11 +10,7 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 @PureAiGenerated
 public interface AnimationSpeedAccess {
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cgcmoverrider$setAnimationSpeed(float speed);
 
-    @NeedHumanReview
-    @PureAiGenerated
     float cgcmoverrider$getAnimationSpeed();
 }

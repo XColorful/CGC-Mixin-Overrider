@@ -24,8 +24,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = BedrockPart.class, remap = false)
 public abstract class BedrockPartMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "render", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$beforePartRender(PoseStack poseStack,
                                                 ItemDisplayContext transformType,
@@ -39,8 +37,6 @@ public abstract class BedrockPartMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "render", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$afterPartRender(PoseStack poseStack,
                                                ItemDisplayContext transformType,
@@ -52,8 +48,6 @@ public abstract class BedrockPartMixin {
                 poseStack, transformType, light, overlay);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderStatus", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$beforePartStatus(PoseStack poseStack,
                                                 ItemDisplayContext transformType,
@@ -65,8 +59,6 @@ public abstract class BedrockPartMixin {
                 poseStack, transformType, light, overlay);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderStatus", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$afterPartStatus(PoseStack poseStack,
                                                ItemDisplayContext transformType,
@@ -78,8 +70,6 @@ public abstract class BedrockPartMixin {
                 poseStack, transformType, light, overlay);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderGeometry", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$beforePartGeometry(PoseStack poseStack,
                                                   ItemDisplayContext transformType,
@@ -91,8 +81,6 @@ public abstract class BedrockPartMixin {
                 poseStack, transformType, light, overlay);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderGeometry", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$afterPartGeometry(PoseStack poseStack,
                                                  ItemDisplayContext transformType,

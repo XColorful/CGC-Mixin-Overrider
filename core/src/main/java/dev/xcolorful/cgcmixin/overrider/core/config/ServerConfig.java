@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.core.config;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.overrider.core.api.config.ModConfigTag;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
@@ -9,7 +10,8 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * 服务端配置定义，复用 CGC 的配置构建器接口，由平台层在模组构造阶段注册。
+ * 服务端配置定义，复用 CGC 的配置构建器接口，由 {@link dev.xcolorful.cgcmixin.overrider.core.init.ModConfig}
+ * 在模组构造阶段注册。
  * <p>
  * 部分配置项对应尚未实现的功能（F08/F09/F11/F15/F20 等），当前仅提供配置读取入口，
  * 具体消费随对应功能接入。
@@ -34,54 +36,52 @@ public final class ServerConfig {
     private ServerConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init(IModConfigSpecBuilder builder) {
-        builder.startBuild("Bullet Settings");
+        builder.startBuild(ModConfigTag.bulletSettings_path);
 
-        builder.addComment("Bullets can destroy blocks if a block resistance table is configured");
-        SHOULD_DESTROY_BLOCK = builder.addConfig("shouldDestroyBlock", true);
+        builder.addComment(ModConfigTag.shouldDestroyBlock_comment);
+        SHOULD_DESTROY_BLOCK = builder.addConfig(ModConfigTag.shouldDestroyBlock_path, true);
 
-        builder.addComment("Global block resistance table for bullet (bullet: block_table)");
-        BLOCK_RESISTANCE_TABLE = builder.addConfig("blockResistanceTable", Collections.emptyList());
-
-        builder.finishBuild();
-
-        builder.startBuild("Missile Settings");
-
-        builder.addComment("Checks missile jamming every X ticks");
-        JAMMING_CHECK_DELAY = builder.addConfig("jammingCheckDelay", 20, 0, Integer.MAX_VALUE);
-
-        builder.addComment("Missile jamming entities table");
-        JAMMING_ENTITIES = builder.addConfig("jammingEntities", Collections.emptyList());
-
-        builder.addComment("Checks missile active radar target every X ticks");
-        RADAR_CHECK_DELAY = builder.addConfig("radarCheckDelay", 5, 0, Integer.MAX_VALUE);
+        builder.addComment(ModConfigTag.blockResistanceTable_comment);
+        BLOCK_RESISTANCE_TABLE = builder.addConfig(ModConfigTag.blockResistanceTable_path, Collections.emptyList());
 
         builder.finishBuild();
 
-        builder.startBuild("Other Settings");
+        builder.startBuild(ModConfigTag.missileSettings_path);
 
-        builder.addComment("Default max raytrace distance");
-        RAY_TRACE_DISTANCE = builder.addConfig("rayTraceDistance", 128);
+        builder.addComment(ModConfigTag.jammingCheckDelay_comment);
+        JAMMING_CHECK_DELAY = builder.addConfig(ModConfigTag.jammingCheckDelay_path, 20, 0, Integer.MAX_VALUE);
 
-        builder.addComment("Enable laser by default");
-        DEFAULT_LASER_STATE = builder.addConfig("defaultLaserState", false);
+        builder.addComment(ModConfigTag.jammingEntities_comment);
+        JAMMING_ENTITIES = builder.addConfig(ModConfigTag.jammingEntities_path, Collections.emptyList());
 
-        builder.addComment("Enable flashlight by default when the gun has no explicit Flashlight NBT value");
-        DEFAULT_FLASHLIGHT_STATE = builder.addConfig("defaultFlashlightState", false);
+        builder.addComment(ModConfigTag.radarCheckDelay_comment);
+        RADAR_CHECK_DELAY = builder.addConfig(ModConfigTag.radarCheckDelay_path, 5, 0, Integer.MAX_VALUE);
 
-        builder.addComment("Block aim while reloading by default");
-        DEFAULT_BLOCK_AIM_WHILE_RELOADING = builder.addConfig("defaultBlockAimWhileReloading", false);
+        builder.finishBuild();
 
-        builder.addComment("Whether to return the original ammo when switching ammo types while the ammo source is the All Type Creative Ammo Box");
-        RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX = builder.addConfig("returnAmmoAllTypeCreativeAmmoBox", false);
+        builder.startBuild(ModConfigTag.otherSettings_path);
 
-        builder.addComment("Allow clients to apply MODULE paint updates (server-side validation toggle for F20 paint system)");
-        ENABLE_PAINT_SYSTEM = builder.addConfig("enablePaintSystem", true);
+        builder.addComment(ModConfigTag.rayTraceDistance_comment);
+        RAY_TRACE_DISTANCE = builder.addConfig(ModConfigTag.rayTraceDistance_path, 128);
 
-        builder.addComment("Allow surface camera overrides and surface feed sync (server-side validation toggle for F21 surface system)");
-        ENABLE_SURFACE_SYSTEM = builder.addConfig("enableSurfaceSystem", true);
+        builder.addComment(ModConfigTag.defaultLaserState_comment);
+        DEFAULT_LASER_STATE = builder.addConfig(ModConfigTag.defaultLaserState_path, false);
+
+        builder.addComment(ModConfigTag.defaultFlashlightState_comment);
+        DEFAULT_FLASHLIGHT_STATE = builder.addConfig(ModConfigTag.defaultFlashlightState_path, false);
+
+        builder.addComment(ModConfigTag.defaultBlockAimWhileReloading_comment);
+        DEFAULT_BLOCK_AIM_WHILE_RELOADING = builder.addConfig(ModConfigTag.defaultBlockAimWhileReloading_path, false);
+
+        builder.addComment(ModConfigTag.returnAmmoAllTypeCreativeAmmoBox_comment);
+        RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX = builder.addConfig(ModConfigTag.returnAmmoAllTypeCreativeAmmoBox_path, false);
+
+        builder.addComment(ModConfigTag.enablePaintSystem_comment);
+        ENABLE_PAINT_SYSTEM = builder.addConfig(ModConfigTag.enablePaintSystem_path, true);
+
+        builder.addComment(ModConfigTag.enableSurfaceSystem_comment);
+        ENABLE_SURFACE_SYSTEM = builder.addConfig(ModConfigTag.enableSurfaceSystem_path, true);
 
         builder.finishBuild();
     }
@@ -89,8 +89,6 @@ public final class ServerConfig {
     /**
      * 读取 shouldDestroyBlock，配置尚未加载时回退到默认值 true。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getShouldDestroyBlock() {
         if (SHOULD_DESTROY_BLOCK == null) {
             return true;
@@ -105,8 +103,6 @@ public final class ServerConfig {
     /**
      * 读取 blockResistanceTable，配置尚未加载时回退到空列表。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<String> getBlockResistanceTable() {
         if (BLOCK_RESISTANCE_TABLE == null) {
             return Collections.emptyList();
@@ -123,8 +119,6 @@ public final class ServerConfig {
     /**
      * 读取 jammingCheckDelay，配置尚未加载时回退到默认值 20。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getJammingCheckDelay() {
         if (JAMMING_CHECK_DELAY == null) {
             return 20;
@@ -139,8 +133,6 @@ public final class ServerConfig {
     /**
      * 读取 jammingEntities，配置尚未加载时回退到空列表。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<String> getJammingEntities() {
         if (JAMMING_ENTITIES == null) {
             return Collections.emptyList();
@@ -156,8 +148,6 @@ public final class ServerConfig {
     /**
      * 读取 radarCheckDelay，配置尚未加载时回退到默认值 5。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getRadarCheckDelay() {
         if (RADAR_CHECK_DELAY == null) {
             return 5;
@@ -172,8 +162,6 @@ public final class ServerConfig {
     /**
      * 读取 rayTraceDistance，配置尚未加载时回退到默认值 128。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getRayTraceDistance() {
         if (RAY_TRACE_DISTANCE == null) {
             return 128.0;
@@ -188,8 +176,6 @@ public final class ServerConfig {
     /**
      * 读取 defaultFlashlightState，配置尚未加载时回退到默认值 false。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getDefaultFlashlightState() {
         if (DEFAULT_FLASHLIGHT_STATE == null) {
             return false;
@@ -204,8 +190,6 @@ public final class ServerConfig {
     /**
      * 读取 defaultBlockAimWhileReloading，配置尚未加载时回退到默认值 false。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getDefaultBlockAimWhileReloading() {
         if (DEFAULT_BLOCK_AIM_WHILE_RELOADING == null) {
             return false;
@@ -220,8 +204,6 @@ public final class ServerConfig {
     /**
      * 读取 returnAmmoAllTypeCreativeAmmoBox，配置尚未加载时回退到默认值 false。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getReturnAmmoAllTypeCreativeAmmoBox() {
         if (RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX == null) {
             return false;
@@ -236,8 +218,6 @@ public final class ServerConfig {
     /**
      * 读取 enablePaintSystem，配置尚未加载时回退到默认值 true。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getEnablePaintSystem() {
         if (ENABLE_PAINT_SYSTEM == null) {
             return true;
@@ -252,8 +232,6 @@ public final class ServerConfig {
     /**
      * 读取 enableSurfaceSystem，配置尚未加载时回退到默认值 true。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getEnableSurfaceSystem() {
         if (ENABLE_SURFACE_SYSTEM == null) {
             return true;

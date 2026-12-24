@@ -56,8 +56,6 @@ public final class PaintEditorPanel extends AbstractWidget {
         this.controller = controller;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void refresh(PaintConfig.Recipe recipe, boolean[] regions, String[] labels) {
         this.recipe = recipe;
         this.regions = regions;
@@ -70,15 +68,11 @@ public final class PaintEditorPanel extends AbstractWidget {
         rebuild();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void dispose() {
         controls.clear();
         thumbnails.close();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void relocate(int x, int y) {
         if (getX() == x && getY() == y) return;
         setX(x);
@@ -86,15 +80,11 @@ public final class PaintEditorPanel extends AbstractWidget {
         rebuild();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private int regionRgb(int r) {
         PaintParameters.Effective effective = PaintParameters.resolve(recipe, controller.draft().values()).channel(r);
         return effective == null ? 0x808080 : effective.rgb();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private Component axisLabel(int axis) {
         return Component.translatable(
                 new String[] {
@@ -105,14 +95,10 @@ public final class PaintEditorPanel extends AbstractWidget {
                         [axis]);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double fraction(PaintConfig.Axis axis, double value) {
         return Math.max(0, Math.min(1, (value - axis.min()) / (axis.max() - axis.min())));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private int axisRow(PaintConfig.Channel channel, int axisIndex, int x, int y) {
         PaintConfig.Axis axis = channel.axis(axisIndex);
         if (!axis.editable()) return y;
@@ -182,8 +168,6 @@ public final class PaintEditorPanel extends AbstractWidget {
         return y + ROW;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private double[] currentHsv() {
         PaintConfig.Channel channel = recipe.channel(region);
         int offset = region * 4;
@@ -194,8 +178,6 @@ public final class PaintEditorPanel extends AbstractWidget {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void rebuild() {
         controls.clear();
         focused = null;
@@ -309,8 +291,6 @@ public final class PaintEditorPanel extends AbstractWidget {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
             var font = Minecraft.getInstance().font;
             boolean selected = !active;
@@ -341,8 +321,6 @@ public final class PaintEditorPanel extends AbstractWidget {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
             var font = Minecraft.getInstance().font;
             PaintConfig.Channel channel = recipe.channel(region);
@@ -357,7 +335,7 @@ public final class PaintEditorPanel extends AbstractWidget {
             int rgb = effective.rgb();
             int s0 = x0 + 3, s1 = s0 + height - 6;
             PaintTheme.swatch(graphics, s0, y0 + 3, s1, y1 - 3, rgb);
-            ResourceLocation thumbnail =
+            var thumbnail =
                     channel.texture() != null && effective.mix() > 0 ? thumbnails.get(channel.texture()) : null;
             if (thumbnail != null)
                 PaintTheme.pattern(graphics, s0 + 1, y0 + 4, s1 - 1, y1 - 4, thumbnail, rgb,
@@ -390,8 +368,6 @@ public final class PaintEditorPanel extends AbstractWidget {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         if (!controller.prepareFrame(dragging)) return;
         renderChrome(graphics);
@@ -399,8 +375,6 @@ public final class PaintEditorPanel extends AbstractWidget {
         renderPreview(graphics, mouseX, mouseY);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void renderChrome(GuiGraphics graphics) {
         var font = Minecraft.getInstance().font;
         var skin = PaintTheme.skin();
@@ -422,14 +396,10 @@ public final class PaintEditorPanel extends AbstractWidget {
         graphics.fill(statusX - 7, y0 + 9, statusX - 3, y0 + 13, editing ? skin.accent() : skin.ok());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean overPreview(double x, double y) {
         return x >= getX() + PAD && x < getX() + width - PAD && y >= previewY && y < previewY + previewHeight;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void renderPreview(GuiGraphics graphics, int mouseX, int mouseY) {
         if (controller.preview().isEmpty()) return;
         var mc = Minecraft.getInstance();
@@ -486,8 +456,6 @@ public final class PaintEditorPanel extends AbstractWidget {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean mouseClicked(double x, double y, int button) {
         if (!controller.targetValid()) return false;
         for (AbstractWidget control : List.copyOf(controls))
@@ -516,8 +484,6 @@ public final class PaintEditorPanel extends AbstractWidget {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
         if (rotating) {
             yaw += (float) dx * 1.5f;
@@ -528,23 +494,17 @@ public final class PaintEditorPanel extends AbstractWidget {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean mouseScrolled(double x, double y, double delta) {
         if (controller.preview().isEmpty() || !overPreview(x, y)) return false;
         zoom = Math.max(0.6f, Math.min(2.2f, zoom * (delta > 0 ? 1.12f : 1 / 1.12f)));
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean hasPointerCapture() {
         return (dragging && focused != null) || rotating;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean mouseReleased(double x, double y, int button) {
         if (button != 0) return false;
         if (rotating) {
@@ -561,8 +521,6 @@ public final class PaintEditorPanel extends AbstractWidget {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean keyPressed(int key, int scan, int modifiers) {
         if (key == 258 && !controls.isEmpty()) {
             int step = (modifiers & 1) != 0 ? -1 : 1;
@@ -586,15 +544,11 @@ public final class PaintEditorPanel extends AbstractWidget {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean keyReleased(int key, int scan, int modifiers) {
         return focused != null && focused.keyReleased(key, scan, modifiers);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void setFocused(boolean focused) {
         super.setFocused(focused);
         if (!focused && this.focused != null) {
@@ -606,8 +560,6 @@ public final class PaintEditorPanel extends AbstractWidget {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void updateWidgetNarration(NarrationElementOutput output) {
         defaultButtonNarrationText(output);
     }

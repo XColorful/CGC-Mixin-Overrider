@@ -52,8 +52,6 @@ public final class CustomDisplayClientInstance {
         this.deathAnimationName = deathAnimationName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable CustomDisplayClientInstance create(CompoundTag data) {
         if (!data.contains(CustomDisplayEntity.KEY_MODEL_ID) || !data.contains(CustomDisplayEntity.KEY_TEXTURE_ID)) {
             return null;
@@ -66,11 +64,11 @@ public final class CustomDisplayClientInstance {
         String deathAnimationName = data.contains(CustomDisplayEntity.KEY_DEATH_ANIMATION_NAME)
                 ? data.getString(CustomDisplayEntity.KEY_DEATH_ANIMATION_NAME) : null;
 
-        ResourceLocation textureLocation = ResourceLocation.tryParse(textureId);
+        var textureLocation = ResourceLocation.tryParse(textureId);
         GunModelObject model = null;
         AnimController controller = null;
         try {
-            ResourceLocation modelLocation = ResourceLocation.tryParse(modelId);
+            var modelLocation = ResourceLocation.tryParse(modelId);
             if (modelLocation != null) {
                 BedrockModel bedrockModel = ClientResourceApi.getBedrockModel(modelLocation);
                 if (bedrockModel != null) {
@@ -78,7 +76,7 @@ public final class CustomDisplayClientInstance {
                 }
             }
             if (model != null && !animationId.isEmpty()) {
-                ResourceLocation animationLocation = ResourceLocation.tryParse(animationId);
+                var animationLocation = ResourceLocation.tryParse(animationId);
                 BedrockAnimation animation = animationLocation == null
                         ? null : ClientResourceApi.getBedrockAnimation(animationLocation);
                 if (animation != null) {
@@ -95,16 +93,12 @@ public final class CustomDisplayClientInstance {
                 deathAnimationName == null || deathAnimationName.isEmpty() ? null : deathAnimationName);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean matches(CompoundTag data) {
         return this.modelId.equals(data.getString(CustomDisplayEntity.KEY_MODEL_ID))
                 && this.textureId.equals(data.getString(CustomDisplayEntity.KEY_TEXTURE_ID))
                 && this.animationId.equals(data.getString(CustomDisplayEntity.KEY_ANIMATION_ID));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void tick(CustomDisplayEntity entity) {
         if (this.deathAnimationPlayed || this.animationPlayed) {
             return;
@@ -117,8 +111,6 @@ public final class CustomDisplayClientInstance {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void onDeath() {
         if (this.deathAnimationPlayed) {
             return;
@@ -129,26 +121,18 @@ public final class CustomDisplayClientInstance {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable GunModelObject getModel() {
         return this.model;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable AnimController getController() {
         return this.controller;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ResourceLocation getTextureLocation() {
         return this.textureLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ResourceLocation getTextureForEntity() {
         return this.textureLocation;
     }

@@ -19,8 +19,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Inventory.class)
 public abstract class InventorySwapPaintMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "swapPaint", at = @At("HEAD"), cancellable = true)
     private void cgcmoverrider$blockLockedHotbarScroll(double amount, CallbackInfo ci) {
         if (ClientActionLockState.isLocked(ActionLockAction.INVENTORY)

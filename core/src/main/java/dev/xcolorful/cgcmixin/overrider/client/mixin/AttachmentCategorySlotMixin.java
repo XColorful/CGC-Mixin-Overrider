@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = AttachmentCategorySlot.class, remap = false)
 public abstract class AttachmentCategorySlotMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getSlotTextureXOffset", at = @At("HEAD"), cancellable = true, remap = false)
     private static void cgcmoverrider$moduleSlotOffset(AttachmentCategory attachmentCategory,
                                                        CallbackInfoReturnable<Integer> cir) {

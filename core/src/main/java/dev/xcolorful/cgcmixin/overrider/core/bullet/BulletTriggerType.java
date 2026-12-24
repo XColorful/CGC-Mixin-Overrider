@@ -32,8 +32,6 @@ public enum BulletTriggerType {
         this.cancelable = cancelable;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isCancelable() {
         return this.cancelable;
     }

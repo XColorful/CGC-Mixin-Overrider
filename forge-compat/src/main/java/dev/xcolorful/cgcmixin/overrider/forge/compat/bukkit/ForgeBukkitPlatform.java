@@ -24,15 +24,11 @@ public final class ForgeBukkitPlatform implements IBukkitPlatform {
     private static volatile Api api;
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isBukkitAvailable() {
         return resolveApi() != null;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isPluginEnabled(String pluginName) {
         if (pluginName == null || pluginName.isEmpty()) return false;
         Api current = resolveApi();
@@ -49,8 +45,6 @@ public final class ForgeBukkitPlatform implements IBukkitPlatform {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable
     public ClassLoader getPluginClassLoader(String pluginName) {
         if (pluginName == null || pluginName.isEmpty()) return null;
@@ -68,8 +62,6 @@ public final class ForgeBukkitPlatform implements IBukkitPlatform {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable
     private static Api resolveApi() {
         if (resolved) return api;
@@ -92,8 +84,6 @@ public final class ForgeBukkitPlatform implements IBukkitPlatform {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Class<?> loadBukkitClass(String name) throws ClassNotFoundException {
         ClassLoader ownLoader = ForgeBukkitPlatform.class.getClassLoader();
         if (ownLoader != null) {
@@ -112,8 +102,6 @@ public final class ForgeBukkitPlatform implements IBukkitPlatform {
         return Class.forName(name);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void warnOnce(String operation, Throwable error) {
         if (WARNED.compareAndSet(false, true)) {
             CgcmOverrider.LOGGER.warn("[cgcmoverrider] Bukkit {} failed; plugin integration falls back to disabled", operation, error);

@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LocalShooterAim.class, remap = false)
 public abstract class LocalShooterAimLockMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "aim", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$blockLockedAim(boolean isAiming, CallbackInfo ci) {
         if (isAiming && (ClientActionLockState.isLocked(ActionLockAction.AIM) || ClientGunSwitchState.isLocked())) {
@@ -29,8 +27,6 @@ public abstract class LocalShooterAimLockMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "tickAimingProgress", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$enforceAimLock(CallbackInfo ci) {
         LocalShooterProperty property = ((LocalShooterAspectAccessor) this).cgcmoverrider$getLocalShooterProperty();

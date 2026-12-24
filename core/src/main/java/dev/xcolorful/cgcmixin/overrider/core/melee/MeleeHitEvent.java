@@ -23,26 +23,18 @@ public final class MeleeHitEvent {
         this.damage = damage;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LivingEntity getUser() {
         return this.user;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LivingEntity getTarget() {
         return this.target;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getDamage() {
         return this.damage;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setDamage(float damage) {
         this.damage = damage;
     }

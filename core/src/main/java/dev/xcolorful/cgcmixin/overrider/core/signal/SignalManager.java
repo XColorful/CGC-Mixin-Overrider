@@ -27,8 +27,6 @@ public final class SignalManager {
     private SignalManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void dispatchSignal(String signal, int duration) {
         if (duration >= 0) {
             MinecraftServer server = CustomGun.getMinecraftServer();
@@ -49,8 +47,6 @@ public final class SignalManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isSignalActive(String signal) {
         Integer expireTick = SIGNAL_MAP.get(signal);
         if (expireTick == null) {
@@ -63,8 +59,6 @@ public final class SignalManager {
         return server.getTickCount() <= expireTick;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getSignalLife(String signal) {
         Integer expireTick = SIGNAL_MAP.get(signal);
         if (expireTick == null) {
@@ -77,8 +71,6 @@ public final class SignalManager {
         return expireTick - server.getTickCount();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Map<String, Integer> snapshotSignalLife() {
         Map<String, Integer> snapshot = new LinkedHashMap<>();
         MinecraftServer server = CustomGun.getMinecraftServer();
@@ -95,8 +87,6 @@ public final class SignalManager {
         return snapshot;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onServerTick() {
         MinecraftServer server = CustomGun.getMinecraftServer();
         if (server == null) {
@@ -106,8 +96,6 @@ public final class SignalManager {
         SIGNAL_MAP.entrySet().removeIf(entry -> entry.getValue() <= currentTick);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         SIGNAL_MAP.clear();
     }

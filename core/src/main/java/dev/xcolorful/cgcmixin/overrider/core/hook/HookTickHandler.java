@@ -18,22 +18,16 @@ public final class HookTickHandler implements IEventHandler {
     private HookTickHandler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static HookTickHandler get() {
         return INSTANCE;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-hook-tick";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.SERVER_TICK_EVENT) {
             HookManager.onServerTick();

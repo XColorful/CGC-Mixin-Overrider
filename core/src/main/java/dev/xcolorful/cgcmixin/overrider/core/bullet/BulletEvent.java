@@ -48,68 +48,46 @@ public final class BulletEvent {
         this.damageAmount = damageAmount;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public BulletTriggerType getTriggerType() {
         return this.triggerType;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean matches(BulletTriggerType listened) {
         return listened == this.triggerType;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Entity getBullet() {
         return this.bullet;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable BlockHitResult getBlockHitResult() {
         return this.blockHitResult;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Entity getVictimEntity() {
         return this.victimEntity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Entity getCausingEntity() {
         return this.causingEntity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable DamageSource getDamageSource() {
         return this.damageSource;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getDamageAmount() {
         return this.damageAmount;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setDamageAmount(float damageAmount) {
         this.damageAmount = damageAmount;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isCanceled() {
         return this.canceled;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setCanceled(boolean canceled) {
         if (this.triggerType.isCancelable()) {
             this.canceled = canceled;

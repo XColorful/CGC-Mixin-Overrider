@@ -19,14 +19,10 @@ final class PaintExternalOwners {
     private PaintExternalOwners() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void inputsReady(Set<PaintResources.Surface> surfaces) {
         // CGC 没有外部网格快照；表面完成 CPU 准备后由渲染侧按新 RenderType 自动重建烘焙。
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void clear() {
         // CGC 没有外部材质缓存需要清理；静态烘焙键包含贴图 ResourceLocation。
     }

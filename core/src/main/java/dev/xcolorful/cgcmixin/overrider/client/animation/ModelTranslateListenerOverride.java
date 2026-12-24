@@ -63,28 +63,20 @@ public final class ModelTranslateListenerOverride implements IAnimationListener 
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerTransformer(TranslateTransformer transformer) {
         TRANSFORMERS.add(transformer);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean unregisterTransformer(TranslateTransformer transformer) {
         return TRANSFORMERS.removeIf(entry -> entry == transformer);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public AnimationChannelType getType() {
         return AnimationChannelType.TRANSLATION;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void update(float[] values, boolean blend) {
         if (values == null || values.length < 3) {
             return;
@@ -111,8 +103,6 @@ public final class ModelTranslateListenerOverride implements IAnimationListener 
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public float[] initialValue() {
         float[] recover = new float[3];
         if (this.bone != null && this.bone.getPivot() != null) {

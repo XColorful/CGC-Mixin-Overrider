@@ -36,14 +36,10 @@ public abstract class AnimationStateContextMixin implements AnimationStateContex
     private final ArrayList<Integer> cgcmoverrider$extraTracks = new ArrayList<>();
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public ArrayList<Integer> cgcmoverrider$getExtraTracks() {
         return this.cgcmoverrider$extraTracks;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "runAnimation",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/client/animation/controller/AnimController;runAnimation(ILjava/lang/String;Ldev/xcolorful/customgun/client/api/animation/AnimationPlayType;F)V"),
@@ -54,8 +50,6 @@ public abstract class AnimationStateContextMixin implements AnimationStateContex
         controller.runAnimation(track, resolved, playType, transitionTimeS);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "runAnimation", at = @At("TAIL"), remap = false)
     private void cgcmoverrider$applyTimeModifier(String name, int track, boolean blending, int playType,
                                                  float transitionTime, CallbackInfo ci) {

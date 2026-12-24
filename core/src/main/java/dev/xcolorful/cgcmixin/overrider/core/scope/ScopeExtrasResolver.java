@@ -29,24 +29,20 @@ public final class ScopeExtrasResolver {
     private ScopeExtrasResolver() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ResourceLocation getScopeAttachmentLocation(ItemStack gunItem) {
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
             return null;
         }
-        ResourceLocation location = iGun.getAttachmentLocation(gunItem, AttachmentCategory.SCOPE);
+        var location = iGun.getAttachmentLocation(gunItem, AttachmentCategory.SCOPE);
         if (location.equals(ResourceTag.NULL_LOCATION)) {
             location = iGun.getBuiltinAttachmentLocation(gunItem, AttachmentCategory.SCOPE);
         }
         return location.equals(ResourceTag.NULL_LOCATION) ? null : location;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable AttachmentExtraHolder getScopeExtras(ItemStack gunItem) {
-        ResourceLocation location = getScopeAttachmentLocation(gunItem);
+        var location = getScopeAttachmentLocation(gunItem);
         if (location == null) {
             return null;
         }
@@ -61,8 +57,6 @@ public final class ScopeExtrasResolver {
      * 与上游一致：总开关关闭或无 SCOPE 配件时返回 false；
      * 配件 {@code advanced_rendering} 为空时回退客户端配置 {@code enableAdvancedRenderingByDefault}。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isAdvancedRendering(ItemStack gunItem) {
         if (!ClientConfig.getEnableRenderFunc()) {
             return false;
@@ -75,8 +69,6 @@ public final class ScopeExtrasResolver {
         return advanced != null ? advanced : ClientConfig.getEnableAdvancedRenderingByDefault();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldUseThermalImaging(ItemStack gunItem) {
         if (!ClientConfig.getEnableRenderFunc()) {
             return false;
@@ -89,8 +81,6 @@ public final class ScopeExtrasResolver {
         return extras != null && extras.thermalImaging();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldUseNightVision(ItemStack gunItem) {
         if (!ClientConfig.getEnableRenderFunc()) {
             return false;
@@ -103,8 +93,6 @@ public final class ScopeExtrasResolver {
         return extras != null && extras.nightVision();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isMonochrome(ItemStack gunItem) {
         if (!ClientConfig.getEnableRenderFunc()) {
             return false;

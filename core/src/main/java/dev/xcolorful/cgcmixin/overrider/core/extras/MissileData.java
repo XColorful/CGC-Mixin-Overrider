@@ -47,8 +47,6 @@ public record MissileData(
         int maxOffAxisAngleOnGuidance
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static MissileData parse(@Nullable JsonObject raw, String context) {
         JsonObject object = raw == null ? new JsonObject() : raw;
         return new MissileData(

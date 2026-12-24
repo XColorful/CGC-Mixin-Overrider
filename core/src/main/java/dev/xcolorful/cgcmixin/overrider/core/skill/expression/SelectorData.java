@@ -39,44 +39,30 @@ public final class SelectorData {
         this.cacheOnGet = cacheOnGet;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SelectorType getName() {
         return this.name;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable SelectorData getSource() {
         return this.source;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Map<String, String> getParameters() {
         return this.parameters;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<ExpressionData> getArgs() {
         return this.args;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isInstant() {
         return this.instant;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isCacheOnGet() {
         return this.cacheOnGet;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable SelectorData fromYaml(@Nullable YamlNode node) {
         if (node == null || node.isNull()) {
             return null;
@@ -116,8 +102,6 @@ public final class SelectorData {
         return new SelectorData(type, source, params, args, instant, cacheOnGet);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SelectorData orDefault(@Nullable SelectorData data, SelectorData fallback) {
         return data == null ? fallback : data;
     }

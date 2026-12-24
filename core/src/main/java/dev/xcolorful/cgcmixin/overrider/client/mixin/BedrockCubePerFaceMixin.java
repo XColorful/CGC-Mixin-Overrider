@@ -41,8 +41,6 @@ public abstract class BedrockCubePerFaceMixin implements SurfaceCubeAccess {
     private @Nullable Map<BedrockPolygon, SurfaceFace> cgcmoverrider$surfaceFaces;
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void cgcmoverrider$bindSurfaceFaces(List<SurfaceConfig.Face> faces) {
         if (faces == null || faces.isEmpty() || this.polygons == null) {
             this.cgcmoverrider$surfaceFaces = null;
@@ -60,14 +58,10 @@ public abstract class BedrockCubePerFaceMixin implements SurfaceCubeAccess {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Map<BedrockPolygon, SurfaceFace> cgcmoverrider$surfaceFaces() {
         return this.cgcmoverrider$surfaceFaces;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "compile", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$beforeCubeCompile(PoseStack.Pose pose,
                                                  VertexConsumer consumer,
@@ -93,8 +87,6 @@ public abstract class BedrockCubePerFaceMixin implements SurfaceCubeAccess {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "compile", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$afterCubeCompile(PoseStack.Pose pose,
                                                 VertexConsumer consumer,

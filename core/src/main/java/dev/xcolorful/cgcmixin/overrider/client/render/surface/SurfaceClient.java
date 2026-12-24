@@ -17,8 +17,6 @@ public final class SurfaceClient {
     private SurfaceClient() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         if (initialized) {
             return;
@@ -26,8 +24,6 @@ public final class SurfaceClient {
         initialized = true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onLogout() {
         if (!RenderSystem.isOnRenderThreadOrInit()) {
             Minecraft.getInstance().execute(SurfaceEngine::leaveWorld);
@@ -36,8 +32,6 @@ public final class SurfaceClient {
         SurfaceEngine.leaveWorld();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onLogin() {
         SurfaceResources.reload();
     }

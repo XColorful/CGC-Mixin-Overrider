@@ -45,24 +45,18 @@ public final class SoundReplacementHooks {
     private SoundReplacementHooks() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerReplacement(SoundReplacement replacement) {
         if (replacement != null && !REPLACEMENTS.contains(replacement)) {
             REPLACEMENTS.add(replacement);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void unregisterReplacement(SoundReplacement replacement) {
         if (replacement != null) {
             REPLACEMENTS.remove(replacement);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         REPLACEMENTS.clear();
     }
@@ -70,16 +64,14 @@ public final class SoundReplacementHooks {
     /**
      * 解析最终用于播放的声音位置；无替换时返回原值。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ResourceLocation resolveSoundLocation(@Nullable ResourceLocation original,
                                                                   @Nullable Entity entity) {
         if (original == null) {
             return null;
         }
-        ResourceLocation current = resolveUnderBarrelSound(original, entity);
+        var current = resolveUnderBarrelSound(original, entity);
         for (SoundReplacement replacement : REPLACEMENTS) {
-            ResourceLocation replaced = replacement.replace(current, entity);
+            var replaced = replacement.replace(current, entity);
             if (replaced != null) {
                 current = replaced;
             }
@@ -92,8 +84,6 @@ public final class SoundReplacementHooks {
      * 在 CGC 中未使用下挂枪时当前 display 即原始 display，因此大多数情况下不会改变结果，
      * 仅在两者不一致时生效。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static ResourceLocation resolveUnderBarrelSound(ResourceLocation original, @Nullable Entity entity) {
         if (!(entity instanceof net.minecraft.world.entity.LivingEntity living)) {
             return original;
@@ -110,16 +100,16 @@ public final class SoundReplacementHooks {
         if (current == null) {
             return original;
         }
-        ResourceLocation originalDisplayLocation = GunUnderBarrelResolver.getOriginalDisplayLocation(item);
+        var originalDisplayLocation = GunUnderBarrelResolver.getOriginalDisplayLocation(item);
         GunDisplayInstance originalDisplay = ClientResourceApi.getGunDisplayInstance(
                 originalDisplayLocation, GunUnderBarrelResolver.getBaseGunLocation(item));
         if (originalDisplay == null || originalDisplay == current) {
             return original;
         }
         for (GunSoundType type : GunSoundType.values()) {
-            ResourceLocation currentSound = current.getGunSound(type);
+            var currentSound = current.getGunSound(type);
             if (original.equals(currentSound)) {
-                ResourceLocation replacement = originalDisplay.getGunSound(type);
+                var replacement = originalDisplay.getGunSound(type);
                 return replacement != null ? replacement : original;
             }
         }

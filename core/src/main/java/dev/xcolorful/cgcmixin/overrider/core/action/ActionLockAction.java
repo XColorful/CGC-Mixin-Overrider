@@ -28,8 +28,6 @@ public enum ActionLockAction {
     INSPECT,
     DROP;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ActionLockAction fromName(String name) {
         if (name == null) {
             return null;

@@ -27,8 +27,6 @@ public record AttachmentExtraHolder(
         JsonObject rawJson
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static AttachmentExtraHolder parse(@Nullable JsonObject raw, String context) {
         JsonObject object = raw == null ? new JsonObject() : raw;
         List<GunExtraAmmo> ammoTypes = ExtrasJson.getObjectListOrNull(object, "ammo_types", context,

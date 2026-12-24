@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.gui;
 
+import org.jetbrains.annotations.Nullable;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.xcolorful.cgcmixin.overrider.client.config.ClientConfig;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
@@ -43,8 +44,6 @@ public final class CustomGunHudOverlay {
     private CustomGunHudOverlay() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void render(IRenderGuiEvent event, int screenWidth, int screenHeight) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -55,7 +54,7 @@ public final class CustomGunHudOverlay {
             return;
         }
         ItemStack stack = player.getMainHandItem();
-        IGun iGun = IGunGetter.fromItemStack(stack);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(stack);
         if (iGun == null) {
             return;
         }
@@ -69,8 +68,6 @@ public final class CustomGunHudOverlay {
         renderOverheatBar(graphics, screenWidth, screenHeight, iGun, gunData, stack, extras);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isGunHudEnabled() {
         try {
             return RenderConfig.ENABLE_GUN_HUD == null || RenderConfig.ENABLE_GUN_HUD.get();
@@ -79,43 +76,39 @@ public final class CustomGunHudOverlay {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderAmmoIcon(GuiGraphics graphics, int screenWidth, int screenHeight,
                                        IGun iGun, GunData gunData, ItemStack stack) {
-        ResourceLocation ammoId = GunExtraAmmoResolver.getCurrentAmmoId(gunData, stack);
-        if (ammoId == null) {
+        var ammoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(gunData, stack);
+        if (ammoLocation == null) {
             return;
         }
-        ResourceLocation gunId = iGun.getGunLocation(stack);
+        var gunLocation = iGun.getGunLocation(stack);
         float alpha = GunContextManager.getAmmoDisplayAlpha(
-                gunId == null ? null : gunId.toString(), ammoId.toString());
+                gunLocation == null ? null : gunLocation.toString(), ammoLocation.toString());
         if (alpha <= 0.0f) {
             return;
         }
-        ItemStack ammoStack;
+        ItemStack ammoItem;
         try {
-            ammoStack = AmmoBuilder.create(ModItems.AMMO.get())
-                    .setProperty(AmmoProperty.AMMO_LOCATION, ResourceLocation.class, ammoId)
+            ammoItem = AmmoBuilder.create(ModItems.AMMO.get())
+                    .setProperty(AmmoProperty.AMMO_LOCATION, ResourceLocation.class, ammoLocation)
                     .build();
         } catch (RuntimeException error) {
             return;
         }
-        if (ammoStack.isEmpty()) {
+        if (ammoItem.isEmpty()) {
             return;
         }
         int x = screenWidth - AMMO_ICON_OFFSET_X;
         int y = screenHeight - AMMO_ICON_OFFSET_Y;
         try {
             RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, alpha);
-            graphics.renderItem(ammoStack, x, y);
+            graphics.renderItem(ammoItem, x, y);
         } finally {
             RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderOverheatBar(GuiGraphics graphics, int screenWidth, int screenHeight,
                                           IGun iGun, GunData gunData, ItemStack stack, GunExtraHolder extras) {
         if (gunData == null) {

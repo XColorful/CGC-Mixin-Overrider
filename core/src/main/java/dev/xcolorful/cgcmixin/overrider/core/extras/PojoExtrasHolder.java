@@ -11,35 +11,19 @@ import org.jetbrains.annotations.Nullable;
 @PureAiGenerated
 public interface PojoExtrasHolder {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable GunExtraHolder getOverriderGunExtras();
 
-    @NeedHumanReview
-    @PureAiGenerated
     void setOverriderGunExtras(@Nullable GunExtraHolder extras);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable AttachmentExtraHolder getOverriderAttachmentExtras();
 
-    @NeedHumanReview
-    @PureAiGenerated
     void setOverriderAttachmentExtras(@Nullable AttachmentExtraHolder extras);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable BulletExtraHolder getOverriderBulletExtras();
 
-    @NeedHumanReview
-    @PureAiGenerated
     void setOverriderBulletExtras(@Nullable BulletExtraHolder extras);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable IndexExtraHolder getOverriderIndexExtras();
 
-    @NeedHumanReview
-    @PureAiGenerated
     void setOverriderIndexExtras(@Nullable IndexExtraHolder extras);
 }

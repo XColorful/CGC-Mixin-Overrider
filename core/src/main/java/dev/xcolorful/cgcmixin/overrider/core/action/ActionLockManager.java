@@ -2,12 +2,12 @@ package dev.xcolorful.cgcmixin.overrider.core.action;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageActionLockState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.player.S2CMessageActionLockState;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.core.api.entity.ReloadState;
 import dev.xcolorful.customgun.core.api.entity.ShooterProperty;
 import dev.xcolorful.customgun.core.api.entity.shooter.ILivingShooterGetter;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -65,37 +65,27 @@ public final class ActionLockManager {
     private ActionLockManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void initialize(ServerPlayer player) {
         clearPlayerState(player.getUUID());
         REVISIONS.remove(player.getUUID());
         synchronize(player, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reinitialize(ServerPlayer player) {
         clearPlayerState(player.getUUID());
         synchronize(player, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void discardPlayerInstance(ServerPlayer player) {
         clearPlayerState(player.getUUID());
         REVISIONS.remove(player.getUUID());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset(ServerPlayer player) {
         clearPlayerState(player.getUUID());
         REVISIONS.remove(player.getUUID());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void resetAll() {
         MinecraftServer server = CustomGun.getMinecraftServer();
         if (server == null) {
@@ -108,8 +98,6 @@ public final class ActionLockManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         ENTRIES.clear();
         STATUS_MAP.clear();
@@ -128,8 +116,6 @@ public final class ActionLockManager {
     /**
      * 添加状态锁（供 F12 技能触发器状态到期/离开时由调用方显式移除）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void cancelAction(ServerPlayer player, ActionLockAction action, String status, String identifier) {
         LockKey key = new LockKey(action, SourceType.STATUS, status, identifier);
         putEntry(player, key, null);
@@ -140,8 +126,6 @@ public final class ActionLockManager {
     /**
      * 添加定时锁；{@code durationTicks <= 0} 时移除同 identifier 的定时锁。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void cancelAction(ServerPlayer player, ActionLockAction action, int durationTicks, String identifier) {
         LockKey key = new LockKey(action, SourceType.TIMED, null, identifier);
         if (durationTicks > 0) {
@@ -154,8 +138,6 @@ public final class ActionLockManager {
         synchronize(player, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void cancelInternalAction(ServerPlayer player, ActionLockAction action, String identifier) {
         LockKey key = new LockKey(action, SourceType.INTERNAL, null, identifier);
         putEntry(player, key, null);
@@ -163,35 +145,25 @@ public final class ActionLockManager {
         synchronize(player, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void removeCancel(ServerPlayer player, ActionLockAction action, String identifier) {
         removeEntry(player.getUUID(), new LockKey(action, SourceType.TIMED, null, identifier));
         synchronize(player, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void removeCancel(ServerPlayer player, ActionLockAction action, String status, String identifier) {
         removeEntry(player.getUUID(), new LockKey(action, SourceType.STATUS, status, identifier));
         synchronize(player, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void removeInternalAction(ServerPlayer player, ActionLockAction action, String identifier) {
         removeEntry(player.getUUID(), new LockKey(action, SourceType.INTERNAL, null, identifier));
         synchronize(player, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldCancel(ServerPlayer player, ActionLockAction action) {
         return shouldCancel(player.getUUID(), action);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldCancel(UUID uuid, ActionLockAction action) {
         Map<LockKey, LockEntry> entries = ENTRIES.get(uuid);
         if (entries == null || entries.isEmpty()) {
@@ -206,14 +178,10 @@ public final class ActionLockManager {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Set<ActionLockAction> getLockedActions(ServerPlayer player) {
         return getLockedActions(player.getUUID());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Set<ActionLockAction> getLockedActions(UUID uuid) {
         Map<LockKey, LockEntry> entries = ENTRIES.get(uuid);
         if (entries == null || entries.isEmpty()) {
@@ -229,16 +197,12 @@ public final class ActionLockManager {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isLocked(ServerPlayer player, ActionLockAction action) {
         return shouldCancel(player, action);
     }
 
     // --------Status API (F12 hook)--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasStatus(ServerPlayer player, String status) {
         return hasStatus(player.getUUID(), status);
     }
@@ -248,16 +212,12 @@ public final class ActionLockManager {
         return statuses != null && statuses.contains(status);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void notifyStatusEntry(ServerPlayer player, String status) {
         if (STATUS_MAP.computeIfAbsent(player.getUUID(), id -> new HashSet<>()).add(status)) {
             synchronize(player, false);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void notifyStatusLeave(ServerPlayer player, String status) {
         Set<String> statuses = STATUS_MAP.get(player.getUUID());
         if (statuses != null && statuses.remove(status)) {
@@ -270,8 +230,6 @@ public final class ActionLockManager {
     /**
      * 通过原版物品冷却禁用物品使用（对应上游 {@code DisableItem}）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void disableItem(ServerPlayer player, Item item, int ticks) {
         if (item == null || ticks <= 0) {
             return;
@@ -279,8 +237,6 @@ public final class ActionLockManager {
         player.getCooldowns().addCooldown(item, ticks);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void disableMainHandItem(ServerPlayer player, int ticks) {
         ItemStack stack = player.getMainHandItem();
         if (!stack.isEmpty()) {
@@ -288,16 +244,12 @@ public final class ActionLockManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isItemDisabled(Player player, ItemStack stack) {
         return !stack.isEmpty() && player.getCooldowns().isOnCooldown(stack.getItem());
     }
 
     // --------Tick & sync--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onServerTick() {
         MinecraftServer server = CustomGun.getMinecraftServer();
         if (server == null) {
@@ -345,8 +297,6 @@ public final class ActionLockManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void synchronize(ServerPlayer player, boolean force) {
         Set<ActionLockAction> actions = getLockedActions(player);
         Set<ActionLockAction> newSet = actions.isEmpty()
@@ -418,8 +368,6 @@ public final class ActionLockManager {
      * CGC 默认的 {@code interruptReload} 为空实现；动作锁生效时直接重置服务端换弹状态，
      * 避免换弹继续推进并让同步状态在下一 tick 回到 {@code NOT_RELOADING}。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static void forceStopReload(ServerPlayer player) {
         ShooterProperty property = ILivingShooterGetter.cgc$fromLivingEntity(player).cgc$getShooterProperty();
         if (property.reloadStateType.isReloading() || property.reloadTimestamp >= 0) {

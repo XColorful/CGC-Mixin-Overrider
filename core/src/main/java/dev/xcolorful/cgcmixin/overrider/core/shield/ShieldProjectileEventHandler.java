@@ -27,22 +27,16 @@ public final class ShieldProjectileEventHandler implements ICustomEventHandler {
     private ShieldProjectileEventHandler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ShieldProjectileEventHandler get() {
         return INSTANCE;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-shield-projectile";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (eventType != CustomEventType.PROJECTILE_HIT_ENTITY_EVENT || !(event instanceof ProjectileHitEntityEvent hit)) {
             onReceiveWrongEvent(eventType);

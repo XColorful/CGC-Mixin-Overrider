@@ -19,8 +19,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LocalShooterReload.class, remap = false)
 public abstract class LocalShooterReloadLockMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "reload", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$blockLockedReload(CallbackInfo ci) {
         if (ClientActionLockState.isLocked(ActionLockAction.RELOAD) || ClientGunSwitchState.isLocked()) {

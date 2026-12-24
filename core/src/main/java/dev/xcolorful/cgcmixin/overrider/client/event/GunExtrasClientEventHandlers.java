@@ -26,22 +26,16 @@ public final class GunExtrasClientEventHandlers implements IEventHandler {
     private GunExtrasClientEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(IEventRegister register) {
         register.register(INSTANCE, EventType.MOUSE_SCROLLING_EVENT, EventPriority.HIGHEST, false);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-client-gun-extras";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType != EventType.MOUSE_SCROLLING_EVENT || !(event instanceof IMouseScrollingEvent scrollEvent)) {
             onReceiveWrongEvent(eventType);

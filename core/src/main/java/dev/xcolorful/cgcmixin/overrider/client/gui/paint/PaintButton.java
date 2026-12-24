@@ -34,16 +34,12 @@ public class PaintButton extends Button {
         this.glyph = glyph;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public PaintButton lit(BooleanSupplier lit) {
         this.lit = lit;
         return this;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         var font = Minecraft.getInstance().font;
         var skin = PaintTheme.skin();

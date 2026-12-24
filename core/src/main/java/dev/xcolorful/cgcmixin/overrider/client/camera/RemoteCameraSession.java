@@ -2,9 +2,9 @@ package dev.xcolorful.cgcmixin.overrider.client.camera;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageCameraControl;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageRemoteCamera;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.C2SMessageCameraControl;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.S2CMessageRemoteCamera;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -36,32 +36,22 @@ public final class RemoteCameraSession {
     private RemoteCameraSession() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isActive() {
         return boundEntityId != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Integer getBoundEntityId() {
         return boundEntityId;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isMoveLocked() {
         return boundEntityId != null && !allowMove;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isRotateLocked() {
         return boundEntityId != null && !allowRotate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageRemoteCamera message) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
@@ -84,8 +74,6 @@ public final class RemoteCameraSession {
         mc.options.setCameraType(CameraType.FIRST_PERSON);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onClientTick() {
         Integer entityId = boundEntityId;
         if (entityId == null) {
@@ -102,8 +90,6 @@ public final class RemoteCameraSession {
         mc.options.setCameraType(CameraType.FIRST_PERSON);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void close(boolean notifyServer) {
         if (boundEntityId == null && originalCameraType == null) {
             return;
@@ -126,8 +112,6 @@ public final class RemoteCameraSession {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         boundEntityId = null;
         allowMove = true;
@@ -135,8 +119,6 @@ public final class RemoteCameraSession {
         originalCameraType = null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float[] resolveCameraAngles(Entity entity, float partialTick) {
         Vec3 movement = entity.getDeltaMovement();
         if (movement.lengthSqr() > MOVEMENT_EPSILON_SQR) {

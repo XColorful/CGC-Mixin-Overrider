@@ -25,8 +25,6 @@ public final class IrisCompat {
     private IrisCompat() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isShaderPackInUse() {
         if (dev.xcolorful.customgun.client.compat.iris.IrisCompat.isUsingRenderPack()) {
             return true;
@@ -42,8 +40,6 @@ public final class IrisCompat {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isRenderShadow() {
         if (dev.xcolorful.customgun.client.compat.iris.IrisCompat.isRenderShadow()) {
             return true;
@@ -59,8 +55,6 @@ public final class IrisCompat {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void resolveApi() {
         if (apiResolved) {
             return;

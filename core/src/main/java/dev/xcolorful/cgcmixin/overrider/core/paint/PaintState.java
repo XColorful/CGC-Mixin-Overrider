@@ -32,8 +32,6 @@ public final class PaintState {
 
     private final int[] q;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int index(int region, int axis) {
         if (region < 0 || region > 2) {
             throw new IndexOutOfBoundsException(region);
@@ -56,40 +54,28 @@ public final class PaintState {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isValidQ(int value) {
         return value >= -1 && value <= MAX_Q;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int q(int index) {
         return this.q[index];
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int[] values() {
         return this.q.clone();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public PaintState with(int index, int value) {
         int[] next = values();
         next[index] = value;
         return new PaintState(next);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isDefault() {
         return equals(DEFAULT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static PaintState read(CompoundTag attachmentTag) {
         if (attachmentTag == null || !attachmentTag.contains("Extras", Tag.TAG_COMPOUND)) {
             return DEFAULT;
@@ -120,8 +106,6 @@ public final class PaintState {
     /**
      * 写入或移除 {@code Extras.Paint}，保留同级其他标签（如生成/原厂标记）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public void write(CompoundTag attachmentTag) {
         if (attachmentTag == null) {
             throw new IllegalArgumentException("Missing installed attachment tag");
@@ -142,15 +126,11 @@ public final class PaintState {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean equals(Object other) {
         return other instanceof PaintState state && Arrays.equals(this.q, state.q);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public int hashCode() {
         return Arrays.hashCode(this.q);
     }

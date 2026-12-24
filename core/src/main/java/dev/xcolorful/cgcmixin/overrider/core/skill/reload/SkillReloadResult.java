@@ -26,32 +26,22 @@ public final class SkillReloadResult {
                 SkillReloadSourceStatus.UNSUPPORTED);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getServerSkills() {
         return this.serverSkills;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getPackSkills() {
         return this.packSkills;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillReloadSourceStatus getServerStatus() {
         return this.serverStatus;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillReloadSourceStatus getHybridStatus() {
         return this.hybridStatus;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isSuccess() {
         return this.serverStatus != SkillReloadSourceStatus.FAILED
                 && this.hybridStatus != SkillReloadSourceStatus.FAILED;

@@ -37,32 +37,22 @@ public final class SurfaceEngine {
     private SurfaceEngine() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Collection<SurfaceFeed> feeds() {
         return Collections.unmodifiableCollection(FEEDS.values());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Set<String> feedIds() {
         return Collections.unmodifiableSet(FEEDS.keySet());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SurfaceFeed feed(String id) {
         return enabled() ? FEEDS.get(id) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean enabled() {
         return RuntimeConfig.getEnableSurfaceSystem();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long frame() {
         return frame;
     }
@@ -70,8 +60,6 @@ public final class SurfaceEngine {
     /**
      * 可见 HUD 组件会标记对应源已使用，即使目标纹理尚未首次分配。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation hudTexture(String id) {
         if (!enabled()) {
             return null;
@@ -87,8 +75,6 @@ public final class SurfaceEngine {
         return feed.getId() < 0 ? null : feed.texture();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void installBackend(SurfaceBackend backend) {
         Objects.requireNonNull(backend);
         if (SurfaceRenderer.isRendering()) {
@@ -100,8 +86,6 @@ public final class SurfaceEngine {
         configureViews();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void install(SurfaceConfig config) {
         config.validate();
         Map<String, SurfaceFeed> next = new LinkedHashMap<>();
@@ -117,8 +101,6 @@ public final class SurfaceEngine {
         configureViews();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void configureViews() {
         boolean enabled = FEEDS.values().stream().anyMatch(SurfaceFeed::hasCamera);
         if (configuredCameraViews == null || configuredCameraViews != enabled) {
@@ -127,24 +109,18 @@ public final class SurfaceEngine {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void releaseTargets() {
         SurfaceBoneAnchor.clear();
         SurfaceRenderer.releaseViews();
         FEEDS.values().forEach(SurfaceFeed::release);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void leaveWorld() {
         releaseTargets();
         removeCamera(null);
         level = null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void render(float partialTick, long nanos) {
         if (SurfaceRenderer.isRendering() || !enabled()) {
             return;
@@ -172,8 +148,6 @@ public final class SurfaceEngine {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void update(SurfaceFeed feed, float partialTick, long nanos) {
         if (FEEDS.get(feed.id()) != feed) {
             throw new IllegalArgumentException("Feed is not installed: " + feed.id());
@@ -184,8 +158,6 @@ public final class SurfaceEngine {
     /**
      * 复制配置；{@code null} 表示显式禁用相机直到 {@code removeCamera} 恢复资源定义。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setCamera(String id, SurfaceConfig.Camera camera) {
         if (camera != null) {
             setCameraUpdate(id, SurfaceCameraOverride.fromConfig(camera));
@@ -198,8 +170,6 @@ public final class SurfaceEngine {
     /**
      * 未知 ID 会保留覆盖，等待后续客户端资源重载加载对应 Feed。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setCameraUpdate(String id, SurfaceCameraUpdate update) {
         Objects.requireNonNull(update);
         synchronizeWorld();
@@ -219,8 +189,6 @@ public final class SurfaceEngine {
     /**
      * 重生后紧跟 Packet 到达时，先归一到新世界再应用覆盖。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static void synchronizeWorld() {
         ClientLevel current = Minecraft.getInstance().level;
         if (current != level) {
@@ -233,10 +201,8 @@ public final class SurfaceEngine {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void putCamera(String id, SurfaceCameraOverride override) {
-        ResourceLocation parsed = id == null ? null : ResourceLocation.tryParse(id);
+        var parsed = id == null ? null : ResourceLocation.tryParse(id);
         if (parsed == null || !parsed.toString().equals(id)) {
             throw new IllegalArgumentException("Invalid surface identifier: " + id);
         }
@@ -251,8 +217,6 @@ public final class SurfaceEngine {
     /**
      * {@code null} 移除全部覆盖；每个 Feed 恢复不可变的资源配置相机。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void removeCamera(String id) {
         SurfaceBoneAnchor.forget(id);
         if (id == null) {

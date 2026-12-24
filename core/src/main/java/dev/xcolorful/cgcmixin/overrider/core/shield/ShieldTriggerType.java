@@ -20,8 +20,6 @@ public enum ShieldTriggerType {
     ON_SHIELD_DISABLED,
     ON_SHIELD_BREAK;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ShieldTriggerType fromString(String value) {
         if (value == null) {
             return null;
@@ -38,8 +36,6 @@ public enum ShieldTriggerType {
      * @param concrete 实际触发的事件类型
      * @return 监听本类型时是否应接收该实际触发类型
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean matches(ShieldTriggerType concrete) {
         if (this == ON_SHIELD_BLOCK) {
             return concrete == ON_SHIELD_BLOCK_BULLET || concrete == ON_SHIELD_BLOCK_VANILLA;

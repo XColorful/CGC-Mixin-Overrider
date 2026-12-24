@@ -34,8 +34,6 @@ public final class TVOverlay {
     private TVOverlay() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setState(boolean active, float yaw, float speed, float maxSpeed,
                                 float relativeHeight, @Nullable String textureId) {
         TVOverlay.active = active;
@@ -46,15 +44,11 @@ public final class TVOverlay {
         TVOverlay.texture = textureId == null || textureId.isEmpty() ? null : ResourceLocation.tryParse(textureId);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void stop() {
         active = false;
         texture = null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         active = false;
         yaw = 0.0f;
@@ -64,14 +58,10 @@ public final class TVOverlay {
         texture = null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isActive() {
         return active;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void render(GuiGraphics graphics, Font font, int screenWidth, int screenHeight) {
         if (!active) {
             return;
@@ -159,8 +149,6 @@ public final class TVOverlay {
                 0xFFFFFF, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void drawFullSizeDirection(GuiGraphics graphics, Font font, float yaw, float angle,
                                               String text, float centerX, float compassY, float compassLength) {
         float distance = angleDistance(yaw, angle);
@@ -173,8 +161,6 @@ public final class TVOverlay {
         graphics.drawString(font, text, (int) (x - width / 2.0f), (int) (compassY - 9.0f), 0xFFFFFF, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float angleDistance(float yaw, float other) {
         float distance = other - yaw;
         if (distance > 180.0f) {
@@ -185,8 +171,6 @@ public final class TVOverlay {
         return distance;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void fillRect(GuiGraphics graphics, float x0, float y0, float x1, float y1, int color) {
         int left = Math.round(Math.min(x0, x1));
         int top = Math.round(Math.min(y0, y1));

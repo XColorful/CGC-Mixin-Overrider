@@ -24,22 +24,16 @@ public final class FrostbiteOverlay {
     private FrostbiteOverlay() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onClientTick() {
         if (time > 0) {
             time--;
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setTime(int ticks) {
         time = Math.max(0, ticks);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void render(GuiGraphics graphics, int screenWidth, int screenHeight) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
@@ -54,8 +48,6 @@ public final class FrostbiteOverlay {
         renderTextureOverlay(graphics, POWDER_SNOW_OUTLINE_LOCATION, 1.0f, screenWidth, screenHeight);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderTextureOverlay(GuiGraphics graphics, ResourceLocation location,
                                              float alpha, int screenWidth, int screenHeight) {
         RenderSystem.disableDepthTest();
@@ -67,8 +59,6 @@ public final class FrostbiteOverlay {
         graphics.setColor(1.0f, 1.0f, 1.0f, 1.0f);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         time = 0;
     }

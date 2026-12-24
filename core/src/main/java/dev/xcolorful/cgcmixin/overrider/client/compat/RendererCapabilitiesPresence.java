@@ -25,26 +25,18 @@ public final class RendererCapabilitiesPresence {
     private RendererCapabilitiesPresence() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean oculusPresent() {
         return ModInfoProvider.isModLoaded(OCULUS_MOD_ID);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean irisPresent() {
         return ModInfoProvider.isModLoaded(IRIS_MOD_ID);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shaderModPresent() {
         return oculusPresent() || irisPresent();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String shaderModId() {
         if (oculusPresent()) {
             return OCULUS_MOD_ID;
@@ -52,33 +44,23 @@ public final class RendererCapabilitiesPresence {
         return irisPresent() ? IRIS_MOD_ID : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String shaderModVersion() {
         String modId = shaderModId();
         return modId == null ? null : ModInfoProvider.getModVersion(modId);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean embeddiumPresent() {
         return ModInfoProvider.isModLoaded(EMBEDDIUM_MOD_ID);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean sodiumPresent() {
         return ModInfoProvider.isModLoaded(SODIUM_MOD_ID);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean sodiumFamilyPresent() {
         return embeddiumPresent() || sodiumPresent();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean simpleBedrockModelPresent() {
         return ModInfoProvider.isModLoaded(SIMPLE_BEDROCK_MODEL_MOD_ID);
     }

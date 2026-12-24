@@ -19,26 +19,18 @@ public final class BlockHolder {
     public BlockHolder() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getProgress() {
         return this.progress;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setProgress(float progress) {
         this.progress = progress;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getLastUpdated() {
         return this.lastUpdated;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setLastUpdated(int lastUpdated) {
         this.lastUpdated = lastUpdated;
     }
@@ -46,8 +38,6 @@ public final class BlockHolder {
     /**
      * 原版 {@code ClientboundBlockDestructionPacket} 的裂纹阶段：0–9 对应 10%–100% 进度，超出 [0, 1) 返回 -1 清除。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public int getStage() {
         if (this.progress < 0.0f || this.progress >= 1.0f) {
             return -1;

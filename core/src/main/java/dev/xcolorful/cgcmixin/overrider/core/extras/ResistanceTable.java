@@ -22,8 +22,6 @@ public record ResistanceTable(
         JsonObject rawJson
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResistanceTable parse(@Nullable JsonObject raw, String context) {
         JsonObject object = raw == null ? new JsonObject() : raw;
         String elementContext = context + ".table";

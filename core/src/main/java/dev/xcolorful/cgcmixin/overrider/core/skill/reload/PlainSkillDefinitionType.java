@@ -18,14 +18,10 @@ public enum PlainSkillDefinitionType {
         this.directory = directory;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getDataType() {
         return this.dataType;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getDirectory() {
         return this.directory;
     }

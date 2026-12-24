@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.gui.paint;
 
+import dev.xcolorful.customgun.core.util.InventoryUtils;
 import dev.xcolorful.cgcmixin.overrider.client.config.PaintUiConfig;
 import dev.xcolorful.cgcmixin.overrider.client.config.RuntimeConfig;
 import dev.xcolorful.cgcmixin.overrider.client.gui.refit.PaintRefitScreenHost;
@@ -10,14 +11,14 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
 import dev.xcolorful.cgcmixin.overrider.core.metadata.IndexMetadata;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessagePaintUpdate;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.paint.C2SMessagePaintUpdate;
 import dev.xcolorful.cgcmixin.overrider.core.paint.PaintState;
 import dev.xcolorful.cgcmixin.overrider.core.paint.PaintUpdate;
 import dev.xcolorful.customgun.client.animation.screen.RefitScreenTransformState;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.attachment.AttachmentCategory;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
@@ -48,7 +49,7 @@ public final class PaintEditorController {
     private final PaintRefitScreenHost host;
     private int slot;
     private String uuid;
-    private ResourceLocation moduleId;
+    private ResourceLocation moduleLocation;
     private PaintState draft = PaintState.DEFAULT;
     private PaintState submitted = PaintState.DEFAULT;
     private PaintConfig.Recipe recipe;
@@ -71,8 +72,6 @@ public final class PaintEditorController {
         this.host = host;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean supports(ItemStack gun) {
         if (IGunGetter.fromItemStack(gun) == null) {
             return false;
@@ -81,33 +80,27 @@ public final class PaintEditorController {
         return uuid != null && !uuid.isEmpty() && hasRegions(PaintQueries.editableRegions(gun));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasRegions(boolean[] regions) {
         return regions[0] || regions[1] || regions[2];
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void invalidateIfModule(int gunSlot, AttachmentCategory category) {
         Minecraft mc = Minecraft.getInstance();
         if (IndexMetadata.isModuleCategory(category)
                 && mc.player != null
-                && mc.player.getInventory().selected == gunSlot
+                && InventoryUtils.getSelectedSlot(mc.player.getInventory()) == gunSlot
                 && mc.screen == this.screen) {
             this.host.cgcmoverrider$invalidatePaint();
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private @Nullable PaintEditorPanel open(int x, int y, int width) {
         var player = Minecraft.getInstance().player;
         if (player == null) {
             return null;
         }
         ItemStack gun = player.getMainHandItem();
-        IGun accessor = IGunGetter.fromItemStack(gun);
+        @Nullable IGun accessor = IGunGetter.fromItemStack(gun);
         if (accessor == null) {
             return null;
         }
@@ -121,9 +114,9 @@ public final class PaintEditorController {
         if (targetUuid == null || targetUuid.isEmpty() || current == null || !hasRegions(regions)) {
             return null;
         }
-        this.slot = player.getInventory().selected;
+        this.slot = InventoryUtils.getSelectedSlot(player.getInventory());
         this.uuid = targetUuid;
-        this.moduleId = accessor.getAttachmentLocation(gun, module);
+        this.moduleLocation = accessor.getAttachmentLocation(gun, module);
         CompoundTag tag = accessor.getAttachmentCustomDataTag(gun, module);
         this.draft = this.submitted = PaintState.read(tag);
         this.recipe = current;
@@ -135,8 +128,6 @@ public final class PaintEditorController {
         return next;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String[] labels(ItemStack gun) {
         return new String[] {
                 PaintQueries.regionLabel(gun, 0),
@@ -145,14 +136,12 @@ public final class PaintEditorController {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean targetValid() {
         if (this.invalid) {
             return false;
         }
         var player = Minecraft.getInstance().player;
-        if (player == null || player.getInventory().selected != this.slot) {
+        if (player == null || InventoryUtils.getSelectedSlot(player.getInventory()) != this.slot) {
             return false;
         }
         AttachmentCategory module = IndexMetadata.getModuleCategory();
@@ -160,16 +149,14 @@ public final class PaintEditorController {
             return false;
         }
         ItemStack gun = player.getMainHandItem();
-        IGun accessor = IGunGetter.fromItemStack(gun);
+        @Nullable IGun accessor = IGunGetter.fromItemStack(gun);
         return accessor != null
                 && this.uuid.equals(GunExtrasNbt.getGunUuid(gun))
-                && this.moduleId != null
-                && this.moduleId.equals(accessor.getAttachmentLocation(gun, module))
+                && this.moduleLocation != null
+                && this.moduleLocation.equals(accessor.getAttachmentLocation(gun, module))
                 && !accessor.getAttachment(gun, module).isEmpty();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void invalidateSession() {
         this.invalid = true;
         this.preview = ItemStack.EMPTY;
@@ -179,39 +166,27 @@ public final class PaintEditorController {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void closeSession() {
         submit();
         invalidateSession();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     PaintState draft() {
         return this.draft;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean pending() {
         return !this.draft.equals(this.submitted);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     ItemStack preview() {
         return this.preview;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void setAxis(int index, int q) {
         setDraft(this.draft.with(index, q));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void setDraft(PaintState next) {
         if (next.equals(this.draft)) {
             return;
@@ -221,25 +196,19 @@ public final class PaintEditorController {
         this.changedAt = System.nanoTime();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void reset() {
         setDraft(PaintState.DEFAULT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void submit() {
         if (!RuntimeConfig.getEnablePaintSystem() || !targetValid() || !pending()) {
             return;
         }
-        byte[] payload = new PaintUpdate(this.slot, this.uuid, this.moduleId, this.draft).encode();
+        byte[] payload = new PaintUpdate(this.slot, this.uuid, this.moduleLocation, this.draft).encode();
         SendUtils.sendMessageToServer(new C2SMessagePaintUpdate(payload));
         this.submitted = this.draft;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean prepareFrame(boolean dragging) {
         if (!targetValid()) {
             return false;
@@ -267,7 +236,7 @@ public final class PaintEditorController {
                 return false;
             }
             this.preview = gun.copy();
-            IGun accessor = IGunGetter.fromItemStack(this.preview);
+            @Nullable IGun accessor = IGunGetter.fromItemStack(this.preview);
             if (accessor == null) {
                 return false;
             }
@@ -283,20 +252,14 @@ public final class PaintEditorController {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean hasPointerCapture() {
         return this.panel != null && this.panel.hasPointerCapture();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean mouseReleased(double x, double y, int button) {
         return this.panel != null && this.panel.mouseReleased(x, y, button);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void initialize() {
         restoreCovered();
         this.paintMode = canPaint();
@@ -345,8 +308,6 @@ public final class PaintEditorController {
         this.host.cgcmoverrider$addPaintWidget(this.toggle);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void validate() {
         boolean available = canPaint();
         if (available != this.paintMode) {
@@ -367,8 +328,6 @@ public final class PaintEditorController {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean canPaint() {
         var player = Minecraft.getInstance().player;
         return RuntimeConfig.getEnablePaintSystem()
@@ -377,8 +336,6 @@ public final class PaintEditorController {
                 && supports(player.getMainHandItem());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private Component toggleText() {
         return Component.translatable(
                 this.panel == null
@@ -386,8 +343,6 @@ public final class PaintEditorController {
                         : "gui.cgcmoverrider.paint.close");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void mount() {
         PaintEditorPanel panel = this.panel;
         panel.relocate(this.paintX, PAINT_Y + 18);
@@ -395,8 +350,6 @@ public final class PaintEditorController {
         this.host.cgcmoverrider$addPaintWidget(panel);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void cover() {
         PaintEditorPanel panel = this.panel;
         this.coveredHeight = panel.getHeight();
@@ -416,8 +369,6 @@ public final class PaintEditorController {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void restoreCovered() {
         this.covered.forEach((widget, state) -> {
             widget.visible = state[0];
@@ -427,8 +378,6 @@ public final class PaintEditorController {
         this.coveredHeight = -1;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void close() {
         if (this.panel != null) {
             closeSession();
@@ -438,8 +387,6 @@ public final class PaintEditorController {
         restoreCovered();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void invalidate() {
         if (this.panel != null) {
             invalidateSession();
@@ -452,8 +399,6 @@ public final class PaintEditorController {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void closeOnScreenRemoved() {
         close();
         if (this.toggle != null) {

@@ -28,36 +28,26 @@ public abstract class GunRefitScreenPaintMixin extends NoBackgroundScreen implem
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void cgcmoverrider$invalidatePaint() {
         PaintRefitEditor.invalidate((Screen) (Object) this);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void cgcmoverrider$addPaintWidget(AbstractWidget widget) {
         this.addRenderableWidget(widget);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void cgcmoverrider$removePaintWidget(AbstractWidget widget) {
         this.removeWidget(widget);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void cgcmoverrider$rebuildPaintWidgets() {
         this.rebuildWidgets();
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void setFocused(GuiEventListener listener) {
         if (this.getFocused() != listener) {
             super.setFocused(listener);
@@ -65,8 +55,6 @@ public abstract class GunRefitScreenPaintMixin extends NoBackgroundScreen implem
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         if (PaintRefitEditor.mouseReleased((Screen) (Object) this, mouseX, mouseY, button)) {
             this.setDragging(false);
@@ -76,8 +64,6 @@ public abstract class GunRefitScreenPaintMixin extends NoBackgroundScreen implem
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void removed() {
         PaintRefitEditor.onScreenRemoved((Screen) (Object) this);
         super.removed();

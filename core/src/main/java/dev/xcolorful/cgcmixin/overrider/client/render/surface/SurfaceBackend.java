@@ -17,8 +17,6 @@ public interface SurfaceBackend {
     SurfaceBackend VANILLA = new SurfaceBackend() {
     };
 
-    @NeedHumanReview
-    @PureAiGenerated
     static SurfaceBackend unavailable(String reason) {
         return new SurfaceBackend() {
             @Override
@@ -28,46 +26,30 @@ public interface SurfaceBackend {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean shaderPackActive() {
         return SurfaceIrisPbr.isShaderPackInUse();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     default boolean usesShaders(SurfaceDefinition.Camera camera) {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     default String cameraUnavailableReason() {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     default void configureCameraViews(boolean enabled) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     default void beginView() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     default void endView() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     default void restoreMain() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     default void release() {
     }
 }

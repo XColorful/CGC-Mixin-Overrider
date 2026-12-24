@@ -24,14 +24,10 @@ public final class SurfaceHud {
     private SurfaceHud() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isDrawing() {
         return drawing;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static List<HudElement> compile(SurfaceDefinition.Hud definition) {
         List<HudElement> elements = new ArrayList<>();
         int index = 0;
@@ -55,8 +51,6 @@ public final class SurfaceHud {
         return List.copyOf(elements);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void render(SurfaceFeed feed, Set<String> feedIds) {
         Minecraft minecraft = Minecraft.getInstance();
         SurfaceDefinition.Hud canvas = feed.definition().hud();

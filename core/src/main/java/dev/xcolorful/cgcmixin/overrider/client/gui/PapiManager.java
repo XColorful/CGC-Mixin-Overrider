@@ -16,8 +16,6 @@ public final class PapiManager {
     private PapiManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String apply(@Nullable String text) {
         return dev.xcolorful.cgcmixin.overrider.core.hud.PapiManager.apply(Minecraft.getInstance().player, text);
     }

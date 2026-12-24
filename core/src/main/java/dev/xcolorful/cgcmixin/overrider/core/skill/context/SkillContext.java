@@ -45,7 +45,7 @@ public class SkillContext {
     private boolean attachmentChange;
     private @Nullable String previousAttachmentId;
     private @Nullable String currentAttachmentId;
-    private @Nullable ResourceLocation requestedAmmoId;
+    private @Nullable ResourceLocation requestedAmmoLocation;
     private @Nullable Boolean blocked;
     private float blockingFactor;
     private int hitPart;
@@ -64,27 +64,19 @@ public class SkillContext {
         this.gun = self.getMainHandItem();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ItemStack getGun() {
         return this.gun == null ? this.self.getMainHandItem() : this.gun;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setGun(@Nullable ItemStack gun) {
         this.gun = gun;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Map<String, ExpressionValue> getVariables() {
         return Collections.unmodifiableMap(this.variables);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext putVariable(String name, @Nullable ExpressionValue value) {
         if (name != null) {
             if (value == null) {
@@ -96,27 +88,19 @@ public class SkillContext {
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext removeVariable(String name) {
         this.variables.remove(name);
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean hasModifyBaseDamage() {
         return this.modifyBaseDamageCaptured;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getModifyBaseDamage() {
         return this.modifyBaseDamageAmount;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext captureModifyBaseDamage(float damageAmount) {
         if (!this.modifyBaseDamageCaptured) {
             this.modifyBaseDamageCaptured = true;
@@ -126,94 +110,66 @@ public class SkillContext {
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setModifyBaseDamage(float damageAmount) {
         this.modifyBaseDamageCaptured = true;
         this.modifyBaseDamageAmount = damageAmount;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext resetModifyBaseDamage() {
         this.modifyBaseDamageCaptured = true;
         this.modifyBaseDamageAmount = this.modifyBaseDamageOriginal;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ServerPlayer getSelf() {
         return this.self;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getServerTick() {
         return this.serverTick;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Entity getTarget() {
         return this.target;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setTarget(@Nullable Entity target) {
         this.target = target;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Entity getBullet() {
         return this.bullet;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setBullet(@Nullable Entity bullet) {
         this.bullet = bullet;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable DamageSource getDamageSource() {
         return this.damageSource;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setDamageSource(@Nullable DamageSource damageSource) {
         this.damageSource = damageSource;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getDamageAmount() {
         return this.damageAmount;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setDamageAmount(float damageAmount) {
         this.damageAmount = damageAmount;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable BlockHitResult getBlockHitResult() {
         return this.blockHitResult;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setBlockHitResult(@Nullable BlockHitResult blockHitResult) {
         this.blockHitResult = blockHitResult;
         if (blockHitResult != null) {
@@ -223,8 +179,6 @@ public class SkillContext {
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable BlockPos getBlockPos() {
         if (this.blockPosOverride != null) {
             return this.blockPosOverride;
@@ -235,15 +189,11 @@ public class SkillContext {
         return this.bullet == null ? null : this.bullet.blockPosition();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setBlockPosOverride(@Nullable BlockPos blockPos) {
         this.blockPosOverride = blockPos;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Vec3 getPos() {
         if (this.posOverride != null) {
             return this.posOverride;
@@ -254,72 +204,50 @@ public class SkillContext {
         return this.bullet == null ? null : this.bullet.position();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setPosOverride(@Nullable Vec3 pos) {
         this.posOverride = pos;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable String getSignal() {
         return this.signal;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setSignal(@Nullable String signal) {
         this.signal = signal;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Integer getZoom() {
         return this.zoom;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setZoom(@Nullable Integer zoom) {
         this.zoom = zoom;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Integer getScrollDelta() {
         return this.scrollDelta;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setScrollDelta(@Nullable Integer scrollDelta) {
         this.scrollDelta = scrollDelta;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isAttachmentChange() {
         return this.attachmentChange;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable String getPreviousAttachmentId() {
         return this.previousAttachmentId;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable String getCurrentAttachmentId() {
         return this.currentAttachmentId;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setAttachmentChange(@Nullable String previousAttachmentId, @Nullable String currentAttachmentId) {
         this.attachmentChange = true;
         this.previousAttachmentId = previousAttachmentId;
@@ -327,79 +255,55 @@ public class SkillContext {
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public @Nullable ResourceLocation getRequestedAmmoId() {
-        return this.requestedAmmoId;
+    public @Nullable ResourceLocation getRequestedAmmoLocation() {
+        return this.requestedAmmoLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public SkillContext setRequestedAmmoId(@Nullable ResourceLocation requestedAmmoId) {
-        this.requestedAmmoId = requestedAmmoId;
+    public SkillContext setRequestedAmmoLocation(@Nullable ResourceLocation requestedAmmoLocation) {
+        this.requestedAmmoLocation = requestedAmmoLocation;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Boolean getBlocked() {
         return this.blocked;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setBlocked(@Nullable Boolean blocked) {
         this.blocked = blocked;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getBlockingFactor() {
         return this.blockingFactor;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setBlockingFactor(float blockingFactor) {
         this.blockingFactor = blockingFactor;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getHitPart() {
         return this.hitPart;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setHitPart(int hitPart) {
         this.hitPart = hitPart;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Object getSourceEvent() {
         return this.sourceEvent;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SkillContext setSourceEvent(@Nullable Object sourceEvent) {
         this.sourceEvent = sourceEvent;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable CameraTraceEvaluationScope getCameraTraceEvaluationScope() {
         return this.cameraTraceEvaluationScope;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setCameraTraceEvaluationScope(@Nullable CameraTraceEvaluationScope cameraTraceEvaluationScope) {
         this.cameraTraceEvaluationScope = cameraTraceEvaluationScope;
     }

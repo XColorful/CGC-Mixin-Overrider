@@ -22,8 +22,6 @@ import java.util.List;
 @Mixin(value = AttachmentTab.class, remap = false)
 public abstract class AttachmentTabMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "buildAttachmentItems", at = @At("RETURN"), remap = false)
     private static void cgcmoverrider$filterMisc(AttachmentCategory attachmentCategory,
                                                  CallbackInfoReturnable<List<ItemStack>> cir) {

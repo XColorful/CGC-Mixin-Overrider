@@ -16,8 +16,8 @@ import org.jetbrains.annotations.Nullable;
 public record GunAmmoSwitchEvent(
         ServerPlayer player,
         ItemStack gunItem,
-        @Nullable ResourceLocation previousAmmoId,
-        ResourceLocation currentAmmoId,
+        @Nullable ResourceLocation previousAmmoLocation,
+        ResourceLocation currentAmmoLocation,
         boolean autoModelControl,
         float changeModelDelay
 ) {

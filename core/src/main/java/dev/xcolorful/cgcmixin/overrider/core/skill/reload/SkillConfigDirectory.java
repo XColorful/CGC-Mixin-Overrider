@@ -19,14 +19,10 @@ public final class SkillConfigDirectory {
     private SkillConfigDirectory() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setConfigDirectory(@Nullable Path directory) {
         configDirectory = directory;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Path getConfigDirectory() {
         return configDirectory;
     }

@@ -27,8 +27,6 @@ public final class FaceRenderer {
     /**
      * @return true 表示已由屏幕面替换提交；false 表示应继续使用宿主模型的原始顶点提交。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean drawVertex(SurfaceFace face,
                                      BedrockPolygon polygon,
                                      PoseStack.Pose pose,
@@ -75,14 +73,10 @@ public final class FaceRenderer {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void flush() {
         BUFFERS.endBatch();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean visible(BedrockPolygon polygon, PoseStack.Pose pose) {
         int left = 0;
         int right = 0;

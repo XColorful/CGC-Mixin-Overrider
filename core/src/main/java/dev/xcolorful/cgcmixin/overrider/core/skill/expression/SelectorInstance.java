@@ -49,14 +49,10 @@ public final class SelectorInstance {
         this.source = data.getSource() == null ? null : new SelectorInstance(data.getSource());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SelectorData getData() {
         return this.data;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void prepare(SkillContext context) {
         this.args = ExpressionData.createList(this.data.getArgs(), context);
         if (this.source != null) {
@@ -67,8 +63,6 @@ public final class SelectorInstance {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable String parseArg(SkillContext context, String name) {
         String template = this.data.getParameters().get(name);
         if (template == null) {
@@ -77,15 +71,11 @@ public final class SelectorInstance {
         return ExpressionHelper.parseNew(template, this.args, context, null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Entity getTarget(SkillContext context) {
         List<Entity> targets = this.getTargets(context);
         return targets.isEmpty() ? null : targets.get(0);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<Entity> getTargets(SkillContext context) {
         if (this.cachedList != null) {
             return this.cachedList;
@@ -97,8 +87,6 @@ public final class SelectorInstance {
         return this.internalGetTargets(context);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private List<Entity> internalGetTargets(SkillContext context) {
         Entity sourceEntity = this.source != null ? this.source.getTarget(context) : null;
         if (sourceEntity == null) {
@@ -149,8 +137,6 @@ public final class SelectorInstance {
         return Collections.emptyList();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private List<Entity> selectEntities(SkillContext context, Entity sourceEntity, boolean requireSameTeam) {
         String type = this.data.getParameters().getOrDefault("type", "all");
         String limitText = this.parseArg(context, "limit");
@@ -180,8 +166,6 @@ public final class SelectorInstance {
         return applyLimit(result, limit);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private List<Entity> selectTargets(SkillContext context, Entity sourceEntity, boolean requireSameTeam) {
         String type = this.data.getParameters().getOrDefault("type", "all");
         Integer limit = parseIntOrNull(this.parseArg(context, "limit"));
@@ -193,8 +177,6 @@ public final class SelectorInstance {
         return applyLimit(result, limit);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private List<Entity> selectBullet(SkillContext context, Entity sourceEntity, boolean requireSameTeam, boolean predicateMode) {
         Entity bullet = context.getBullet();
         if (bullet == null) {
@@ -227,8 +209,6 @@ public final class SelectorInstance {
         return applyLimit(result, limit);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private List<Entity> selectRaycast(SkillContext context, Entity sourceEntity, boolean requireSameTeam) {
         String type = this.data.getParameters().getOrDefault("type", "all");
         String ray = this.data.getParameters().getOrDefault("ray", "line");
@@ -256,8 +236,6 @@ public final class SelectorInstance {
         return Collections.emptyList();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private List<Entity> selectFixedPos(SkillContext context, Entity sourceEntity, boolean requireSameTeam) {
         String type = this.data.getParameters().getOrDefault("type", "all");
         Integer limit = parseIntOrNull(this.parseArg(context, "limit"));
@@ -285,8 +263,6 @@ public final class SelectorInstance {
         return applyLimit(result, limit);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private List<Entity> selectVanilla(SkillContext context, Entity sourceEntity, boolean requireSameTeam) {
         String selectorText = this.parseArg(context, "selector");
         if (selectorText == null || selectorText.isBlank()) {
@@ -307,8 +283,6 @@ public final class SelectorInstance {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private List<Entity> selectLockingTarget(SkillContext context, boolean requireSameTeam) {
         Entity sourceEntity = context.getSelf();
         if (!(sourceEntity instanceof ServerPlayer player)) {
@@ -325,8 +299,6 @@ public final class SelectorInstance {
         return this.matchesTeam(sourceEntity, target, requireSameTeam) ? List.of(target) : Collections.emptyList();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private double requireDouble(SkillContext context, String name) {
         String text = this.parseArg(context, name);
         if (text == null) {
@@ -335,8 +307,6 @@ public final class SelectorInstance {
         return Double.parseDouble(text);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean matchesType(Entity entity, String type) {
         return switch (type.toLowerCase(Locale.ROOT)) {
             case "living" -> entity instanceof LivingEntity;
@@ -345,8 +315,6 @@ public final class SelectorInstance {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean matchesTeam(Entity source, Entity target, boolean requireSameTeam) {
         if (!requireSameTeam) {
             return true;
@@ -359,8 +327,6 @@ public final class SelectorInstance {
         return sourceTeam.equals(targetTeam);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<Entity> applyLimit(List<Entity> entities, @Nullable Integer limit) {
         if (limit == null || limit >= entities.size()) {
             return entities;
@@ -371,8 +337,6 @@ public final class SelectorInstance {
         return new ArrayList<>(entities.subList(0, limit));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Integer parseIntOrNull(@Nullable String text) {
         if (text == null) {
             return null;
@@ -384,8 +348,6 @@ public final class SelectorInstance {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double parseDoubleOr(@Nullable String text, double fallback) {
         if (text == null) {
             return fallback;
@@ -397,16 +359,12 @@ public final class SelectorInstance {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasLineOfSight(net.minecraft.world.level.Level level, Vec3 from, Entity target) {
         Vec3 to = target.getBoundingBox().getCenter();
         ClipContext context = new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, target);
         return level.clip(context).getType() == HitResult.Type.MISS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Entity findTargetInLineOfSight(Entity source, double maxDistance,
                                                             java.util.function.Predicate<Entity> predicate) {
         Vec3 origin = source.getEyePosition();
@@ -425,8 +383,6 @@ public final class SelectorInstance {
         return entityHit == null ? null : entityHit.getEntity();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<Entity> getEntitiesInConeFromEyes(Entity source, double maxDistance, double fov) {
         Vec3 eyes = source.getEyePosition();
         Vec3 look = source.getLookAngle().normalize();

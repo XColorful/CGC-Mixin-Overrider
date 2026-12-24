@@ -25,8 +25,6 @@ public abstract class ClientGunTooltipExtensionMixin {
     @Final
     private ClientGunTooltip.Context context;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderText", at = @At("TAIL"), remap = false)
     private void cgcmoverrider$renderExtensionText(int startX, int startY, CallbackInfo ci) {
         if (!this.context.visibleParts.contains(GunTooltipMask.BASE_INFO)) {

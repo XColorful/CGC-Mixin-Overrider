@@ -26,28 +26,20 @@ public abstract class ObjectAnimationRunnerMixin implements AnimationSpeedAccess
     private float cgcmoverrider$animationSpeed = 1.0f;
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void cgcmoverrider$setAnimationSpeed(float speed) {
         this.cgcmoverrider$animationSpeed = speed;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public float cgcmoverrider$getAnimationSpeed() {
         return this.cgcmoverrider$animationSpeed;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @ModifyVariable(method = "update", at = @At("STORE"), name = "alphaProgress", remap = false)
     private long cgcmoverrider$modifyProgress(long alphaProgress) {
         return (long) (alphaProgress * this.cgcmoverrider$animationSpeed);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @ModifyArg(method = "updateSoundOnly",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/client/animation/ObjectAnimationRunner;updateProgress(J)V"),
@@ -56,8 +48,6 @@ public abstract class ObjectAnimationRunnerMixin implements AnimationSpeedAccess
         return (long) (progress * this.cgcmoverrider$animationSpeed);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "update",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/client/animation/ObjectAnimationSoundChannel;playSound(DDLnet/minecraft/world/entity/Entity;IFF)V"),
@@ -67,8 +57,6 @@ public abstract class ObjectAnimationRunnerMixin implements AnimationSpeedAccess
         instance.playSound(from, to, entity, distance, volume, pitch * this.cgcmoverrider$animationSpeed);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "updateSoundOnly",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/client/animation/ObjectAnimationSoundChannel;playSound(DDLnet/minecraft/world/entity/Entity;IFF)V"),

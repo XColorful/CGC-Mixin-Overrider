@@ -31,14 +31,10 @@ public final class ActionLockEventHandlers implements ICustomEventHandler {
     private ActionLockEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ActionLockEventHandlers get() {
         return INSTANCE;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(ICustomEventRegister register) {
         register.register(INSTANCE, CustomEventType.SHOOTER_FIRE_EVENT, EventPriority.HIGHEST, false);
         register.register(INSTANCE, CustomEventType.GUN_FIRE_EVENT, EventPriority.HIGHEST, false);
@@ -48,15 +44,11 @@ public final class ActionLockEventHandlers implements ICustomEventHandler {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-action-lock";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(CustomEventType type, ICustomEvent event) {
         if (event instanceof ILogicalSideOnly side && side.getLogicalSide().isClient()) {
             return;

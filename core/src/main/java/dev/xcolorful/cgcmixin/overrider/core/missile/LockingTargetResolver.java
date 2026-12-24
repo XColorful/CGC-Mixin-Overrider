@@ -47,20 +47,14 @@ public final class LockingTargetResolver {
             this.defaultRequireAiming = defaultRequireAiming;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public String getParameterValue() {
             return this.parameterValue;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean isDefaultRequireAiming() {
             return this.defaultRequireAiming;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static @Nullable Mode fromParameter(@Nullable String value) {
             if (value == null) {
                 return null;
@@ -78,14 +72,10 @@ public final class LockingTargetResolver {
     private LockingTargetResolver() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Entity resolve(ServerPlayer player, Mode mode) {
         return resolve(player, mode, mode.defaultRequireAiming);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Entity resolve(ServerPlayer player, Mode mode, boolean requireAiming) {
         if (player == null) {
             return null;
@@ -134,8 +124,6 @@ public final class LockingTargetResolver {
         return target;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable BulletExtraHolder getCurrentMissileHolder(ServerPlayer player) {
         BulletExtraHolder extras = MissileManager.getMainHandBulletExtras(player);
         if (extras == null || !extras.missileData().isMissile()) {
@@ -144,8 +132,6 @@ public final class LockingTargetResolver {
         return extras;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isAiming(ServerPlayer player) {
         ShooterProperty property = ILivingShooterGetter.cgc$fromLivingEntity(player).cgc$getShooterProperty();
         return property != null && property.isAiming;

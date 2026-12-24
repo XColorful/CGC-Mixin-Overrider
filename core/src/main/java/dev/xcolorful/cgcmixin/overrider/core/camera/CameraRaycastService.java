@@ -26,8 +26,6 @@ public final class CameraRaycastService {
     private CameraRaycastService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static CameraTraceResult trace(ServerPlayer viewer) {
         return traceInternal(CameraViewStateManager.resolve(viewer), viewer);
     }
@@ -35,8 +33,6 @@ public final class CameraRaycastService {
     /**
      * 对任意实体视角射线追踪；服务端玩家复用 F17 相机状态，其他实体（子弹/生物）回退到自身眼位与视线方向。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static CameraTraceResult trace(net.minecraft.world.entity.Entity viewer) {
         if (viewer instanceof ServerPlayer player) {
             return trace(player);

@@ -20,16 +20,12 @@ public final class BulletRuntimeStates {
     private BulletRuntimeStates() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static BulletRuntimeState getOrCreate(Entity gunProjectile, int penetration) {
         synchronized (STATES) {
             return STATES.computeIfAbsent(gunProjectile, key -> new BulletRuntimeState(penetration));
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static BulletRuntimeState get(Entity gunProjectile) {
         synchronized (STATES) {
             return STATES.get(gunProjectile);
@@ -39,15 +35,11 @@ public final class BulletRuntimeStates {
     /**
      * 读取子弹当前剩余穿透值（F07 护盾判定使用），无运行时状态时回退到静态 {@code extras.penetration}。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getRemainingPenetration(Entity gunProjectile, int fallback) {
         BulletRuntimeState state = get(gunProjectile);
         return state != null ? state.penetration : fallback;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void markSpawnEventFired(Entity gunProjectile, int penetration) {
         if (gunProjectile == null) {
             return;
@@ -55,16 +47,12 @@ public final class BulletRuntimeStates {
         getOrCreate(gunProjectile, penetration).spawnEventFired = true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void remove(Entity gunProjectile) {
         synchronized (STATES) {
             STATES.remove(gunProjectile);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         synchronized (STATES) {
             STATES.clear();

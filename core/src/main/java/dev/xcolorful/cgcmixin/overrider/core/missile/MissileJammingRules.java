@@ -51,8 +51,6 @@ public final class MissileJammingRules {
     private MissileJammingRules() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static synchronized void clearCaches() {
         LOCAL_CACHE.clear();
         lastGlobalLines = Collections.emptyList();
@@ -62,8 +60,6 @@ public final class MissileJammingRules {
     /**
      * 获取当前全局规则（配置列表变化时重新解析）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<Rule> getGlobalRules() {
         List<String> lines = ServerConfig.getJammingEntities();
         if (!lines.equals(lastGlobalLines)) {
@@ -81,8 +77,6 @@ public final class MissileJammingRules {
     /**
      * 解析导弹当前使用的干扰规则：先应用全局规则，再合并枪械局部规则。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<Rule> resolve(IGunProjectile iGunProjectile, Entity gunProjectile) {
         List<Rule> global = getGlobalRules();
         GunData gunData = resolveGunData(iGunProjectile, gunProjectile);
@@ -111,8 +105,6 @@ public final class MissileJammingRules {
         return Collections.unmodifiableList(merged);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable GunData resolveGunData(IGunProjectile iGunProjectile, Entity gunProjectile) {
         GunIndexInstance index = iGunProjectile.getGunIndexInstanceCache();
         if (index == null) {
@@ -121,8 +113,6 @@ public final class MissileJammingRules {
         return index == null ? null : index.getGunData();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<Rule> getLocalRules(GunData gunData) {
         GunExtraHolder holder = Extras.getGunExtras(gunData);
         List<String> lines = holder.jammingEntities();
@@ -132,8 +122,6 @@ public final class MissileJammingRules {
         return Collections.unmodifiableList(parseRules(lines));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<Rule> parseRules(List<String> lines) {
         Map<String, Rule> parsed = new LinkedHashMap<>();
         for (String line : lines) {
@@ -145,8 +133,6 @@ public final class MissileJammingRules {
         return new ArrayList<>(parsed.values());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Rule parseRule(@Nullable String line) {
         if (line == null) {
             return null;
@@ -167,7 +153,7 @@ public final class MissileJammingRules {
             return null;
         }
         boolean tag = parts[0].startsWith("#");
-        ResourceLocation id = ResourceLocation.tryParse(tag ? parts[0].substring(1) : parts[0]);
+        var id = ResourceLocation.tryParse(tag ? parts[0].substring(1) : parts[0]);
         if (id == null) {
             return null;
         }

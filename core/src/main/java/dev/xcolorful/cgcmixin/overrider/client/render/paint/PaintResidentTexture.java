@@ -33,8 +33,6 @@ public final class PaintResidentTexture extends DynamicTexture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void requestPbr() {
         if (pbrRequest != null) {
             pbrRequest.run();
@@ -42,37 +40,25 @@ public final class PaintResidentTexture extends DynamicTexture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public PaintPbr.Sources pbr() {
         return pbr;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public AbstractTexture normal() { return normal; }
-    @NeedHumanReview
-    @PureAiGenerated
     public AbstractTexture specular() { return specular; }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override public void setFilter(boolean blur, boolean mipmap) {
         super.setFilter(blur, mipmap);
         if (normal != null) normal.setFilter(blur, mipmap);
         if (specular != null) specular.setFilter(blur, mipmap);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override public void close() {
         // DynamicTexture.close skips releaseId when its CPU image is already absent.
         super.close();
         releaseId();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override public void releaseId() {
         if (!RenderSystem.isOnRenderThread()) {
             RenderSystem.recordRenderCall(this::releaseId);
@@ -91,8 +77,6 @@ public final class PaintResidentTexture extends DynamicTexture {
             super(image);
             setPixels(null);
         }
-        @NeedHumanReview
-        @PureAiGenerated
         @Override public void close() {
                 releaseId();
         }

@@ -14,8 +14,6 @@ import dev.xcolorful.cgcmixin.overrider.core.extras.Flashlight;
 @PureAiGenerated
 public record FlashlightData(boolean firstPerson, float range, float angle, float luminance) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static FlashlightData from(Flashlight flashlight, boolean firstPerson) {
         return new FlashlightData(firstPerson, flashlight.range(), flashlight.angle(), flashlight.luminance());
     }

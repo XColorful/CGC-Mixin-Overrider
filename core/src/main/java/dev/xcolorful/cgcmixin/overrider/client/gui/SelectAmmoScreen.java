@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.gui;
 
+import org.jetbrains.annotations.Nullable;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -9,7 +10,7 @@ import dev.xcolorful.cgcmixin.overrider.core.ammo.GunAmmoInventory;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageSwitchAmmo;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.gun.C2SMessageSwitchAmmo;
 import dev.xcolorful.customgun.core.api.item.AmmoProperty;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.builder.AmmoBuilder;
@@ -20,7 +21,7 @@ import dev.xcolorful.customgun.core.api.resource.ResourceTag;
 import dev.xcolorful.customgun.core.init.registry.ModItems;
 import dev.xcolorful.customgun.core.resource.data.data.GunData;
 import dev.xcolorful.customgun.core.resource.instance.data.AmmoIndexInstance;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -50,41 +51,39 @@ public final class SelectAmmoScreen extends Screen {
     private static final int OUTER_RADIUS = RADIUS + 32;
     private static final int SEGMENTS_PER_SLOT = 20;
 
-    private final List<ResourceLocation> ammoIds = new ArrayList<>();
+    private final List<ResourceLocation> ammoLocations = new ArrayList<>();
     private int selectedIndex = -1;
     private boolean confirmed;
 
-    public SelectAmmoScreen(List<ResourceLocation> ammoIds) {
+    public SelectAmmoScreen(List<ResourceLocation> ammoLocations) {
         super(Component.translatable("screen.cgcmoverrider.select_ammo"));
-        this.ammoIds.addAll(ammoIds);
+        this.ammoLocations.addAll(ammoLocations);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         this.selectedIndex = -1;
-        if (this.ammoIds.isEmpty()) {
+        if (this.ammoLocations.isEmpty()) {
             return;
         }
         int centerX = this.width / 2;
         int centerY = this.height / 2;
-        double angleStep = 2.0 * Math.PI / this.ammoIds.size();
+        double angleStep = 2.0 * Math.PI / this.ammoLocations.size();
 
         LocalPlayer player = Minecraft.getInstance().player;
         ItemStack mainHand = player == null ? ItemStack.EMPTY : player.getMainHandItem();
-        IGun iGun = IGunGetter.fromItemStack(mainHand);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(mainHand);
         GunData gunData = GunExtraAmmoResolver.getGunData(mainHand);
-        ResourceLocation currentAmmoId = GunExtraAmmoResolver.getCurrentAmmoId(gunData, mainHand);
+        var currentAmmoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(gunData, mainHand);
         int currentAmmoAmount = 0;
         if (iGun != null && gunData != null) {
             currentAmmoAmount = iGun.getMagAmmoCount(mainHand)
                     + (gunData.getBoltType() != BoltType.OPEN_BOLT ? iGun.getBarrelAmmoCount(mainHand) : 0);
         }
 
-        for (int i = 0; i < this.ammoIds.size(); i++) {
-            ResourceLocation ammoId = this.ammoIds.get(i);
+        for (int i = 0; i < this.ammoLocations.size(); i++) {
+            var ammoLocation = this.ammoLocations.get(i);
             double startAngle = angleStep * i - Math.PI / 2.0 - angleStep / 2.0;
             double endAngle = startAngle + angleStep;
             boolean isSelected = isMouseOverSlot(mouseX, mouseY, centerX, centerY, startAngle, endAngle);
@@ -98,7 +97,7 @@ public final class SelectAmmoScreen extends Screen {
             int x = (int) (centerX + RADIUS * Math.cos(itemAngle));
             int y = (int) (centerY + RADIUS * Math.sin(itemAngle));
             ItemStack ammoItem = AmmoBuilder.create(ModItems.AMMO.get())
-                    .setProperty(AmmoProperty.AMMO_LOCATION, ResourceLocation.class, ammoId)
+                    .setProperty(AmmoProperty.AMMO_LOCATION, ResourceLocation.class, ammoLocation)
                     .build();
             graphics.pose().pushPose();
             graphics.pose().translate(x, y, 0.0);
@@ -110,11 +109,11 @@ public final class SelectAmmoScreen extends Screen {
             if (player != null && player.isCreative()) {
                 amount = 9999;
             } else {
-                int stock = player == null ? 0 : GunAmmoInventory.countAmmo(player, ammoId).amount();
+                int stock = player == null ? 0 : GunAmmoInventory.countAmmo(player, ammoLocation).amount();
                 if (stock >= 9999) {
                     amount = 9999;
                 } else {
-                    amount = (ammoId.equals(currentAmmoId) ? currentAmmoAmount : 0) + stock;
+                    amount = (ammoLocation.equals(currentAmmoLocation) ? currentAmmoAmount : 0) + stock;
                 }
             }
             String amountText = String.valueOf(amount);
@@ -123,7 +122,7 @@ public final class SelectAmmoScreen extends Screen {
             graphics.drawString(this.font, amountText, x - textWidth / 2, y + 12, amountColor, true);
 
             if (isSelected) {
-                String name = getAmmoDisplayName(ammoItem, ammoId);
+                String name = getAmmoDisplayName(ammoItem, ammoLocation);
                 int nameWidth = this.font.width(name);
                 graphics.drawString(this.font, name, this.width / 2 - nameWidth / 2,
                         this.height - 56, amountColor, true);
@@ -131,10 +130,8 @@ public final class SelectAmmoScreen extends Screen {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    private static String getAmmoDisplayName(ItemStack ammoItem, ResourceLocation ammoId) {
-        AmmoIndexInstance indexInstance = ResourceApi.getAmmoIndexInstance(ammoId);
+    private static String getAmmoDisplayName(ItemStack ammoItem, ResourceLocation ammoLocation) {
+        AmmoIndexInstance indexInstance = ResourceApi.getAmmoIndexInstance(ammoLocation);
         String raw;
         if (indexInstance != null) {
             raw = Component.translatable(indexInstance.getPojo().getNameLang()).getString();
@@ -144,8 +141,6 @@ public final class SelectAmmoScreen extends Screen {
         return ChatFormatting.stripFormatting(raw);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isMouseOverSlot(int mouseX, int mouseY, int centerX, int centerY,
                                            double startAngle, double endAngle) {
         double dx = mouseX - centerX;
@@ -173,8 +168,6 @@ public final class SelectAmmoScreen extends Screen {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         if (button == 0) {
             this.confirmSelection();
@@ -183,15 +176,13 @@ public final class SelectAmmoScreen extends Screen {
         return super.mouseReleased(mouseX, mouseY, button);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void confirmSelection() {
         if (this.confirmed) {
             return;
         }
         this.confirmed = true;
-        if (this.selectedIndex >= 0 && this.selectedIndex < this.ammoIds.size()) {
-            ResourceLocation target = this.ammoIds.get(this.selectedIndex);
+        if (this.selectedIndex >= 0 && this.selectedIndex < this.ammoLocations.size()) {
+            var target = this.ammoLocations.get(this.selectedIndex);
             if (target != null && !target.equals(ResourceTag.NULL_LOCATION)) {
                 SendUtils.sendMessageToServer(new C2SMessageSwitchAmmo(target));
             }
@@ -200,14 +191,10 @@ public final class SelectAmmoScreen extends Screen {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isPauseScreen() {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void drawSector(org.joml.Matrix4f matrix, int centerX, int centerY,
                                    double startRad, double endRad, int color) {
         Tesselator tesselator = Tesselator.getInstance();

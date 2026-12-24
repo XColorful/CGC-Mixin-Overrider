@@ -24,8 +24,6 @@ public record HookData(
         float accelerationPerTick
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static HookData parse(@Nullable JsonObject raw, String context) {
         JsonObject object = raw == null ? new JsonObject() : raw;
         return new HookData(

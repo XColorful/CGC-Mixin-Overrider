@@ -6,10 +6,10 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.extras.HookData;
 import dev.xcolorful.cgcmixin.overrider.core.hook.HookInstance;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageReleaseHook;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.hook.C2SMessageReleaseHook;
 import dev.xcolorful.customgun.client.api.event.IRenderLevelStageEvent;
 import dev.xcolorful.customgun.client.api.event.RenderLevelStage;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
@@ -29,7 +29,7 @@ import java.util.List;
 /**
  * 客户端钩爪状态与渲染（对应上游 {@code client/.../render/HookManager.kt} 的简化适配）：
  * <ul>
- *     <li>接收 {@link dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageHook} 维护本地连接列表；</li>
+ *     <li>接收 {@link dev.xcolorful.cgcmixin.overrider.core.network.message.hook.S2CMessageHook} 维护本地连接列表；</li>
  *     <li>在 CGC {@code RENDER_LEVEL_STAGE_EVENT} 的 {@code AFTER_ENTITIES} 阶段渲染绳索
  *     （原版 {@link RenderType#leash()}）与线框钩头（原版 {@link RenderType#lines()}）；</li>
  *     <li>提供 {@link #requestRelease()} 供后续 F14/F15 按键或动作调用发送释放请求。</li>
@@ -61,8 +61,6 @@ public final class ClientHookManager {
     private record ClientHookBlock(LivingEntity from, Vec3 to, HookData data) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void processHook(HookInstance hook) {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) {
@@ -97,14 +95,10 @@ public final class ClientHookManager {
     /**
      * 请求服务端释放本地玩家发出的全部钩爪（供后续 F14/F15 按键或技能动作调用）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void requestRelease() {
         SendUtils.sendMessageToServer(new C2SMessageReleaseHook());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         HOOK_ENTITIES.clear();
         HOOK_BLOCKS.clear();
@@ -113,8 +107,6 @@ public final class ClientHookManager {
     /**
      * 在 {@code AFTER_ENTITIES} 阶段绘制所有钩爪绳索与钩头线框；客户端相机与维度切换后自动清理失效连接。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void render(IRenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStage.AFTER_ENTITIES) {
             return;
@@ -159,8 +151,6 @@ public final class ClientHookManager {
         bufferSource.endBatch(RenderType.lines());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isHookValid(ClientLevel level, LivingEntity from, LivingEntity to) {
         if (from == null || from.level() != level || !from.isAlive()) {
             return false;
@@ -171,8 +161,6 @@ public final class ClientHookManager {
     /**
      * 采样起点/终点方块光与天空光，顺序为 {起点方块光, 终点方块光, 起点天空光, 终点天空光}。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static int[] sampleLights(ClientLevel level, Vec3 start, Vec3 end) {
         BlockPos startPos = BlockPos.containing(start);
         BlockPos endPos = BlockPos.containing(end);
@@ -184,8 +172,6 @@ public final class ClientHookManager {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderRope(PoseStack poseStack, VertexConsumer consumer, Vec3 start, Vec3 end,
                                    int startBlockLight, int endBlockLight,
                                    int startSkyLight, int endSkyLight) {
@@ -214,8 +200,6 @@ public final class ClientHookManager {
      * 与上游钩爪绳索相同的双顶点条带几何：{@code thickness} 为第一顶点纵向偏移，第二顶点为
      * {@code ROPE_WIDTH - thickness}。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static void addRopeVertexPair(VertexConsumer consumer, Matrix4f matrix,
                                           double dx, double dy, double dz,
                                           int startBlockLight, int endBlockLight,
@@ -242,8 +226,6 @@ public final class ClientHookManager {
     /**
      * 以原版线框绘制小型钩头方块。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderHookHead(PoseStack poseStack, VertexConsumer consumer, Vec3 center) {
         poseStack.pushPose();
         poseStack.translate((float) center.x, (float) center.y, (float) center.z);
@@ -264,8 +246,6 @@ public final class ClientHookManager {
         poseStack.popPose();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void drawLine(VertexConsumer consumer, Matrix4f matrix, float[] from, float[] to) {
         float dx = to[0] - from[0];
         float dy = to[1] - from[1];

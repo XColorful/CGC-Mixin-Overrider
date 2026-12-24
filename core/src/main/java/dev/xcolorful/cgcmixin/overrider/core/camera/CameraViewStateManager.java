@@ -2,11 +2,11 @@ package dev.xcolorful.cgcmixin.overrider.core.camera;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageCameraControl;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageViewState;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageRemoteCamera;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.C2SMessageCameraControl;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.C2SMessageViewState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.S2CMessageRemoteCamera;
 import dev.xcolorful.customgun.CustomGun;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -57,8 +57,6 @@ public final class CameraViewStateManager {
 
     // --------Client view state--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void update(ServerPlayer player, C2SMessageViewState packet) {
         if (player == null || packet == null || packet.source() == C2SMessageViewState.Source.PLAYER) {
             return;
@@ -110,8 +108,6 @@ public final class CameraViewStateManager {
                 serverTick);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void handleControl(ServerPlayer player, C2SMessageCameraControl packet) {
         if (player == null || packet == null) {
             return;
@@ -140,8 +136,6 @@ public final class CameraViewStateManager {
 
     // --------Camera path--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable CameraPathSession startCameraPath(ServerPlayer player, List<CameraPath> paths) {
         if (player == null || paths == null) {
             return null;
@@ -186,8 +180,6 @@ public final class CameraViewStateManager {
         return session;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearCameraPath(ServerPlayer player) {
         if (player == null) {
             return;
@@ -203,8 +195,6 @@ public final class CameraViewStateManager {
         state.cameraPathSession = null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable CameraPathSession getCameraPathSession(ServerPlayer player) {
         PlayerState state = player == null ? null : STATES.get(player.getUUID());
         return state == null ? null : state.cameraPathSession;
@@ -245,8 +235,6 @@ public final class CameraViewStateManager {
 
     // --------Remote camera--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean startRemoteCamera(ServerPlayer player, int entityId, boolean allowMove,
                                             boolean allowRotate, int durationTicks) {
         if (player == null || !player.isAlive()) {
@@ -267,8 +255,6 @@ public final class CameraViewStateManager {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean stopRemoteCamera(ServerPlayer player, boolean notifyClient) {
         if (player == null) {
             return false;
@@ -293,8 +279,6 @@ public final class CameraViewStateManager {
         return hadSession;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable RemoteCameraSession getRemoteCameraSession(ServerPlayer player) {
         PlayerState state = player == null ? null : STATES.get(player.getUUID());
         return state == null ? null : state.remoteCamera;
@@ -302,8 +286,6 @@ public final class CameraViewStateManager {
 
     // --------Lifecycle / tick--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear(ServerPlayer player) {
         if (player == null) {
             return;
@@ -314,22 +296,16 @@ public final class CameraViewStateManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void discardPlayer(ServerPlayer player) {
         if (player != null) {
             STATES.remove(player.getUUID());
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearAll() {
         STATES.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onServerTick() {
         MinecraftServer server = CustomGun.getMinecraftServer();
         if (server == null) {
@@ -369,8 +345,6 @@ public final class CameraViewStateManager {
     /**
      * 解析玩家当前观察视角（供 F13 相机射线条件与 {@link CameraRaycastService} 使用）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static CameraView resolve(ServerPlayer player) {
         PlayerState state = STATES.get(player.getUUID());
         long serverTick = currentTick(player);

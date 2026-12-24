@@ -23,8 +23,6 @@ public final class PaintAttachmentMaterials {
     private PaintAttachmentMaterials() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation textureKey(ItemStack gun, ResourceLocation gunTexture) {
         if (gunTexture == null) {
             return new ResourceLocation("cgcmoverrider", "paint/material/empty");
@@ -32,13 +30,13 @@ public final class PaintAttachmentMaterials {
         if (gun == null || gun.isEmpty()) {
             return gunTexture;
         }
-        ResourceLocation override = TextureOverrideResolver.resolveStaticOverride(gun);
+        var override = TextureOverrideResolver.resolveStaticOverride(gun);
         if (override != null) {
             return override;
         }
         List<ResourceLocation> materials = new ArrayList<>();
         materials.add(gunTexture);
-        for (ResourceLocation attachmentLocation : PaintAttachmentSelection.installedAttachments(gun)) {
+        for (var attachmentLocation : PaintAttachmentSelection.installedAttachments(gun)) {
             PaintResources.Attachment attachment = PaintResources.attachment(attachmentLocation);
             if (attachment != null && attachment.near() != null) {
                 materials.add(attachment.near().original());

@@ -2,9 +2,9 @@ package dev.xcolorful.cgcmixin.overrider.core.shake;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageShake;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageStopShake;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.shake.S2CMessageShake;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.shake.S2CMessageStopShake;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -20,8 +20,6 @@ public final class OverriderShakeService {
     private OverriderShakeService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void triggerShake(ServerPlayer player, ShakeSpec spec) {
         SendUtils.sendMessageToPlayer(player, new S2CMessageShake(
                 spec.amplitudeYRot(),
@@ -35,8 +33,6 @@ public final class OverriderShakeService {
         ));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void stopShake(ServerPlayer player) {
         SendUtils.sendMessageToPlayer(player, new S2CMessageStopShake());
     }

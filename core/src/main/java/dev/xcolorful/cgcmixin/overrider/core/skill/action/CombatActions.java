@@ -105,17 +105,13 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
-            ResourceLocation parsedDamageType = ResourceLocation.tryParse(this.damageType);
+            var parsedDamageType = ResourceLocation.tryParse(this.damageType);
             if (parsedDamageType == null) {
                 parsedDamageType = CustomGun.getMcRegistry().createResourceLocation("minecraft:in_wall");
             }
@@ -154,15 +150,11 @@ public final class CombatActions {
             this.data = List.of(data);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private ExpressionInstanceHolder prepare(SkillContext context) {
             this.instances = ExpressionData.createList(this.data, context);
             return this;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private dev.xcolorful.cgcmixin.overrider.core.skill.expression.ExpressionValue value(
                 int index, SkillContext context, @Nullable Entity target) {
             return this.instances.get(index).get(context, target);
@@ -187,15 +179,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -232,15 +220,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             if (!this.triggerAnimation && !this.warnedAnimation) {
                 this.warnedAnimation = true;
@@ -297,8 +281,6 @@ public final class CombatActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static @Nullable RotationSpec parseRotation(@Nullable YamlNode node) {
             if (node == null || node.isNull()) {
                 return null;
@@ -322,15 +304,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             String sourceIdentifier = this.identifier != null ? this.identifier
                     : "cgcmoverrider_anon_" + Integer.toHexString(System.identityHashCode(this));
@@ -362,8 +340,6 @@ public final class CombatActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private boolean handleRotation(List<Entity> targets, String sourceIdentifier) {
             if (this.status == null && this.duration == null) {
                 return this.rotation != null;
@@ -412,15 +388,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -461,15 +433,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -508,15 +476,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -576,15 +540,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -593,7 +553,7 @@ public final class CombatActions {
             SelectorInstance indirectInstance = new SelectorInstance(this.indirectFrom);
             indirectInstance.prepare(context);
             var amountInstance = this.amount.create(context);
-            ResourceLocation parsedType = ResourceLocation.tryParse(this.type);
+            var parsedType = ResourceLocation.tryParse(this.type);
             for (Entity target : selectorInstance.getTargets(context)) {
                 if (this.cooldownGroup != null
                         && !HurtCooldownManager.tryAcquire(target, this.cooldownGroup, this.cooldown)) {
@@ -632,15 +592,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -693,22 +649,18 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
-            ResourceLocation gunId = ResourceLocation.tryParse(this.gunId);
-            if (gunId == null) {
+            var gunLocation = ResourceLocation.tryParse(this.gunId);
+            if (gunLocation == null) {
                 CustomGun.LOGGER.warn("[cgcmoverrider] GenerateBullet invalid gunId '{}'", this.gunId);
                 return;
             }
-            GunIndexInstance gunIndex = ResourceApi.getGunIndexInstance(gunId);
+            GunIndexInstance gunIndex = ResourceApi.getGunIndexInstance(gunLocation);
             if (gunIndex == null) {
                 CustomGun.LOGGER.warn("[cgcmoverrider] GenerateBullet unknown gun '{}'", this.gunId);
                 return;
@@ -719,11 +671,11 @@ public final class CombatActions {
             shooterSelector.prepare(context);
             SelectorInstance missileSelector = new SelectorInstance(this.missileTarget);
             missileSelector.prepare(context);
-            ResourceLocation displayLocation = gunIndex.getPojo().getDisplayIndexLocation();
+            var displayLocation = gunIndex.getPojo().getDisplayIndexLocation();
             if (displayLocation == null) {
                 displayLocation = ResourceTag.NULL_LOCATION;
             }
-            ResourceLocation ammoLocation = gunData.getAmmoLocation();
+            var ammoLocation = gunData.getAmmoLocation();
             if (ammoLocation == null) {
                 ammoLocation = ResourceTag.NULL_LOCATION;
             }
@@ -759,7 +711,7 @@ public final class CombatActions {
                 // 以 null 射手构造，避免将射手主手配件/脚本修饰带入直接生成的子弹；
                 // 构造完成后再写入 owner，保持与上游使用 gunData.bulletData 基础数据的行为一致。
                 GunProjectile projectile = GunProjectile.create(ModEntities.GUN_PROJECTILE.get(), level,
-                        spawnPos, null, gunId, displayLocation, ammoLocation);
+                        spawnPos, null, gunLocation, displayLocation, ammoLocation);
                 projectile.setOwner(living);
                 IGunProjectile iGunProjectile = IGunProjectileGetter.fromGunProjectile(projectile);
                 if (iGunProjectile == null) {
@@ -776,7 +728,7 @@ public final class CombatActions {
                 level.addFreshEntity(projectile);
                 if (this.soundDistance > 0) {
                     String soundType = this.silenceSound ? SoundManager.SILENCE_3P_SOUND : SoundManager.SHOOT_3P_SOUND;
-                    SoundManager.sendSoundToNearby(living, this.soundDistance, gunId, displayLocation,
+                    SoundManager.sendSoundToNearby(living, this.soundDistance, gunLocation, displayLocation,
                             soundType, 0.8f, 0.9f + random.nextFloat() * 0.125f);
                 }
                 BulletExtraHolder extras = Extras.getBulletExtras(bulletData);
@@ -789,8 +741,6 @@ public final class CombatActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static double parseDoubleOr(String text, double fallback) {
             if (text == null || text.isBlank()) {
                 return fallback;

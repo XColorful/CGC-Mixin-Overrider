@@ -16,29 +16,21 @@ public class StringScoreData extends ScoreData<String> {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected int tagType() {
         return Tag.TAG_STRING;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected String getDefaultValue() {
         return "";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected String get(CompoundTag dataTag, String uuid) {
         return dataTag.getString(uuid);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void set(CompoundTag dataTag, String uuid, String value) {
         dataTag.putString(uuid, value);
     }

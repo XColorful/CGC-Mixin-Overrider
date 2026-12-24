@@ -13,15 +13,13 @@ import org.jetbrains.annotations.Nullable;
 @NeedHumanReview
 @PureAiGenerated
 public record UnderBarrel(
-        @Nullable ResourceLocation gunId,
+        @Nullable ResourceLocation gunLocation,
         @Nullable String gunDisplayNamespace,
         String gunDisplayPrefix,
         boolean ignoreSilencer,
         float animationLockTime
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static UnderBarrel parse(JsonObject raw, String context) {
         return new UnderBarrel(
                 ExtrasJson.getResourceLocation(raw, "gun", context),
@@ -32,9 +30,7 @@ public record UnderBarrel(
         );
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public @Nullable ResourceLocation getDisplayId(@Nullable ResourceLocation original) {
+    public @Nullable ResourceLocation getDisplayLocation(@Nullable ResourceLocation original) {
         if (original == null) {
             return null;
         }

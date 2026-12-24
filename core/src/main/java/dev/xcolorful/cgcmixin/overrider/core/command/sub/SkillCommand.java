@@ -1,9 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.core.command.sub;
 
+import dev.xcolorful.customgun.core.api.minecraft.command.CommandArgument;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
@@ -19,7 +17,6 @@ import dev.xcolorful.cgcmixin.overrider.core.skill.reload.SkillReloadResult;
 import dev.xcolorful.customgun.CustomGun;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;
@@ -37,8 +34,6 @@ public final class SkillCommand {
     private SkillCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("skill")
                 .then(Commands.literal("reload")
@@ -64,50 +59,50 @@ public final class SkillCommand {
                             return Command.SINGLE_SUCCESS;
                         }))
                 .then(Commands.literal("trigger")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("trigger", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("trigger", CommandArgument._word())
                                         .executes(context -> trigger(context.getSource(),
-                                                EntityArgument.getPlayer(context, "player"),
-                                                StringArgumentType.getString(context, "trigger"), -1, false))
-                                        .then(Commands.argument("magicNum", IntegerArgumentType.integer(-1))
+                                                CommandArgument.getPlayer(context, "player"),
+                                                CommandArgument.getString(context, "trigger"), -1, false))
+                                        .then(Commands.argument("magicNum", CommandArgument._int(-1))
                                                 .executes(context -> trigger(context.getSource(),
-                                                        EntityArgument.getPlayer(context, "player"),
-                                                        StringArgumentType.getString(context, "trigger"),
-                                                        IntegerArgumentType.getInteger(context, "magicNum"), false))))))
+                                                        CommandArgument.getPlayer(context, "player"),
+                                                        CommandArgument.getString(context, "trigger"),
+                                                        CommandArgument.getInteger(context, "magicNum"), false))))))
                 .then(Commands.literal("reverse")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("trigger", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("trigger", CommandArgument._word())
                                         .executes(context -> trigger(context.getSource(),
-                                                EntityArgument.getPlayer(context, "player"),
-                                                StringArgumentType.getString(context, "trigger"), -1, true))
-                                        .then(Commands.argument("magicNum", IntegerArgumentType.integer(-1))
+                                                CommandArgument.getPlayer(context, "player"),
+                                                CommandArgument.getString(context, "trigger"), -1, true))
+                                        .then(Commands.argument("magicNum", CommandArgument._int(-1))
                                                 .executes(context -> trigger(context.getSource(),
-                                                        EntityArgument.getPlayer(context, "player"),
-                                                        StringArgumentType.getString(context, "trigger"),
-                                                        IntegerArgumentType.getInteger(context, "magicNum"), true))))))
+                                                        CommandArgument.getPlayer(context, "player"),
+                                                        CommandArgument.getString(context, "trigger"),
+                                                        CommandArgument.getInteger(context, "magicNum"), true))))))
                 .then(Commands.literal("cancel")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("skill", StringArgumentType.word())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("skill", CommandArgument._word())
                                         .executes(context -> cancel(context.getSource(),
-                                                EntityArgument.getPlayer(context, "player"),
-                                                StringArgumentType.getString(context, "skill"), 0, false))
-                                        .then(Commands.argument("duration", IntegerArgumentType.integer(0))
+                                                CommandArgument.getPlayer(context, "player"),
+                                                CommandArgument.getString(context, "skill"), 0, false))
+                                        .then(Commands.argument("duration", CommandArgument._int(0))
                                                 .executes(context -> cancel(context.getSource(),
-                                                        EntityArgument.getPlayer(context, "player"),
-                                                        StringArgumentType.getString(context, "skill"),
-                                                        IntegerArgumentType.getInteger(context, "duration"), false))
-                                                .then(Commands.argument("runRemaining", BoolArgumentType.bool())
+                                                        CommandArgument.getPlayer(context, "player"),
+                                                        CommandArgument.getString(context, "skill"),
+                                                        CommandArgument.getInteger(context, "duration"), false))
+                                                .then(Commands.argument("runRemaining", CommandArgument._bool())
                                                         .executes(context -> cancel(context.getSource(),
-                                                                EntityArgument.getPlayer(context, "player"),
-                                                                StringArgumentType.getString(context, "skill"),
-                                                                IntegerArgumentType.getInteger(context, "duration"),
-                                                                BoolArgumentType.getBool(context, "runRemaining"))))))))
+                                                                CommandArgument.getPlayer(context, "player"),
+                                                                CommandArgument.getString(context, "skill"),
+                                                                CommandArgument.getInteger(context, "duration"),
+                                                                CommandArgument.getBool(context, "runRemaining"))))))))
                 .then(Commands.literal("eval")
-                        .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("expression", StringArgumentType.greedyString())
+                        .then(Commands.argument("player", CommandArgument._player())
+                                .then(Commands.argument("expression", CommandArgument._greedyString())
                                         .executes(context -> {
-                                            ServerPlayer player = EntityArgument.getPlayer(context, "player");
-                                            String expression = StringArgumentType.getString(context, "expression");
+                                            ServerPlayer player = CommandArgument.getPlayer(context, "player");
+                                            String expression = CommandArgument.getString(context, "expression");
                                             String value = ExpressionHelper.evaluate(expression, new SkillContext(player),
                                                     player, player, Map.of()).asString();
                                             OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.skill.eval", value);

@@ -2,8 +2,8 @@ package dev.xcolorful.cgcmixin.overrider.client.rotation;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageForceRotation;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageRotationState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.rotation.S2CMessageForceRotation;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.rotation.S2CMessageRotationState;
 import dev.xcolorful.cgcmixin.overrider.core.rotation.RotationLimit;
 import dev.xcolorful.cgcmixin.overrider.core.rotation.RotationMath;
 import net.minecraft.client.Minecraft;
@@ -59,8 +59,6 @@ public final class RotationController {
     private RotationController() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void acceptState(S2CMessageRotationState packet) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.level == null || packet.revision() <= revision) {
@@ -77,8 +75,6 @@ public final class RotationController {
         lease = LEASE_TICKS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void acceptForceRotation(S2CMessageForceRotation packet) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -99,8 +95,6 @@ public final class RotationController {
      *
      * @return true 表示已处理（原转向调用应被取消）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean turn(Entity entity, double yaw, double pitch) {
         if (applyingTurn) {
             return false;
@@ -130,8 +124,6 @@ public final class RotationController {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onClientTick() {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -173,8 +165,6 @@ public final class RotationController {
         lease = 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         clearLimits();
         revision = -1L;
@@ -182,14 +172,10 @@ public final class RotationController {
         applyingTurn = false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasLimits() {
         return !limits.isEmpty() && lease > 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isForcing() {
         return forceTask != null;
     }

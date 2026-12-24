@@ -42,8 +42,6 @@ public final class CustomDisplayManager {
     private CustomDisplayManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         CustomDisplayEntity.setServerTickDelegate(CustomDisplayManager::tickEntity);
         CustomDisplayEntity.setServerRemoveDelegate(CustomDisplayManager::onRemoveEntity);
@@ -51,8 +49,6 @@ public final class CustomDisplayManager {
         CustomDisplayEntity.setServerBroadcastDelegate(CustomDisplayManager::isBroadcastTo);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setParticleHook(@Nullable CustomDisplayParticleHook hook) {
         particleHook = hook;
     }
@@ -62,8 +58,6 @@ public final class CustomDisplayManager {
      *
      * @return 成功生成的实体；实体类型未注册或创建失败时返回 null
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable CustomDisplayEntity spawn(ServerLevel level, Vec3 position, float yaw, float pitch,
                                                      @Nullable Entity target, CustomDisplaySpec spec) {
         EntityType<CustomDisplayEntity> type = CustomDisplayEntity.getEntityType();
@@ -104,8 +98,6 @@ public final class CustomDisplayManager {
     /**
      * 便捷重载：以目标实体当前位置/朝向生成展示实体。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable CustomDisplayEntity spawnAt(Entity anchor, CustomDisplaySpec spec) {
         if (!(anchor.level() instanceof ServerLevel serverLevel)) {
             return null;
@@ -113,8 +105,6 @@ public final class CustomDisplayManager {
         return spawn(serverLevel, anchor.position(), anchor.getYRot(), anchor.getXRot(), anchor, spec);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void applySpec(CustomDisplayEntity entity, CustomDisplaySpec spec) {
         CompoundTag data = new CompoundTag();
         data.putString(CustomDisplayEntity.KEY_MODEL_ID, spec.modelId());
@@ -141,8 +131,6 @@ public final class CustomDisplayManager {
     /**
      * 更新已存在实体的同步渲染数据（动画、可见性、缩放等参数）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean update(CustomDisplayEntity entity, UnaryOperator<CompoundTag> updater) {
         if (entity.isRemoved()) {
             return false;
@@ -154,8 +142,6 @@ public final class CustomDisplayManager {
     /**
      * 请求移除展示实体并清理实例映射。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean remove(CustomDisplayEntity entity) {
         if (entity == null) {
             return false;
@@ -171,26 +157,18 @@ public final class CustomDisplayManager {
         return existed;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable CustomDisplayInstance getInstance(CustomDisplayEntity entity) {
         return INSTANCES.get(entity);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Map<CustomDisplayEntity, CustomDisplayInstance> getInstances() {
         return Collections.unmodifiableMap(new LinkedHashMap<>(INSTANCES));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isManaged(CustomDisplayEntity entity) {
         return INSTANCES.containsKey(entity);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void tickEntity(CustomDisplayEntity entity) {
         CustomDisplayInstance instance = INSTANCES.get(entity);
         if (instance == null) {
@@ -210,8 +188,6 @@ public final class CustomDisplayManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onRemoveEntity(CustomDisplayEntity entity) {
         boolean removed = INSTANCES.remove(entity) != null;
         if (removed) {
@@ -222,8 +198,6 @@ public final class CustomDisplayManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onDeath(CustomDisplayEntity entity) {
         CustomDisplayInstance instance = INSTANCES.get(entity);
         if (instance != null) {
@@ -231,8 +205,6 @@ public final class CustomDisplayManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Boolean isBroadcastTo(CustomDisplayEntity entity, Player player) {
         CustomDisplayInstance instance = INSTANCES.get(entity);
         if (instance == null || !(player instanceof ServerPlayer serverPlayer)) {
@@ -244,8 +216,6 @@ public final class CustomDisplayManager {
     /**
      * 服务端停止时清理映射（实体随世界卸载）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         INSTANCES.clear();
     }
@@ -253,8 +223,6 @@ public final class CustomDisplayManager {
     /**
      * 预留：外部（F14/F08）可自定义消费的实例回调包装。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static CustomDisplaySpec withCallbacks(CustomDisplaySpec spec,
                                                  @Nullable Predicate<ServerPlayer> viewers,
                                                  @Nullable Consumer<CustomDisplayEntity> onDeath) {

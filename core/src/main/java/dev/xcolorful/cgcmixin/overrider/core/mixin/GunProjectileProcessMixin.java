@@ -21,8 +21,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = GunProjectile.class, remap = false)
 public abstract class GunProjectileProcessMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "processTick", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$onProcessTickHead(IProjectileProcessRuntime.TickContext tickContext,
                                                  IGunProjectile iGunProjectile, Entity gunProjectile,

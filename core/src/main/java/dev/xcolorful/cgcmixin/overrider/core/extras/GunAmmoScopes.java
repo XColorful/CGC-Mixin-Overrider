@@ -30,8 +30,6 @@ public final class GunAmmoScopes {
     private GunAmmoScopes() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void pushAmmoLocation(ResourceLocation ammoLocation) {
         Deque<ResourceLocation> deque = AMMO_LOCATION_SCOPE.get();
         if (deque.size() >= MAX_DEPTH) {
@@ -40,8 +38,6 @@ public final class GunAmmoScopes {
         deque.push(ammoLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void popAmmoLocation() {
         Deque<ResourceLocation> deque = AMMO_LOCATION_SCOPE.get();
         if (!deque.isEmpty()) {
@@ -49,15 +45,11 @@ public final class GunAmmoScopes {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation peekAmmoLocation(ResourceLocation fallback) {
         Deque<ResourceLocation> deque = AMMO_LOCATION_SCOPE.get();
         return deque.isEmpty() ? fallback : deque.peek();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void pushBulletData(@Nullable _BulletData bulletData) {
         Deque<Optional<_BulletData>> deque = BULLET_DATA_SCOPE.get();
         if (deque.size() >= MAX_DEPTH) {
@@ -66,8 +58,6 @@ public final class GunAmmoScopes {
         deque.push(Optional.ofNullable(bulletData));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void popBulletData() {
         Deque<Optional<_BulletData>> deque = BULLET_DATA_SCOPE.get();
         if (!deque.isEmpty()) {
@@ -75,8 +65,6 @@ public final class GunAmmoScopes {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static _BulletData peekBulletData(_BulletData fallback) {
         Deque<Optional<_BulletData>> deque = BULLET_DATA_SCOPE.get();
         if (deque.isEmpty()) {

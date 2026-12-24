@@ -17,44 +17,30 @@ public final class RuntimeConfig {
     private RuntimeConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getDefaultBlockAimWhileReloading() {
         return defaultBlockAimWhileReloading;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setDefaultBlockAimWhileReloading(boolean value) {
         RuntimeConfig.defaultBlockAimWhileReloading = value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getEnablePaintSystem() {
         return enablePaintSystem;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setEnablePaintSystem(boolean value) {
         RuntimeConfig.enablePaintSystem = value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getEnableSurfaceSystem() {
         return enableSurfaceSystem;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setEnableSurfaceSystem(boolean value) {
         RuntimeConfig.enableSurfaceSystem = value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         defaultBlockAimWhileReloading = false;
         enablePaintSystem = true;

@@ -18,20 +18,14 @@ public final class PaintInteractionGuard {
     private PaintInteractionGuard() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void cancelInventory(int ticks) {
         inventoryCancelTicks = Math.max(0, ticks);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getInventoryCancelTicks() {
         return inventoryCancelTicks;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void tick() {
         int current = inventoryCancelTicks;
         if (current > 0) {
@@ -39,20 +33,14 @@ public final class PaintInteractionGuard {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldBlockInventoryInteraction() {
         return inventoryCancelTicks > 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldBlockInventoryScreen() {
         return inventoryCancelTicks > 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         inventoryCancelTicks = 0;
     }

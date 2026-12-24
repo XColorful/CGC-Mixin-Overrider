@@ -20,8 +20,6 @@ public final class IrisClientCompat {
     private IrisClientCompat() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static synchronized void init() {
         if (initialized) {
             return;
@@ -48,8 +46,6 @@ public final class IrisClientCompat {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isInitialized() {
         return initialized;
     }

@@ -43,57 +43,39 @@ public final class SkillScheduler {
             this.tickAction = tickAction;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public Skill getSkill() {
             return this.skill;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public @Nullable ServerPlayer getPlayer() {
             return this.player;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public int getTime() {
             return this.time;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public void setTime(int time) {
             this.time = Math.max(0, time);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean isCancelled() {
             return this.cancelled;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public void cancel() {
             this.cancelled = true;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public void runNow() {
             this.action.run();
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Task schedule(Skill skill, @Nullable ServerPlayer player, int delay, Runnable action) {
         return schedule(skill, player, delay, action, null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Task schedule(Skill skill, @Nullable ServerPlayer player, int delay, Runnable action,
                                 @Nullable Consumer<Task> tickAction) {
         Task task = new Task(skill, player, delay, action, tickAction);
@@ -101,8 +83,6 @@ public final class SkillScheduler {
         return task;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onServerTick() {
         List<Task> snapshot = new ArrayList<>(TASKS);
         for (Task task : snapshot) {
@@ -147,8 +127,6 @@ public final class SkillScheduler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void cancelForSkill(String skillName) {
         for (Task task : TASKS) {
             if (task.skill.getConfig().getName().equals(skillName)) {
@@ -158,8 +136,6 @@ public final class SkillScheduler {
         TASKS.removeIf(task -> task.cancelled);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void cancelForPlayer(ServerPlayer player, @Nullable String skillName, boolean runRemaining) {
         List<Task> snapshot = new ArrayList<>(TASKS);
         for (Task task : snapshot) {
@@ -181,8 +157,6 @@ public final class SkillScheduler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         TASKS.forEach(Task::cancel);
         TASKS.clear();

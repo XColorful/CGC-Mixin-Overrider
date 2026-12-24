@@ -63,15 +63,11 @@ public record CustomDisplaySpec(
     /**
      * 最小参数构造：仅指定模型、贴图与存在时长（tick，负数表示不自动消亡）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static CustomDisplaySpec basic(String modelId, String textureId, int life) {
         return new CustomDisplaySpec(modelId, textureId, null, null, 0, null,
                 life, 1.0f, true, null, null, null, null, false, null, null, null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public CustomDisplaySpec withAnimation(@Nullable String animationId, @Nullable String animationName,
                                            int animationDelay, @Nullable String deathAnimationName) {
         return new CustomDisplaySpec(modelId, textureId, animationId, animationName, animationDelay,
@@ -79,8 +75,6 @@ public record CustomDisplaySpec(
                 immuneTable, immuneExceptPlayer, entityName, viewers, onDeath);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public CustomDisplaySpec withVisibility(boolean visible, float scale) {
         return new CustomDisplaySpec(modelId, textureId, animationId, animationName, animationDelay,
                 deathAnimationName, life, scale, visible, dimensionWidth, dimensionHeight, maxHealth,

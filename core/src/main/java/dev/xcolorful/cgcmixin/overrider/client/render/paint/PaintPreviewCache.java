@@ -25,20 +25,14 @@ public final class PaintPreviewCache {
     private record Key(String kind, ResourceLocation display, ResourceLocation model,
                        ResourceLocation original, ResourceLocation mask) {}
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void begin(ItemStack preview) {
         stack = preview;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean matches(ItemStack candidate) {
         return candidate == stack;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static ResourceLocation resolve(String kind, ResourceLocation display, ResourceLocation model,
                                     ResourceLocation original, ResourceLocation mask, PaintInput input) {
         input.surface().owner().pin(input);
@@ -46,7 +40,7 @@ public final class PaintPreviewCache {
         PaintEntry entry = entries.get(key);
         if (entry == null) {
             boolean primary = kind.equals("gun") && !gunPreview;
-            ResourceLocation location = new ResourceLocation("cgcmoverrider",
+            var location = new ResourceLocation("cgcmoverrider",
                     primary ? "paint/preview" : "paint/preview/" + sequence++);
             entry = PaintEntry.create(location, input);
             entries.put(key, entry);
@@ -58,14 +52,10 @@ public final class PaintPreviewCache {
         return entry.location();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static Collection<PaintEntry> entries() {
         return entries.values();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         stack = null;
         if (!entries.isEmpty()) PaintExternalOwners.clear();

@@ -20,32 +20,22 @@ public final class PlayerExtrasClient {
     private PlayerExtrasClient() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         PlayerExtras.setClientDelegate(PlayerExtrasClient::getPlayerExtraData);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         data = new CompoundTag();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setData(@Nullable CompoundTag data) {
         PlayerExtrasClient.data = data == null ? new CompoundTag() : data;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static CompoundTag getData() {
         return data;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable CompoundTag getPlayerExtraData(LivingEntity player) {
         return player == Minecraft.getInstance().player ? data : null;
     }

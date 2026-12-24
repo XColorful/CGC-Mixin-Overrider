@@ -18,24 +18,18 @@ import org.spongepowered.asm.mixin.Unique;
 @Mixin(value = GunAnimStateContext.class, remap = false)
 public abstract class GunAnimationStateContextMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Unique
     public int getPlayerScoreInt(String scoreName) {
         LocalPlayer player = Minecraft.getInstance().player;
         return player == null ? 0 : GunScriptApiCommon.getPlayerScoreInt(player, scoreName);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Unique
     public float getPlayerScoreFloat(String scoreName) {
         LocalPlayer player = Minecraft.getInstance().player;
         return player == null ? 0.0f : GunScriptApiCommon.getPlayerScoreFloat(player, scoreName);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Unique
     public String getPlayerScoreString(String scoreName) {
         LocalPlayer player = Minecraft.getInstance().player;

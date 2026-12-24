@@ -53,15 +53,11 @@ public final class SkillFlags {
         this.strictSourceMode = strictSourceMode;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SkillFlags defaults() {
         return new SkillFlags(100, null, 0, 0, false, 0, 0, 0, "ALL_TRUE",
                 Set.of(ReverseTriggerCondition.NEED_TRIGGER_ONCE), false, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SkillFlags fromYaml(@Nullable YamlNode node) {
         if (node == null || node.isNull()) {
             return defaults();
@@ -119,74 +115,50 @@ public final class SkillFlags {
         return value == null ? fallback : value.asString(fallback);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getTriggerProbability() {
         return this.triggerProbability;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable String getCooldownGroup() {
         return this.cooldownGroup;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getCooldown() {
         return this.cooldown;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getKeepCheckTimes() {
         return this.keepCheckTimes;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isBypassFirstConditionCheck() {
         return this.bypassFirstConditionCheck;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getFrequency() {
         return this.frequency;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getRepeatTimes() {
         return this.repeatTimes;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getRepeatDelay() {
         return this.repeatDelay;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getConditionExpression() {
         return this.conditionExpression;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Set<ReverseTriggerCondition> getReverseTriggerConditions() {
         return this.reverseTriggerConditions;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isUseRegex() {
         return this.useRegex;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isStrictSourceMode() {
         return this.strictSourceMode;
     }

@@ -11,7 +11,5 @@ import dev.xcolorful.cgcmixin.overrider.core.skill.context.SkillContext;
 @PureAiGenerated
 public interface SkillCondition {
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean check(SkillContext context);
 }

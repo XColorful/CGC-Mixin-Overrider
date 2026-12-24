@@ -15,8 +15,6 @@ public final class DashEventHandlers {
     private DashEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(ICustomEventRegister register) {
         register.register(DashTickHandler.get(), EventType.SERVER_TICK_EVENT);
     }

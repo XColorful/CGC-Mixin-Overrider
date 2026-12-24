@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.overrider.client.render.surface;
 
+import dev.xcolorful.customgun.core.util.InventoryUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
@@ -70,8 +71,6 @@ public final class SurfaceBoneAnchor {
     private SurfaceBoneAnchor() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         SNAPSHOTS.clear();
         PATHS.clear();
@@ -80,8 +79,6 @@ public final class SurfaceBoneAnchor {
         equipmentFrame = -1;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void forget(@Nullable String id) {
         if (id == null) {
             SNAPSHOTS.clear();
@@ -90,8 +87,6 @@ public final class SurfaceBoneAnchor {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean mainFirstPerson(ItemStack stack, ItemDisplayContext context) {
         Minecraft mc = Minecraft.getInstance();
         return mc.player != null && mc.level != null && context == mainHandContext(mc.player)
@@ -99,35 +94,25 @@ public final class SurfaceBoneAnchor {
                 && IGunGetter.fromItemStack(stack) != null && !SurfaceRenderer.secondaryPass();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ItemDisplayContext mainHandContext(LocalPlayer player) {
         return player.getMainArm() == HumanoidArm.RIGHT
                 ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND : ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean beginDraw(ItemStack stack, ItemDisplayContext context, boolean firstPersonCall) {
         boolean previous = firstPersonDraw;
         firstPersonDraw = firstPersonCall && mainFirstPerson(stack, context);
         return previous;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void endDraw(boolean previous) {
         firstPersonDraw = previous;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean firstPersonDraw() {
         return firstPersonDraw;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean displays(SurfaceFeed feed) {
         return !feed.boneCamera() || firstPersonDraw && feed.cameraPose() != null;
     }
@@ -135,8 +120,6 @@ public final class SurfaceBoneAnchor {
     /**
      * 在完整原生动画更新之后、根节点摇摆/ADS 变换之前调用一次。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void capture(ItemStack stack, LocalPlayer player, float partialTick,
                                ItemDisplayContext context, GunModelObject model) {
         if (!mainFirstPerson(stack, context) || player != Minecraft.getInstance().player) {
@@ -194,8 +177,6 @@ public final class SurfaceBoneAnchor {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static @Nullable SurfaceCameraPose pose(String id, @Nullable String bone, SurfaceDefinition.Camera spec) {
         Minecraft mc = Minecraft.getInstance();
         Snapshot snapshot = SNAPSHOTS.get(id);
@@ -251,8 +232,6 @@ public final class SurfaceBoneAnchor {
                 spec.vision(), spec.shaders());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Equipment equipment() {
         if (equipmentFrame != SurfaceEngine.frame()) {
             equipmentFrame = SurfaceEngine.frame();
@@ -261,8 +240,6 @@ public final class SurfaceBoneAnchor {
         return frameEquipment;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Equipment readEquipment() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {
@@ -285,12 +262,12 @@ public final class SurfaceBoneAnchor {
             if (item.isEmpty()) {
                 item = gun.getBuiltinAttachment(stack, type);
             }
-            IAttachment api = IAttachmentGetter.fromItemStack(item);
+            @Nullable IAttachment api = IAttachmentGetter.fromItemStack(item);
             if (api == null) {
                 continue;
             }
-            ResourceLocation attachmentId = api.getAttachmentLocation(item);
-            ClientAttachmentIndexInstance index = ClientResourceApi.getClientAttachmentIndexInstance(attachmentId);
+            var attachmentLocation = api.getAttachmentLocation(item);
+            ClientAttachmentIndexInstance index = ClientResourceApi.getClientAttachmentIndexInstance(attachmentLocation);
             if (index == null || index.getAttachmentModel() == null) {
                 continue;
             }
@@ -300,11 +277,9 @@ public final class SurfaceBoneAnchor {
             }
             layers.add(new Layer(index.getAttachmentModel(), mount, 0.0f, -1.5f, 0.0f));
         }
-        return new Equipment(mc.player, mc.level, mc.player.getInventory().selected, model, List.copyOf(layers));
+        return new Equipment(mc.player, mc.level, InventoryUtils.getSelectedSlot(mc.player.getInventory()), model, List.copyOf(layers));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Path resolve(Equipment source, String name) {
         Layer match = null;
         BedrockPart bone = null;
@@ -336,8 +311,6 @@ public final class SurfaceBoneAnchor {
                 match, chain(bone), inverse);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<BedrockPart> chain(@Nullable BedrockPart leaf) {
         List<BedrockPart> chain = new ArrayList<>();
         for (BedrockPart part = leaf; part != null; part = part.getParent()) {
@@ -347,8 +320,6 @@ public final class SurfaceBoneAnchor {
         return List.copyOf(chain);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Matrix4f animated(List<BedrockPart> chain) {
         PoseStack pose = new PoseStack();
         for (BedrockPart part : chain) {

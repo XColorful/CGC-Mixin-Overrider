@@ -2,8 +2,8 @@ package dev.xcolorful.cgcmixin.overrider.core.storage;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSyncPlayerStorage;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.player.S2CMessageSyncPlayerStorage;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,14 +22,10 @@ public final class PlayerExtrasServer {
     private PlayerExtrasServer() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static CompoundTagScoreData getPlayerExtraScore() {
         return DataStorage.get().getOrCreateScore(DataType.COMPOUND_TAG, BUILTIN_PLAYER_EXTRA);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable CompoundTag getPlayerExtraData(LivingEntity player) {
         CompoundTagScoreData score = getPlayerExtraScore();
         if (!score.hasValue(player)) {
@@ -38,29 +34,21 @@ public final class PlayerExtrasServer {
         return score.getValue(player);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static CompoundTag getOrCreatePlayerExtraData(LivingEntity player) {
         return getPlayerExtraScore().getOrCreateValue(player);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setPlayerExtraData(LivingEntity player, CompoundTag value) {
         getPlayerExtraScore().setValue(player, value);
         notify(player, value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void notify(LivingEntity player, CompoundTag value) {
         if (player instanceof ServerPlayer serverPlayer) {
             SendUtils.sendMessageToPlayer(serverPlayer, new S2CMessageSyncPlayerStorage(value));
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void notify(LivingEntity player) {
         CompoundTag value = getPlayerExtraData(player);
         if (value != null) {
@@ -68,8 +56,6 @@ public final class PlayerExtrasServer {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         PlayerExtras.setServerDelegate(PlayerExtrasServer::getPlayerExtraData);
     }

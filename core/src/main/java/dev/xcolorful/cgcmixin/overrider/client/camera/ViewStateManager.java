@@ -3,10 +3,10 @@ package dev.xcolorful.cgcmixin.overrider.client.camera;
 import dev.xcolorful.cgcmixin.overrider.client.render.surface.SurfaceRenderer;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageViewState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.camera.C2SMessageViewState;
 import dev.xcolorful.customgun.client.api.event.IRenderLevelStageEvent;
 import dev.xcolorful.customgun.client.api.event.RenderLevelStage;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -28,8 +28,6 @@ public final class ViewStateManager {
     private ViewStateManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onRenderLevelStage(IRenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStage.AFTER_ENTITIES || SurfaceRenderer.isWorldPass()) {
             return;
@@ -66,15 +64,11 @@ public final class ViewStateManager {
                 sequence));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         lastSampleTick = Integer.MIN_VALUE;
         sequence = 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void invalidateSample() {
         lastSampleTick = Integer.MIN_VALUE;
     }

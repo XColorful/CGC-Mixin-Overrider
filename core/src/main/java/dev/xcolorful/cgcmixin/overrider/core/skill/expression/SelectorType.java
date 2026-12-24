@@ -30,14 +30,10 @@ public enum SelectorType {
         this.serializedName = serializedName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getSerializedName() {
         return this.serializedName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable SelectorType fromName(@Nullable String name) {
         if (name == null) {
             return null;

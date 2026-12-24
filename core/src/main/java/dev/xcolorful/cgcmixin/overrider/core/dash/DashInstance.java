@@ -62,50 +62,34 @@ public final class DashInstance {
         this.selfImpactDamage = selfImpactDamage;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LivingEntity getEntity() {
         return this.entity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public DashMode getMode() {
         return this.mode;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Vec3 getDirection() {
         return this.direction;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getSpeed() {
         return this.speed;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getDurationTicks() {
         return this.durationTicks;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getRemainingTicks() {
         return this.durationTicks > 0 ? Math.max(0, this.durationTicks - this.elapsedTicks) : -1;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getCooldownTicks() {
         return this.cooldownTicks;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isApplyEnvironment() {
         return this.applyEnvironment;
     }
@@ -113,8 +97,6 @@ public final class DashInstance {
     /**
      * 推进一个服务端 tick；返回 {@code false} 表示冲刺已结束（调用方负责移除并进入冷却）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean tick() {
         if (!this.entity.isAlive() || this.entity.isRemoved() || this.speed < MIN_SPEED
                 || (this.durationTicks > 0 && this.elapsedTicks >= this.durationTicks)) {
@@ -138,8 +120,6 @@ public final class DashInstance {
     /**
      * 结束冲刺时恢复 {@code BLINK} 修改的物理状态并清空速度；其他模式保留当前速度交由原版摩擦衰减。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public void finish() {
         if (this.mode == DashMode.BLINK) {
             this.entity.noPhysics = false;

@@ -18,14 +18,10 @@ public final class DefinitionScope {
     private DefinitionScope() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String getCurrent() {
         return CURRENT.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setCurrent(@Nullable String scope) {
         if (scope == null) {
             CURRENT.remove();
@@ -34,8 +30,6 @@ public final class DefinitionScope {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> T with(String scope, Supplier<T> block) {
         String previous = CURRENT.get();
         CURRENT.set(scope);
@@ -50,8 +44,6 @@ public final class DefinitionScope {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void with(String scope, Runnable block) {
         with(scope, () -> {
             block.run();

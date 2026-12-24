@@ -24,15 +24,11 @@ public final class ClientResourceReloadHooks extends SimplePreparableReloadListe
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected Void prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
         return null;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void apply(Void unused, ResourceManager resourceManager, ProfilerFiller profiler) {
         DynamicSoundManager.clearSoundResourceCache();
         TextureOverrideResolver.clearCache();

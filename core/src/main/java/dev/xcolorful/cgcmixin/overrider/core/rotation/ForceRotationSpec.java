@@ -21,8 +21,6 @@ public record ForceRotationSpec(float yaw, float pitch, boolean relative, int du
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ForceRotationSpec instant(float yaw, float pitch, boolean relative) {
         return new ForceRotationSpec(yaw, pitch, relative, 0);
     }

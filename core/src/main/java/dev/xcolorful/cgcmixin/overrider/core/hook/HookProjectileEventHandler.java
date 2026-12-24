@@ -33,22 +33,16 @@ public final class HookProjectileEventHandler implements ICustomEventHandler {
     private HookProjectileEventHandler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static HookProjectileEventHandler get() {
         return INSTANCE;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-hook-projectile";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         switch (eventType) {
             case PROJECTILE_HIT_ENTITY_EVENT -> {
@@ -65,8 +59,6 @@ public final class HookProjectileEventHandler implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onEntityHit(ProjectileHitEntityEvent event) {
         if (event.getLogicalSide().isClient()) {
             return;
@@ -95,8 +87,6 @@ public final class HookProjectileEventHandler implements ICustomEventHandler {
         event.setCanceled(true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onBlockHit(ProjectileHitBlockEvent event) {
         Entity gunProjectile = event.getGunProjectile();
         if (gunProjectile == null || gunProjectile.level().isClientSide() || gunProjectile.isRemoved()) {
@@ -119,8 +109,6 @@ public final class HookProjectileEventHandler implements ICustomEventHandler {
         event.setCanceled(true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable LivingEntity resolveOwner(Entity gunProjectile, @Nullable Entity causingEntity) {
         if (gunProjectile instanceof Projectile projectile && projectile.getOwner() instanceof LivingEntity owner) {
             return owner;

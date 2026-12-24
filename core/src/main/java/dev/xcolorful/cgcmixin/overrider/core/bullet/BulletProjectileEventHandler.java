@@ -23,22 +23,16 @@ public final class BulletProjectileEventHandler implements ICustomEventHandler {
     private BulletProjectileEventHandler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static BulletProjectileEventHandler get() {
         return INSTANCE;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-bullet-projectile";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         switch (eventType) {
             case PROJECTILE_HIT_ENTITY_EVENT -> {

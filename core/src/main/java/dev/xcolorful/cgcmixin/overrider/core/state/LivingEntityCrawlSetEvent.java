@@ -21,14 +21,10 @@ public final class LivingEntityCrawlSetEvent {
         this.crawling = crawling;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LivingEntity getEntity() {
         return this.entity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isCrawling() {
         return this.crawling;
     }

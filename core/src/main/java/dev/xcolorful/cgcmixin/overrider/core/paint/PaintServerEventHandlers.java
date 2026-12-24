@@ -23,22 +23,16 @@ public final class PaintServerEventHandlers implements IEventHandler {
     private PaintServerEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(IEventRegister register) {
         register.register(INSTANCE, EventType.SERVER_PLAYER_TICK_EVENT, EventPriority.NORMAL, false);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-paint-server";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.SERVER_PLAYER_TICK_EVENT && event instanceof IServerPlayerTickEvent tickEvent) {
             ServerPlayer player = tickEvent.getServerPlayer();

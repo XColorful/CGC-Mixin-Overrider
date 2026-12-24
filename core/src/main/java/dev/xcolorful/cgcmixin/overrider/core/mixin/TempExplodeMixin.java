@@ -21,8 +21,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = _TempExplode.class, remap = false)
 public abstract class TempExplodeMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "preExplode", at = @At("HEAD"), cancellable = true, remap = false)
     private static void cgcmoverrider$suppressFuseExplosion(IProjectileProcessRuntime.TickContext tickContext,
                                                             IGunProjectile iGunProjectile, Entity gunProjectile,

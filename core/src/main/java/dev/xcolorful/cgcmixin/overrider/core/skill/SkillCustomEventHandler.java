@@ -41,15 +41,11 @@ public final class SkillCustomEventHandler implements ICustomEventHandler {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-skill-custom";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         switch (eventType) {
             case SHOOTER_FIRE_EVENT -> {

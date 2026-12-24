@@ -3,7 +3,7 @@ package dev.xcolorful.cgcmixin.overrider.client.render.flashlight;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageFlashlightState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.gun.S2CMessageFlashlightState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 
@@ -25,8 +25,6 @@ public final class FlashlightClientState {
     private FlashlightClientState() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageFlashlightState message) {
         if (message == null) {
             return;
@@ -34,14 +32,10 @@ public final class FlashlightClientState {
         SERVER_STATES.put(message.entityId(), message.enabled());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Boolean getServerState(int entityId) {
         return SERVER_STATES.get(entityId);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isEnabled(ItemStack gunItem) {
         if (gunItem == null || gunItem.isEmpty()) {
             return false;
@@ -59,8 +53,6 @@ public final class FlashlightClientState {
         return GunExtrasNbt.getFlashlight(gunItem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         SERVER_STATES.clear();
     }

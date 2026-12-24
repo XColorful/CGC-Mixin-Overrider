@@ -10,7 +10,6 @@ import dev.xcolorful.customgun.core.api.entity.ILivingShooter;
 import dev.xcolorful.customgun.core.api.entity.shooter.ILivingShooterGetter;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import dev.xcolorful.customgun.core.network.message.shooter.C2SMessageShooterAim;
-import dev.xcolorful.customgun.core.util.SendUtils;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,8 +26,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LocalShooterAim.class, remap = false)
 public abstract class LocalShooterAimMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "tickAimingProgress", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$blockAimWhileReloading(CallbackInfo ci) {
         LocalShooterAspectAccessor accessor = (LocalShooterAspectAccessor) this;
@@ -47,7 +44,7 @@ public abstract class LocalShooterAimMixin {
         LocalShooterProperty property = accessor.cgcmoverrider$getLocalShooterProperty();
         if (property.clientIsAiming) {
             property.clientIsAiming = false;
-            SendUtils.sendMessageToServer(new C2SMessageShooterAim(false));
+            dev.xcolorful.customgun.core.util.SendUtils.sendMessageToServer(new C2SMessageShooterAim(false));
         }
     }
 }

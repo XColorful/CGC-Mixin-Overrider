@@ -2,12 +2,12 @@ package dev.xcolorful.cgcmixin.overrider.core.hud;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageAddHUD;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageFlash;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageFrostbite;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageRemoveHUD;
-import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageTVOverlay;
-import dev.xcolorful.customgun.core.util.SendUtils;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.hud.S2CMessageAddHUD;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.hud.S2CMessageFlash;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.hud.S2CMessageFrostbite;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.hud.S2CMessageRemoveHUD;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.hud.S2CMessageTVOverlay;
+import dev.xcolorful.cgcmixin.overrider.core.util.SendUtils;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -33,8 +33,6 @@ public final class HudManager {
     private HudManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void add(ServerPlayer player, HudElement element) {
         if (player == null || element == null) {
             return;
@@ -44,8 +42,6 @@ public final class HudManager {
         SendUtils.sendMessageToPlayer(player, new S2CMessageAddHUD(element));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void remove(ServerPlayer player, @Nullable String identifier) {
         if (player == null) {
             return;
@@ -61,8 +57,6 @@ public final class HudManager {
         SendUtils.sendMessageToPlayer(player, new S2CMessageRemoveHUD(identifier));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearPlayer(ServerPlayer player) {
         if (player == null) {
             return;
@@ -74,16 +68,12 @@ public final class HudManager {
     /**
      * 玩家登出时清理服务端记录，不发送消息。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void discardPlayer(ServerPlayer player) {
         if (player != null) {
             ELEMENTS.remove(player.getUUID());
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void syncPlayer(ServerPlayer player) {
         if (player == null) {
             return;
@@ -101,8 +91,6 @@ public final class HudManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Map<String, HudElement> getElements(UUID playerId) {
         Map<String, HudElement> elements = ELEMENTS.get(playerId);
         if (elements == null) {
@@ -113,14 +101,10 @@ public final class HudManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         ELEMENTS.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void sendFlash(ServerPlayer player, long durationMillis, long fadeInMillis,
                                  long fadeOutMillis, int strength) {
         if (player == null) {
@@ -130,8 +114,6 @@ public final class HudManager {
                 new S2CMessageFlash(durationMillis, fadeInMillis, fadeOutMillis, strength));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void sendFrostbite(ServerPlayer player, int ticks) {
         if (player == null) {
             return;
@@ -139,8 +121,6 @@ public final class HudManager {
         SendUtils.sendMessageToPlayer(player, new S2CMessageFrostbite(Math.max(0, ticks)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void sendTvOverlay(ServerPlayer player, boolean active, float yaw, float speed,
                                      float maxSpeed, float relativeHeight, @Nullable String texture) {
         if (player == null) {

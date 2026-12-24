@@ -26,14 +26,10 @@ final class ExtrasJson {
     private ExtrasJson() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean hasValue(JsonObject object, String key) {
         return object.has(key) && !object.get(key).isJsonNull();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean getBoolean(JsonObject object, String key, boolean defaultValue, String context) {
         if (!hasValue(object, key)) {
             return defaultValue;
@@ -46,8 +42,6 @@ final class ExtrasJson {
         return element.getAsBoolean();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static @Nullable Boolean getNullableBoolean(JsonObject object, String key, String context) {
         if (!hasValue(object, key)) {
             return null;
@@ -60,8 +54,6 @@ final class ExtrasJson {
         return element.getAsBoolean();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static int getInt(JsonObject object, String key, int defaultValue, String context) {
         if (!hasValue(object, key)) {
             return defaultValue;
@@ -80,8 +72,6 @@ final class ExtrasJson {
         return (int) value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static long getLong(JsonObject object, String key, long defaultValue, String context) {
         if (!hasValue(object, key)) {
             return defaultValue;
@@ -99,8 +89,6 @@ final class ExtrasJson {
         return element.getAsJsonPrimitive().getAsLong();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static float getFloat(JsonObject object, String key, float defaultValue, String context) {
         if (!hasValue(object, key)) {
             return defaultValue;
@@ -113,8 +101,6 @@ final class ExtrasJson {
         return element.getAsJsonPrimitive().getAsFloat();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static @Nullable Float getNullableFloat(JsonObject object, String key, String context) {
         if (!hasValue(object, key)) {
             return null;
@@ -127,8 +113,6 @@ final class ExtrasJson {
         return element.getAsJsonPrimitive().getAsFloat();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static double getDouble(JsonObject object, String key, double defaultValue, String context) {
         if (!hasValue(object, key)) {
             return defaultValue;
@@ -141,8 +125,6 @@ final class ExtrasJson {
         return element.getAsJsonPrimitive().getAsDouble();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static @Nullable String getString(JsonObject object, String key, String context) {
         if (!hasValue(object, key)) {
             return null;
@@ -155,29 +137,23 @@ final class ExtrasJson {
         return element.getAsString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static String getStringOrDefault(JsonObject object, String key, String defaultValue, String context) {
         String value = getString(object, key, context);
         return value == null ? defaultValue : value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static @Nullable ResourceLocation getResourceLocation(JsonObject object, String key, String context) {
         String value = getString(object, key, context);
         if (value == null) {
             return null;
         }
-        ResourceLocation location = CustomGun.getMcRegistry().createResourceLocation(value);
+        var location = CustomGun.getMcRegistry().createResourceLocation(value);
         if (location == null) {
             CgcmOverrider.LOGGER.warn("[cgcmoverrider] Malformed extras field '{}.{}': invalid resource location '{}'", context, key, value);
         }
         return location;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static @Nullable List<String> getStringListOrNull(JsonObject object, String key, String context) {
         if (!hasValue(object, key)) {
             return null;
@@ -200,15 +176,11 @@ final class ExtrasJson {
         return List.copyOf(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static List<String> getStringList(JsonObject object, String key, String context) {
         List<String> list = getStringListOrNull(object, key, context);
         return list == null ? List.of() : list;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static int @Nullable [] getIntArrayOrNull(JsonObject object, String key, String context) {
         if (!hasValue(object, key)) {
             return null;
@@ -241,8 +213,6 @@ final class ExtrasJson {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static @Nullable JsonObject getObject(JsonObject object, String key, String context) {
         if (!hasValue(object, key)) {
             return null;
@@ -255,8 +225,6 @@ final class ExtrasJson {
         return element.getAsJsonObject();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static <T> @Nullable List<T> getObjectListOrNull(JsonObject object, String key, String context,
                                                      Function<JsonObject, T> parser) {
         if (!hasValue(object, key)) {
@@ -283,8 +251,6 @@ final class ExtrasJson {
         return List.copyOf(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static <T> T getEnum(JsonObject object, String key, T defaultValue,
                          Function<String, @Nullable T> parser, String context) {
         if (!hasValue(object, key)) {
@@ -304,8 +270,6 @@ final class ExtrasJson {
         return parsed;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void warn(String context, String key, String expected, JsonElement actual) {
         CgcmOverrider.LOGGER.warn("[cgcmoverrider] Malformed extras field '{}.{}': expected {}, got {}",
                 context, key, expected, actual);

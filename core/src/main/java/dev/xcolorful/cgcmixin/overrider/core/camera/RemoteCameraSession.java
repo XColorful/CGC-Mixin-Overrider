@@ -15,8 +15,6 @@ import net.minecraft.world.level.Level;
 public record RemoteCameraSession(int entityId, boolean allowMove, boolean allowRotate,
                                   long expiresAtTick, ResourceKey<Level> dimension) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isExpired(long serverTick) {
         return this.expiresAtTick >= 0L && serverTick >= this.expiresAtTick;
     }

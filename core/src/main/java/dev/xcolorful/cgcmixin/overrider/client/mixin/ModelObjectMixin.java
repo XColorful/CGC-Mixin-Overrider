@@ -29,8 +29,6 @@ public abstract class ModelObjectMixin {
     @Unique
     private final ThreadLocal<@Nullable ModelObject> cgcmoverrider$currentModel = new ThreadLocal<>();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "render", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$beforeModelRender(PoseStack matrixStack,
                                                  ItemDisplayContext transformType,
@@ -47,8 +45,6 @@ public abstract class ModelObjectMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "render", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$afterModelRender(PoseStack matrixStack,
                                                 ItemDisplayContext transformType,
@@ -62,8 +58,6 @@ public abstract class ModelObjectMixin {
                 matrixStack, transformType, light, overlay);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "render",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/client/model/bake/StaticBake;eligible()Z"),

@@ -21,8 +21,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Minecraft.class)
 public abstract class MinecraftKeybindMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "handleKeybinds", at = @At("HEAD"))
     private void cgcmoverrider$releaseLockedKeybinds(CallbackInfo ci) {
         Minecraft mc = (Minecraft) (Object) this;
