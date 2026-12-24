@@ -3,7 +3,7 @@
 > 本文件只列出**你可以手动在游戏中验证**的项目；日志、编译与 Mixin 注入等由 Agent 检查，不列在这里。
 > 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md)、[docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md)、[docs/branches/feature/aim-shake-and-gun-shield.md](docs/branches/feature/aim-shake-and-gun-shield.md) 与 [docs/branches/feature/gun-durability-and-metadata.md](docs/branches/feature/gun-durability-and-metadata.md)。
 > 分支处理记录、提交记录与审查状态见对应分支文档。
-> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。
+> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。F10 抓钩弹与拉拽与 F28 冲刺与近战等状态扩展尚未做运行时验证。
 
 ## 调试与数据指令
 
@@ -18,6 +18,9 @@
 | `/cgcmoverrider score string\|float create\|remove\|set\|get\|unset ...` | 管理字符串/浮点计分板数据 |
 | `/cgcmoverrider shake trigger <player> <amplitudeYRot> <amplitudeXRot> <durationMillis> [frequencyHz] [randomness]` | 通过 S2C 消息触发指定玩家镜头抖动（写入 `[cgcmoverrider-debug]` 日志） |
 | `/cgcmoverrider shake stop <player>` | 通过 S2C 消息停止指定玩家的服务端触发抖动 |
+| `/cgcmoverrider hook release <player>` | 释放指定玩家发出的全部钩爪连接（下一服务端 tick 断开并同步客户端，写入 `[cgcmoverrider-debug]` 日志） |
+| `/cgcmoverrider dash <mode> <entity> <yaw> <pitch> <speed> <durationTicks> [cooldownTicks] [drag] [impactDamage] [selfImpactDamage]` | 直接为玩家或生物触发一次冲刺；`mode` 为 `omni_directional` / `ground_follow` / `blink`，`durationTicks` 为 `0` 时不限制持续时间；`drag` 默认 `0.95`，伤害类型固定 `minecraft:in_wall`；写入 `[cgcmoverrider-debug]` 日志 |
+| `/cgcmoverrider blind <entity> <ticks>` | 设置指定生物的致盲时长（`0` 清除；写入 `[cgcmoverrider-debug]` 日志） |
 
 ## F30 配置、指令与计分板（待测试）
 
@@ -126,6 +129,31 @@
 - [ ] 进度不持久化：存在未满进度时重启服务端或退出重进世界，原方块进度归零且无残留裂纹；服务端停止后重新启动无异常
 - [ ] `shouldDestroyBlock: false` 时打不破可破坏方块且不出现累积裂纹；内联抗性条目 `bypass_global_destroy_limit: true` 仍可正常累积进度、显示裂纹并破坏
 - [ ] 与 CGC 默认流程协调：同一方块只触发一次破坏（无重复粒子/音效/破坏事件），无抗性条目的方块保持 CGC 默认行为；带爆炸的子弹仍按 CGC 爆炸逻辑破坏方块且不与累积进度冲突
+
+## F10 抓钩弹与拉拽（待测试）
+
+> 需要含 `extras.hook` 的子弹数据（如 `is_hook: true, max_length: 32, type: chasing, force: 1.0, acceleration: 2.0`）；服务端与客户端使用同一枪包。`pulling` / `chasing` / `converging` 可用不同弹药或枪械分别准备。调试指令需权限等级 2。
+
+- [ ] `is_hook: true`、`type: chasing` 命中生物：子弹消失且不对目标造成普通伤害/方块效果，服务端/客户端日志无异常；客户端看到射手到目标的绳索与线框钩头；射手被拉向目标、目标不被拉拽；接触目标附近或距离超过 `max_length` 后连接断开且绳索消失
+- [ ] `type: pulling` 命中生物：目标被拉向射手，射手不被拉拽；命中方块时不建立连接且子弹消失，不产生方块破坏/弹孔/爆炸；`converging` 命中生物时双方以半力相向拉拽，命中方块时射手被拉向命中点
+- [ ] 断开条件：射手或目标死亡/移除、目标切换维度、距离超过 `max_length`、中间出现遮挡方块、锚点方块被破坏或变成液体、主动释放 → 连接断开、客户端绳索消失且无残留拉拽力
+- [ ] 服务端执行 `/cgcmoverrider hook release <player>`：返回释放数量并写入 `[cgcmoverrider-debug] hook release player=... count=...` 日志，下一 tick 客户端绳索清除且不再拉拽；玩家携带连接登出再登录无残留；服务端停止无异常
+- [ ] 非钩爪子弹（`is_hook: false` 或未配置 `hook`）保持原版/F08/F07 命中流程且不建立连接；钩爪弹命中实体不触发普通伤害、护盾格挡或方块默认效果；服务端/客户端日志无 Mixin 应用失败或解码错误
+- [ ] 客户端渲染限制确认：绳索起点位于实体持有点而非第一人称枪口；飞行中子弹不显示绳索；附近其他玩家也能看到连接与断开同步；连接建立时目标实体未加载的极端情况下不崩溃
+
+## F28 冲刺与近战等状态扩展（待测试）
+
+> 冲刺与致盲可通过服务端调试指令验证；近战事件/趴下事件/倍率事件需要后续 F12 订阅器（或临时监听代码）观察事件载荷与取消效果，当前先验证原流程回归与无 Mixin 报错。
+
+- [ ] 服务端执行 `/cgcmoverrider dash omni_directional <player> 0 -30 1.5 10 20 0.95`：玩家沿视线方向（含俯仰）冲刺，约 10 tick 后停止控制；冷却约 20 tick 内再次执行被拒绝（回复拒绝且日志 `started=false`），冷却结束后可再次触发；日志出现 `[cgcmoverrider-debug] dash ...`
+- [ ] `/cgcmoverrider dash ground_follow <player> 0 0 1.0 10 0 0.95`：玩家水平冲刺；正前方为一格高障碍时抬升越过（Y 速度 `0.42`），正前方两格高实心墙时水平碰撞并结束冲刺；配置 `selfImpactDamage > 0` 时撞墙受到一次自伤
+- [ ] `/cgcmoverrider dash blink <player> 0 0 1.5 5 0 0.95`：冲刺期间穿过方块无碰撞，约 5 tick 后恢复物理碰撞且速度清零，不卡在方块内、不穿出世界边界；无异常日志
+- [ ] `impactDamage > 0` 时对路径上的生物（如僵尸）执行冲刺：接触到的生物受到伤害且冲刺继续直到结束；无碰撞时不受 `selfImpactDamage`；对已移除目标或冷却中目标触发被拒绝（日志 `started=false`）
+- [ ] 冲刺期间退出世界/死亡/停服：无残留冲刺、冷却或 `noPhysics` 状态；重新登录后玩家可正常移动并可再次冲刺
+- [ ] 近战流程回归：使用枪械近战命中生物仍正常造成伤害/击退/目标效果，击杀生物时正常死亡，原 `ShooterMeleeEvent` 行为不变；服务端日志无 Mixin 异常（`MeleeHitEvent`/`MeleeDamageEvent` 改伤害或取消、`MeleeKillEvent` 的观察与取消语义待 F12 订阅器接入后验证）
+- [ ] 趴下与倍率回归：CGC 趴下/起身切换、开镜滚轮切换倍率仍正常工作，趴下状态实际变化时 `LivingEntityCrawlSetEvent` 仅发布一次（需 F12 监听观察）；`LivingEntityZoomSetEvent` 被监听取消后倍率 NBT 不被写入、恢复正常（需 F12 监听观察）
+- [ ] 致盲：对僵尸执行 `/cgcmoverrider blind <zombie> 100`，日志出现 `[cgcmoverrider-debug] blind ...`；致盲期间僵尸无法将玩家设为目标、无法通过视线判定追击；约 100 tick 后恢复正常索敌；`/cgcmoverrider blind <zombie> 0` 立即清除；对非生物目标提示“目标不是生物”，无异常日志
+- [ ] 启动日志无 `Mixin apply failed`（尤其 `LivingShooterAspectAccessor`、`LivingShooterProneMixin`、`LivingShooterZoomMixin`、`DefaultGunAttackMixin`、`LivingEntityBlindMixin`、`MobBlindMixin`），refmap 映射正常应用
 
 ## 搁置测试
 

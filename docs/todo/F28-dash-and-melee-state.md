@@ -30,3 +30,10 @@
 - CGC 有玩家动作/移动状态与冲刺/趴下相关：`ILivingShooter` 的 `cgc$prone`、`core/api/entity/shooter/*`；`DashManager` 独立实现可直接迁移，用 `IServerTickEvent` / `IServerPlayerTickEvent` 更新速度并同步（`INetworkAdapter` 或实体数据）。
 - 爬行/瞄准/致盲等状态事件可通过 CGC 的 `ShooterSwitchAimEvent` / `ShooterSwitchFireModeEvent` 等与 Mixin CGC 状态切换点实现；`MixinMob` 类可改为对 CGC/原版实体 Mixin。
 - 风险：CGC 近战流程与 TaCZ `ModernKineticGunItem` 不同，事件注入点需重找；冲刺与 CGC 的移动/后坐力/趴下状态可能冲突；未做运行时验证。
+
+
+## 实现进度（feature/hook-and-dash-melee）
+
+- 已实现：`core/dash/`（`DashMode`、`DashSpec`、`DashInstance`、`DashManager`、`DashTickHandler`、`DashEventHandlers`）为任意 `LivingEntity` 提供方向/速度/阻力/持续时间/冷却可控冲刺，服务端 CGC `SERVER_TICK_EVENT` 推进并通过 `hurtMarked` 同步；`core/melee/`（`MeleeHitEvent`、`MeleeDamageEvent`、`MeleeKillEvent`、`MeleeEventManager`）通过 `DefaultGunAttackMixin` 注入 CGC `_DefaultGunAttack#_doMelee`；`core/state/`（`LivingEntityCrawlSetEvent`、`LivingEntityZoomSetEvent`）通过 `LivingShooterProneMixin` / `LivingShooterAspectAccessor` / `LivingShooterZoomMixin` 注入 CGC 趴下与倍率写入点；`BlindManager` + `LivingEntityBlindMixin` / `MobBlindMixin` 实现服务端致盲；调试指令 `/cgcmoverrider dash ...`、`/cgcmoverrider blind ...`。
+- 未完成/限制：`MeleeDamageEvent` 改为 Overrider 独立可取消事件（无 TaCZ `EntityHurtByGunEvent.Pre` 等价基类）；未迁移上游近战额外光标补目标；Dash/钩爪释放与锁定动作（F14/F15）、技能订阅（F12）仅留接口/事件；致盲未同步客户端、无视觉表现，粒子视野阻挡（F19 阻塞）未迁移；爬行事件映射 CGC 趴下状态；未做游戏内运行时验证。
+- 分支记录：[feature/hook-and-dash-melee.md](../branches/feature/hook-and-dash-melee.md)。
