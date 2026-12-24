@@ -12,11 +12,14 @@ import dev.xcolorful.cgcmixin.overrider.core.command.OverriderCommands;
 import dev.xcolorful.cgcmixin.overrider.core.flashlight.FlashlightResolver;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
+import dev.xcolorful.cgcmixin.overrider.core.metadata.IndexMetadata;
+import dev.xcolorful.cgcmixin.overrider.core.paint.PaintState;
 import dev.xcolorful.cgcmixin.overrider.core.flashlight.FlashlightService;
 import dev.xcolorful.cgcmixin.overrider.core.scope.ScopeExtrasResolver;
 import dev.xcolorful.cgcmixin.overrider.core.underbarrel.GunUnderBarrelResolver;
 import dev.xcolorful.cgcmixin.overrider.core.underbarrel.GunUnderBarrelService;
 import dev.xcolorful.customgun.core.api.item.IGun;
+import dev.xcolorful.customgun.core.api.item.attachment.AttachmentCategory;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import dev.xcolorful.customgun.core.resource.data.data.GunData;
 import net.minecraft.commands.CommandSourceStack;
@@ -56,6 +59,9 @@ public final class GunCommand {
                         .then(Commands.literal("on").executes(context -> setFlashlight(context, true)))
                         .then(Commands.literal("off").executes(context -> setFlashlight(context, false)))
                         .then(Commands.literal("toggle").executes(GunCommand::toggleFlashlight)))
+                .then(Commands.literal("paint")
+                        .then(Commands.literal("info").executes(GunCommand::paintInfo))
+                        .then(Commands.literal("clear").executes(GunCommand::clearPaint)))
                 .then(Commands.literal("scope")
                         .then(Commands.literal("nightvision")
                                 .then(Commands.literal("on").executes(context -> setScopeOverride(context, ScopeOverride.NIGHT_VISION, true)))
@@ -92,8 +98,10 @@ public final class GunCommand {
         boolean nightVision = ScopeExtrasResolver.shouldUseNightVision(mainHand);
         boolean thermalImaging = ScopeExtrasResolver.shouldUseThermalImaging(mainHand);
         boolean monochrome = ScopeExtrasResolver.isMonochrome(mainHand);
-        String info = String.format("gun=%s usingUnderBarrel=%s ammo=%s mag=%d/%d barrel=%d available=%s flashlight=%s flashlightAttachment=%s scopeAdvanced=%s nightVision=%s thermalImaging=%s monochrome=%s",
+        String paintInfo = describePaint(mainHand);
+        String info = String.format("gun=%s uuid=%s usingUnderBarrel=%s ammo=%s mag=%d/%d barrel=%d available=%s flashlight=%s flashlightAttachment=%s scopeAdvanced=%s nightVision=%s thermalImaging=%s monochrome=%s paint=%s",
                 gunId,
+                GunExtrasNbt.getGunUuid(mainHand),
                 usingUnderBarrel,
                 currentAmmoId == null ? "null" : currentAmmoId,
                 iGun.getMagAmmoCount(mainHand),
@@ -105,7 +113,8 @@ public final class GunCommand {
                 scopeAdvanced,
                 nightVision,
                 thermalImaging,
-                monochrome);
+                monochrome,
+                paintInfo);
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] gun info player={} {}", player.getGameProfile().getName(), info);
         context.getSource().sendSuccess(() -> Component.translatable("message.cgcmoverrider.prefix")
                 .append(Component.translatable("message.cgcmoverrider.gun.info", info)), false);
@@ -137,6 +146,67 @@ public final class GunCommand {
         }
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.underbarrel.rejected");
         return 0;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static int paintInfo(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack mainHand = player.getMainHandItem();
+        IGun iGun = IGunGetter.fromItemStack(mainHand);
+        if (iGun == null) {
+            OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.no_gun");
+            return 0;
+        }
+        String info = describePaint(mainHand);
+        CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] gun paint info player={} gun={} {}",
+                player.getGameProfile().getName(), iGun.getGunLocation(mainHand), info);
+        OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.paint.info", info);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static int clearPaint(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack mainHand = player.getMainHandItem();
+        IGun iGun = IGunGetter.fromItemStack(mainHand);
+        if (iGun == null) {
+            OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.no_gun");
+            return 0;
+        }
+        AttachmentCategory module = IndexMetadata.getModuleCategory();
+        if (module == null || iGun.getAttachment(mainHand, module).isEmpty()) {
+            OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.paint.no_module");
+            return 0;
+        }
+        var tag = iGun.getAttachmentCustomDataTag(mainHand, module);
+        if (tag == null) {
+            OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.paint.no_module");
+            return 0;
+        }
+        PaintState.DEFAULT.write(tag);
+        iGun.setAttachmentCustomDataTag(mainHand, module, tag);
+        player.inventoryMenu.broadcastChanges();
+        CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] gun paint cleared player={} gun={} uuid={}",
+                player.getGameProfile().getName(), iGun.getGunLocation(mainHand), GunExtrasNbt.getGunUuid(mainHand));
+        OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.paint.cleared");
+        return Command.SINGLE_SUCCESS;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static String describePaint(ItemStack gunItem) {
+        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        AttachmentCategory module = IndexMetadata.getModuleCategory();
+        if (iGun == null || module == null) {
+            return "unavailable";
+        }
+        var tag = iGun.getAttachmentCustomDataTag(gunItem, module);
+        PaintState state = PaintState.read(tag);
+        return "default=" + state.isDefault()
+                + " module=" + iGun.getAttachmentLocation(gunItem, module)
+                + " q=" + java.util.Arrays.toString(state.values());
     }
 
     @NeedHumanReview

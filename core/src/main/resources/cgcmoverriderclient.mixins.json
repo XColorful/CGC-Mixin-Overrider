@@ -55,7 +55,10 @@
     "ClientAttachmentTooltipExtensionMixin",
     "AmmoEnchantmentInfoPartMixin",
     "ClientAmmoTooltipExtensionMixin",
-    "GunRefitScreenExtensionMixin"
+    "GunRefitScreenExtensionMixin",
+    "GunRefitScreenPaintMixin",
+    "PaintAttachmentRenderMixin",
+    "AssetsInstanceManagerPaintMixin"
   ],
   "injectors": {
     "defaultRequire": 1

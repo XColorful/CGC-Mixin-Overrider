@@ -11,6 +11,7 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 public final class RuntimeConfig {
 
     private static boolean defaultBlockAimWhileReloading = false;
+    private static boolean enablePaintSystem = true;
 
     private RuntimeConfig() {
     }
@@ -29,7 +30,20 @@ public final class RuntimeConfig {
 
     @NeedHumanReview
     @PureAiGenerated
+    public static boolean getEnablePaintSystem() {
+        return enablePaintSystem;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setEnablePaintSystem(boolean value) {
+        RuntimeConfig.enablePaintSystem = value;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
     public static void reset() {
         defaultBlockAimWhileReloading = false;
+        enablePaintSystem = true;
     }
 }

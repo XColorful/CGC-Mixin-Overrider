@@ -24,7 +24,9 @@ public final class OverriderSyncService {
     @NeedHumanReview
     @PureAiGenerated
     public static void syncConfig(ServerPlayer player) {
-        SendUtils.sendMessageToPlayer(player, new S2CMessageConfig(ServerConfig.getDefaultBlockAimWhileReloading()));
+        SendUtils.sendMessageToPlayer(player, new S2CMessageConfig(
+                ServerConfig.getDefaultBlockAimWhileReloading(),
+                ServerConfig.getEnablePaintSystem()));
     }
 
     /**

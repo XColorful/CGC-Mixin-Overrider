@@ -1,7 +1,7 @@
 [English](#English)
 
 # 配置项
-> wiki 版本：`0.0.0`.9
+> wiki 版本：`0.0.0`.10
 
 首次启动后 Forge 会按模组 ID 生成配置文件：
 
@@ -38,6 +38,7 @@
 | `rayTraceDistance` | 整数 | `128` | 默认最大射线追踪距离 |
 | `defaultLaserState` | 布尔 | `false` | 默认开启激光指示器 |
 | `defaultFlashlightState` | 布尔 | `false` | 未写入 `Extras.Flashlight` 时的默认手电筒开关（自 F22 起生效） |
+| `enablePaintSystem` | 布尔 | `true` | 允许客户端提交 MODULE 配件涂装更新（服务端校验开关，经 S2CConfig 同步客户端；自 F20 起生效） |
 | `defaultBlockAimWhileReloading` | 布尔 | `false` | 换弹时默认禁止瞄准；枪械 `extras.block_aim_while_reloading` 可覆盖；通过 S2CConfig 在登录、重生、切换维度及服务端配置重载时下发客户端 |
 | `returnAmmoAllTypeCreativeAmmoBox` | 布尔 | `false` | 使用全类型创造弹药箱切换弹种时是否归还原弹药（自 F03 起生效） |
 
@@ -76,8 +77,8 @@
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `paintEditorStyle` | 枚举 `WORKSHOP` / `TACZ` | `WORKSHOP` | 涂装编辑器风格 |
-| `paintEditorLayout` | 枚举 `LEFT` / `RIGHT` | `LEFT` | 涂装编辑器布局 |
+| `paintEditorStyle` | 枚举 `WORKSHOP` / `TACZ` | `WORKSHOP` | 涂装编辑器风格（自 F20 起供改装界面涂装编辑器消费） |
+| `paintEditorLayout` | 枚举 `LEFT` / `RIGHT` | `LEFT` | 涂装编辑器布局（自 F20 起供改装界面涂装编辑器消费） |
 
 ### Scope Shader Settings
 
@@ -88,11 +89,11 @@
 
 ## 运行时配置
 
-客户端运行时配置不落盘：`defaultBlockAimWhileReloading` 由服务端通过 S2CConfig 同步，退出世界/断开连接时重置为 `false`。
+客户端运行时配置不落盘：`defaultBlockAimWhileReloading` 与 `enablePaintSystem` 由服务端通过 S2CConfig 同步，退出世界/断开连接时分别重置为 `false` 与 `true`。
 
 ## 待接入功能说明
 
-- F22/F23 已消费 `enableRenderFunc`、`enableAdvancedRenderingByDefault`、瞄具 shader 配置与新增服务端 `defaultFlashlightState`（F22 手电筒与 F23 瞄具均为无新增 shader 的降级实现，详见分支记录）；涂装配置消费仍随 F20 接入；F25 已接入 `enableDefaultStateMachineReplacement`、`enableRenderFunc` 登录提示与 `enableModsCompatibilityCheck`；F26 已消费 `enableRenderFunc`、`enableAdvancedBeamRendering`、`coplanarFaceSeparation` 与 `coplanarFaceSeparationNamespaces`；F27 的物品预览、Tooltip 与改装界面扩展不新增配置项，`paintEditorLayout`/`paintEditorStyle` 的涂装编辑器消费仍随 F20 接入。
+- F20 已消费服务端 `enablePaintSystem` 与客户端 `paintEditorStyle`/`paintEditorLayout`（涂装合成/渲染在受限资源下为降级实现，Iris PBR 留待 F32，详见分支记录）；F22/F23 已消费 `enableRenderFunc`、`enableAdvancedRenderingByDefault`、瞄具 shader 配置与新增服务端 `defaultFlashlightState`（F22 手电筒与 F23 瞄具均为无新增 shader 的降级实现，详见分支记录）；F25 已接入 `enableDefaultStateMachineReplacement`、`enableRenderFunc` 登录提示与 `enableModsCompatibilityCheck`；F26 已消费 `enableRenderFunc`、`enableAdvancedBeamRendering`、`coplanarFaceSeparation` 与 `coplanarFaceSeparationNamespaces`；F27 的物品预览、Tooltip 与改装界面扩展不新增配置项。
 - 服务端导弹干扰/雷达配置已随 F09 生效，激光等配置的消费逻辑仍待后续功能接入；`defaultBlockAimWhileReloading` 已随 F11 生效，`returnAmmoAllTypeCreativeAmmoBox` 已随 F03 生效。
 
 ## 技能定义文件
@@ -109,7 +110,7 @@ F12/F13 使用以下本地文件（无需数据包也可运行）：
 
 
 # English
-> wiki version: `0.0.0`.9
+> wiki version: `0.0.0`.10
 
 After the first launch Forge generates config files from the mod ID:
 
@@ -146,6 +147,7 @@ Each `jammingEntities` line has the format `entity_type_or_#tag,efficiency,radiu
 | `rayTraceDistance` | int | `128` | Default maximum raytrace distance |
 | `defaultLaserState` | boolean | `false` | Enable laser by default |
 | `defaultFlashlightState` | boolean | `false` | Default flashlight state when `Extras.Flashlight` is absent (active since F22) |
+| `enablePaintSystem` | boolean | `true` | Allow clients to submit MODULE attachment paint updates (server validation switch, synchronized to clients via S2CConfig; active since F20) |
 | `defaultBlockAimWhileReloading` | boolean | `false` | Block aiming while reloading by default; overridden by gun `extras.block_aim_while_reloading`; sent to the client via S2CConfig on login, respawn, dimension change, and server config reload |
 | `returnAmmoAllTypeCreativeAmmoBox` | boolean | `false` | Return the original ammo when switching ammo types while the ammo source is the All Type Creative Ammo Box (active since F03) |
 
@@ -184,8 +186,8 @@ When enabled, if a gun display uses CGC's default state machine script, the repl
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `paintEditorStyle` | enum `WORKSHOP` / `TACZ` | `WORKSHOP` | Paint editor style |
-| `paintEditorLayout` | enum `LEFT` / `RIGHT` | `LEFT` | Paint editor layout |
+| `paintEditorStyle` | enum `WORKSHOP` / `TACZ` | `WORKSHOP` | Paint editor style (consumed by the refit paint editor since F20) |
+| `paintEditorLayout` | enum `LEFT` / `RIGHT` | `LEFT` | Paint editor layout (consumed by the refit paint editor since F20) |
 
 ### Scope Shader Settings
 
@@ -196,11 +198,11 @@ When enabled, if a gun display uses CGC's default state machine script, the repl
 
 ## Runtime config
 
-Client runtime config is not written to disk: `defaultBlockAimWhileReloading` is synchronized from the server via S2CConfig and resets to `false` when leaving the world/disconnecting.
+Client runtime config is not written to disk: `defaultBlockAimWhileReloading` and `enablePaintSystem` are synchronized from the server via S2CConfig and reset to `false` and `true` respectively when leaving the world/disconnecting.
 
 ## Pending features
 
-- F22/F23 consume `enableRenderFunc`, `enableAdvancedRenderingByDefault`, the scope shader settings, and the new server `defaultFlashlightState` (both flashlight and scope vision are degraded implementations without shader assets; see the branch record); paint option consumption remains with F20; F25 has wired `enableDefaultStateMachineReplacement`, the `enableRenderFunc` login notice, and `enableModsCompatibilityCheck`; F26 consumes `enableRenderFunc`, `enableAdvancedBeamRendering`, `coplanarFaceSeparation`, and `coplanarFaceSeparationNamespaces`; F27 item preview, tooltips, and refit UI extensions add no config options, while `paintEditorLayout`/`paintEditorStyle` consumption remains with F20.
+- F20 consumes server `enablePaintSystem` and client `paintEditorStyle`/`paintEditorLayout` (paint compositing/rendering is a degraded implementation under asset restrictions; Iris PBR is pending F32; see the branch record); F22/F23 consume `enableRenderFunc`, `enableAdvancedRenderingByDefault`, the scope shader settings, and the new server `defaultFlashlightState` (both flashlight and scope vision are degraded implementations without shader assets; see the branch record); F25 has wired `enableDefaultStateMachineReplacement`, the `enableRenderFunc` login notice, and `enableModsCompatibilityCheck`; F26 consumes `enableRenderFunc`, `enableAdvancedBeamRendering`, `coplanarFaceSeparation`, and `coplanarFaceSeparationNamespaces`; F27 item preview, tooltips, and refit UI extensions add no config options.
 - Server missile jamming/radar options are active since F09; laser and related options await later features. `defaultBlockAimWhileReloading` is active since F11 and `returnAmmoAllTypeCreativeAmmoBox` is active since F03.
 
 ## Skill definition files

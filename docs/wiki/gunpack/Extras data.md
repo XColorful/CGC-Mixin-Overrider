@@ -1,9 +1,9 @@
 [English](#English)
 
 # 枪包扩展数据
-> wiki 版本：`0.0.0`.12
+> wiki 版本：`0.0.0`.13
 
-本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、枪械 NBT 属性修饰与行为开关、多弹种与临时切弹（`ammo_types`）、下挂枪械（`under_barrel`）、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与钩爪（`hook`）、导弹（`missile`）、静态贴图覆盖与动画/声音钩子、以及索引元数据的 `misc` / `tooltip_hide_flags` / `preview` / `module` 分类与预览行为、手电筒（`flashlight`）与瞄具高级渲染（`advanced_rendering`/`night_vision`/`thermal_imaging`/`monochrome`）已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随后续功能接入生效。
+本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、枪械 NBT 属性修饰与行为开关、多弹种与临时切弹（`ammo_types`）、下挂枪械（`under_barrel`）、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与钩爪（`hook`）、导弹（`missile`）、静态贴图覆盖与动画/声音钩子、以及索引元数据的 `misc` / `tooltip_hide_flags` / `preview` / `module` 分类与预览行为、手电筒（`flashlight`）、瞄具高级渲染（`advanced_rendering`/`night_vision`/`thermal_imaging`/`monochrome`）与涂装（`paint`）已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随后续功能接入生效。
 
 字段类型错误时会在日志输出 `[cgcmoverrider] Malformed extras field ...` 警告并回退默认值，其余字段与整个枪包仍会继续加载。原始 JSON 会保留并随资源同步原样回传。
 
@@ -191,7 +191,8 @@
 
 ### 动态音效、动画与贴图扩展
 
-- 静态贴图覆盖：物品 NBT `Extras.OverrideTexture` 为资源位置字符串；客户端校验资源存在后覆盖枪械基础显示贴图（`GunItemRenderer` 物品栏/第一人称与基模型渲染）；LOD 独立贴图与涂装系统仍随后续功能接入。
+- 静态贴图覆盖：物品 NBT `Extras.OverrideTexture` 为资源位置字符串；客户端校验资源存在后覆盖枪械基础显示贴图（`GunItemRenderer` 物品栏/第一人称与基模型渲染）；LOD 独立贴图与涂装系统已接入，静态覆盖优先于涂装。
+- 涂装：MODULE 配件涂装状态保存在配件自定义标签 `Extras.Paint{Version:2,Q:int[15]}`（`Q` 依次为 R/G/B 的 H/S/V/纹样混合与纹样缩放，`-1` 表示使用配方预设，其余为 `0..65535`；兼容读取 v1 的 12 项数组），枪械实例 UUID 保存在枪械 `Extras.GunUUID`（兼容迁移旧键 `Gun_UUID`）。枪械/配件显示 JSON 的 `paint` 字段提供表面（`mask`、`uv_repeat`、`lod_mask`、`region_labels`、`pbr`/`lod_pbr`、`bases`）与配方（`channels`、`switch_pbr`、`base`），缺失时回退 `paint_defaults/<guns|attachments>/<path>.json`；受资源限制不新增 shader 贴图，仅替换枪械与已安装配件的普通/LOD 贴图，独立配件物品与 Iris PBR（F32）不应用涂装 PBR。
 - 动画时间修饰：`ReloadTimeModifier` / `AimTimeModifier` / `BoltSpeedModifier` / `DrawSpeedModifier`（枪械 `Extras` × 玩家扩展数据）除了驱动默认换弹/瞄准/拉栓/切枪流程外，还会按状态机动画名（含 `reload` / `aim` 或 `ads` / `bolt` / `draw`）缩放对应 CGC 动画运行器速度（倍率 `1 / modifier`）；`sub_` 下挂动画前缀与 F24 动画重定向 `GunContextManager.getRedirect` 在状态机 `runAnimation` 时应用，下挂模式下的常态/移动/近战/滑铲等旁路动画不添加前缀。
 - 状态机脚本 API：`GunAnimStateContext` 可直接调用 `getPlayerScoreInt` / `getPlayerScoreFloat` / `getPlayerScoreString`，返回值复用 F11/F30 计分板与变量读取。
 - 动态音效：CGC 枪声/动画声统一入口 `SoundPlayManager#playClientSound` 支持自定义声音替换（含下挂主枪声音回退规则）；服务端可通过 F25 `DynamicSoundService` 与 `S2CMessageDynamicSound`（1025）向客户端播放分组动态音效，按组限制最多 8 个实例并按距离衰减，停止组或断开连接时清理。
@@ -222,9 +223,9 @@
 - `preview: true` 的枪械、配件或弹药在容器界面悬停槽位时，于界面左侧显示预览面板：按 `preview_scale` 缩放、`preview_offset_x/y/z` 偏移渲染旋转模型，并显示 `preview_title` / `preview_detail`（支持 JSON Component 或翻译键，缺失时显示占位文本）；面板使用纯色绘制，不包含额外贴图资产。
 
 # English
-> wiki version: `0.0.0`.12
+> wiki version: `0.0.0`.13
 
-This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, gun NBT attribute modifiers and behavior switches, extra ammo types and switching (`ammo_types`), under-barrel guns (`under_barrel`), bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and hook), missiles (`missile`), static texture overrides and animation/sound hooks, flashlight (`flashlight`), scope advanced rendering (`advanced_rendering`/`night_vision`/`thermal_imaging`/`monochrome`), and the index metadata `misc` / `tooltip_hide_flags` / `preview` / `module` categorization and preview behavior is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as the remaining features are ported.
+This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, gun NBT attribute modifiers and behavior switches, extra ammo types and switching (`ammo_types`), under-barrel guns (`under_barrel`), bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and hook), missiles (`missile`), static texture overrides and animation/sound hooks, flashlight (`flashlight`), scope advanced rendering (`advanced_rendering`/`night_vision`/`thermal_imaging`/`monochrome`), paint (`paint`), and the index metadata `misc` / `tooltip_hide_flags` / `preview` / `module` categorization and preview behavior is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as the remaining features are ported.
 
 Fields with a wrong type log a `[cgcmoverrider] Malformed extras field ...` warning and fall back to their defaults; other fields and the whole pack still load. The original JSON is preserved and sent back as-is through resource sync.
 
@@ -412,7 +413,8 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
 
 ### Dynamic sound, animation, and texture extensions
 
-- Static texture override: the item NBT key `Extras.OverrideTexture` is a resource location string; after the client verifies the resource exists, it overrides the gun's base display texture (inventory/first-person and base-model rendering in `GunItemRenderer`); separate LOD textures and the paint system await later features.
+- Static texture override: the item NBT key `Extras.OverrideTexture` is a resource location string; after the client verifies the resource exists, it overrides the gun's base display texture (inventory/first-person and base-model rendering in `GunItemRenderer`); separate LOD textures and the paint system are active, and static override takes precedence over paint.
+- Paint: MODULE attachment paint state is stored in the attachment custom tag as `Extras.Paint{Version:2,Q:int[15]}` (`Q` holds H/S/V/pattern-mix and pattern-scale for R/G/B; `-1` means the recipe preset, otherwise `0..65535`; 12-element v1 arrays are read compatibly), and the gun instance UUID is stored in gun `Extras.GunUUID` (legacy `Gun_UUID` is migrated on read). The gun/attachment display JSON `paint` field defines the surface (`mask`, `uv_repeat`, `lod_mask`, `region_labels`, `pbr`/`lod_pbr`, `bases`) and recipe (`channels`, `switch_pbr`, `base`), falling back to `paint_defaults/<guns|attachments>/<path>.json` when absent. Under the no-new-assets restriction no shader textures are added; only gun and installed-attachment normal/LOD textures are replaced, standalone attachment items and Iris PBR (F32) do not apply painted PBR maps.
 - Animation time modifiers: `ReloadTimeModifier` / `AimTimeModifier` / `BoltSpeedModifier` / `DrawSpeedModifier` (`gun Extras × player extras`) drive the default reload/aim/bolt/draw flow and also scale the corresponding CGC animation runner speed by state-machine animation name (containing `reload` / `aim` or `ads` / `bolt` / `draw`; multiplier `1 / modifier`); the `sub_` under-barrel animation prefix and F24 animation redirect `GunContextManager.getRedirect` are applied in state-machine `runAnimation`, while under-barrel bypass animations (idle/movement/melee/slide, etc.) get no prefix.
 - State-machine script API: `GunAnimStateContext` can call `getPlayerScoreInt` / `getPlayerScoreFloat` / `getPlayerScoreString` directly, reusing F11/F30 scoreboard and variable lookup.
 - Dynamic sound: CGC's unified gun/animation sound entry `SoundPlayManager#playClientSound` supports custom sound replacement (including the under-barrel main-gun sound fallback rule); the server can play grouped dynamic sounds on the client through F25 `DynamicSoundService` and `S2CMessageDynamicSound` (1025), limited to 8 instances per group with distance attenuation, and clears them on group stop or disconnect.

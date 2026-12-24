@@ -20,6 +20,7 @@ import dev.xcolorful.cgcmixin.overrider.client.gui.tooltip.TooltipExtensionHelpe
 import dev.xcolorful.cgcmixin.overrider.client.hook.ClientHookManager;
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientActionLockState;
 import dev.xcolorful.cgcmixin.overrider.client.model.CoplanarFaceSeparation;
+import dev.xcolorful.cgcmixin.overrider.client.paint.PaintClient;
 import dev.xcolorful.cgcmixin.overrider.client.render.BeamRendererOverride;
 import dev.xcolorful.cgcmixin.overrider.client.render.flashlight.FlashlightClientState;
 import dev.xcolorful.cgcmixin.overrider.client.render.flashlight.FlashlightGlareOverlay;
@@ -93,6 +94,7 @@ public final class ForgeClientOverriderEvents {
         ScopeShaderSupport.reset();
         TooltipExtensionHelper.clearCache();
         PaintInteractionGuard.reset();
+        PaintClient.onLogout();
     }
 
     @NeedHumanReview
@@ -125,6 +127,7 @@ public final class ForgeClientOverriderEvents {
         if (player == null) {
             return;
         }
+        PaintClient.onLogin();
         if (!ClientConfig.getEnableRenderFunc()) {
             player.sendSystemMessage(Component.translatable("message.cgcmoverrider.advanced_rendering_notify"));
         }

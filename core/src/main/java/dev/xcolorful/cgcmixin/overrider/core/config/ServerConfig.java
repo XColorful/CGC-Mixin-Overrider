@@ -28,6 +28,7 @@ public final class ServerConfig {
     public static IModConfigSpec<Boolean> DEFAULT_FLASHLIGHT_STATE;
     public static IModConfigSpec<Boolean> DEFAULT_BLOCK_AIM_WHILE_RELOADING;
     public static IModConfigSpec<Boolean> RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX;
+    public static IModConfigSpec<Boolean> ENABLE_PAINT_SYSTEM;
 
     private ServerConfig() {
     }
@@ -74,6 +75,9 @@ public final class ServerConfig {
 
         builder.addComment("Whether to return the original ammo when switching ammo types while the ammo source is the All Type Creative Ammo Box");
         RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX = builder.addConfig("returnAmmoAllTypeCreativeAmmoBox", false);
+
+        builder.addComment("Allow clients to apply MODULE paint updates (server-side validation toggle for F20 paint system)");
+        ENABLE_PAINT_SYSTEM = builder.addConfig("enablePaintSystem", true);
 
         builder.finishBuild();
     }
@@ -222,6 +226,22 @@ public final class ServerConfig {
             return RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX.get();
         } catch (IllegalStateException notLoaded) {
             return false;
+        }
+    }
+
+    /**
+     * 读取 enablePaintSystem，配置尚未加载时回退到默认值 true。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getEnablePaintSystem() {
+        if (ENABLE_PAINT_SYSTEM == null) {
+            return true;
+        }
+        try {
+            return ENABLE_PAINT_SYSTEM.get();
+        } catch (IllegalStateException notLoaded) {
+            return true;
         }
     }
 }
