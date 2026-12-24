@@ -1,7 +1,7 @@
 [English](#English)
 
 # CGC Mixin Overrider Wiki
-> wiki 版本：`0.0.0`.2
+> wiki 版本：`0.0.0`.3
 
 > 推荐安装[Stylus](https://chromewebstore.google.com/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne)插件并使用配置[Stylus-Obsidian-Topaz-Nord.json](https://github.com/XColorful/XColorful.github.io/blob/main/stylus/Stylus-Obsidian-Topaz-Nord.json)
 
@@ -12,6 +12,10 @@
 ## ⚙️配置
 
 - [配置项](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Configuration)
+
+## 📦枪包数据
+
+- [枪包扩展数据](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Extras-data)
 
 ## ⌨️指令
 
@@ -32,7 +36,7 @@
 除非另有明确说明，代码、图片及其他材料也不属于本许可证的适用范围
 
 # English
-> wiki version: `0.0.0`.2
+> wiki version: `0.0.0`.3
 
 > Recommend installing the [Stylus](https://chromewebstore.google.com/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne) extension and using the configuration [Stylus-Obsidian-Topaz-Nord.json](https://github.com/XColorful/XColorful.github.io/blob/main/stylus/Stylus-Obsidian-Topaz-Nord.json)
 
@@ -43,6 +47,10 @@
 ## ⚙️Configuration
 
 - [Configuration](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Configuration#English)
+
+## 📦Gunpack data
+
+- [Gunpack extras](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Extras-data#English)
 
 ## ⌨️Command
 

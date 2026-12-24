@@ -32,3 +32,21 @@
 - CGC 有完整的资源管理与同步框架：`core/src/main/java/dev/xcolorful/customgun/core/resource/_AllDataManager.java`、`core/src/main/java/dev/xcolorful/customgun/core/resource/data/IndexManager.java`、`.../DataManager.java`、`core/src/main/java/dev/xcolorful/customgun/core/resource/network/SyncDataType.java`、`INetworkCacheReloadListener`、`IAddServerReloadListenerEvent`、`IDatapackSyncEvent`、`core/src/main/java/dev/xcolorful/customgun/core/api/resource/ResourceApi.java`；但尚无 `AMMO_DATA` / `RESISTANCE_TABLE_DATA` 两个同步类型。
 - 接入方式：通过 Mixin/扩展在 CGC 数据类上挂载 extras 解析与字段，新增 CGC 资源类型并注册同步；也可复用 `ResourcePojo.readCustomKey` 在 CGC 层扩展字段。需注意 CGC 是独立数据结构而非 TaCZ 类，不能直接移植 Arcana 的 Mixin 目标。
 - 风险：extras 字段数量多，牵动 F03–F10 全部玩法；资源同步需遵循 CGC 的 `SyncDataType` 与索引分发机制，未做运行时验证。
+
+## 实现进展（feature/extras-data-sync）
+
+### 已完成
+
+- 新增 `core/extras/` 数据模型与容错解析：`GunExtraHolder`、`AttachmentExtraHolder`、`BulletExtraHolder`、`GunExtraAmmo`、`ResistanceTable` / `BlockEntry`、`MissileData`、`HookData`、`Shield`、`AimShake`、`Flashlight`、`UnderBarrel`、枚举与 `ExtrasJson` 容错读取器；错误字段记录 `[cgcmoverrider] Malformed extras field ...` 警告并回退默认值，原始 JSON 保留在 holder 中。
+- 新增 `ExtrasCapture` 与 `forge/mixin/` 下 7 个 Mixin：`ResourcePojoMixin` 接管 `readCustomKey`/`writeCustomValue`，`GunData`、`AttachmentData`、`_BulletData`、`GunIndex`、`AttachmentIndex`、`AmmoIndex` 各自 Mixin 在 `fromJsonReader` 中挂载解析结果、在 `copyTo` 中复制扩展数据。
+  - CGC 具体 Pojo 的 `fromJsonReader` 实际在静态 `PARSER` 上调用 `readCustomKey`（并非新建 Pojo），因此使用线程局部解析帧暂存自定义字段，在 `fromJsonReader` 返回时挂载到真正的 Pojo，避免并发与嵌套解析互相污染。
+  - `writeCustomValue` 写回原始 `extras` 与索引元数据 JSON，使 CGC `S2CMessageSyncDataPack` 双端同步自动携带这些字段。
+- 索引元数据 `misc`、`preview`、`preview_scale`、`preview_offset_x/y/z`、`preview_title`、`preview_detail`、`tooltip_hide_flags` 通过同一机制解析并同步；`hidden` 复用 CGC 既有 `hide_in_game`（旧键 `hidden`）解析结果，由 `Extras.isHidden` 统一读取。
+- 查询入口 `Extras` 对缺失 `extras` 的数据返回默认值对象；内嵌 `bullet` / `hidden_attachment` 使用 CGC 现有 `_BulletData::fromJson` / `AttachmentData::fromJson` 解析（嵌套 extras 同样生效）。
+
+### 暂缓与限制
+
+- `AMMO_DATA` 与 `RESISTANCE_TABLE_DATA` 资源管理器及双端同步暂缓：CGC `SyncDataType` 是编译期枚举，`S2CMessageSyncDataPack` 使用 `NetworkUtils.writeEnumMap`（按 ordinal 序列化），客户端 `SyncDataCache.rebuildFromNetworkAsync` 对 `SyncDataType` 做穷举 switch；在不修改 CGC 类的前提下，通过 Mixin 扩展枚举常量需同时改写 `_AllDataManager` 私有缓存列表与客户端 switch 映射，属于推测性侵入改动，且另建同步通道违反“不建平行网络系统”约定。
+- 因此 `GunExtraAmmo.reference` 与 `ResistanceTable.reference` 目前仅保存引用标识；内联 `ammo_types` 与 `block_table.table` 条目可正常解析并随 `extras` 同步，引用外部文件的解析待 CGC 提供扩展同步类型后接入。
+- 未移植 TaCZ `CommonGunIndex` / `CommonAttachmentIndex` 的 `checkData` 强校验（不合法即丢弃资源）；本实现改为字段级容错解析并记录警告，避免单个错误字段导致整个枪包失效。
+- 未做运行时验证（未启动游戏/服务端）。
