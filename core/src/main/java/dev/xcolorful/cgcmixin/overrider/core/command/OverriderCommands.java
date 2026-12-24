@@ -7,6 +7,7 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.ActionLockCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.BlindCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.CameraCommand;
+import dev.xcolorful.cgcmixin.overrider.core.command.sub.CustomDisplayCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.DashCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.DumpCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.GunCommand;
@@ -58,7 +59,8 @@ public final class OverriderCommands {
                 .then(ActionLockCommand.get())
                 .then(GunCommand.get())
                 .then(RotationCommand.get())
-                .then(CameraCommand.get());
+                .then(CameraCommand.get())
+                .then(CustomDisplayCommand.get());
     }
 
     @NeedHumanReview

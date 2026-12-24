@@ -47,5 +47,11 @@
   "message.cgcmoverrider.camera.remote_started": "Remote camera started for %1$s (entity=%2$s, duration=%3$s ticks). ",
   "message.cgcmoverrider.camera.stopped": "Camera stopped for %s. ",
   "message.cgcmoverrider.camera.state": "Camera state for %1$s: pathSession=%2$s remoteEntity=%3$s view=%4$s",
-  "message.cgcmoverrider.camera.trace": "Camera trace for %1$s: type=%2$s distance=%3$s entity=%4$s block=%5$s"
+  "message.cgcmoverrider.camera.trace": "Camera trace for %1$s: type=%2$s distance=%3$s entity=%4$s block=%5$s",
+  "message.cgcmoverrider.display.spawned": "Custom display spawned (entity=%s). ",
+  "message.cgcmoverrider.display.spawn_failed": "Failed to spawn custom display. ",
+  "message.cgcmoverrider.display.not_display": "Target is not a custom display entity. ",
+  "message.cgcmoverrider.display.updated": "Custom display updated (entity=%s). ",
+  "message.cgcmoverrider.display.removed": "Custom display removed (entity=%s). ",
+  "message.cgcmoverrider.display.list": "Custom displays: %s [%s]"
 }
