@@ -3,21 +3,28 @@ package dev.xcolorful.cgcmixin.overrider.forge;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageCameraControl;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageGetVariable;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageReleaseHook;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageSwitchAmmo;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageSwitchUnderBarrel;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageViewState;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageActionLockState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageAddHUD;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageCameraPath;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageConfig;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageFlash;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageForceRotation;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageFrostbite;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageGunSwitchState;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageHook;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageShake;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageRemoteCamera;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageRemoveHUD;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageRotationState;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSendVariable;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageStopShake;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSyncPlayerStorage;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageTVOverlay;
 import dev.xcolorful.customgun.core.api.network.INetworkAdapter;
 import dev.xcolorful.customgun.core.api.network.MessageDirection;
 import dev.xcolorful.customgun.forge.CustomGunForge;
@@ -26,7 +33,7 @@ import dev.xcolorful.customgun.forge.CustomGunForge;
  * 复用 CGC 的 {@link INetworkAdapter} 与既有通道注册本模组的 S2C 消息。
  * <p>
  * CGC 当前未公开扩展模组消息注册入口，这里直接使用 CGC Forge 入口暴露的
- * networkAdapter 字段注册；消息 ID 使用 1000-1015，避开 CGC 内部从 0 递增的 ID。
+ * networkAdapter 字段注册；消息 ID 使用 1000-1022（F18 复用原版实体同步未占用 ID），避开 CGC 内部从 0 递增的 ID。
  * 待 CGC 提供公开注册 API 后应改为走官方入口。
  */
 @NeedHumanReview
@@ -49,6 +56,13 @@ public final class ForgeNetworkRegistry {
     private static final int S2C_CAMERA_PATH_MESSAGE_ID = 1013;
     private static final int C2S_CAMERA_CONTROL_MESSAGE_ID = 1014;
     private static final int S2C_REMOTE_CAMERA_MESSAGE_ID = 1015;
+    private static final int S2C_ADD_HUD_MESSAGE_ID = 1016;
+    private static final int S2C_REMOVE_HUD_MESSAGE_ID = 1017;
+    private static final int C2S_GET_VARIABLE_MESSAGE_ID = 1018;
+    private static final int S2C_SEND_VARIABLE_MESSAGE_ID = 1019;
+    private static final int S2C_FLASH_MESSAGE_ID = 1020;
+    private static final int S2C_FROSTBITE_MESSAGE_ID = 1021;
+    private static final int S2C_TV_OVERLAY_MESSAGE_ID = 1022;
 
     private static boolean registered;
 
@@ -81,6 +95,13 @@ public final class ForgeNetworkRegistry {
         adapter.registerMessage(S2C_CAMERA_PATH_MESSAGE_ID, S2CMessageCameraPath.class, S2CMessageCameraPath::decode, MessageDirection.SERVER_TO_CLIENT);
         adapter.registerMessage(C2S_CAMERA_CONTROL_MESSAGE_ID, C2SMessageCameraControl.class, C2SMessageCameraControl::decode, MessageDirection.CLIENT_TO_SERVER);
         adapter.registerMessage(S2C_REMOTE_CAMERA_MESSAGE_ID, S2CMessageRemoteCamera.class, S2CMessageRemoteCamera::decode, MessageDirection.SERVER_TO_CLIENT);
+        adapter.registerMessage(S2C_ADD_HUD_MESSAGE_ID, S2CMessageAddHUD.class, S2CMessageAddHUD::decode, MessageDirection.SERVER_TO_CLIENT);
+        adapter.registerMessage(S2C_REMOVE_HUD_MESSAGE_ID, S2CMessageRemoveHUD.class, S2CMessageRemoveHUD::decode, MessageDirection.SERVER_TO_CLIENT);
+        adapter.registerMessage(C2S_GET_VARIABLE_MESSAGE_ID, C2SMessageGetVariable.class, C2SMessageGetVariable::decode, MessageDirection.CLIENT_TO_SERVER);
+        adapter.registerMessage(S2C_SEND_VARIABLE_MESSAGE_ID, S2CMessageSendVariable.class, S2CMessageSendVariable::decode, MessageDirection.SERVER_TO_CLIENT);
+        adapter.registerMessage(S2C_FLASH_MESSAGE_ID, S2CMessageFlash.class, S2CMessageFlash::decode, MessageDirection.SERVER_TO_CLIENT);
+        adapter.registerMessage(S2C_FROSTBITE_MESSAGE_ID, S2CMessageFrostbite.class, S2CMessageFrostbite::decode, MessageDirection.SERVER_TO_CLIENT);
+        adapter.registerMessage(S2C_TV_OVERLAY_MESSAGE_ID, S2CMessageTVOverlay.class, S2CMessageTVOverlay::decode, MessageDirection.SERVER_TO_CLIENT);
         registered = true;
     }
 }

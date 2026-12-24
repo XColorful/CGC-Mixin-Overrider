@@ -1,7 +1,7 @@
 [English](#English)
 
 # 调试指令
-> wiki 版本：`0.0.0`.5
+> wiki 版本：`0.0.0`.6
 
 ## 服务端指令
 
@@ -88,8 +88,27 @@
 
 以上指令均写入 `[cgcmoverrider-debug] camera ...` 日志。
 
+### 自定义展示实体
+> _/cgcmoverrider display spawn \<player\> \<modelId\> \<textureId\> [life] [animationId animationName [scale [visible]]]_
+> _/cgcmoverrider display update \<entity\> visible|scale|animation \<value\>_
+> _/cgcmoverrider display remove \<entity\>_
+> _/cgcmoverrider display list_
+
+生成/更新/移除/列出 F18 自定义展示实体（`cgcmoverrider:custom_display`）；`life` 为存活 tick（默认 40，`-1` 为不限时），`modelId`/`textureId` 为资源位置，模型不可用时客户端退化显示橙色线框盒；实体参数通过同步实体数据更新。日志记录 `[cgcmoverrider-debug] display ...`。Snowstorm 粒子特效暂未提供（F19 阻塞）。
+
+### 自定义 HUD 与状态覆盖层
+> _/cgcmoverrider hud add \<player\> \<identifier\> \<renderSpace\> \<alignment\> \<anchor\> \<x\> \<y\> \<z\> \<scale\> \<text\> [imagePath] [imageWidth] [imageHeight]_
+> _/cgcmoverrider hud remove \<player\> \<identifier\>_
+> _/cgcmoverrider hud clear \<player\>_
+> _/cgcmoverrider hud flash \<player\> \<durationMillis\> \<fadeInMillis\> \<fadeOutMillis\> \<strength\>_
+> _/cgcmoverrider hud frostbite \<player\> \<ticks\>_
+> _/cgcmoverrider hud tv \<player\> \<yaw\> \<speed\> \<maxSpeed\> \<relativeHeight\> [texture]_
+> _/cgcmoverrider hud tvstop \<player\>_
+
+通过 S2C 消息（1016–1022）向指定玩家下发自定义 HUD 元素并触发闪光、冻伤与 TV 覆盖层。`renderSpace` 为 `screen` / `world`，`alignment` 为 `left` / `center` / `right`，`anchor` 为九宫格 `top_left` … `bottom_right`（不区分大小写）；`text` 支持 `%VarName%`、`%VarX$2%`、`%VarX$2$(默认值)%` 变量与 PlaceholderAPI 占位符；`imagePath` 为贴图资源位置。HUD 元素在玩家登录/重生/切换维度时重新同步。日志记录 `[cgcmoverrider-debug] hud ...`。
+
 # English
-> wiki version: `0.0.0`.5
+> wiki version: `0.0.0`.6
 
 ## Server commands
 
@@ -175,3 +194,22 @@ Turns the target player's view to the given absolute angles (`relative` of `true
 - `trace`: runs a server-side ray trace from the current view and prints the hit type, distance, entity, and block.
 
 All of these log with the `[cgcmoverrider-debug] camera ...` prefix.
+
+### Custom display entity
+> _/cgcmoverrider display spawn \<player\> \<modelId\> \<textureId\> [life] [animationId animationName [scale [visible]]]_
+> _/cgcmoverrider display update \<entity\> visible|scale|animation \<value\>_
+> _/cgcmoverrider display remove \<entity\>_
+> _/cgcmoverrider display list_
+
+Spawns, updates, removes, and lists F18 custom display entities (`cgcmoverrider:custom_display`); `life` is the lifetime in ticks (default 40, `-1` for unlimited), `modelId` / `textureId` are resource locations, and the client falls back to an orange wireframe box when the model is unavailable; entity parameters are updated through synced entity data. Logs `[cgcmoverrider-debug] display ...`. Snowstorm particle effects are not provided yet (blocked by F19).
+
+### Custom HUD and status overlays
+> _/cgcmoverrider hud add \<player\> \<identifier\> \<renderSpace\> \<alignment\> \<anchor\> \<x\> \<y\> \<z\> \<scale\> \<text\> [imagePath] [imageWidth] [imageHeight]_
+> _/cgcmoverrider hud remove \<player\> \<identifier\>_
+> _/cgcmoverrider hud clear \<player\>_
+> _/cgcmoverrider hud flash \<player\> \<durationMillis\> \<fadeInMillis\> \<fadeOutMillis\> \<strength\>_
+> _/cgcmoverrider hud frostbite \<player\> \<ticks\>_
+> _/cgcmoverrider hud tv \<player\> \<yaw\> \<speed\> \<maxSpeed\> \<relativeHeight\> [texture]_
+> _/cgcmoverrider hud tvstop \<player\>_
+
+Sends custom HUD elements to the target player and triggers flash, frostbite, and TV overlays through S2C messages (1016–1022). `renderSpace` is `screen` / `world`, `alignment` is `left` / `center` / `right`, and `anchor` is one of the nine grid anchors `top_left` … `bottom_right` (case-insensitive); `text` supports `%VarName%`, `%VarX$2%`, `%VarX$2$(default)%` variables and PlaceholderAPI placeholders; `imagePath` is a texture resource location. HUD elements are resynced when the player logs in, respawns, or changes dimension. Logs `[cgcmoverrider-debug] hud ...`.

@@ -5,6 +5,13 @@ import dev.xcolorful.cgcmixin.overrider.client.camera.CameraManager;
 import dev.xcolorful.cgcmixin.overrider.client.camera.RemoteCameraSession;
 import dev.xcolorful.cgcmixin.overrider.client.camera.ViewStateManager;
 import dev.xcolorful.cgcmixin.overrider.client.config.RuntimeConfig;
+import dev.xcolorful.cgcmixin.overrider.client.display.CustomDisplayClientManager;
+import dev.xcolorful.cgcmixin.overrider.client.gui.CustomHUDOverlay;
+import dev.xcolorful.cgcmixin.overrider.client.gui.FlashOverlay;
+import dev.xcolorful.cgcmixin.overrider.client.gui.FrostbiteOverlay;
+import dev.xcolorful.cgcmixin.overrider.client.gui.GunContextManager;
+import dev.xcolorful.cgcmixin.overrider.client.gui.TVOverlay;
+import dev.xcolorful.cgcmixin.overrider.client.gui.VariableManager;
 import dev.xcolorful.cgcmixin.overrider.client.hook.ClientHookManager;
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientActionLockState;
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientGunSwitchState;
@@ -43,5 +50,12 @@ public final class ForgeClientOverriderEvents {
         CameraManager.reset(false);
         RemoteCameraSession.reset();
         ViewStateManager.reset();
+        CustomDisplayClientManager.reset();
+        CustomHUDOverlay.reset();
+        FlashOverlay.reset();
+        FrostbiteOverlay.reset();
+        TVOverlay.reset();
+        VariableManager.reset();
+        GunContextManager.reset();
     }
 }

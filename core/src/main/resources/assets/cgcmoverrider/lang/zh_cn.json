@@ -47,5 +47,19 @@
   "message.cgcmoverrider.camera.remote_started": "已为 %1$s 启动远程相机（实体=%2$s，时长=%3$s tick）. ",
   "message.cgcmoverrider.camera.stopped": "已停止 %s 的相机. ",
   "message.cgcmoverrider.camera.state": "%1$s 的相机状态：路径会话=%2$s 远程实体=%3$s 视角=%4$s",
-  "message.cgcmoverrider.camera.trace": "%1$s 的相机射线：类型=%2$s 距离=%3$s 实体=%4$s 方块=%5$s"
+  "message.cgcmoverrider.camera.trace": "%1$s 的相机射线：类型=%2$s 距离=%3$s 实体=%4$s 方块=%5$s",
+  "message.cgcmoverrider.display.spawned": "已生成自定义展示实体（实体=%s）. ",
+  "message.cgcmoverrider.display.spawn_failed": "生成自定义展示实体失败. ",
+  "message.cgcmoverrider.display.not_display": "目标不是自定义展示实体. ",
+  "message.cgcmoverrider.display.updated": "已更新自定义展示实体（实体=%s）. ",
+  "message.cgcmoverrider.display.removed": "已移除自定义展示实体（实体=%s）. ",
+  "message.cgcmoverrider.display.list": "自定义展示实体：%s [%s]",
+  "message.cgcmoverrider.hud.added": "已向 %1$s 下发 HUD %2$s. ",
+  "message.cgcmoverrider.hud.removed": "已移除 %1$s 的 HUD %2$s. ",
+  "message.cgcmoverrider.hud.cleared": "已清空 %s 的全部 HUD 元素. ",
+  "message.cgcmoverrider.hud.flash": "已对 %1$s 触发闪光（时长=%2$s ms，强度=%3$s）. ",
+  "message.cgcmoverrider.hud.frostbite": "已向 %1$s 下发 %2$s tick 的冻伤覆盖层. ",
+  "message.cgcmoverrider.hud.tv_started": "已为 %1$s 启动 TV 覆盖层（yaw=%2$s）. ",
+  "message.cgcmoverrider.hud.tv_stopped": "已停止 %s 的 TV 覆盖层. ",
+  "message.cgcmoverrider.hud.invalid_argument": "无效的 HUD 参数：%s. "
 }

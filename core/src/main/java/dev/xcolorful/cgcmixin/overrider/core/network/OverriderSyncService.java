@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.overrider.core.network;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.config.ServerConfig;
+import dev.xcolorful.cgcmixin.overrider.core.hud.HudManager;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageConfig;
 import dev.xcolorful.cgcmixin.overrider.core.storage.PlayerExtrasServer;
 import dev.xcolorful.customgun.CustomGun;
@@ -34,6 +35,7 @@ public final class OverriderSyncService {
     public static void syncPlayer(ServerPlayer player) {
         syncConfig(player);
         PlayerExtrasServer.notify(player);
+        HudManager.syncPlayer(player);
     }
 
     @NeedHumanReview
