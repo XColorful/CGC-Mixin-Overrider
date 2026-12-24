@@ -39,8 +39,8 @@
     - F15 common：`ServerGamePacketListenerImplMixin`（原版 `handlePlayerAction` / `handleContainerClick` / `handleSetCarriedItem`，refmap 映射）、`LivingShooterZoomLockMixin`、`LivingShooterBoltLockMixin`（CGC，`remap=false`）
     - F15 client：`LocalShooterAimLockMixin`、`LocalShooterShootLockMixin`、`LocalShooterReloadLockMixin`、`LocalShooterBoltLockMixin`、`LocalShooterZoomLockMixin`、`LocalShooterInspectLockMixin`、`LocalShooterSprintLockMixin`（CGC，`remap=false`）；`KeyboardInputMixin`、`MinecraftKeybindMixin`、`InventorySwapPaintMixin`、`EntityTurnMixin`（原版，refmap 映射）
   - 上述 API 是否需要兼容封装请审查确认
-- 推送状态：未推送（本地提交）
-- PR：未创建
+- 推送状态：已推送 `feature/script-api-and-action-lock` 与本地 wiki
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/8（待审查）
 
 ## 提交记录
 
