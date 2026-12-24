@@ -23,9 +23,11 @@ public final class OverriderKeyMappings {
     public static final String CATEGORY_KEY = "key.cgcmoverrider";
     public static final String SWITCH_AMMO_KEY = "key.cgcmoverrider.switch_ammo";
     public static final String SWITCH_UNDER_BARREL_KEY = "key.cgcmoverrider.switch_under_barrel";
+    public static final String TOGGLE_FLASHLIGHT_KEY = "key.cgcmoverrider.toggle_flashlight";
 
     private static @Nullable IKeyMapping switchAmmo;
     private static @Nullable IKeyMapping switchUnderBarrel;
+    private static @Nullable IKeyMapping toggleFlashlight;
     private static boolean initialized;
 
     private OverriderKeyMappings() {
@@ -53,6 +55,12 @@ public final class OverriderKeyMappings {
                 ClientInputUtils.KeyType.keyboard(),
                 ClientInputUtils.KeyCode._KEY_I(),
                 CATEGORY_KEY);
+        toggleFlashlight = creator.create(TOGGLE_FLASHLIGHT_KEY,
+                IKeyConflictContext.Type.IN_GAME,
+                IKeyModifier.Type.NONE,
+                ClientInputUtils.KeyType.keyboard(),
+                ClientInputUtils.KeyCode._KEY_L(),
+                CATEGORY_KEY);
         initialized = true;
     }
 
@@ -72,6 +80,13 @@ public final class OverriderKeyMappings {
 
     @NeedHumanReview
     @PureAiGenerated
+    public static @Nullable IKeyMapping getToggleFlashlight() {
+        ensureInitialized();
+        return toggleFlashlight;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
     public static void registerForge(Consumer<KeyMapping> register) {
         ensureInitialized();
         if (switchAmmo != null) {
@@ -79,6 +94,9 @@ public final class OverriderKeyMappings {
         }
         if (switchUnderBarrel != null) {
             register.accept(switchUnderBarrel.get());
+        }
+        if (toggleFlashlight != null) {
+            register.accept(toggleFlashlight.get());
         }
     }
 }

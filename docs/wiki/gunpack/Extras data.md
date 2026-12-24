@@ -1,9 +1,9 @@
 [English](#English)
 
 # 枪包扩展数据
-> wiki 版本：`0.0.0`.11
+> wiki 版本：`0.0.0`.12
 
-本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、枪械 NBT 属性修饰与行为开关、多弹种与临时切弹（`ammo_types`）、下挂枪械（`under_barrel`）、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与钩爪（`hook`）、导弹（`missile`）、静态贴图覆盖与动画/声音钩子、以及索引元数据的 `misc` / `tooltip_hide_flags` / `preview` / `module` 分类与预览行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随后续功能接入生效。
+本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、枪械 NBT 属性修饰与行为开关、多弹种与临时切弹（`ammo_types`）、下挂枪械（`under_barrel`）、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与钩爪（`hook`）、导弹（`missile`）、静态贴图覆盖与动画/声音钩子、以及索引元数据的 `misc` / `tooltip_hide_flags` / `preview` / `module` 分类与预览行为、手电筒（`flashlight`）与瞄具高级渲染（`advanced_rendering`/`night_vision`/`thermal_imaging`/`monochrome`）已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随后续功能接入生效。
 
 字段类型错误时会在日志输出 `[cgcmoverrider] Malformed extras field ...` 警告并回退默认值，其余字段与整个枪包仍会继续加载。原始 JSON 会保留并随资源同步原样回传。
 
@@ -97,6 +97,19 @@
 - 攻击方向需位于 `blocking_angle` 定义的正面范围内（默认 `90` 度）；`blocking_power` 为威力上限，可被枪械 `Extras` 中的浮点键 `OverrideBlockingPower` 覆盖。枪射物按子弹当前剩余 `extras.penetration`（穿透方块后会扣除并衰减）与此上限比较：小于上限可格挡，达到或超过上限不格挡。
 - 每次格挡按 `base_durability_damage + extra_durability_damage_on_blocked`（有效格挡因子大于 0 时）增加枪械的 `Extras.DurabilityDamage`；当 `extras.durability` 大于 0 且 `DurabilityDamage` 达到上限时护盾失效（`durability` 为 `0` 表示不限耐久）。
 - 手持斧类武器正面攻击正在格挡的护盾时，若 `can_be_disabled_by_axes` 为真，枪械进入 `cooldown` tick 的物品冷却，冷却期间无法格挡；投射物攻击不会触发该冷却。
+
+### 手电筒 `flashlight`
+
+- 配件 `extras.flashlight.enable` 为真时，枪械 `Extras.Flashlight`（默认受服务端 `defaultFlashlightState` 影响）开启后启用；解析按配件分类顺序取首个启用配置，并在附件模型节点 `flashlight` 处渲染。
+- 客户端使用 CGC 既有加色渲染管线绘制灯头光晕与分段半透明光锥（视觉长度上限 32 格），第三人称经屏幕眩光覆盖层模拟镜头眩光；关闭 `enableRenderFunc` 或进入 Iris 阴影阶段时跳过。
+- 本构建不新增 shader/贴图资源，未实现上游依赖深度 FBO 与后处理 shader 的受遮挡体积光、真实场景照明及 Embeddium/Iris 管线，详见分支记录。
+- 切换状态写入 `Extras.Flashlight` 并触发 `ON_SWITCH_FLASHLIGHT`；按键/指令见[服务端指令](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Server-commands)。
+
+### 瞄具高级渲染 `advanced_rendering`
+
+- `advanced_rendering` 为空时回退客户端 `enableAdvancedRenderingByDefault`；`night_vision`、`thermal_imaging`、`monochrome` 读取 SCOPE 已安装/内置配件配置。
+- 枪械 NBT `Extras.OverrideNightVision`、`OverrideThermalImaging`、`OverrideMonochrome` 优先于配件配置；`enableRenderFunc` 关闭时不生效。
+- 需在瞄准且使用启用 scope 的瞄具、第一人称、未隐藏 GUI、非旁观/睡眠、相机为本地玩家时生效；当前无后处理 shader，使用屏幕中心圆形半透明染色覆盖层近似（热成像紫蓝、夜视绿、单色灰），不会真正对场景去色或热成像；`ScopeLensComposition`/`ScopeManager` 状态跟踪见分支记录。
 
 ### 枪械耐久 `durability`
 
@@ -209,9 +222,9 @@
 - `preview: true` 的枪械、配件或弹药在容器界面悬停槽位时，于界面左侧显示预览面板：按 `preview_scale` 缩放、`preview_offset_x/y/z` 偏移渲染旋转模型，并显示 `preview_title` / `preview_detail`（支持 JSON Component 或翻译键，缺失时显示占位文本）；面板使用纯色绘制，不包含额外贴图资产。
 
 # English
-> wiki version: `0.0.0`.11
+> wiki version: `0.0.0`.12
 
-This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, gun NBT attribute modifiers and behavior switches, extra ammo types and switching (`ammo_types`), under-barrel guns (`under_barrel`), bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and hook), missiles (`missile`), static texture overrides and animation/sound hooks, and the index metadata `misc` / `tooltip_hide_flags` / `preview` / `module` categorization and preview behavior is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as the remaining features are ported.
+This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, gun NBT attribute modifiers and behavior switches, extra ammo types and switching (`ammo_types`), under-barrel guns (`under_barrel`), bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and hook), missiles (`missile`), static texture overrides and animation/sound hooks, flashlight (`flashlight`), scope advanced rendering (`advanced_rendering`/`night_vision`/`thermal_imaging`/`monochrome`), and the index metadata `misc` / `tooltip_hide_flags` / `preview` / `module` categorization and preview behavior is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as the remaining features are ported.
 
 Fields with a wrong type log a `[cgcmoverrider] Malformed extras field ...` warning and fall back to their defaults; other fields and the whole pack still load. The original JSON is preserved and sent back as-is through resource sync.
 
@@ -305,6 +318,19 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
 - The attack direction must fall inside the frontal `blocking_angle` (default `90` degrees). `blocking_power` is the power limit and can be overridden by the float key `OverrideBlockingPower` in the gun's `Extras`. On gun projectiles, the bullet's current remaining `extras.penetration` (reduced and decayed after penetrating blocks) is compared against the limit: below it blocks, at or above it does not block.
 - Each block adds `base_durability_damage + extra_durability_damage_on_blocked` (when the blocking factor is greater than 0) to the gun's `Extras.DurabilityDamage`. When `extras.durability` is greater than 0 and `DurabilityDamage` reaches it, the shield stops working (`durability` of `0` means unlimited durability).
 - Striking a blocking shield in melee with an axe (when `can_be_disabled_by_axes` is true) puts the gun on a `cooldown`-tick item cooldown during which it cannot block; projectile hits do not trigger this cooldown.
+
+### Flashlight `flashlight`
+
+- Enabled when an attachment's `extras.flashlight.enable` is true and the gun's `Extras.Flashlight` state is on (defaulting to server `defaultFlashlightState` when absent); the first enabled attachment flashlight configuration is used and rendered at the attachment model's `flashlight` locator node.
+- The client draws a lamp glow and segmented translucent cone with CGC's existing additive render type (visual length capped at 32 blocks), plus a screen glare overlay for third-person views; skipped when `enableRenderFunc` is off or during the Iris shadow pass.
+- No shader/texture assets are added; upstream depth-FBO/post-process occluded volumetrics, real scene lighting, and Embeddium/Iris pipelines are not implemented; see the branch record for details.
+- Toggling writes `Extras.Flashlight` and triggers `ON_SWITCH_FLASHLIGHT`; key/command usage is documented in [Server commands](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Server-commands#English).
+
+### Scope advanced rendering `advanced_rendering`
+
+- When `advanced_rendering` is absent it falls back to client `enableAdvancedRenderingByDefault`; `night_vision`, `thermal_imaging`, and `monochrome` are read from the installed/built-in SCOPE attachment.
+- Gun NBT `Extras.OverrideNightVision`, `OverrideThermalImaging`, and `OverrideMonochrome` take precedence over attachment config; all are disabled when `enableRenderFunc` is off.
+- Active only while aiming with a scope attachment whose scope is enabled, in first person, GUI visible, not spectator/sleeping, and camera on the local player. Without post-process shaders, a circular translucent screen tint approximates the effect (purple-blue thermal, green night vision, gray monochrome) and does not truly desaturate or map thermal scene data; see the branch record for `ScopeLensComposition`/`ScopeManager` state tracking.
 
 ### Gun durability `durability`
 

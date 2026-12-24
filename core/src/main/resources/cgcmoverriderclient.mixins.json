@@ -45,6 +45,7 @@
     "GunProjectileRendererMixin",
     "AmmoParticleSpawnerMixin",
     "AttachmentRenderMixin",
+    "AttachmentModelRenderMixin",
     "GunFirstPersonRenderMixin",
     "GunTooltipMixin",
     "GunStateInfoPartMixin",

@@ -5,10 +5,12 @@ import dev.xcolorful.cgcmixin.overrider.client.event.ActionLockClientEventHandle
 import dev.xcolorful.cgcmixin.overrider.client.event.CameraClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.ClientOverriderEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.ClientResourceReloadHooks;
+import dev.xcolorful.cgcmixin.overrider.client.event.FlashlightClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.GunExtrasClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.GunSwitchClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.HudClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.client.event.RotationClientEventHandlers;
+import dev.xcolorful.cgcmixin.overrider.client.event.ScopeClientEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.CustomGun;
@@ -42,6 +44,8 @@ public final class ForgeClientOverriderSetup {
             RotationClientEventHandlers.registerAll(CustomGun.getEventRegister());
             CameraClientEventHandlers.registerAll(CustomGun.getEventRegister());
             HudClientEventHandlers.registerAll(CustomGun.getEventRegister());
+            FlashlightClientEventHandlers.registerAll(CustomGun.getEventRegister());
+            ScopeClientEventHandlers.registerAll(CustomGun.getEventRegister());
         });
     }
 

@@ -1,7 +1,7 @@
 [English](#English)
 
 # 配置项
-> wiki 版本：`0.0.0`.8
+> wiki 版本：`0.0.0`.9
 
 首次启动后 Forge 会按模组 ID 生成配置文件：
 
@@ -37,6 +37,7 @@
 | --- | --- | --- | --- |
 | `rayTraceDistance` | 整数 | `128` | 默认最大射线追踪距离 |
 | `defaultLaserState` | 布尔 | `false` | 默认开启激光指示器 |
+| `defaultFlashlightState` | 布尔 | `false` | 未写入 `Extras.Flashlight` 时的默认手电筒开关（自 F22 起生效） |
 | `defaultBlockAimWhileReloading` | 布尔 | `false` | 换弹时默认禁止瞄准；枪械 `extras.block_aim_while_reloading` 可覆盖；通过 S2CConfig 在登录、重生、切换维度及服务端配置重载时下发客户端 |
 | `returnAmmoAllTypeCreativeAmmoBox` | 布尔 | `false` | 使用全类型创造弹药箱切换弹种时是否归还原弹药（自 F03 起生效） |
 
@@ -46,8 +47,8 @@
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `enableRenderFunc` | 布尔 | `true` | 启用自定义渲染功能；作为高级光束、枪口焰/弹壳/弹药渲染扩展与渲染钩子的总开关（自 F25 起同时作为登录提示条件） |
-| `enableAdvancedRenderingByDefault` | 布尔 | `false` | 默认启用高级渲染（配件 `advanced_rendering`） |
+| `enableRenderFunc` | 布尔 | `true` | 启用自定义渲染功能；作为高级光束、枪口焰/弹壳/弹药渲染扩展与渲染钩子的总开关，同时控制 F22 手电筒与 F23 瞄具高级渲染（自 F25 起同时作为登录提示条件） |
+| `enableAdvancedRenderingByDefault` | 布尔 | `false` | 默认启用高级渲染（配件 `advanced_rendering` 为空时的回退值；自 F23 起生效） |
 | `defaultFovControl` | 布尔 | `true` | 对默认高级渲染的瞄具应用模型 FOV 缩放 |
 | `hudAmmoFadeOut` | 整数（ms） | `0` | 弹药 HUD 淡出延迟（自 F24 起生效，`0` 表示不淡出） |
 | `enableAdvancedBeamRendering` | 布尔 | `true` | 启用高级光束渲染（自 F26 起控制 `BeamRendererOverride`，需同时开启 `enableRenderFunc`） |
@@ -82,8 +83,8 @@
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `enableScopeShaderFlickerFix` | 布尔 | `true` | 主视图与放大瞄具使用独立 shader 历史以减少闪烁；需要重启生效 |
-| `preloadScopeShaderResources` | 布尔 | `true` | 进入世界或维度时预加载瞄具 shader；需要重启生效 |
+| `enableScopeShaderFlickerFix` | 布尔 | `true` | 读取并上报瞄具渲染状态；当前构建不内置瞄具 shader 资源，F23 降级为屏幕覆盖层，无 shader 历史可切换 |
+| `preloadScopeShaderResources` | 布尔 | `true` | 进入世界时记录一次瞄具着色器降级初始化日志；不内置 shader 资源，不实际编译或预加载 shader |
 
 ## 运行时配置
 
@@ -91,7 +92,7 @@
 
 ## 待接入功能说明
 
-- 客户端涂装/手电筒/瞄具/预加载配置的消费逻辑随 F20（涂装）、F22（手电筒）、F23（瞄具夜视/热成像/单色）接入；F25 已接入 `enableDefaultStateMachineReplacement`、`enableRenderFunc` 登录提示与 `enableModsCompatibilityCheck`；F26 已消费 `enableRenderFunc`、`enableAdvancedBeamRendering`、`coplanarFaceSeparation` 与 `coplanarFaceSeparationNamespaces`；F27 的物品预览、Tooltip 与改装界面扩展不新增配置项，`paintEditorLayout`/`paintEditorStyle` 的涂装编辑器消费仍随 F20 接入。
+- F22/F23 已消费 `enableRenderFunc`、`enableAdvancedRenderingByDefault`、瞄具 shader 配置与新增服务端 `defaultFlashlightState`（F22 手电筒与 F23 瞄具均为无新增 shader 的降级实现，详见分支记录）；涂装配置消费仍随 F20 接入；F25 已接入 `enableDefaultStateMachineReplacement`、`enableRenderFunc` 登录提示与 `enableModsCompatibilityCheck`；F26 已消费 `enableRenderFunc`、`enableAdvancedBeamRendering`、`coplanarFaceSeparation` 与 `coplanarFaceSeparationNamespaces`；F27 的物品预览、Tooltip 与改装界面扩展不新增配置项，`paintEditorLayout`/`paintEditorStyle` 的涂装编辑器消费仍随 F20 接入。
 - 服务端导弹干扰/雷达配置已随 F09 生效，激光等配置的消费逻辑仍待后续功能接入；`defaultBlockAimWhileReloading` 已随 F11 生效，`returnAmmoAllTypeCreativeAmmoBox` 已随 F03 生效。
 
 ## 技能定义文件
@@ -108,7 +109,7 @@ F12/F13 使用以下本地文件（无需数据包也可运行）：
 
 
 # English
-> wiki version: `0.0.0`.8
+> wiki version: `0.0.0`.9
 
 After the first launch Forge generates config files from the mod ID:
 
@@ -144,6 +145,7 @@ Each `jammingEntities` line has the format `entity_type_or_#tag,efficiency,radiu
 | --- | --- | --- | --- |
 | `rayTraceDistance` | int | `128` | Default maximum raytrace distance |
 | `defaultLaserState` | boolean | `false` | Enable laser by default |
+| `defaultFlashlightState` | boolean | `false` | Default flashlight state when `Extras.Flashlight` is absent (active since F22) |
 | `defaultBlockAimWhileReloading` | boolean | `false` | Block aiming while reloading by default; overridden by gun `extras.block_aim_while_reloading`; sent to the client via S2CConfig on login, respawn, dimension change, and server config reload |
 | `returnAmmoAllTypeCreativeAmmoBox` | boolean | `false` | Return the original ammo when switching ammo types while the ammo source is the All Type Creative Ammo Box (active since F03) |
 
@@ -153,8 +155,8 @@ Each `jammingEntities` line has the format `entity_type_or_#tag,efficiency,radiu
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `enableRenderFunc` | boolean | `true` | Enable custom rendering functions; master switch for advanced beam, muzzle-flash/shell/ammo rendering extensions and render hooks (also the login notice condition since F25) |
-| `enableAdvancedRenderingByDefault` | boolean | `false` | Enable advanced rendering by default (attachment `advanced_rendering`) |
+| `enableRenderFunc` | boolean | `true` | Enable custom rendering functions; master switch for advanced beam, muzzle-flash/shell/ammo rendering extensions, render hooks, F22 flashlight and F23 scope advanced rendering (also the login notice condition since F25) |
+| `enableAdvancedRenderingByDefault` | boolean | `false` | Enable advanced rendering by default when attachment `advanced_rendering` is absent (active since F23) |
 | `defaultFovControl` | boolean | `true` | Apply model FOV scaling to scopes enabled by the default advanced rendering setting |
 | `hudAmmoFadeOut` | int (ms) | `0` | Ammo HUD fadeout delay (active since F24; `0` disables fading) |
 | `enableAdvancedBeamRendering` | boolean | `true` | Enable advanced beam rendering (controls `BeamRendererOverride` since F26; requires `enableRenderFunc`) |
@@ -189,8 +191,8 @@ When enabled, if a gun display uses CGC's default state machine script, the repl
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `enableScopeShaderFlickerFix` | boolean | `true` | Keep separate shader histories for the main view and magnified scopes to reduce flickering; requires restart |
-| `preloadScopeShaderResources` | boolean | `true` | Preload scope shaders on world/dimension entry; requires restart |
+| `enableScopeShaderFlickerFix` | boolean | `true` | Read and reported for scope rendering; this build bundles no scope shader assets and falls back to a screen overlay, so no shader history exists to switch |
+| `preloadScopeShaderResources` | boolean | `true` | Logs one degraded scope-shader initialization when entering a world; no shader assets are bundled or compiled/preloaded |
 
 ## Runtime config
 
@@ -198,7 +200,7 @@ Client runtime config is not written to disk: `defaultBlockAimWhileReloading` is
 
 ## Pending features
 
-- Client paint/flashlight/scope/preload options are consumed as F20 (paint), F22 (flashlight), and F23 (scope night vision/thermal/monochrome) are ported; F25 has wired `enableDefaultStateMachineReplacement`, the `enableRenderFunc` login notice, and `enableModsCompatibilityCheck`; F26 consumes `enableRenderFunc`, `enableAdvancedBeamRendering`, `coplanarFaceSeparation`, and `coplanarFaceSeparationNamespaces`; F27 item preview, tooltips, and refit UI extensions add no config options, while `paintEditorLayout`/`paintEditorStyle` consumption remains with F20.
+- F22/F23 consume `enableRenderFunc`, `enableAdvancedRenderingByDefault`, the scope shader settings, and the new server `defaultFlashlightState` (both flashlight and scope vision are degraded implementations without shader assets; see the branch record); paint option consumption remains with F20; F25 has wired `enableDefaultStateMachineReplacement`, the `enableRenderFunc` login notice, and `enableModsCompatibilityCheck`; F26 consumes `enableRenderFunc`, `enableAdvancedBeamRendering`, `coplanarFaceSeparation`, and `coplanarFaceSeparationNamespaces`; F27 item preview, tooltips, and refit UI extensions add no config options, while `paintEditorLayout`/`paintEditorStyle` consumption remains with F20.
 - Server missile jamming/radar options are active since F09; laser and related options await later features. `defaultBlockAimWhileReloading` is active since F11 and `returnAmmoAllTypeCreativeAmmoBox` is active since F03.
 
 ## Skill definition files

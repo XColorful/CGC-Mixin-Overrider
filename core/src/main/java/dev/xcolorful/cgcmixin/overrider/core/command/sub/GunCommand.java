@@ -9,7 +9,11 @@ import dev.xcolorful.cgcmixin.overrider.core.ammo.GunAmmoSwitchService;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.command.OverriderCommands;
+import dev.xcolorful.cgcmixin.overrider.core.flashlight.FlashlightResolver;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
+import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
+import dev.xcolorful.cgcmixin.overrider.core.flashlight.FlashlightService;
+import dev.xcolorful.cgcmixin.overrider.core.scope.ScopeExtrasResolver;
 import dev.xcolorful.cgcmixin.overrider.core.underbarrel.GunUnderBarrelResolver;
 import dev.xcolorful.cgcmixin.overrider.core.underbarrel.GunUnderBarrelService;
 import dev.xcolorful.customgun.core.api.item.IGun;
@@ -24,6 +28,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * F03/F04 枪械调试指令：/cgcmoverrider gun info|switchammo ...
@@ -46,7 +51,24 @@ public final class GunCommand {
                 .then(Commands.literal("underbarrel")
                         .then(Commands.literal("on").executes(context -> setUnderBarrel(context, true)))
                         .then(Commands.literal("off").executes(context -> setUnderBarrel(context, false)))
-                        .then(Commands.literal("toggle").executes(GunCommand::toggleUnderBarrel)));
+                        .then(Commands.literal("toggle").executes(GunCommand::toggleUnderBarrel)))
+                .then(Commands.literal("flashlight")
+                        .then(Commands.literal("on").executes(context -> setFlashlight(context, true)))
+                        .then(Commands.literal("off").executes(context -> setFlashlight(context, false)))
+                        .then(Commands.literal("toggle").executes(GunCommand::toggleFlashlight)))
+                .then(Commands.literal("scope")
+                        .then(Commands.literal("nightvision")
+                                .then(Commands.literal("on").executes(context -> setScopeOverride(context, ScopeOverride.NIGHT_VISION, true)))
+                                .then(Commands.literal("off").executes(context -> setScopeOverride(context, ScopeOverride.NIGHT_VISION, false)))
+                                .then(Commands.literal("clear").executes(context -> setScopeOverride(context, ScopeOverride.NIGHT_VISION, null))))
+                        .then(Commands.literal("thermal")
+                                .then(Commands.literal("on").executes(context -> setScopeOverride(context, ScopeOverride.THERMAL_IMAGING, true)))
+                                .then(Commands.literal("off").executes(context -> setScopeOverride(context, ScopeOverride.THERMAL_IMAGING, false)))
+                                .then(Commands.literal("clear").executes(context -> setScopeOverride(context, ScopeOverride.THERMAL_IMAGING, null))))
+                        .then(Commands.literal("monochrome")
+                                .then(Commands.literal("on").executes(context -> setScopeOverride(context, ScopeOverride.MONOCHROME, true)))
+                                .then(Commands.literal("off").executes(context -> setScopeOverride(context, ScopeOverride.MONOCHROME, false)))
+                                .then(Commands.literal("clear").executes(context -> setScopeOverride(context, ScopeOverride.MONOCHROME, null)))));
     }
 
     @NeedHumanReview
@@ -64,14 +86,26 @@ public final class GunCommand {
         List<ResourceLocation> availableAmmo = GunExtraAmmoResolver.getSelectableAmmoIds(mainHand);
         boolean usingUnderBarrel = GunUnderBarrelResolver.isUsingUnderBarrel(mainHand);
         String gunId = iGun.getGunLocation(mainHand).toString();
-        String info = String.format("gun=%s usingUnderBarrel=%s ammo=%s mag=%d/%d barrel=%d available=%s",
+        boolean flashlight = GunExtrasNbt.getFlashlight(mainHand);
+        boolean flashlightAttachment = FlashlightResolver.getFlashlight(mainHand) != null;
+        boolean scopeAdvanced = ScopeExtrasResolver.isAdvancedRendering(mainHand);
+        boolean nightVision = ScopeExtrasResolver.shouldUseNightVision(mainHand);
+        boolean thermalImaging = ScopeExtrasResolver.shouldUseThermalImaging(mainHand);
+        boolean monochrome = ScopeExtrasResolver.isMonochrome(mainHand);
+        String info = String.format("gun=%s usingUnderBarrel=%s ammo=%s mag=%d/%d barrel=%d available=%s flashlight=%s flashlightAttachment=%s scopeAdvanced=%s nightVision=%s thermalImaging=%s monochrome=%s",
                 gunId,
                 usingUnderBarrel,
                 currentAmmoId == null ? "null" : currentAmmoId,
                 iGun.getMagAmmoCount(mainHand),
                 iGun.getMagAmmoLimit(mainHand),
                 iGun.getBarrelAmmoCount(mainHand),
-                availableAmmo);
+                availableAmmo,
+                flashlight,
+                flashlightAttachment,
+                scopeAdvanced,
+                nightVision,
+                thermalImaging,
+                monochrome);
         CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] gun info player={} {}", player.getGameProfile().getName(), info);
         context.getSource().sendSuccess(() -> Component.translatable("message.cgcmoverrider.prefix")
                 .append(Component.translatable("message.cgcmoverrider.gun.info", info)), false);
@@ -102,6 +136,67 @@ public final class GunCommand {
             return Command.SINGLE_SUCCESS;
         }
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.underbarrel.rejected");
+        return 0;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private enum ScopeOverride {
+        NIGHT_VISION,
+        THERMAL_IMAGING,
+        MONOCHROME
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static int setScopeOverride(CommandContext<CommandSourceStack> context,
+                                        ScopeOverride kind,
+                                        @Nullable Boolean value) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ItemStack mainHand = player.getMainHandItem();
+        IGun iGun = IGunGetter.fromItemStack(mainHand);
+        if (iGun == null) {
+            OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.no_gun");
+            return 0;
+        }
+        switch (kind) {
+            case NIGHT_VISION -> GunExtrasNbt.setOverrideNightVision(mainHand, value);
+            case THERMAL_IMAGING -> GunExtrasNbt.setOverrideThermalImaging(mainHand, value);
+            case MONOCHROME -> GunExtrasNbt.setOverrideMonochrome(mainHand, value);
+        }
+        player.inventoryMenu.broadcastChanges();
+        String valueText = value == null ? "clear" : Boolean.toString(value);
+        String kindText = kind.name().toLowerCase(java.util.Locale.ROOT);
+        OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.scope.success", kindText, valueText);
+        CgcmOverrider.LOGGER.info("[cgcmoverrider-debug] gun scope override player={} gun={} key={} value={}",
+                player.getGameProfile().getName(), iGun.getGunLocation(mainHand), kindText, valueText);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static int setFlashlight(CommandContext<CommandSourceStack> context, boolean enabled) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        boolean switched = FlashlightService.setFlashlight(player, enabled);
+        if (switched) {
+            OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.flashlight.success", enabled);
+            return Command.SINGLE_SUCCESS;
+        }
+        OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.flashlight.rejected");
+        return 0;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static int toggleFlashlight(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        boolean target = !GunExtrasNbt.getFlashlight(player.getMainHandItem());
+        boolean switched = FlashlightService.toggleFlashlight(player);
+        if (switched) {
+            OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.flashlight.success", target);
+            return Command.SINGLE_SUCCESS;
+        }
+        OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.flashlight.rejected");
         return 0;
     }
 
