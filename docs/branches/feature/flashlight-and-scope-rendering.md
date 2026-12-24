@@ -14,7 +14,7 @@
   - `434da5b` feat: implement F22 flashlight toggle and fallback rendering
   - `ee01864` feat: implement F23 scope vision state and fallback overlay
   - 本次文档提交：TODO / TESTING / 分支记录 / docs/wiki 同步
-  - 本地 wiki 提交：`ec7dd12` wiki: document F22 flashlight and F23 scope vision degraded rendering, config and commands（`D:\Github\CGC-Mixin-Overrider.wiki`，仅本地提交未推送）
+  - 本地 wiki 提交：`ec7dd12` wiki: document F22 flashlight and F23 scope vision degraded rendering, config and commands（`D:\Github\CGC-Mixin-Overrider.wiki`，已推送）
 - 编译验证：执行 `JAVA_HOME="E:/Software/Minecraft/JDK/jdk-17" ./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline`
   - F22 实现后：`BUILD SUCCESSFUL in 1m 27s`（首次因 `FlashlightResolver` 包名 import 写错及灯头 `quad` 参数少 4 个坐标编译失败，修正后通过）
   - F23 实现后：`BUILD SUCCESSFUL in 53s`
@@ -37,8 +37,8 @@
     - 新增 `AttachmentModelRenderMixin`（`@Mixin(value = _AttachmentModelRender.class, remap = false)`，注入 CGC 自有方法 `render` HEAD、`renderOcularAndDivision` HEAD/RETURN、`renderDivisionOnly` HEAD/RETURN、`renderDivision` HEAD/RETURN，仅做 `ScopeManager`/`ScopeLensComposition` 状态跟踪；方法均为私有静态，桌面开发/生产运行时均无 SRG 方法名变化依赖，但需确认显式 `remap = false` 下 Mixin 能定位到这些私有方法）
     - 已检查不与 F26 `ModelObjectMixin`、F25 `GunItemRendererMixin`/`GunFirstPersonRenderMixin`、F31/F28 视角输入 Mixin 重复注入同一目标；客户端输入键 `L` 与既有 `K`/`I` 及 CGC 默认键（`O`/`H`/`Z`/`T`/`F12`/`C`/`V`/`G`/`R` 等）无冲突
   - 上述 API 是否需要兼容封装请审查确认
-- 推送状态：未推送（本地提交）
-- PR：未创建
+- 推送状态：已推送 `origin/feature/flashlight-and-scope-rendering`
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/16（已合并）
 
 ## 提交记录
 
