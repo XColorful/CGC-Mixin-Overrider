@@ -247,9 +247,7 @@ public final class SurfaceFeed extends AbstractTexture {
         this.target.setClearColor(0.0f, 0.0f, 0.0f, this.hasCamera() ? 1.0f : 0.0f);
         this.target.clear(Minecraft.ON_OSX);
         Minecraft.getInstance().getTextureManager().register(this.texture, this);
-        if (SurfaceBackend.shaderPackActive()) {
-            SurfaceIrisPbr.track(this);
-        }
+        SurfaceIrisPbr.track(this);
     }
 
     @NeedHumanReview

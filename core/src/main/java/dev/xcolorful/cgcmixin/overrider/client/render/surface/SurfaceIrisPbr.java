@@ -1,21 +1,24 @@
 package dev.xcolorful.cgcmixin.overrider.client.render.surface;
 
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
+import dev.xcolorful.cgcmixin.overrider.client.compat.iris.IrisCompat;
+import dev.xcolorful.cgcmixin.overrider.client.compat.iris.IrisSurfacePbr;
+import dev.xcolorful.cgcmixin.overrider.client.compat.iris.IrisSurfacePipeline;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.customgun.client.compat.iris.IrisCompat;
 
-import java.lang.reflect.Method;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * F21/F32 光影兼容降级探针。
+ * F21/F32 光影兼容外观（保留 F21 调用点）：光影包/阴影 pass 查询统一委托
+ * {@link IrisCompat}，PBR 注册与纹理跟踪委托 {@link IrisSurfacePbr}，
+ * 相机画面不可用原因委托 {@link IrisSurfacePipeline}。
  * <p>
- * 1.20.1 仅能确认光影包是否启用；离屏相机画面在光影下需要 Iris 管线/模板与后处理支持，
- * 当前统一降级并记录 F32 pending 日志，真实 PBR 管线留待 F32。
+ * 1.20.1 在光影包启用时离屏相机画面仍降级为纯色/HUD 回退（无辅助 Iris 世界管线与
+ * shader 资源），但屏幕 Feed 的自发光 PBR 加载器与纹理跟踪会在 Oculus 契约匹配时真实注册。
  */
 @NeedHumanReview
-@PureAiGenerated(comments = {"F21 屏幕画面系统：光影包检测与 F32 相机画面降级日志"})
+@PureAiGenerated(comments = {"F21 屏幕画面系统：光影包检测与 F32 兼容委托"})
 public final class SurfaceIrisPbr {
 
     private static final AtomicBoolean WARNED = new AtomicBoolean();
@@ -26,42 +29,25 @@ public final class SurfaceIrisPbr {
     @NeedHumanReview
     @PureAiGenerated
     public static boolean isShaderPackInUse() {
-        if (IrisCompat.isUsingRenderPack()) {
-            return true;
-        }
-        try {
-            Class<?> api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
-            Object instance = api.getMethod("getInstance").invoke(null);
-            Method method = api.getMethod("isShaderPackInUse");
-            Object result = method.invoke(instance);
-            return Boolean.TRUE.equals(result);
-        } catch (ReflectiveOperationException | LinkageError ignored) {
-            return false;
-        }
+        return IrisCompat.isShaderPackInUse();
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public static boolean isShadowPass() {
-        if (IrisCompat.isRenderShadow()) {
-            return true;
-        }
-        try {
-            Class<?> api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
-            Object instance = api.getMethod("getInstance").invoke(null);
-            Method method = api.getMethod("isRenderingShadowPass");
-            Object result = method.invoke(instance);
-            return Boolean.TRUE.equals(result);
-        } catch (ReflectiveOperationException | LinkageError ignored) {
-            return false;
-        }
+        return IrisCompat.isRenderShadow();
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public static void track(SurfaceFeed feed) {
-        if (WARNED.compareAndSet(false, true)) {
-            CgcmOverrider.LOGGER.warn("[cgcmoverrider-debug] surface={} shaderpack-active F32 PBR pipeline pending; using texture fallback",
+        if (IrisSurfacePbr.isAvailable()) {
+            IrisSurfacePbr.track(feed);
+            return;
+        }
+        if (isShaderPackInUse() && WARNED.compareAndSet(false, true)) {
+            CgcmOverrider.LOGGER.warn(
+                    "[cgcmoverrider-debug] surface={} shaderpack-active but Iris surface PBR loader/tracking is unavailable; using texture fallback",
                     feed.id());
         }
     }
@@ -69,6 +55,6 @@ public final class SurfaceIrisPbr {
     @NeedHumanReview
     @PureAiGenerated
     public static String unavailableReason() {
-        return "Iris shader pack surface camera views are not supported yet (F32 pending); using solid-color/HUD fallback";
+        return IrisSurfacePipeline.unavailableReason();
     }
 }

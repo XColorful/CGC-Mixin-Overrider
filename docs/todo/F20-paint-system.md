@@ -53,7 +53,7 @@
 ### 降级与未完成项（保留接口）
 
 - 未新增任何 shader、贴图、模型或音频资源；涂装通过替换 CGC 现有静态烘焙 `RenderType` 的贴图实现，不创建独立 shader 管线。
-- Iris PBR 未接入：`PaintIrisPbr.register()` 仅输出 `[cgcmoverrider-debug]` 降级日志，`PaintResidentTexture#normal()/specular()/pbr()` 暴露合成结果，实际 Iris 加载器注册留待 F32；原版管线不消费法线/高光贴图。
+- Iris PBR：原 `PaintIrisPbr` 占位已由 F32 的 `client/compat/iris/IrisPaintPbr` 替换，通过反射向 Oculus/Iris 注册 `PBRTextureLoader<PaintResidentTexture>`（需光影模组且契约匹配；未安装/不符时输出一次降级日志），原版管线不消费法线/高光贴图；详见 [F32](F32-iris-integration.md)。
 - CGC 没有 TaCZ 的配件变体/槽位适配器与外部展示网格快照：`PaintAttachmentSelection` 仅枚举已安装/内置配件位置，`PaintAttachmentMaterials` 为轻量组合键，`PaintExternalOwners` 为空操作；独立 `AttachmentItemRenderer` 无枪械上下文，配件物品展示保持原贴图。
 - 配件 LOD 独立表面要求配置 `paint.lod_mask`；缺失时保留原贴图并输出诊断日志。
 - 编辑器未迁移 TaCZ 的属性示意图列，面板固定在 `PaintUiConfig` 左侧或右侧，并会隐藏被面板覆盖的改装界面组件；预览渲染改用 `RenderSystem`/`Lighting`/`ItemRenderer.renderStatic` 适配，预览效果需实机确认。

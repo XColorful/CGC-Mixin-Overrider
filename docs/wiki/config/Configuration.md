@@ -1,7 +1,7 @@
 [English](#English)
 
 # 配置项
-> wiki 版本：`0.0.0`.10
+> wiki 版本：`0.0.0`.11
 
 首次启动后 Forge 会按模组 ID 生成配置文件：
 
@@ -94,7 +94,7 @@
 
 ## 待接入功能说明
 
-- F20 已消费服务端 `enablePaintSystem` 与客户端 `paintEditorStyle`/`paintEditorLayout`（涂装合成/渲染在受限资源下为降级实现，Iris PBR 留待 F32，详见分支记录）；F22/F23 已消费 `enableRenderFunc`、`enableAdvancedRenderingByDefault`、瞄具 shader 配置与新增服务端 `defaultFlashlightState`（F22 手电筒与 F23 瞄具均为无新增 shader 的降级实现，详见分支记录）；F25 已接入 `enableDefaultStateMachineReplacement`、`enableRenderFunc` 登录提示与 `enableModsCompatibilityCheck`；F26 已消费 `enableRenderFunc`、`enableAdvancedBeamRendering`、`coplanarFaceSeparation` 与 `coplanarFaceSeparationNamespaces`；F27 的物品预览、Tooltip 与改装界面扩展不新增配置项；F21 已消费服务端 `enableSurfaceSystem`（屏幕相机离屏渲染在光影包启用时光降级为纯色/HUD 回退，`night`/`thermal` 仅为 HUD 染色近似，详见分支记录）。
+- F20 已消费服务端 `enablePaintSystem` 与客户端 `paintEditorStyle`/`paintEditorLayout`（涂装合成/渲染在受限资源下为降级实现，Iris PBR 加载器由 F32 在光影包启用时反射注册，详见分支记录与 [Iris / 光影兼容](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Iris-compatibility)）；F22/F23 已消费 `enableRenderFunc`、`enableAdvancedRenderingByDefault`、瞄具 shader 配置与新增服务端 `defaultFlashlightState`（F22 手电筒与 F23 瞄具均为无新增 shader 的降级实现，详见分支记录）；F25 已接入 `enableDefaultStateMachineReplacement`、`enableRenderFunc` 登录提示与 `enableModsCompatibilityCheck`；F26 已消费 `enableRenderFunc`、`enableAdvancedBeamRendering`、`coplanarFaceSeparation` 与 `coplanarFaceSeparationNamespaces`；F27 的物品预览、Tooltip 与改装界面扩展不新增配置项；F21 已消费服务端 `enableSurfaceSystem`（屏幕相机离屏渲染在光影包启用时光降级为纯色/HUD 回退，屏幕 PBR 自发光由 F32 注册，`night`/`thermal` 仅为 HUD 染色近似，详见分支记录与 [Iris / 光影兼容](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Iris-compatibility)）。
 - 服务端导弹干扰/雷达配置已随 F09 生效，激光等配置的消费逻辑仍待后续功能接入；`defaultBlockAimWhileReloading` 已随 F11 生效，`returnAmmoAllTypeCreativeAmmoBox` 已随 F03 生效。
 
 ## 技能定义文件
@@ -111,7 +111,7 @@ F12/F13 使用以下本地文件（无需数据包也可运行）：
 
 
 # English
-> wiki version: `0.0.0`.10
+> wiki version: `0.0.0`.11
 
 After the first launch Forge generates config files from the mod ID:
 
@@ -204,7 +204,7 @@ Client runtime config is not written to disk: `defaultBlockAimWhileReloading`, `
 
 ## Pending features
 
-- F20 consumes server `enablePaintSystem` and client `paintEditorStyle`/`paintEditorLayout` (paint compositing/rendering is a degraded implementation under asset restrictions; Iris PBR is pending F32; see the branch record); F22/F23 consume `enableRenderFunc`, `enableAdvancedRenderingByDefault`, the scope shader settings, and the new server `defaultFlashlightState` (both flashlight and scope vision are degraded implementations without shader assets; see the branch record); F25 has wired `enableDefaultStateMachineReplacement`, the `enableRenderFunc` login notice, and `enableModsCompatibilityCheck`; F26 consumes `enableRenderFunc`, `enableAdvancedBeamRendering`, `coplanarFaceSeparation`, and `coplanarFaceSeparationNamespaces`; F27 item preview, tooltips, and refit UI extensions add no config options; F21 consumes server `enableSurfaceSystem` (offscreen camera rendering degrades to solid-color/HUD fallback when an Iris/Oculus shader pack is active, and `night`/`thermal` vision is only approximated with a HUD tint; see the branch record).
+- F20 consumes server `enablePaintSystem` and client `paintEditorStyle`/`paintEditorLayout` (paint compositing/rendering is a degraded implementation under asset restrictions; Iris PBR loaders are registered by F32 when a shader pack is active; see the branch record and [Iris compatibility](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Iris-compatibility#English)); F22/F23 consume `enableRenderFunc`, `enableAdvancedRenderingByDefault`, the scope shader settings, and the new server `defaultFlashlightState` (both flashlight and scope vision are degraded implementations without shader assets; see the branch record); F25 has wired `enableDefaultStateMachineReplacement`, the `enableRenderFunc` login notice, and `enableModsCompatibilityCheck`; F26 consumes `enableRenderFunc`, `enableAdvancedBeamRendering`, `coplanarFaceSeparation`, and `coplanarFaceSeparationNamespaces`; F27 item preview, tooltips, and refit UI extensions add no config options; F21 consumes server `enableSurfaceSystem` (offscreen camera rendering degrades to solid-color/HUD fallback when an Iris/Oculus shader pack is active, screen PBR emission is registered by F32, and `night`/`thermal` vision is only approximated with a HUD tint; see the branch record and [Iris compatibility](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Iris-compatibility#English)).
 - Server missile jamming/radar options are active since F09; laser and related options await later features. `defaultBlockAimWhileReloading` is active since F11 and `returnAmmoAllTypeCreativeAmmoBox` is active since F03.
 
 ## Skill definition files

@@ -1,7 +1,7 @@
 [English](#English)
 
 # CGC Mixin Overrider Wiki
-> wiki 版本：`0.0.0`.10
+> wiki 版本：`0.0.0`.11
 
 > 推荐安装[Stylus](https://chromewebstore.google.com/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne)插件并使用配置[Stylus-Obsidian-Topaz-Nord.json](https://github.com/XColorful/XColorful.github.io/blob/main/stylus/Stylus-Obsidian-Topaz-Nord.json)
 
@@ -12,6 +12,10 @@
 ## ⚙️配置
 
 - [配置项](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Configuration)
+
+## 🧩兼容性
+
+- [Iris / 光影兼容](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Iris-compatibility)
 
 ## 📦枪包数据
 
@@ -37,7 +41,7 @@
 除非另有明确说明，代码、图片及其他材料也不属于本许可证的适用范围
 
 # English
-> wiki version: `0.0.0`.10
+> wiki version: `0.0.0`.11
 
 > Recommend installing the [Stylus](https://chromewebstore.google.com/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne) extension and using the configuration [Stylus-Obsidian-Topaz-Nord.json](https://github.com/XColorful/XColorful.github.io/blob/main/stylus/Stylus-Obsidian-Topaz-Nord.json)
 
@@ -48,6 +52,10 @@
 ## ⚙️Configuration
 
 - [Configuration](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Configuration#English)
+
+## 🧩Compatibility
+
+- [Iris compatibility](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Iris-compatibility#English)
 
 ## 📦Gunpack data
 

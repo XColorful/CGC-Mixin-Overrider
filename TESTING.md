@@ -3,7 +3,7 @@
 > 本文件只列出**你可以手动在游戏中验证**的项目；日志、编译与 Mixin 注入等由 Agent 检查，不列在这里。
 > 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md)、[docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md)、[docs/branches/feature/aim-shake-and-gun-shield.md](docs/branches/feature/aim-shake-and-gun-shield.md)、[docs/branches/feature/gun-durability-and-metadata.md](docs/branches/feature/gun-durability-and-metadata.md)、[docs/branches/feature/hook-and-dash-melee.md](docs/branches/feature/hook-and-dash-melee.md) 与 [docs/branches/feature/script-api-and-action-lock.md](docs/branches/feature/script-api-and-action-lock.md) 与 [docs/branches/feature/rotation-and-camera.md](docs/branches/feature/rotation-and-camera.md)。
 > 分支处理记录、提交记录与审查状态见对应分支文档。
-> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。F10 抓钩弹与拉拽与 F28 冲刺与近战等状态扩展尚未做运行时验证。F11 枪械脚本 API 与 NBT 属性修饰与 F15 动作锁与输入/交互禁用尚未做运行时验证。F03 多弹种与临时切换弹药与 F04 下挂枪械切换尚未做运行时验证。F16 视角旋转限制与强制转向与 F17 镜头路径、远程相机与视角状态尚未做运行时验证。F22 手电筒与体积光渲染与 F23 瞄具夜视/热成像/单色尚未做运行时验证（受资源限制为降级实现）。F20 涂装系统尚未做运行时验证（Iris PBR 与配件变体等部分为降级实现）。
+> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。F10 抓钩弹与拉拽与 F28 冲刺与近战等状态扩展尚未做运行时验证。F11 枪械脚本 API 与 NBT 属性修饰与 F15 动作锁与输入/交互禁用尚未做运行时验证。F03 多弹种与临时切换弹药与 F04 下挂枪械切换尚未做运行时验证。F16 视角旋转限制与强制转向与 F17 镜头路径、远程相机与视角状态尚未做运行时验证。F22 手电筒与体积光渲染与 F23 瞄具夜视/热成像/单色尚未做运行时验证（受资源限制为降级实现）。F20 涂装系统尚未做运行时验证（Iris PBR 加载器与附件变体等部分为降级实现）。F32 Iris/光影兼容尚未做运行时验证（仅 PBR 加载器/纹理跟踪可真实注册，辅助管线/后处理保持降级）。
 
 ## 调试与数据指令
 
@@ -439,7 +439,7 @@
 - [ ] 编辑器入口与布局：主手持有带 MODULE 配件且涂装配方至少有一个可编辑区域的枪械，打开改装界面切换到 MODULE 分类后出现涂装开关；点击展开面板（`paintEditorLayout` 为 `LEFT`/`RIGHT` 时分别位于左右侧），面板覆盖区域的改装界面组件被隐藏且收起/关闭后恢复；点击其他分类、切枪、关闭界面后编辑器正确会话失效/提交/清理
 - [ ] 编辑器编辑与提交：拖动 R/G/B 区域颜色/HSV/混合/缩放滑块与颜色选择器实时刷新预览物品模型；修改停止约 200ms 或关闭面板/界面时提交一次（ID 1030），重复相同值不重复提交；重置按钮清空涂装；预览仅作用于复制的 `ItemStack`，不污染实际手持物品 NBT；安装/卸载 MODULE 配件前草稿提交或失效，不出现错配提交
 - [ ] 资源生命周期与性能：资源重载（F3+T/枪包重载）后日志出现 `paint reload epoch=...`，旧生成贴图释放、涂装按新资源重建；多次切换颜色/枪械后 GPU 贴图与预算回收无无限增长/崩溃；退出世界/重新登录后资源清空并重建，无异常日志
-- [ ] 降级与限制确认：Iris/Oculus 环境日志出现 `paint Iris PBR loader is not registered (F32 pending)`（无 PBR 法线/高光渲染，不要求兼容）；`PaintExternalOwners` 无外部快照行为；无新增 shader/美术/音频资源；编辑器无 TaCZ 属性示意图列且预览渲染正常不崩溃
+- [ ] 降级与限制确认：未安装 Oculus/Iris 时日志出现 `paint Iris PBR loader not registered (F32 degraded): Oculus/Iris is not installed ...`；安装 Oculus/Iris 且契约匹配时出现 `paint Iris PBR loader registered ...`（详见 F32 测试项）；`PaintExternalOwners` 无外部快照行为；无新增 shader/美术/音频资源；编辑器无 TaCZ 属性示意图列且预览渲染正常不崩溃
 
 ### F21 屏幕画面与监控台系统（待测试）
 
@@ -453,5 +453,23 @@
 - [ ] 相机覆盖服务端指令：`/cgcmoverrider surface camera set world|player|entity|bone <player> <identifier> ...` 分别验证世界坐标、玩家/实体锚点眼空间偏移、骨骼相机；`remove` 恢复资源定义相机、`clear` 清除该玩家全部覆盖、`state` 输出覆盖数量及 `surface op=state` 日志；非法 identifier/space/fov/distance/vision 返回失败提示并记录 `surface op=command_rejected`；玩家重生、切换维度、重新登录后自动重发覆盖；服务端关闭 `enableSurfaceSystem=false` 时 `set` 被拒绝并记录 `surface op=apply_rejected`，客户端也停止更新屏幕画面与 Feed HUD
 - [ ] 相机 override 与过渡：`durationMillis>0` 时相机位置/角度/镜头从当前位姿平滑过渡到目标（smoothstep），0 立即切换；`<player>` 与 `<entity>` 覆盖字段逐项合并保持先前未覆盖字段；`bone` 相机仅在第一人称主手模型动画更新后解析骨骼位姿（移动、开火、换弹、瞄具/配件偏移下正确），无有效骨骼/非第一人称时不显示相机并记录 `camera unavailable: ...`；`vision=night`/`thermal` 日志出现 `using HUD tint fallback`，画面分别叠加绿色/橙色染色，切回 `normal` 恢复
 - [ ] F14 `SetSurfaceCamera` 动作：技能 YAML 配置表达式坐标/角度/duration/fov/distance/vision/shaders、`space`、`bone`、`anchor` selector、`selector` 多目标与 `remove:true`，触发后对应玩家收到 1031 覆盖并在 `/cgcmoverrider surface camera state` 可见；空 anchor 选区发送 `-1`；非法表达式/范围被拒绝并记录 `surface op=action_rejected`；`ParticleEmitter`/`ParticleUpdate` 仍首次告警忽略
-- [ ] 降级路径：Iris/Oculus 启用光影包时日志/`stats` 显示 `camera unavailable: ... F32 pending ...`，相机 Feed 降级为深色纯色/HUD 画面而非崩溃，主画面与光影正常；关闭光影后相机画面可恢复（按帧检测）且无角色残影；`enableSurfaceSystem=false` 时面/HUD 回退为原模型与普通 HUD；F22 手电筒不合成进表面画面、F19 粒子画面不支持（文档已记录）
+- [ ] 降级路径：Iris/Oculus 启用光影包时日志/`stats` 显示 `camera unavailable: ... F32 degraded ... using solid-color/HUD fallback`，相机 Feed 降级为深色纯色/HUD 画面而非崩溃，主画面与光影正常；关闭光影后相机画面可恢复（按帧检测）且无角色残影；`enableSurfaceSystem=false` 时面/HUD 回退为原模型与普通 HUD；F22 手电筒不合成进表面画面、F19 粒子画面不支持（文档已记录）
 - [ ] 生命周期与 F17 联动：退出世界/重登后离屏纹理解放、相机覆盖与 `SurfaceCameraOverride` 清空、`RuntimeConfig.enableSurfaceSystem` 重置为 `true`，重新进入世界无残留相机/黑块；`/cgcmoverrider_surface clear` 释放目标且后续渲染仍可重新分配；离屏相机世界 pass 期间 `ViewStateManager` 不上报 F17 视角、`CustomHUDOverlay.captureMatrices` 不覆盖主 HUD 世界矩阵；主 HUD 世界空间元素与本分支改动前行为一致；`SurfaceBoneAnchor` 捕获不改变正常第一人称枪模位置/动画
+
+
+## F32 Iris / 光影兼容（待测试）
+
+> 需要客户端使用本分支构建；请分别在未安装 Oculus/Iris、安装 Oculus 1.7.0（配合 Embeddium）、安装 Oculus Legacy 1.6.13 三种环境启动客户端，并在安装环境中分别验证关闭/开启支持 LabPBR 的光影包（涂装 PBR 需要自备 `_n`/`_s` 伴随贴图或涂装合成 PBR 数据）。日志前缀 `[cgcmoverrider-debug]`。以下全部仅完成编译、`reobfJar` 与静态检查，**未运行时验证**。
+>
+> **无运行时可见行为说明**：未安装 Oculus/Iris 时，F32 只在客户端启动日志输出一条 `iris capabilities mod=none ...` 与一条 `iris modules ...=false ...` 日志，不注册任何外部内容、不改变 F20/F21/F22/F23 的渲染结果；安装 Oculus/Iris 但未启用光影包时，PBR 加载器虽注册成功也不产生额外画面变化（仍为原版渲染）；只有启用支持 LabPBR 的光影包后，涂装法线/高光与屏幕自发光才会出现可观察差异；屏幕相机在光影包启用时仍保持原有纯色/HUD 降级。
+
+- [ ] **未安装场景**：启动日志出现 `iris capabilities mod=none version=none embeddium=false sodium=false sbm=... package=none api=unavailable(Oculus/Iris is not installed) paintPbr=unavailable(...) surfacePbr=unavailable(...) views=unavailable(...) terrain=unavailable(...)` 与 `iris modules paintPbr=false surfacePbr=false viewPipelines=false terrainBindings=false scopeShader=false flashlightState=false`；无 `paint Iris PBR`/`surface Iris PBR` 警告、无 `iris degraded modules`、无 `Mixin apply failed`/异常；游戏内无可观察渲染差异，F20 涂装普通贴图、F21 屏幕相机、F22 手电筒、F23 瞄具覆盖层行为与改动前一致
+- [ ] **Oculus 1.7.0 未开光影**：日志出现 `mod=oculus version=1.7.0`、`package=net.irisshaders.iris.`、`api=ok`、`paintPbr=ok`、`surfacePbr=ok`（`views`/`terrain` 显示 `unavailable(...)` 或缺少地形模组时的 `No supported terrain adapter is installed` 原因）；`paint Iris PBR loader registered package=net.irisshaders.iris. texture=PaintResidentTexture` 与 `surface Iris PBR loader registered package=net.irisshaders.iris. texture=SurfaceFeed tracking=true` 各出现一次；无 `not registered (F32 degraded)`/`degraded:` 警告；画面与未安装 Oculus 时基本一致
+- [ ] **Oculus Legacy 1.6.13 未开光影**：日志 `package=net.coderbot.iris.` 且 `api=ok`、`paintPbr=ok`、`surfacePbr=ok`，两处 `PBR loader registered` 使用 `net.coderbot.iris` 包，无 `ClassNotFoundException`/`NoSuchMethodError`/`Mixin apply failed` 失败
+- [ ] **降级场景**：未安装 Embeddium/Sodium 或使用契约不匹配的光影版本时，能力日志与 `iris degraded modules` 输出明确原因（如 `Iris auxiliary view pipelines are not implemented...` / `... unavailable as a public instance method`），PBR 注册失败时出现 `paint Iris PBR loader not registered (F32 degraded): ...` 或 `... degraded: ...`，客户端正常进入世界且无崩溃、F20–F23 原有降级渲染不受影响
+- [ ] **涂装 PBR（开启支持 LabPBR 的光影包）**：为带涂装定义与 `_n`/`_s`（或涂装合成 PBR）的枪械/已安装配件打开光影包，枪械与配件表面显示对应法线/高光/自发光变化；切换 R/G/B 涂装颜色或 PBR 开关后光影效果随贴图刷新；无 `paint Iris PBR degraded` 日志；退出重进世界/F3+T 后仍正常，原版未开光影时普通贴图不受影响
+- [ ] **屏幕自发光与纹理跟踪（光影包开启）**：带 `faces` 屏幕面的枪械/配件屏幕画面在光影包中保持可见（不出现整面变黑/消失），日志包含 `surface Iris PBR loader registered ... tracking=true`；执行 `/cgcmoverrider_surface reload`、切换 Feed、`/cgcmoverrider_surface clear` 后重建、退出重进世界后无 GL 错误/缺失纹理，屏幕仍可见；关闭光影包后屏幕面恢复普通自发光材质渲染
+- [ ] **屏幕相机降级（光影包开启）**：配置 `camera` 的 Feed 在 `/cgcmoverrider_surface stats` 中显示 `camera unavailable: Iris shader pack surface camera views are unavailable (F32 degraded): ...; using solid-color/HUD fallback`；绑定面/HUD 显示深色纯色 + HUD 回退而非崩溃/黑屏，主画面与光影包正常渲染；关闭光影包后相机画面按帧恢复真实场景且无残影；再次开启光影包重新降级且不崩溃
+- [ ] **手电筒与瞄具（光影包开启）**：F22 第三人称/第一人称灯头光晕与加色光锥正常绘制、在 Iris 阴影阶段不重复/不报错，第三人称眩光覆盖层正常；F23 夜视/热成像/单色 HUD 染色覆盖层正常显示且不要求后处理 shader；`iris degraded modules viewPipelines=(...) scopeShader=(...) flashlightState=(...)` 原因与文档一致
+- [ ] **资源重载与重复初始化**：F3+T/枪包重载或重载 Oculus 光影包后，`iris capabilities ...` 不重复刷屏、两处 `PBR loader registered` 不重复出现也不抛 `IllegalStateException`；涂装贴图与屏幕 Feed 重新合成后 PBR/跟踪仍正常；退出世界/重新登录无残留 holder 错误或 `NoSuchMethodError`
+- [ ] **静态与配置约束**：`enableRenderFunc=false` 时 F22/F23 仍按既有降级行为跳过渲染；测试期间无新增 shader/美术/音频资源被本模组加载（PBR `_n`/`_s` 由测试资源包/光影包自备）；`core` 无平台 import；客户端日志无 F32 相关异常堆栈
