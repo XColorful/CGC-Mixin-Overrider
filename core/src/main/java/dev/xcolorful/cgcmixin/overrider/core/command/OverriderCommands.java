@@ -6,10 +6,12 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.ActionLockCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.BlindCommand;
+import dev.xcolorful.cgcmixin.overrider.core.command.sub.CameraCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.DashCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.DumpCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.GunCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.HookCommand;
+import dev.xcolorful.cgcmixin.overrider.core.command.sub.RotationCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.ScoreCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.ShakeCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.SignalCommand;
@@ -54,7 +56,9 @@ public final class OverriderCommands {
                 .then(DashCommand.get())
                 .then(BlindCommand.get())
                 .then(ActionLockCommand.get())
-                .then(GunCommand.get());
+                .then(GunCommand.get())
+                .then(RotationCommand.get())
+                .then(CameraCommand.get());
     }
 
     @NeedHumanReview

@@ -7,10 +7,12 @@ import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockManager;
 import dev.xcolorful.cgcmixin.overrider.core.blind.BlindManager;
 import dev.xcolorful.cgcmixin.overrider.core.breakprogress.BreakProgressManager;
 import dev.xcolorful.cgcmixin.overrider.core.bullet.BulletRuntimeStates;
+import dev.xcolorful.cgcmixin.overrider.core.camera.CameraViewStateManager;
 import dev.xcolorful.cgcmixin.overrider.core.dash.DashManager;
 import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityManager;
 import dev.xcolorful.cgcmixin.overrider.core.hook.HookManager;
 import dev.xcolorful.cgcmixin.overrider.core.network.OverriderSyncService;
+import dev.xcolorful.cgcmixin.overrider.core.rotation.RotationManager;
 import dev.xcolorful.cgcmixin.overrider.core.signal.SignalManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -47,6 +49,8 @@ public final class ForgeOverriderEvents {
     public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             ActionLockManager.discardPlayerInstance(player);
+            RotationManager.discardPlayer(player);
+            CameraViewStateManager.discardPlayer(player);
             GunDurabilityManager.onPlayerLoggedOut(player);
             HookManager.release(player);
             DashManager.onPlayerLoggedOut(player);
@@ -65,5 +69,7 @@ public final class ForgeOverriderEvents {
         DashManager.clear();
         BlindManager.clear();
         ActionLockManager.clear();
+        RotationManager.clearAll();
+        CameraViewStateManager.clearAll();
     }
 }

@@ -1,9 +1,9 @@
 # 测试清单（TESTING）
 
 > 本文件只列出**你可以手动在游戏中验证**的项目；日志、编译与 Mixin 注入等由 Agent 检查，不列在这里。
-> 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md)、[docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md)、[docs/branches/feature/aim-shake-and-gun-shield.md](docs/branches/feature/aim-shake-and-gun-shield.md)、[docs/branches/feature/gun-durability-and-metadata.md](docs/branches/feature/gun-durability-and-metadata.md)、[docs/branches/feature/hook-and-dash-melee.md](docs/branches/feature/hook-and-dash-melee.md) 与 [docs/branches/feature/script-api-and-action-lock.md](docs/branches/feature/script-api-and-action-lock.md)。
+> 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md)、[docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md)、[docs/branches/feature/aim-shake-and-gun-shield.md](docs/branches/feature/aim-shake-and-gun-shield.md)、[docs/branches/feature/gun-durability-and-metadata.md](docs/branches/feature/gun-durability-and-metadata.md)、[docs/branches/feature/hook-and-dash-melee.md](docs/branches/feature/hook-and-dash-melee.md) 与 [docs/branches/feature/script-api-and-action-lock.md](docs/branches/feature/script-api-and-action-lock.md) 与 [docs/branches/feature/rotation-and-camera.md](docs/branches/feature/rotation-and-camera.md)。
 > 分支处理记录、提交记录与审查状态见对应分支文档。
-> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。F10 抓钩弹与拉拽与 F28 冲刺与近战等状态扩展尚未做运行时验证。F11 枪械脚本 API 与 NBT 属性修饰与 F15 动作锁与输入/交互禁用尚未做运行时验证。F03 多弹种与临时切换弹药与 F04 下挂枪械切换尚未做运行时验证。
+> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。F10 抓钩弹与拉拽与 F28 冲刺与近战等状态扩展尚未做运行时验证。F11 枪械脚本 API 与 NBT 属性修饰与 F15 动作锁与输入/交互禁用尚未做运行时验证。F03 多弹种与临时切换弹药与 F04 下挂枪械切换尚未做运行时验证。F16 视角旋转限制与强制转向与 F17 镜头路径、远程相机与视角状态尚未做运行时验证。
 
 ## 调试与数据指令
 
@@ -23,6 +23,8 @@
 | `/cgcmoverrider blind <entity> <ticks>` | 设置指定生物的致盲时长（`0` 清除；写入 `[cgcmoverrider-debug]` 日志） |
 | `/cgcmoverrider actionlock <lock\|statuslock\|internal\|remove\|removestatus\|removeinternal\|statusenter\|statusleave\|clear\|disableitem\|get> ...` | 管理服务端权威动作锁（`lock <player> <action> <ticks> [id]`、`get <player>` 等；动作名 `sprint`/`aim`/`walk`/`jump`/`fire`/`reload`/`missile_fire`/`zoom`/`rotate`/`shoot_key`/`inventory`/`inspect`/`drop`；写入 `[cgcmoverrider-debug] actionlock ...` 日志） |
 | `/cgcmoverrider gun info` / `switchammo <ammoId>` / `underbarrel on\|off\|toggle` | 查询主手枪械状态并切换弹种/下挂枪（写入 `[cgcmoverrider-debug] gun info ...` 与 `switch ammo ...` / `switch underbarrel ...` 日志） |
+| `/cgcmoverrider rotation <limit\|statuslock\|unlock\|unlockstatus\|statusenter\|statusleave\|force\|stopforce\|clear\|get> ...` | 管理旋转范围限制、状态限制与强制转向（写入 `[cgcmoverrider-debug] rotation op=...` 日志） |
+| `/cgcmoverrider camera <path\|remote\|stop\|state\|trace> ...` | 触发镜头路径/远程相机、停止并恢复视角、查询服务端解析视角、按视角射线追踪（写入 `[cgcmoverrider-debug] camera op=...` 日志） |
 
 ## F30 配置、指令与计分板（待测试）
 
@@ -217,6 +219,30 @@
 - [ ] 拒绝条件：换弹中、拉栓中按 `I` 或执行 `/cgcmoverrider gun underbarrel toggle` 被拒绝且状态不变；瞄准中切换会取消瞄准并重置动作状态，无卡死/残留瞄准
 - [ ] `/cgcmoverrider gun underbarrel on|off|toggle` 成功/拒绝提示正确，重复 on/off 返回拒绝；`info` 的 `usingUnderBarrel` 与实际一致；登出重进后 `UsingUnderBarrel` 持久化且客户端动作锁不残留
 - [ ] 限制确认：卸下握把不会自动清理原 `UnderBarrelRoot`（切回主枪正常，重装同下挂保留旧状态）；`UnderBarrelRoot` 无 `manager_group` 走默认组；启动日志无 `Mixin apply failed`（尤其 `GunItemUnderBarrelMixin`、`LocalShooterSwitchFireModeLockMixin`、F15 各 `LocalShooter*LockMixin`、`DefaultGunFireMixin`）
+
+## F16 视角旋转限制与强制转向（待测试）
+
+> 需要客户端与服务端同时使用本分支构建；服务端指令需要权限等级 2。建议准备另一名观察者玩家/实体或第三人称视角确认服务端 yaw/pitch 同步。
+
+- [ ] 范围限制：`/cgcmoverrider rotation limit <player> 200 -30 30 -60 60 cmd1` 后玩家视角被限制在当前水平朝向 ±30°、俯仰 -60..60，继续移动鼠标在边界处停住且不会抖动；`/cgcmoverrider rotation get <player>` 返回限制与 `forcing=false`，日志出现 `[cgcmoverrider-debug] rotation op=limit ...`；`unlock <player> cmd1` 后视角恢复自由
+- [ ] 定时与多来源：`ticks` 到期后限制自动解除，`limit <player> 0 ... cmd1` 移除同 `identifier` 的定时限制；同时添加两个不同 `identifier` 的限制时取交集（例如两个 ±30° 限制交集更窄，无交集时保持原视角不抖动）；`clear <player>` 立即清除全部限制；玩家死亡重生、退出重进、切换维度后限制不残留
+- [ ] 状态限制与 F15 联动：先 `statusenter <player> focus` 再 `statuslock <player> focus -45 45 -30 30 sid1`，限制在当前状态存在期间生效（同 `(focus, sid1)` 的 F15 `ROTATE` 状态锁被范围限制替换），`statusleave <player> focus` 后限制自动解除；`statusenter` + `statuslock` + `unlockstatus <player> focus sid1` 立即解除；未进入状态时 `statuslock` 不生效；再配合 `actionlock lock <player> rotate 100` 时鼠标完全不可转动
+- [ ] 立即强制转向：`/cgcmoverrider rotation force <player> 90 0 false 0` 后玩家视角立即朝向 yaw=90、pitch=0，客户端与观察者看到的服务端朝向一致，日志 `op=force ... started=true`；强制期间鼠标无法改变视角；`get` 显示 `forcing=true`（平滑期间）
+- [ ] 平滑强制转向：`/cgcmoverrider rotation force <player> 90 -20 false 20` 时视角在大约 20 tick 内以 smoothstep 平滑转到目标（跨 ±180° 走最短弧），到达后保持约 10 tick；中途 `stopforce <player>` 立即停在当前角度并可重新控制视角；`relative=true` 时按当前角度叠加偏移
+- [ ] 强制与限制/瞄准共存：存在限制时执行 `force`，强制期间可超出限制角度，结束后限制重新生效并把视角钳回范围；强制转向期间 CGC 开镜/瞄具/后坐力/抖动无崩溃，射击方向与服务端实际朝向一致；`started=false`（玩家不存活/无效参数）时给出拒绝反馈
+- [ ] 网络与启动：快速连续执行限制/解锁/状态切换时仅接受递增 revision，同实体/同维度校验不误拒绝；进入下界/末地后旧限制不残留；启动日志无 `Mixin apply failed`（尤其 `EntityTurnMixin`），refmap 正常应用
+
+## F17 镜头路径、远程相机与视角状态（待测试）
+
+> 需要带 `rayTraceDistance` 配置（默认 128）的服务端与客户端构建；远程相机目标可先使用原版生物/盔甲架/掉落物。建议在有方块与实体的环境中测试 `state`/`trace`。
+
+- [ ] 世界空间镜头路径：`/cgcmoverrider camera path <player> WORLD_SPACE 3000 10 70 10 90 -30 0 false false` 后相机在约 3 秒内沿 Catmull-Rom 样条平滑移动到目标坐标并转向 yaw=90/pitch=-30（切为第三人称背面视角），期间移动与鼠标转向被锁定；结束后恢复原视角、原相机类型与输入；日志 `[cgcmoverrider-debug] camera op=path ... session=...`
+- [ ] 模型空间路径：分别以 `MODEL_SPACE_NO_ROTATION` / `MODEL_SPACE_Y_ROTATION_ONLY` / `MODEL_SPACE_WITH_ROTATION` 执行 `path`，相机终点相对玩家当前位置与朝向偏移符合命名（含玩家转动视角后的偏移）；`allowMove=true` / `allowRotate=true` 时可在镜头路径期间移动/转动；`<type>` 非法或坐标非有限时拒绝
+- [ ] 路径中断与清理：路径播放中途执行 `/cgcmoverrider camera stop <player>` 或 `S2CMessageCameraPath` 空路径时立即恢复视角并通知服务端解绑；路径播放中退出重进、切换维度、死亡重生后无残留相机偏移/输入锁；`state` 显示 `pathSession=none`
+- [ ] 远程相机：`/cgcmoverrider camera remote <player> <entity> 100 false false` 后玩家以第一人称跟随指定实体，移动/转向锁定，日志 `op=remote ... started=true`；目标实体移动时相机朝向随运动方向变化（静止时使用实体视线方向）；`allowMove`/`allowRotate` 为 `true` 时允许对应输入；`durationTicks` 到期、目标死亡/移除/跨维度或 `stop` 后恢复玩家相机并解绑
+- [ ] 视角状态与射线追踪：镜头路径或远程相机激活时，`/cgcmoverrider camera state <player>` 输出的 `pathSession`/`remoteEntity` 与服务端解析视角 `origin`/`dir` 随相机变化并写入日志；`/cgcmoverrider camera trace <player>` 使用当前相机视角命中前方方块/实体并输出 `type`/`distance`/`entity`/`block`；无相机激活或客户端停止上报超过 5 tick 后回退为玩家自身眼位与视线
+- [ ] 协同与相机回归：镜头路径/远程相机激活时执行 `rotation force`/限制，不崩溃且强制转向仅作用于玩家实体逻辑视角，停止相机后恢复正常；CGC 开镜/瞄具/手部渲染/第一人称显示在相机路径结束、远程相机结束及异常退出后均正常；`/cgcmoverrider camera stop` 后 `state` 无残留会话
+- [ ] 启动与网络：启动日志无 `Mixin apply failed`（尤其 `CameraAccessMixin`、`KeyboardInputMixin`、`EntityTurnMixin`），refmap 含 `Camera#setPosition` 映射；客户端上报 `C2SMessageViewState` 与 `UPDATE_CLIENT_CAMERA` 无解码异常/日志刷屏；消息 ID 1010–1015 与服务端注册一致
 
 ## 搁置测试
 

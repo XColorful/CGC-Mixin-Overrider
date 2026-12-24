@@ -33,3 +33,9 @@
 - CGC 的 `ILivingShooter` / `IShooterState` 提供玩家瞄准/视角状态来源；相机射线追踪可复用 CGC 世界射线或 Arcana 的 `CameraRaycastService` 逻辑。
 - 屏幕相机（F21）的 `SurfaceCamera` 与 CGC 渲染管线/模板渲染如何对接需要单独设计（可在 `IRenderLevelStageEvent` 或模板渲染中切换相机/投影矩阵）。
 - 风险：接管游戏相机需要与 CGC 手动开镜/后坐力相机以及光影（F32）共存，存在冲突风险；未做运行时验证。
+
+## 实现进度（feature/rotation-and-camera）
+
+- 已实现：`core/camera/CoordinateType`、`CameraPath`、`CameraInterpolation`、`CameraPathSession`、`RemoteCameraSession`、`PlayerViewState`、`CameraView`、`CameraTraceResult`、`CameraViewStateManager`、`CameraRaycastService`、`CameraEventHandlers`；网络包 `C2SMessageViewState`（C2S ID 1012）、`S2CMessageCameraPath`（S2C ID 1013）、`C2SMessageCameraControl`（C2S ID 1014）、`S2CMessageRemoteCamera`（S2C ID 1015）；客户端 `CameraManager`、`RemoteCameraSession`、`ViewStateManager`、`CameraClientEventHandlers` 及 `CameraAccessMixin`（`@Invoker("setPosition")` 改写相机位置）、`KeyboardInputMixin`/`EntityTurnMixin` 输入锁；服务端远程相机使用原版 `ServerPlayer#setCamera`，视角采样走 CGC `COMPUTE_CAMERA_ANGLES_EVENT`/`RENDER_LEVEL_STAGE_EVENT`；调试指令 `/cgcmoverrider camera ...`。
+- 未完成/限制：F21 的 `SurfaceCamera`/`SurfaceOverride`/`SurfacePose`/`SurfaceUpdate`/`SetSurfaceCamera` 未实现；F09 远程投射物/TV/无人机绑定与 F12/F14 `SetCamera` 动作未接入；`CameraRaycastService` 已供 F13 使用但尚无技能条件消费者；未做游戏内运行时验证。
+- 分支记录：[feature/rotation-and-camera.md](../branches/feature/rotation-and-camera.md)。

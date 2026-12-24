@@ -1,7 +1,7 @@
 [English](#English)
 
 # 调试指令
-> wiki 版本：`0.0.0`.4
+> wiki 版本：`0.0.0`.5
 
 ## 服务端指令
 
@@ -59,8 +59,37 @@
 
 `fire` / `shoot_key` 阻止开火，`reload` 同时阻止拉栓并中断当前换弹，`inventory` 阻止背包/快捷栏/滚轮/交互，`drop` 阻止丢弃物品，`rotate` 阻止本地玩家视角转动。
 
+### 视角旋转限制
+> _/cgcmoverrider rotation limit \<player\> \<ticks\> \<yawMin\> \<yawMax\> \<pitchMin\> \<pitchMax\> [identifier]_
+> _/cgcmoverrider rotation statuslock \<player\> \<status\> \<yawMin\> \<yawMax\> \<pitchMin\> \<pitchMax\> [identifier]_
+> _/cgcmoverrider rotation unlock \<player\> \<identifier\>_
+> _/cgcmoverrider rotation unlockstatus \<player\> \<status\> \<identifier\>_
+> _/cgcmoverrider rotation statusenter|statusleave \<player\> \<status\>_
+> _/cgcmoverrider rotation get|clear \<player\>_
+
+以当前水平视角为中心添加旋转限制，偏航为相对当前视角的偏移、俯仰为绝对范围（-90..90）；`limit` 的 `ticks` 为 `0` 时移除同 `identifier` 的定时限制，添加限制会移除同来源/`identifier` 的 F15 `ROTATE` 动作锁。状态锁需先通过 `statusenter`（或 F12 状态）进入对应状态，状态离开时自动释放；`statusenter` / `statusleave` 同时刷新 F15 状态锁；`get` 输出当前限制与强制转向状态。日志记录 `[cgcmoverrider-debug] rotation ...`。
+
+### 强制转向
+> _/cgcmoverrider rotation force \<player\> \<yaw\> \<pitch\> [relative] [ticks]_
+> _/cgcmoverrider rotation stopforce \<player\>_
+
+将目标玩家视角转向指定绝对角度（`relative` 为 `true` 时按相对偏移）；`ticks` 大于 `0` 时以 smoothstep 平滑过渡，否则立即生效。强制转向期间覆盖鼠标转向并暂时绕过旋转范围限制。日志记录 `[cgcmoverrider-debug] rotation ...`。
+
+### 镜头路径与远程相机
+> _/cgcmoverrider camera path \<player\> \<type\> \<durationMillis\> \<x\> \<y\> \<z\> \<yaw\> \<pitch\> \<roll\> \<allowMove\> \<allowRotate\>_
+> _/cgcmoverrider camera remote \<player\> \<entity\> \<durationTicks\> [allowMove] [allowRotate]_
+> _/cgcmoverrider camera stop|state|trace \<player\>_
+
+- `path`：从玩家当前眼位与视角出发，在 `durationMillis` 毫秒内沿 Catmull-Rom 样条平滑移动到指定坐标与角度；`type` 为 `WORLD_SPACE` / `MODEL_SPACE_NO_ROTATION` / `MODEL_SPACE_Y_ROTATION_ONLY` / `MODEL_SPACE_WITH_ROTATION`；`allowMove` / `allowRotate` 为 `false` 时锁定移动/转向输入；路径结束后恢复原视角并通知服务端。
+- `remote`：通过原版相机实体切换让玩家观察指定实体，`durationTicks` 为 `0` 时不限时（目标失效或切换维度自动结束）；`allowMove` / `allowRotate` 默认 `false`。
+- `stop`：停止远程相机、清除镜头路径并恢复玩家原视角。
+- `state`：输出当前镜头路径会话、远程相机实体与服务端解析出的观察视角。
+- `trace`：按当前观察视角执行服务端射线追踪并输出命中类型、距离、实体与方块。
+
+以上指令均写入 `[cgcmoverrider-debug] camera ...` 日志。
+
 # English
-> wiki version: `0.0.0`.4
+> wiki version: `0.0.0`.5
 
 ## Server commands
 
@@ -117,3 +146,32 @@ Manages server-authoritative action locks and syncs them to the client through `
 | `get <player>` | Query the currently active action locks |
 
 `fire` / `shoot_key` block firing, `reload` also blocks bolting and interrupts an active reload, `inventory` blocks inventory/hotbar/scroll/interaction, `drop` blocks item dropping, and `rotate` blocks local player view rotation.
+
+### View rotation limits
+> _/cgcmoverrider rotation limit \<player\> \<ticks\> \<yawMin\> \<yawMax\> \<pitchMin\> \<pitchMax\> [identifier]_
+> _/cgcmoverrider rotation statuslock \<player\> \<status\> \<yawMin\> \<yawMax\> \<pitchMin\> \<pitchMax\> [identifier]_
+> _/cgcmoverrider rotation unlock \<player\> \<identifier\>_
+> _/cgcmoverrider rotation unlockstatus \<player\> \<status\> \<identifier\>_
+> _/cgcmoverrider rotation statusenter|statusleave \<player\> \<status\>_
+> _/cgcmoverrider rotation get|clear \<player\>_
+
+Adds a rotation limit centered on the current horizontal view; yaw bounds are offsets from the current view and pitch bounds are absolute (-90..90). For `limit`, a `ticks` value of `0` removes the timed limit with the same `identifier`; adding a limit removes the F15 `ROTATE` action lock with the same source/`identifier`. A status lock requires the matching status to be active first via `statusenter` (or an F12 status) and releases when the status leaves; `statusenter` / `statusleave` also refresh F15 status locks. `get` prints the active limits and force-rotation state. Logs `[cgcmoverrider-debug] rotation ...`.
+
+### Force rotation
+> _/cgcmoverrider rotation force \<player\> \<yaw\> \<pitch\> [relative] [ticks]_
+> _/cgcmoverrider rotation stopforce \<player\>_
+
+Turns the target player's view to the given absolute angles (`relative` of `true` interprets them as offsets). A `ticks` value above `0` smooths the turn with smoothstep; otherwise it applies immediately. While active, mouse turning is ignored and rotation limits are bypassed. Logs `[cgcmoverrider-debug] rotation ...`.
+
+### Camera path and remote camera
+> _/cgcmoverrider camera path \<player\> \<type\> \<durationMillis\> \<x\> \<y\> \<z\> \<yaw\> \<pitch\> \<roll\> \<allowMove\> \<allowRotate\>_
+> _/cgcmoverrider camera remote \<player\> \<entity\> \<durationTicks\> [allowMove] [allowRotate]_
+> _/cgcmoverrider camera stop|state|trace \<player\>_
+
+- `path`: moves the camera from the player's current eye position and view to the given coordinates and angles over `durationMillis` milliseconds along a Catmull-Rom spline; `type` is `WORLD_SPACE` / `MODEL_SPACE_NO_ROTATION` / `MODEL_SPACE_Y_ROTATION_ONLY` / `MODEL_SPACE_WITH_ROTATION`; `allowMove` / `allowRotate` of `false` lock movement/rotation input. On completion the original view is restored and the server is notified.
+- `remote`: switches the vanilla camera entity so the player observes the target entity; `durationTicks` of `0` has no time limit (ends when the target becomes invalid or changes dimension). `allowMove` / `allowRotate` default to `false`.
+- `stop`: stops the remote camera, clears the camera path, and restores the player's view.
+- `state`: prints the current camera path session, remote camera entity, and the view resolved by the server.
+- `trace`: runs a server-side ray trace from the current view and prints the hit type, distance, entity, and block.
+
+All of these log with the `[cgcmoverrider-debug] camera ...` prefix.
