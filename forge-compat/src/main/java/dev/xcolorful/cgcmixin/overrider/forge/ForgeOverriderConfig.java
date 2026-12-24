@@ -16,7 +16,7 @@ import dev.xcolorful.customgun.core.api.config.ModConfigType;
  * 使用 CGC 的配置构建器接口注册本模组服务端/客户端配置（Forge 会按 modid 生成
  * cgcmoverrider-server.toml 与 cgcmoverrider-client.toml）。
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "注册方式跟CGC不一致")
 @PureAiGenerated
 public final class ForgeOverriderConfig {
 
