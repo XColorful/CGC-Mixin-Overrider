@@ -368,3 +368,32 @@
 - [ ] `CustomDisplay` 生成展示实体并应用模型/贴图/动画/寿命/尺寸/血量/名称/免疫表/观看者过滤/死亡动作；坐标在生成时静态求值、`ambientSound` 首次告警忽略
 - [ ] `SetTexture` 仅对主手整枪 `Extras.OverrideTexture` 生效并首次告警限制；`SetSurfaceCamera`（F21）、`ParticleEmitter`/`ParticleUpdate`（F19）可解析并注册，执行时首次告警忽略且服务端不崩溃
 - [ ] 启动日志无 `EntitySkillCompatMixin` 等新增 Mixin 失败；`core` 无平台 import；消息 ID 1026/1027 与 `ForgeNetworkRegistry` 一致；无既有 Mixin/事件重复注入冲突
+
+### F26 模型渲染增强与兼容钩子（待测试）
+
+> 需要客户端与服务端同时使用本分支构建；建议准备带重合面模型、激光/下挂枪、多弹种与动画的枪包。模型/光束/粒子钩子无调试指令，可用测试 addon 或 Java 调用注册后观察；以下全部仅完成编译与静态检查，**未运行时验证**。
+
+- [ ] 启动日志无 `Mixin apply failed`（尤其 F26 新增 14 个 Mixin：`ClientResourceApiMixin`、`ModelObjectMixin`、`BedrockPartMixin`、`FunctionalBedrockPartMixin`、`BedrockCubeBoxMixin`、`BedrockCubePerFaceMixin`、`AnimatedModelObjectMixin`、`BeamRenderMixin`、`MuzzleFlashRenderMixin`、`ShellRenderMixin`、`GunProjectileRendererMixin`、`AmmoParticleSpawnerMixin`、`AttachmentRenderMixin`、`GunFirstPersonRenderMixin`）；`core` 无平台 import
+- [ ] 共面分离：准备命名空间为 `tacz` 且含重合面的模型，默认 `coplanarFaceSeparation=0.002` 时重合面不再 z-fighting/闪烁；将 `coplanarFaceSeparation` 设为 `0` 或从 `coplanarFaceSeparationNamespaces` 移除该命名空间并执行资源重载后恢复原渲染且无崩溃；非目标命名空间模型不受影响
+- [ ] 模型/部件钩子：通过测试 addon 注册 `ModelRenderHooks` 的模型/部件/立方体/多边形钩子，确认渲染前/后与 `renderStatus`/`renderGeometry` 回调按模型与部件实际类型触发；模型/部件 `before` 返回 `true` 时即时渲染被取消；回调抛异常时仅告警一次且游戏不崩溃
+- [ ] 第一人称与 LOD：注册第一人称/LOD 钩子后，持枪第一人称与远距离低模渲染分别触发对应回调且不重复；`GunFirstPersonRenderMixin` 与 `AttachmentRenderMixin` 参数/调用顺序稳定，手部与枪模位置不偏移
+- [ ] 光束渲染覆盖：主手激光枪在 `enableRenderFunc=true` 且 `enableAdvancedBeamRendering=true` 时显示光束（颜色/长度/宽度与枪包一致，淡出开启时末端透明）；第一人称对准方块时按命中点截断并出现光点；关闭任一配置或 Iris 阴影阶段回退 CGC 原渲染；退出世界后光束状态无残留
+- [ ] 位移监听覆盖：注册 `ModelTranslateListenerOverride.TranslateTransformer` 后，带动画模型位移通道值可被修改且默认行为与 CGC `ModelTranslateListener` 一致；transform 抛异常只告警一次；无动画弹药模型不触发（已知限制）
+- [ ] 枪口焰与弹壳：安装消音器且下挂打开 `under_barrel.ignore_silencer` 时下挂开火仍显示枪口焰；`ignore_silencer=false` 时保持抑制；切换到 `extras.ammo_types` 中另一弹种后抛壳模型使用当前弹种对应模型
+- [ ] 弹药实体/粒子钩子：通过测试 addon 注册 `RenderOverrideHooks.ProjectileRenderHook` 与 `AmmoParticleHook`，确认弹药实体渲染 before 返回 `true` 可取消原始渲染、after 被调用，弹药粒子 before 返回 `true` 可阻止粒子生成；`enableRenderFunc=false` 时所有覆盖/钩子回退原行为
+- [ ] 资源重载与登出：重载资源包后共面分离缓存重建（重合面仍正确分离）；登出/重新进入世界后共面缓存与光束状态清理正常
+
+### F27 物品预览、提示框与改装界面扩展（待测试）
+
+> 需要客户端与服务端同时使用本分支构建；建议准备含 `preview`/`preview_scale`/`preview_offset_x/y/z`/`preview_title`/`preview_detail` 的枪械、配件、弹药索引与含 `extras.ammo_types`、`switch_ammo_condition` 的配件。槽位偏移/涂装入口/库存拦截通过测试 addon 或后续 F20 接入触发；以下全部仅完成编译与静态检查，**未运行时验证**。
+
+- [ ] 启动日志无 `Mixin apply failed`（尤其 F27 新增 9 个 Mixin：`GunTooltipMixin`、`GunStateInfoPartMixin`、`GunBaseInfoPartMixin`、`ClientGunTooltipExtensionMixin`、`AttachmentBaseInfoPartMixin`、`ClientAttachmentTooltipExtensionMixin`、`AmmoEnchantmentInfoPartMixin`、`ClientAmmoTooltipExtensionMixin`、`GunRefitScreenExtensionMixin`）；无网络消息 ID 变更/解码错误；`core` 无平台 import
+- [ ] 物品预览面板：在创造/背包/容器界面悬停开启 `preview: true` 的枪械、配件、弹药槽位，左侧显示纯色 134×210 面板、标题 `Preview`（中文 `预览`）与旋转模型；模型按 `preview_scale` 缩放、按 `preview_offset_x/y/z` 偏移，超出 128×63 模型窗口的部分被裁剪；未设置 `preview: true` 或悬停空槽位不显示面板
+- [ ] 预览标题/详情：`preview_title`/`preview_detail` 为 JSON Component 时按缩放 0.75/0.5 与 122 像素物理宽度换行显示；非 JSON 字符串按翻译键显示；缺失详情显示 `No description`（中文 `暂无描述`）；长文本不溢出面板；关闭界面/断开世界无渲染残留或异常
+- [ ] 枪械 Tooltip 当前弹种：为枪械配置 `extras.ammo_types` 并切换到另一弹种，悬停 Tooltip 的弹药名称与弹药图标/物品显示当前弹种而非默认弹种
+- [ ] 枪械 Tooltip 子弹数据：枪械 Tooltip 的 `BASE_INFO` 显示当前弹种 `_BulletData` 的伤害、弹丸数、弹速、穿透与点火（若启用）；写入 `Extras.OverrideBulletAmount`（如 `7`）后弹丸数显示 `7`，移除后恢复 `bulletSplitAmount`；`tooltip_hide_flags: ["base_info"]` 时整个基础信息不显示且无多余高度
+- [ ] 弹药数量隐藏/覆盖：枪械写入 `Extras.HideAmmoCount: true` 后 Tooltip 不显示弹药数量；写入 `Extras.OverrideAmmoCount: 12`（NORMAL 显示）显示 `12/上限`；移除键值或设为负数后恢复；`tooltip_hide_flags` 其他 F02 隐藏项仍生效
+- [ ] 配件 Tooltip：含 `extras.ammo_types` 或 `switch_ammo_condition` 的配件 Tooltip 在 `BASE_INFO` 显示可用弹种列表与切弹条件；无相关 extras 的配件不增加空行/空白高度
+- [ ] 弹药 Tooltip：弹药 Tooltip 在 `ENCHANTMENT_INFO` 显示弹药数量、等级（>0 时）、最大堆叠；设置无限供弹/全类型弹药 NBT 后显示对应文本，移除后恢复；无异常或文本重叠
+- [ ] 改装界面槽位偏移与入口：通过测试 addon 注册 `RefitScreenExtensions.SlotOffsetProvider`（如分类/背包槽位 x/y 偏移）后打开改装界面，分类按钮、配件列表、卸载/翻页按钮按偏移显示且点击区域跟随；关闭重开/切换分类偏移不累积；注册 `PaintEditorEntry` 后 `init`、`render`、安装/卸载前、`onClose` 回调按顺序触发；`getPaintEditorLayout/Style` 返回 `PaintUiConfig` 值；F02 `MODULE` 分类对齐不回归
+- [ ] 库存/切枪拦截：在测试 addon 或 F20 中调用 `PaintInteractionGuard.cancelInventory(20)` 后，滚轮切换快捷栏、背包键、拾取键、副手键与快捷栏数字键被拦截，打开 `InventoryScreen` 被取消；约 20 tick 后自动恢复；退出世界/重新登录后计时清零且行为恢复；普通箱子等非 `InventoryScreen` 容器不被该 Opening 拦截（已知范围）

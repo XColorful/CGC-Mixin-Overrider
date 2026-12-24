@@ -20,6 +20,7 @@
 
 - 上游已实现；依赖 TaCZ `ClientGunTooltip`、`GunRefitScreen` 与库存界面实现，通过 Mixin 注入。
 - 预览元数据同时由 F01/F02 解析与索引，本项负责客户端渲染与 Tooltip/界面交互。
+- 本分支（`feature/model-render-and-item-preview`，commit `e1103be`）已实现 `ItemPreviewManager`（纯色占位面板，不引入上游贴图）、枪械/配件/弹药 `preview` 元数据展示、枪械 Tooltip 当前弹种/自定义子弹数据/`OverrideBulletAmount`/`HideAmmoCount`/`OverrideAmmoCount`、配件与弹药 Tooltip 增强、改装界面槽位偏移与 F20 `PaintEditorEntry` 入口、库存/切枪拦截（`PaintInteractionGuard`）；F02 的 `tooltip_hide_flags` 与 `MODULE` 分类对齐保持原实现；F20 涂装编辑器本身未实现，F23/F24 未额外耦合；未做运行时验证，详见 `docs/branches/feature/model-render-and-item-preview.md`。
 
 ## 能否接到 CGC
 

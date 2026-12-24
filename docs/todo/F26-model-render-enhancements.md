@@ -18,6 +18,7 @@
 
 - 上游已实现；大量 Mixin 针对 TaCZ 渲染类，覆盖模型部件、弹药与第一人称流程；共面分离与高级光束渲染为可配置项。
 - 与 F20/F23/F27/F32 共享渲染管线与模型数据。
+- 本分支（`feature/model-render-and-item-preview`，commit `15038f9`）已按 CGC 结构实现共面分离、模型/部件/立方体/多边形渲染钩子、`BeamRendererOverride`、`ModelTranslateListenerOverride`、枪口焰/弹壳/弹药实体/粒子挂接与第一人称/LOD 钩子；CGC 本体已有等价 `ModelTranslateListener`，覆盖类仅扩展变换钩子，无动画 `AmmoModelObject` 无对应目标；F20/F23/F32 仅留接口；未做运行时验证，详见 `docs/branches/feature/model-render-and-item-preview.md`。
 
 ## 能否接到 CGC
 

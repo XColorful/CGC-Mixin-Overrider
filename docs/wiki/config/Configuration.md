@@ -1,7 +1,7 @@
 [English](#English)
 
 # 配置项
-> wiki 版本：`0.0.0`.7
+> wiki 版本：`0.0.0`.8
 
 首次启动后 Forge 会按模组 ID 生成配置文件：
 
@@ -46,14 +46,14 @@
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `enableRenderFunc` | 布尔 | `true` | 启用自定义渲染功能；仅作为登录提示条件（自 F25 起） |
+| `enableRenderFunc` | 布尔 | `true` | 启用自定义渲染功能；作为高级光束、枪口焰/弹壳/弹药渲染扩展与渲染钩子的总开关（自 F25 起同时作为登录提示条件） |
 | `enableAdvancedRenderingByDefault` | 布尔 | `false` | 默认启用高级渲染（配件 `advanced_rendering`） |
 | `defaultFovControl` | 布尔 | `true` | 对默认高级渲染的瞄具应用模型 FOV 缩放 |
 | `hudAmmoFadeOut` | 整数（ms） | `0` | 弹药 HUD 淡出延迟（自 F24 起生效，`0` 表示不淡出） |
-| `enableAdvancedBeamRendering` | 布尔 | `true` | 启用高级光束渲染 |
+| `enableAdvancedBeamRendering` | 布尔 | `true` | 启用高级光束渲染（自 F26 起控制 `BeamRendererOverride`，需同时开启 `enableRenderFunc`） |
 | `showOverheatBarByDefault` | 布尔 | `true` | 默认显示过热条（枪械 `extras.show_overheat_bar` 可覆盖；自 F24 起生效） |
-| `coplanarFaceSeparation` | 小数（0–0.1） | `0.002` | 模型共面重叠面分离深度（模型像素），下次资源重载生效 |
-| `coplanarFaceSeparationNamespaces` | 字符串列表 | `["tacz"]` | 参与共面分离的模型命名空间（精确匹配），空列表表示全部禁用 |
+| `coplanarFaceSeparation` | 小数（0–0.1） | `0.002` | 模型共面重叠面分离深度（模型像素），下次资源重载生效（自 F26 起生效） |
+| `coplanarFaceSeparationNamespaces` | 字符串列表 | `["tacz"]` | 参与共面分离的模型命名空间（精确匹配），空列表表示全部禁用（自 F26 起生效） |
 
 ### Other Settings
 
@@ -91,7 +91,7 @@
 
 ## 待接入功能说明
 
-- 客户端视觉/涂装/瞄具/预加载配置的消费逻辑随 F20（涂装）、F22（手电筒）、F23（瞄具夜视/热成像/单色）、F26（模型渲染增强）接入；F25 已接入 `enableDefaultStateMachineReplacement`、`enableRenderFunc` 登录提示与 `enableModsCompatibilityCheck`。
+- 客户端涂装/手电筒/瞄具/预加载配置的消费逻辑随 F20（涂装）、F22（手电筒）、F23（瞄具夜视/热成像/单色）接入；F25 已接入 `enableDefaultStateMachineReplacement`、`enableRenderFunc` 登录提示与 `enableModsCompatibilityCheck`；F26 已消费 `enableRenderFunc`、`enableAdvancedBeamRendering`、`coplanarFaceSeparation` 与 `coplanarFaceSeparationNamespaces`；F27 的物品预览、Tooltip 与改装界面扩展不新增配置项，`paintEditorLayout`/`paintEditorStyle` 的涂装编辑器消费仍随 F20 接入。
 - 服务端导弹干扰/雷达配置已随 F09 生效，激光等配置的消费逻辑仍待后续功能接入；`defaultBlockAimWhileReloading` 已随 F11 生效，`returnAmmoAllTypeCreativeAmmoBox` 已随 F03 生效。
 
 ## 技能定义文件
@@ -108,7 +108,7 @@ F12/F13 使用以下本地文件（无需数据包也可运行）：
 
 
 # English
-> wiki version: `0.0.0`.7
+> wiki version: `0.0.0`.8
 
 After the first launch Forge generates config files from the mod ID:
 
@@ -153,14 +153,14 @@ Each `jammingEntities` line has the format `entity_type_or_#tag,efficiency,radiu
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `enableRenderFunc` | boolean | `true` | Enable custom rendering functions; only used as the login notice condition (active since F25) |
+| `enableRenderFunc` | boolean | `true` | Enable custom rendering functions; master switch for advanced beam, muzzle-flash/shell/ammo rendering extensions and render hooks (also the login notice condition since F25) |
 | `enableAdvancedRenderingByDefault` | boolean | `false` | Enable advanced rendering by default (attachment `advanced_rendering`) |
 | `defaultFovControl` | boolean | `true` | Apply model FOV scaling to scopes enabled by the default advanced rendering setting |
 | `hudAmmoFadeOut` | int (ms) | `0` | Ammo HUD fadeout delay (active since F24; `0` disables fading) |
-| `enableAdvancedBeamRendering` | boolean | `true` | Enable advanced beam rendering |
+| `enableAdvancedBeamRendering` | boolean | `true` | Enable advanced beam rendering (controls `BeamRendererOverride` since F26; requires `enableRenderFunc`) |
 | `showOverheatBarByDefault` | boolean | `true` | Show overheat bar by default (overridden by gun `extras.show_overheat_bar`; active since F24) |
-| `coplanarFaceSeparation` | double (0–0.1) | `0.002` | Depth gap in model pixels for overlapping flush faces; takes effect on next resource reload |
-| `coplanarFaceSeparationNamespaces` | string list | `["tacz"]` | Model namespaces eligible for coplanar face separation (exact matches); empty list disables it for all models |
+| `coplanarFaceSeparation` | double (0–0.1) | `0.002` | Depth gap in model pixels for overlapping flush faces; takes effect on next resource reload (active since F26) |
+| `coplanarFaceSeparationNamespaces` | string list | `["tacz"]` | Model namespaces eligible for coplanar face separation (exact matches); empty list disables it for all models (active since F26) |
 
 ### Other Settings
 
@@ -198,7 +198,7 @@ Client runtime config is not written to disk: `defaultBlockAimWhileReloading` is
 
 ## Pending features
 
-- Client visual/paint/scope/preload options are consumed as F20 (paint), F22 (flashlight), F23 (scope night vision/thermal/monochrome), and F26 (model render enhancements) are ported; F25 has wired `enableDefaultStateMachineReplacement`, the `enableRenderFunc` login notice, and `enableModsCompatibilityCheck`.
+- Client paint/flashlight/scope/preload options are consumed as F20 (paint), F22 (flashlight), and F23 (scope night vision/thermal/monochrome) are ported; F25 has wired `enableDefaultStateMachineReplacement`, the `enableRenderFunc` login notice, and `enableModsCompatibilityCheck`; F26 consumes `enableRenderFunc`, `enableAdvancedBeamRendering`, `coplanarFaceSeparation`, and `coplanarFaceSeparationNamespaces`; F27 item preview, tooltips, and refit UI extensions add no config options, while `paintEditorLayout`/`paintEditorStyle` consumption remains with F20.
 - Server missile jamming/radar options are active since F09; laser and related options await later features. `defaultBlockAimWhileReloading` is active since F11 and `returnAmmoAllTypeCreativeAmmoBox` is active since F03.
 
 ## Skill definition files
