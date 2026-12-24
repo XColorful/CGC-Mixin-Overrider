@@ -17,5 +17,6 @@ public final class _S2CMessageConfig {
     public static void apply(S2CMessageConfig message) {
         RuntimeConfig.setDefaultBlockAimWhileReloading(message.defaultBlockAimWhileReloading());
         RuntimeConfig.setEnablePaintSystem(message.enablePaintSystem());
+        RuntimeConfig.setEnableSurfaceSystem(message.enableSurfaceSystem());
     }
 }

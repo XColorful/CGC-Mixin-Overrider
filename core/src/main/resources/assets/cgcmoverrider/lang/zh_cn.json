@@ -138,5 +138,12 @@
   "gui.cgcmoverrider.paint.preview_reset": "双击恢复视角",
   "message.cgcmoverrider.gun.paint.info": "涂装信息：%s",
   "message.cgcmoverrider.gun.paint.cleared": "已重置涂装为配方预设. ",
-  "message.cgcmoverrider.gun.paint.no_module": "当前枪械未安装带涂装数据的模块配件. "
+  "message.cgcmoverrider.gun.paint.no_module": "当前枪械未安装带涂装数据的模块配件. ",
+  "message.cgcmoverrider.surface.reloaded": "屏幕画面定义已重载",
+  "message.cgcmoverrider.surface.cleared": "屏幕画面运行时已清理",
+  "message.cgcmoverrider.surface.camera.set": "已设置屏幕相机：%s -> %s（空间=%s）",
+  "message.cgcmoverrider.surface.camera.removed": "已移除屏幕相机：%s 来自 %s",
+  "message.cgcmoverrider.surface.camera.cleared": "已清除 %s 的全部屏幕相机覆盖",
+  "message.cgcmoverrider.surface.camera.state": "%s 的屏幕相机覆盖数：%s",
+  "message.cgcmoverrider.surface.camera.failed": "屏幕相机指令失败，请检查调试日志"
 }

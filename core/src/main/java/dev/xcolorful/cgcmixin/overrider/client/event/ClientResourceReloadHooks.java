@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.client.event;
 
 import dev.xcolorful.cgcmixin.overrider.client.model.CoplanarFaceSeparation;
+import dev.xcolorful.cgcmixin.overrider.client.render.surface.SurfaceResources;
 import dev.xcolorful.cgcmixin.overrider.client.sound.DynamicSoundManager;
 import dev.xcolorful.cgcmixin.overrider.client.texture.TextureOverrideResolver;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
@@ -36,5 +37,6 @@ public final class ClientResourceReloadHooks extends SimplePreparableReloadListe
         DynamicSoundManager.clearSoundResourceCache();
         TextureOverrideResolver.clearCache();
         CoplanarFaceSeparation.clearCache();
+        SurfaceResources.reload();
     }
 }

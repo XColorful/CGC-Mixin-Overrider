@@ -20,6 +20,7 @@ import dev.xcolorful.cgcmixin.overrider.core.command.sub.ScoreCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.ShakeCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.SkillCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.SignalCommand;
+import dev.xcolorful.cgcmixin.overrider.core.command.sub.SurfaceCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.VersionCommand;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -68,7 +69,8 @@ public final class OverriderCommands {
                 .then(HudCommand.get())
                 .then(MissileCommand.get())
                 .then(DynamicSoundCommand.get())
-                .then(SkillCommand.get());
+                .then(SkillCommand.get())
+                .then(SurfaceCommand.get());
     }
 
     @NeedHumanReview

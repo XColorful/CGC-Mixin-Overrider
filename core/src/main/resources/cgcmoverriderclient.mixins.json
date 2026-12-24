@@ -58,7 +58,11 @@
     "GunRefitScreenExtensionMixin",
     "GunRefitScreenPaintMixin",
     "PaintAttachmentRenderMixin",
-    "AssetsInstanceManagerPaintMixin"
+    "AssetsInstanceManagerPaintMixin",
+    "GameRendererSurfaceMixin",
+    "MinecraftSurfaceMixin",
+    "LevelRendererSurfaceMixin",
+    "LightTextureAccessMixin"
   ],
   "injectors": {
     "defaultRequire": 1

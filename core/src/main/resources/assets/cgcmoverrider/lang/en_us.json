@@ -138,5 +138,12 @@
   "gui.cgcmoverrider.paint.preview_reset": "Double-click to reset view",
   "message.cgcmoverrider.gun.paint.info": "Paint Info: %s",
   "message.cgcmoverrider.gun.paint.cleared": "Paint reset to recipe presets. ",
-  "message.cgcmoverrider.gun.paint.no_module": "No installed MODULE attachment with paint data. "
+  "message.cgcmoverrider.gun.paint.no_module": "No installed MODULE attachment with paint data. ",
+  "message.cgcmoverrider.surface.reloaded": "Surface definitions reloaded",
+  "message.cgcmoverrider.surface.cleared": "Surface runtime cleared",
+  "message.cgcmoverrider.surface.camera.set": "Surface camera set: %s for %s (space=%s)",
+  "message.cgcmoverrider.surface.camera.removed": "Surface camera removed: %s from %s",
+  "message.cgcmoverrider.surface.camera.cleared": "All surface camera overrides cleared for %s",
+  "message.cgcmoverrider.surface.camera.state": "%s surface camera overrides: %s",
+  "message.cgcmoverrider.surface.camera.failed": "Surface camera command failed; check debug log"
 }

@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.client.mixin;
 
 import dev.xcolorful.cgcmixin.overrider.client.render.paint.PaintResources;
+import dev.xcolorful.cgcmixin.overrider.client.render.surface.SurfaceResources;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.client.resource._AssetsInstanceManager;
@@ -23,6 +24,7 @@ public abstract class AssetsInstanceManagerPaintMixin {
     @Inject(method = "clear", at = @At("HEAD"), remap = false)
     private static void cgcmoverrider$clearPaintResources(CallbackInfo ci) {
         PaintResources.clear();
+        SurfaceResources.clear();
     }
 
     @NeedHumanReview
@@ -30,5 +32,6 @@ public abstract class AssetsInstanceManagerPaintMixin {
     @Inject(method = "reload", at = @At("TAIL"), remap = false)
     private static void cgcmoverrider$reloadPaintResources(CallbackInfo ci) {
         PaintResources.reload();
+        SurfaceResources.reload();
     }
 }
