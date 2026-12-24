@@ -12,6 +12,7 @@ import net.minecraft.client.Minecraft;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL30;
 
 import java.util.Objects;
 import java.util.Set;
@@ -250,9 +251,7 @@ public final class SurfaceRenderer {
         worldPass = false;
         feed.target().bindWrite(true);
         if (renderCamera && feed.viewTarget() != null) {
-            feed.viewTarget().bindRead();
             GlStateManagerHelper.blitColor(feed.viewTarget(), feed.target());
-            feed.viewTarget().unbindRead();
             feed.target().bindWrite(true);
             // 世界天空 alpha 为 0；相机画面本身应不透明。
             RenderSystem.colorMask(false, false, false, true);
@@ -286,10 +285,16 @@ public final class SurfaceRenderer {
         @NeedHumanReview
         @PureAiGenerated
         private static void blitColor(RenderTarget source, RenderTarget destination) {
+            com.mojang.blaze3d.platform.GlStateManager._glBindFramebuffer(
+                    GL30.GL_DRAW_FRAMEBUFFER, destination.frameBufferId);
+            com.mojang.blaze3d.platform.GlStateManager._glBindFramebuffer(
+                    GL30.GL_READ_FRAMEBUFFER, source.frameBufferId);
             com.mojang.blaze3d.platform.GlStateManager._glBlitFrameBuffer(
                     0, 0, source.width, source.height,
                     0, 0, destination.width, destination.height,
                     GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST);
+            com.mojang.blaze3d.platform.GlStateManager._glBindFramebuffer(
+                    GL30.GL_FRAMEBUFFER, destination.frameBufferId);
         }
     }
 }
