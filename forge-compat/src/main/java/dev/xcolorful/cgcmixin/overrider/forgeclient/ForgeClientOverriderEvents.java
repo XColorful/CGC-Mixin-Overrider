@@ -16,6 +16,8 @@ import dev.xcolorful.cgcmixin.overrider.client.gui.TVOverlay;
 import dev.xcolorful.cgcmixin.overrider.client.gui.VariableManager;
 import dev.xcolorful.cgcmixin.overrider.client.hook.ClientHookManager;
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientActionLockState;
+import dev.xcolorful.cgcmixin.overrider.client.model.CoplanarFaceSeparation;
+import dev.xcolorful.cgcmixin.overrider.client.render.BeamRendererOverride;
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientGunSwitchState;
 import dev.xcolorful.cgcmixin.overrider.client.rotation.RotationController;
 import dev.xcolorful.cgcmixin.overrider.client.shake.ShakeManager;
@@ -70,6 +72,8 @@ public final class ForgeClientOverriderEvents {
         GunContextManager.reset();
         DynamicSoundManager.reset();
         TextureOverrideResolver.clearCache();
+        CoplanarFaceSeparation.clearCache();
+        BeamRendererOverride.reset();
     }
 
     /**

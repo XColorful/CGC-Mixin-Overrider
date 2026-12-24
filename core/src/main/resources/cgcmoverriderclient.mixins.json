@@ -31,7 +31,21 @@
     "GunAnimationStateContextMixin",
     "SoundPlayManagerMixin",
     "GunDisplayInstanceMixin",
-    "GunItemRendererMixin"
+    "GunItemRendererMixin",
+    "ClientResourceApiMixin",
+    "ModelObjectMixin",
+    "BedrockPartMixin",
+    "FunctionalBedrockPartMixin",
+    "BedrockCubeBoxMixin",
+    "BedrockCubePerFaceMixin",
+    "AnimatedModelObjectMixin",
+    "BeamRenderMixin",
+    "MuzzleFlashRenderMixin",
+    "ShellRenderMixin",
+    "GunProjectileRendererMixin",
+    "AmmoParticleSpawnerMixin",
+    "AttachmentRenderMixin",
+    "GunFirstPersonRenderMixin"
   ],
   "injectors": {
     "defaultRequire": 1
