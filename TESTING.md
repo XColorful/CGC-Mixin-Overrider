@@ -3,7 +3,7 @@
 > 本文件只列出**你可以手动在游戏中验证**的项目；日志、编译与 Mixin 注入等由 Agent 检查，不列在这里。
 > 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md)、[docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md)、[docs/branches/feature/aim-shake-and-gun-shield.md](docs/branches/feature/aim-shake-and-gun-shield.md)、[docs/branches/feature/gun-durability-and-metadata.md](docs/branches/feature/gun-durability-and-metadata.md)、[docs/branches/feature/hook-and-dash-melee.md](docs/branches/feature/hook-and-dash-melee.md) 与 [docs/branches/feature/script-api-and-action-lock.md](docs/branches/feature/script-api-and-action-lock.md) 与 [docs/branches/feature/rotation-and-camera.md](docs/branches/feature/rotation-and-camera.md)。
 > 分支处理记录、提交记录与审查状态见对应分支文档。
-> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。F10 抓钩弹与拉拽与 F28 冲刺与近战等状态扩展尚未做运行时验证。F11 枪械脚本 API 与 NBT 属性修饰与 F15 动作锁与输入/交互禁用尚未做运行时验证。F03 多弹种与临时切换弹药与 F04 下挂枪械切换尚未做运行时验证。F16 视角旋转限制与强制转向与 F17 镜头路径、远程相机与视角状态尚未做运行时验证。F22 手电筒与体积光渲染与 F23 瞄具夜视/热成像/单色尚未做运行时验证（受资源限制为降级实现）。
+> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。F10 抓钩弹与拉拽与 F28 冲刺与近战等状态扩展尚未做运行时验证。F11 枪械脚本 API 与 NBT 属性修饰与 F15 动作锁与输入/交互禁用尚未做运行时验证。F03 多弹种与临时切换弹药与 F04 下挂枪械切换尚未做运行时验证。F16 视角旋转限制与强制转向与 F17 镜头路径、远程相机与视角状态尚未做运行时验证。F22 手电筒与体积光渲染与 F23 瞄具夜视/热成像/单色尚未做运行时验证（受资源限制为降级实现）。F20 涂装系统尚未做运行时验证（Iris PBR 与配件变体等部分为降级实现）。
 
 ## 调试与数据指令
 
@@ -24,6 +24,7 @@
 | `/cgcmoverrider actionlock <lock\|statuslock\|internal\|remove\|removestatus\|removeinternal\|statusenter\|statusleave\|clear\|disableitem\|get> ...` | 管理服务端权威动作锁（`lock <player> <action> <ticks> [id]`、`get <player>` 等；动作名 `sprint`/`aim`/`walk`/`jump`/`fire`/`reload`/`missile_fire`/`zoom`/`rotate`/`shoot_key`/`inventory`/`inspect`/`drop`；写入 `[cgcmoverrider-debug] actionlock ...` 日志） |
 | `/cgcmoverrider gun info` / `switchammo <ammoId>` / `underbarrel on\|off\|toggle` | 查询主手枪械状态并切换弹种/下挂枪（写入 `[cgcmoverrider-debug] gun info ...` 与 `switch ammo ...` / `switch underbarrel ...` 日志） |
 | `/cgcmoverrider gun flashlight on\|off\|toggle` 与 `/cgcmoverrider gun scope nightvision\|thermal\|monochrome on\|off\|clear` | 切换主手手电筒开关；写入/清除瞄具夜视、热成像、单色 NBT 覆盖（写入 `[cgcmoverrider-debug] switch flashlight ...` / `gun scope override ...` 日志） |
+| `/cgcmoverrider gun paint info\|clear` | 查看主手枪械 MODULE 配件涂装状态（`[cgcmoverrider-debug] gun paint info ...` 日志）；清除涂装状态并同步物品栏（`gun paint cleared ...` 日志） |
 | `/cgcmoverrider rotation <limit\|statuslock\|unlock\|unlockstatus\|statusenter\|statusleave\|force\|stopforce\|clear\|get> ...` | 管理旋转范围限制、状态限制与强制转向（写入 `[cgcmoverrider-debug] rotation op=...` 日志） |
 | `/cgcmoverrider camera <path\|remote\|stop\|state\|trace> ...` | 触发镜头路径/远程相机、停止并恢复视角、查询服务端解析视角、按视角射线追踪（写入 `[cgcmoverrider-debug] camera op=...` 日志） |
 | `/cgcmoverrider display <spawn\|update\|remove\|list> ...` | 生成/更新/移除/列出 F18 自定义展示实体（写入 `[cgcmoverrider-debug] display ...` 日志） |
@@ -423,3 +424,19 @@
 - [ ] 状态接口：`ScopeLensComposition.isComposing()/isTrackingDraw()` 在瞄具镜片/准心渲染期间状态变化符合预期（可用调试 addon/日志验证）；`ScopeManager.lastScopeModel/lastScopeViewPath/lastProjectionMatrix/lastViewMatrix/lastCameraPos` 在开镜渲染/`AFTER_ENTITIES` 后更新；登出后重置
 - [ ] 配置消费：`preloadScopeShaderResources=true` 进入世界日志出现一次 shader 资源不可用降级提示；`false` 时首次显示覆盖层才出现惰性初始化日志；`enableScopeShaderFlickerFix` 值被读取并写入日志（无 shader 历史，预期无视觉差异）
 - [ ] 生命周期：退出世界/重新登录后 `ScopeManager`、`ScopeLensComposition`、`ScopeShaderSupport` 状态清理正常；资源重载后瞄具渲染正常；无 `ScopeVisionOverlay`/`AttachmentModelRenderMixin` 异常
+
+### F20 涂装系统（待测试）
+
+> 需要客户端与服务端同时使用本分支构建；准备含涂装定义（`paint.mask` / `paint.channels` / `paint.bases`）的枪械或 MODULE 配件，以及 `category: "module"` 且配置了涂装配方/蒙版的 MODULE 配件与匹配的枪械显示贴图/蒙版 PNG。可用 `/cgcmoverrider gun paint info|clear` 与 `gun info` 辅助观察。全部仅完成编译与静态检查，**未运行时验证**。
+
+- [ ] 启动日志无 `Mixin apply failed`（重点确认新增 `GunRefitScreenPaintMixin`、`PaintAttachmentRenderMixin`、`AssetsInstanceManagerPaintMixin` 及修改后的 `GunItemRendererMixin` 成功注入）；服务端生成 `enablePaintSystem` 配置（默认 `true`）；`core` 无平台 import；网络 ID 1030 无编解码错误
+- [ ] UUID 与 NBT：首次登录/主手持有枪械后 `Extras.GunUUID` 生成并同步到客户端，日志出现 `[cgcmoverrider-debug] paint uuid assigned ...`；已有 `Gun_UUID` 的旧物品迁移为 `GunUUID` 并保留值，日志出现 `paint uuid migrated ...`；重启后 UUID 不变化；`/cgcmoverrider gun info` 显示 `uuid` 与 `paint` 字段
+- [ ] 服务端校验：`enablePaintSystem=false` 时客户端涂装更新被拒绝并记录 `paint update rejected reason=disabled`；切换槽位后提交被 `reason=slot` 拒绝；非枪械/无 MODULE 配件/UUID 不匹配/配件位置不匹配/缺少配件标签分别按对应 reason 拒绝且不写入 NBT；合法更新写入 MODULE 配件标签 `Extras.Paint`（`Version:2`、15 项 `Q`）并同步到其他观察者，恢复默认后移除 `Paint` 且保留其他 `Extras` 标签
+- [ ] 服务端配置同步：服务端修改 `enablePaintSystem` 并触发配置重载/重新登录后，客户端 `RuntimeConfig` 同步该值；为 `false` 时改装界面不显示涂装入口/面板不打开（同步前客户端按默认 `true` 处理，需重新登录或重载后确认）
+- [ ] 指令：`/cgcmoverrider gun paint info` 输出涂装状态并记录 `[cgcmoverrider-debug] gun paint info ...`；`/cgcmoverrider gun paint clear` 清除涂装、同步物品栏并记录 `gun paint cleared ...`；主手非枪械或无 MODULE 配件时给出对应中英文提示；`paint clear` 后涂装恢复原贴图
+- [ ] 涂装渲染合成：枪械与已安装配件按 `cgc_display/<guns|attachments>/<path>.json` 的 `paint.mask`/`channels`/`scale`/`mix`/`bases` 与 `paint_defaults/` 回退生成涂装贴图（生成位置 `cgcmoverrider:paint/generated/N`），切换 R/G/B 区域颜色/纹样/缩放后第一人称、第三人称与物品栏显示对应变化；`Extras.OverrideTexture` 仍优先于涂装；默认状态（无 `Extras.Paint` 或 `clear`）不生成贴图、保持原贴图
+- [ ] LOD 与配件：普通/LOD 贴图切换时涂装正确跟随；独立 LOD 配置 `paint.lod_mask` 时远距离使用 LOD 蒙版与贴图，未配置时保留原贴图并记录诊断日志；配件 `AttachmentRender` 普通/LOD 路径应用涂装；独立配件物品模型（无枪械上下文）保持原贴图且不崩溃
+- [ ] 编辑器入口与布局：主手持有带 MODULE 配件且涂装配方至少有一个可编辑区域的枪械，打开改装界面切换到 MODULE 分类后出现涂装开关；点击展开面板（`paintEditorLayout` 为 `LEFT`/`RIGHT` 时分别位于左右侧），面板覆盖区域的改装界面组件被隐藏且收起/关闭后恢复；点击其他分类、切枪、关闭界面后编辑器正确会话失效/提交/清理
+- [ ] 编辑器编辑与提交：拖动 R/G/B 区域颜色/HSV/混合/缩放滑块与颜色选择器实时刷新预览物品模型；修改停止约 200ms 或关闭面板/界面时提交一次（ID 1030），重复相同值不重复提交；重置按钮清空涂装；预览仅作用于复制的 `ItemStack`，不污染实际手持物品 NBT；安装/卸载 MODULE 配件前草稿提交或失效，不出现错配提交
+- [ ] 资源生命周期与性能：资源重载（F3+T/枪包重载）后日志出现 `paint reload epoch=...`，旧生成贴图释放、涂装按新资源重建；多次切换颜色/枪械后 GPU 贴图与预算回收无无限增长/崩溃；退出世界/重新登录后资源清空并重建，无异常日志
+- [ ] 降级与限制确认：Iris/Oculus 环境日志出现 `paint Iris PBR loader is not registered (F32 pending)`（无 PBR 法线/高光渲染，不要求兼容）；`PaintExternalOwners` 无外部快照行为；无新增 shader/美术/音频资源；编辑器无 TaCZ 属性示意图列且预览渲染正常不崩溃
