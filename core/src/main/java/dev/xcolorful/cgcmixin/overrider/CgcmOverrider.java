@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider;
 
 import com.mojang.logging.LogUtils;
+import dev.xcolorful.cgcmixin.overrider.core.storage.PlayerExtrasServer;
 import org.slf4j.Logger;
 
 public class CgcmOverrider {
@@ -12,6 +13,7 @@ public class CgcmOverrider {
     public static void init() {
         if (initialized) return;
 
+        PlayerExtrasServer.init();
         initialized = true;
     }
 }

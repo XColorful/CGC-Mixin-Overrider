@@ -62,7 +62,7 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F30 | [配置、服务端指令与计分板](docs/todo/F30-config-commands-scoreboard.md) | ⚠️ 待办 | Client/Server/Preload/Runtime 配置、`taczexpands` 指令族、`DataStorage` 计分板与玩家扩展数据生命周期 |
+| F30 | [配置、服务端指令与计分板](docs/todo/F30-config-commands-scoreboard.md) | ✅ 已完成 | Client/Server/Preload/Runtime/PaintUi/ScopeShader 配置定义；`/cgcmoverrider` 的 `version` / `dump` / `signal` / `score` 指令；`DataStorage`、`PlayerExtras` 与 S2C 配置/数据同步及生命周期（部分配置消费与技能触发待 F12/F20/F22/F23/F26 接入） |
 | F31 | [核心加载器与混合包构建](docs/todo/F31-coremod-loader-hybrid.md) | ❌ 不适用 | ASM coremod transformers、`ModLocator`、`zHybrid` 混合 jar 构建；面向 TaCZ 类结构 |
 | F32 | [Iris / 光影兼容](docs/todo/F32-iris-integration.md) | ⚠️ 待办 | 渲染能力探测与契约、涂装/屏幕/手电筒/瞄具管线接入 Iris，`MixinIris` 适配 |
 | F33 | [TaCZ 生态兼容](docs/todo/F33-tacz-ecosystem-compat.md) | ❌ 不适用 | TaCZ Addon / TaCZ Tweaks / SimpleBedrockModel / SuperbWarfare 兼容钩子 |

@@ -1,0 +1,13 @@
+{
+  "message.cgcmoverrider.prefix": "§a§l[CGC Mixin Overrider]§r ",
+  "message.cgcmoverrider.succeeded": "Succeeded. ",
+  "message.cgcmoverrider.failed": "Failed. ",
+  "message.cgcmoverrider.version": "CGC Mixin Overrider: %s",
+  "message.cgcmoverrider.score.existed": "Score %s already exists. ",
+  "message.cgcmoverrider.score.not_existed": "Score %s does not exist. ",
+  "message.cgcmoverrider.score.created": "Score %s created. ",
+  "message.cgcmoverrider.score.removed": "Score %s removed. ",
+  "message.cgcmoverrider.score.value": "Score %s for player %s is %s",
+  "message.cgcmoverrider.player_not_found": "Player not found. ",
+  "message.cgcmoverrider.dump.written": "Dump written to %s"
+}

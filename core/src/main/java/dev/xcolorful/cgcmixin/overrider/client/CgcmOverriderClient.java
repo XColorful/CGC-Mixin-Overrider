@@ -1,5 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.client;
 
+import dev.xcolorful.cgcmixin.overrider.client.storage.PlayerExtrasClient;
+
 public class CgcmOverriderClient {
 
     protected static boolean initialized;
@@ -7,6 +9,7 @@ public class CgcmOverriderClient {
     public static void init() {
         if (initialized) return;
 
+        PlayerExtrasClient.init();
         initialized = true;
     }
 }

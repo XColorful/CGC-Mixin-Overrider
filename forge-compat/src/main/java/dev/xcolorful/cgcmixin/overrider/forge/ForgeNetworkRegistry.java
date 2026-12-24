@@ -1,0 +1,44 @@
+package dev.xcolorful.cgcmixin.overrider.forge;
+
+import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageConfig;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageSyncPlayerStorage;
+import dev.xcolorful.customgun.core.api.network.INetworkAdapter;
+import dev.xcolorful.customgun.core.api.network.MessageDirection;
+import dev.xcolorful.customgun.forge.CustomGunForge;
+
+/**
+ * 复用 CGC 的 {@link INetworkAdapter} 与既有通道注册本模组的 S2C 消息。
+ * <p>
+ * CGC 当前未公开扩展模组消息注册入口，这里直接使用 CGC Forge 入口暴露的
+ * networkAdapter 字段注册；消息 ID 使用 1000/1001，避开 CGC 内部从 0 递增的 ID。
+ * 待 CGC 提供公开注册 API 后应改为走官方入口。
+ */
+@NeedHumanReview
+@PureAiGenerated
+public final class ForgeNetworkRegistry {
+
+    private static final int S2C_CONFIG_MESSAGE_ID = 1000;
+    private static final int S2C_PLAYER_STORAGE_MESSAGE_ID = 1001;
+
+    private static boolean registered;
+
+    private ForgeNetworkRegistry() {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void register() {
+        if (registered) {
+            return;
+        }
+        INetworkAdapter adapter = CustomGunForge.networkAdapter;
+        if (adapter == null) {
+            throw new IllegalStateException("CGC network adapter is not initialized");
+        }
+        adapter.registerMessage(S2C_CONFIG_MESSAGE_ID, S2CMessageConfig.class, S2CMessageConfig::decode, MessageDirection.SERVER_TO_CLIENT);
+        adapter.registerMessage(S2C_PLAYER_STORAGE_MESSAGE_ID, S2CMessageSyncPlayerStorage.class, S2CMessageSyncPlayerStorage::decode, MessageDirection.SERVER_TO_CLIENT);
+        registered = true;
+    }
+}

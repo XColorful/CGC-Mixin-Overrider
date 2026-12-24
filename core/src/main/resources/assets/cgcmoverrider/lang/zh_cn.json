@@ -1,0 +1,13 @@
+{
+  "message.cgcmoverrider.prefix": "§a§l[CGC Mixin Overrider]§r ",
+  "message.cgcmoverrider.succeeded": "成功. ",
+  "message.cgcmoverrider.failed": "失败. ",
+  "message.cgcmoverrider.version": "CGC Mixin Overrider: %s",
+  "message.cgcmoverrider.score.existed": "计分板 %s 已经存在. ",
+  "message.cgcmoverrider.score.not_existed": "计分板 %s 不存在. ",
+  "message.cgcmoverrider.score.created": "计分板 %s 已创建. ",
+  "message.cgcmoverrider.score.removed": "计分板 %s 已移除. ",
+  "message.cgcmoverrider.score.value": "玩家 %2$s 在计分板 %1$s 的分数为 %3$s",
+  "message.cgcmoverrider.player_not_found": "未找到玩家. ",
+  "message.cgcmoverrider.dump.written": "已导出到 %s"
+}
