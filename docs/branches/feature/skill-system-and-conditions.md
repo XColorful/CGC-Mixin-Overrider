@@ -40,7 +40,8 @@
   - `forge-compat` 使用 `FMLPaths.CONFIGDIR`、`ServerStartedEvent`、`ModList`（`ForgeModInfoProvider`）；`core` 使用 CGC `IAddServerReloadListenerEvent#addListener`、`ResourceManager#listResources/getResource/getNamespaces`、`SimplePreparableReloadListener`
   - 未引入依赖，因此 YAML 使用自包含解析器、表达式使用自包含求值器，语法与上游 kaml/EvalEx 存在差异（见下）
   - 动作锁状态写入通过现有 `ActionLockManager.notifyStatusEntry/Leave(player, trigger.name())`；技能重载不会自动清理既有动作锁状态
-- 推送状态：未推送（按仓库约定需用户测试与明确批准）
+- 推送状态：已推送 `feature/skill-system-and-conditions` 与本地 wiki
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/13（待审查）
 
 ## 实现摘要
 
