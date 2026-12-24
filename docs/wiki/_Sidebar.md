@@ -7,6 +7,7 @@
 		- [配置项](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Configuration)
 	- 📦枪包数据
 		- [枪包扩展数据](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Extras-data)
+		- [枪械脚本 API](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Gun-script-API)
 	- ⌨️指令
 		- [服务端指令](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Server-commands)
 		- [调试指令](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Debug-command)
@@ -17,6 +18,7 @@
 		- [Configuration](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Configuration#English)
 	- 📦Gunpack data
 		- [Gunpack extras](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Extras-data#English)
+		- [Gun script API](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Gun-script-API#English)
 	- ⌨️Command
 		- [Server commands](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Server-commands#English)
 		- [Debug command](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Debug-command#English)

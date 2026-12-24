@@ -1,7 +1,7 @@
 [English](#English)
 
 # 调试指令
-> wiki 版本：`0.0.0`.3
+> wiki 版本：`0.0.0`.4
 
 ## 服务端指令
 
@@ -39,8 +39,28 @@
 
 使目标生物在指定 tick 数内无法选取新攻击目标并通过视线判定；`ticks` 为 `0` 时清除致盲。日志记录 `[cgcmoverrider-debug] blind ...`。
 
+### 动作锁
+> _/cgcmoverrider actionlock ..._
+
+管理服务端权威动作锁并通过 `S2CActionLockState` 同步客户端；`action` 可取 `sprint` / `aim` / `walk` / `jump` / `fire` / `reload` / `missile_fire` / `zoom` / `rotate` / `shoot_key` / `inventory` / `inspect` / `drop`。日志记录 `[cgcmoverrider-debug] actionlock ...`。
+
+| 子指令 | 说明 |
+| --- | --- |
+| `lock <player> <action> <ticks> [identifier]` | 添加定时锁（`ticks` 为 `0` 时移除同 identifier 定时锁） |
+| `statuslock <player> <action> <status> <identifier>` | 添加状态锁，状态存在时生效 |
+| `internal <player> <action> <identifier>` | 添加内部锁，直到显式移除 |
+| `remove <player> <action> <identifier>` | 移除定时锁 |
+| `removestatus <player> <action> <status> <identifier>` | 移除状态锁 |
+| `removeinternal <player> <action> <identifier>` | 移除内部锁 |
+| `statusenter <player> <status>` / `statusleave <player> <status>` | 进入/离开状态，刷新状态锁 |
+| `clear <player>` | 清空该玩家全部动作锁并同步 |
+| `disableitem <player> <ticks>` | 通过物品冷却禁用主手物品使用 |
+| `get <player>` | 查询当前生效的动作锁 |
+
+`fire` / `shoot_key` 阻止开火，`reload` 同时阻止拉栓并中断当前换弹，`inventory` 阻止背包/快捷栏/滚轮/交互，`drop` 阻止丢弃物品，`rotate` 阻止本地玩家视角转动。
+
 # English
-> wiki version: `0.0.0`.3
+> wiki version: `0.0.0`.4
 
 ## Server commands
 
@@ -77,3 +97,23 @@ Triggers a dash for the target player or mob. `mode` is `omni_directional` / `gr
 > _/cgcmoverrider blind \<entity\> \<ticks\>_
 
 Prevents the target mob from selecting a new attack target and failing line-of-sight checks for the given number of ticks; `ticks` of `0` clears blindness. Logs `[cgcmoverrider-debug] blind ...`.
+
+### Action lock
+> _/cgcmoverrider actionlock ..._
+
+Manages server-authoritative action locks and syncs them to the client through `S2CActionLockState`; `action` accepts `sprint` / `aim` / `walk` / `jump` / `fire` / `reload` / `missile_fire` / `zoom` / `rotate` / `shoot_key` / `inventory` / `inspect` / `drop`. Logs `[cgcmoverrider-debug] actionlock ...`.
+
+| Subcommand | Description |
+| --- | --- |
+| `lock <player> <action> <ticks> [identifier]` | Add a timed lock (`ticks` of `0` removes the timed lock with the same identifier) |
+| `statuslock <player> <action> <status> <identifier>` | Add a status lock active while the status exists |
+| `internal <player> <action> <identifier>` | Add an internal lock until explicitly removed |
+| `remove <player> <action> <identifier>` | Remove a timed lock |
+| `removestatus <player> <action> <status> <identifier>` | Remove a status lock |
+| `removeinternal <player> <action> <identifier>` | Remove an internal lock |
+| `statusenter <player> <status>` / `statusleave <player> <status>` | Enter/leave a status and refresh status locks |
+| `clear <player>` | Clear and resync all action locks for the player |
+| `disableitem <player> <ticks>` | Disable main-hand item use via item cooldown |
+| `get <player>` | Query the currently active action locks |
+
+`fire` / `shoot_key` block firing, `reload` also blocks bolting and interrupts an active reload, `inventory` blocks inventory/hotbar/scroll/interaction, `drop` blocks item dropping, and `rotate` blocks local player view rotation.

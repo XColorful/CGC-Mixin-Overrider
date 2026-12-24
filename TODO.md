@@ -34,11 +34,11 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F11 | [枪械脚本 API 与 NBT 属性修饰](docs/todo/F11-gun-script-api-and-nbt-modifiers.md) | ⚠️ 待办 | `GunScriptAPICommon` 扩展、`GunKeys` NBT 乘数、计分板 getter/setter 与行为开关 |
+| F11 | [枪械脚本 API 与 NBT 属性修饰](docs/todo/F11-gun-script-api-and-nbt-modifiers.md) | 🚧 部分完成 | 已实现 `GunScriptApi` Common/Client/Server 扩展方法、`GunKeys` NBT 乘数（RPM/Aim/Reload/Bolt/Draw/JumpSpread/Recoil/Spread）、五项行为开关与计分板 getter/setter（复用 F30）；F12/F13/F14 钩子为预留接口，客户端浮点/字符串变量缓存待 F13，未做运行时验证 |
 | F12 | [技能系统定义与触发](docs/todo/F12-skill-system.md) | ⚠️ 待办 | YAML 技能定义、触发类型、冷却、分组、条件匹配、重载事务与正则匹配 |
 | F13 | [条件系统与表达式引擎](docs/todo/F13-conditions-and-expressions.md) | ⚠️ 待办 | 条件列表、EvalEx 表达式、变量与选择器、相机射线追踪条件 |
 | F14 | [技能动作库](docs/todo/F14-skill-actions.md) | ⚠️ 待办 | Dash / ForceFire / ForceRotation / GenerateBullet / SetAmmoType / SetHUD / NBTEdit / RunCommand / Summon 等动作 |
-| F15 | [动作锁与输入/交互禁用](docs/todo/F15-action-lock-and-input-disable.md) | ⚠️ 待办 | `ActionManager`、`S2CActionLockState`、按键输入状态、服务端丢弃与背包锁 |
+| F15 | [动作锁与输入/交互禁用](docs/todo/F15-action-lock-and-input-disable.md) | 🚧 部分完成 | 已实现 `ActionLockManager` 定时/状态/内部锁、`S2CActionLockState`（1006）revision 同步、客户端输入屏蔽与服务端丢弃/背包/交互拦截、`DisableItem` 物品冷却及 F11/F14/F16 接口；`MISSILE_FIRE` 仅保留枚举，F10 钩爪锁字段待消费，未做运行时验证 |
 | F16 | [视角旋转限制与强制转向](docs/todo/F16-rotation-limits-and-force-rotation.md) | ⚠️ 待办 | `RotationLimit`、`RotationManager`、强制转向动作与旋转状态同步 |
 | F17 | [镜头路径、远程相机与视角状态](docs/todo/F17-camera-path-and-view-state.md) | ⚠️ 待办 | `CameraPath`、远程相机会话、视角插值与 `C2SViewState` / `CameraViewStateManager` |
 | F18 | [自定义展示实体](docs/todo/F18-custom-display-entity.md) | ⚠️ 待办 | `CustomDisplayEntity` 注册、渲染、免疫表、tick/死亡委托与控制动作 |

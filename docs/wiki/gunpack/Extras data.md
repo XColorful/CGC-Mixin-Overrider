@@ -1,9 +1,9 @@
 [English](#English)
 
 # 枪包扩展数据
-> wiki 版本：`0.0.0`.7
+> wiki 版本：`0.0.0`.8
 
-本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与钩爪（`hook`）、以及索引元数据的 `misc` / `tooltip_hide_flags` / `module` 分类行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随 F03–F09 等后续功能接入生效。
+本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、枪械 NBT 属性修饰与行为开关、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与钩爪（`hook`）、以及索引元数据的 `misc` / `tooltip_hide_flags` / `module` 分类行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随 F03–F09 等后续功能接入生效。
 
 字段类型错误时会在日志输出 `[cgcmoverrider] Malformed extras field ...` 警告并回退默认值，其余字段与整个枪包仍会继续加载。原始 JSON 会保留并随资源同步原样回传。
 
@@ -18,7 +18,7 @@
 | `switch_ammo_condition` | `none` / `not_full` / `empty` | `none` | 允许切换弹种的条件 |
 | `ammo_types` | 对象数组 | 无 | 额外弹种列表，条目见“extra ammo” |
 | `under_barrel` | 对象 | 无 | 下挂枪械配置 |
-| `apply_builtin_attachments_modifiers` | 布尔 | `false` | 应用内置配件属性 |
+| `apply_builtin_attachments_modifiers` | 布尔 | 未配置时沿用 CGC 默认（`true`） | 应用内置配件属性；显式设为 `false` 时跳过 |
 | `durability` | 整数 | `0` | 枪械耐久上限（`0` 表示不限耐久） |
 | `damage_probability` | 小数 | `1.0` | 每次射击触发耐久扣减的概率（`0` 不扣减，`1` 必扣减） |
 | `show_vanilla_damage_bar` | 布尔 | `false` | 显示原版耐久条（仅在已受损时显示） |
@@ -107,6 +107,22 @@
 - `remove_on_damaged: true` 时，玩家主手持有已损坏枪械会在服务端按 `remove_delay` tick（默认 `0`）延迟消耗 1 件枪械物品；玩家登出或服务端停止时取消未执行的延迟移除任务。
 - 耐久变化会通过 Overrider 内部事件总线发布 `GunDurabilityEvent`（`ON_GUN_DAMAGED` / `ON_GUN_BROKEN` / `ON_GUN_REMOVED`），供后续技能系统接入；当前没有新增配置项。
 
+### 枪械 NBT 属性修饰与行为开关
+
+- 枪械物品 `Extras` 复合标签与玩家扩展数据支持同名浮点乘数键，最终效果为“枪械值 × 玩家值”（默认 `1.0`）：
+  - `RPMModifier`：缩放枪械射速（属性缓存，限制在 `1–1200`）。
+  - `AimTimeModifier`：缩放瞄准时间（属性缓存 ADS 值）。
+  - `ReloadTimeModifier` / `BoltSpeedModifier`：缩放默认换弹/拉栓各阶段时长；脚本自定义换弹/拉栓可通过[枪械脚本 API](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Gun-script-API)读取对应乘数。
+  - `DrawSpeedModifier`：缩放服务端切枪冷却与收枪时长。
+  - `JumpSpreadModifier`：与 `extras.jump_spread_modifier` 基础值一起叠乘空中散布（非地面/游泳/鞘翅/骑乘/攀爬时）。
+  - `Stand` / `Move` / `Sneak` / `Lie` / `Aim` / `All` 前缀的 `RecoilModifier` 与 `SpreadModifier`：按当前射击状态分别缩放后坐力与散布；CGC 趴下状态使用 `Lie`，`RIDE`/`LEVITATE` 缺失时回退 `All` 键，状态键未配置时也回退 `All`。
+- 行为开关：
+  - `disable_scroll_on_aim`：瞄准时拦截滚轮（避免同时切换倍镜/快捷栏）。
+  - `only_bolt_on_release`：按住开火键期间不自动拉栓，松开后再拉栓。
+  - `block_aim_while_reloading`：换弹期间禁止瞄准；枪械显式配置优先，未配置时使用服务端 `defaultBlockAimWhileReloading`；客户端与服务端同时执行。
+  - `jump_spread_modifier`：空中额外散布倍率，与 NBT 的 `JumpSpreadModifier` 相乘。
+  - `apply_builtin_attachments_modifiers`：显式 `false` 时不应用 CGC 内置配件属性修饰；未配置时保持 CGC 默认（应用）。
+
 ### 子弹弹道与命中效果 `extras`
 
 - 方块抗性判定先匹配子弹 `extras.block_table.table` 内联条目，再匹配服务端配置 `blockResistanceTable` 的全局条目；键支持方块 ID 与 `#` 开头的方块标签。未命中抗性条目的方块保持 CGC 默认方块命中流程。
@@ -129,7 +145,7 @@
 - 连接每服务端 tick 更新：距离超过 `max_length`、视线被方块阻挡、目标死亡/移除/跨维度、接触目标（目标包围盒膨胀 2 格与射手相交）、锚点方块变为空气/液体或主动释放时自动断开；`force` 控制拉拽力度，`acceleration` 字段虽保留同步但当前不参与拉拽计算。
 - 连接的建立与断开通过 S2C 消息同步附近及射手本人客户端，客户端绘制绳索与线框钩头；绳索起点使用实体绳索持有点（非第一人称枪口），且不绘制仍在飞行的子弹绳索。
 - 连接建立/断开通过 Overrider 事件总线发布 `HookEvent`（`HookTriggerType`：`ON_HOOK_ATTACH_ENTITY` / `ON_HOOK_ATTACH_BLOCK` / `ON_HOOK_DETACH_ENTITY` / `ON_HOOK_DETACH_BLOCK`），供后续技能系统订阅。
-- `run_lock` / `jump_lock` / `reload_lock` / `inspect_lock` / `move_lock` / `inventory_lock` 随连接数据同步保留，输入与背包锁定随 F14/F15 接入；释放动作接口为服务端 `HookManager.release` 与客户端 `ClientHookManager.requestRelease()`，当前未绑定按键。
+- `run_lock` / `jump_lock` / `reload_lock` / `inspect_lock` / `move_lock` / `inventory_lock` 随连接数据同步保留，钩爪锁字段与动作/动作锁的联动仍待后续接入；释放动作接口为服务端 `HookManager.release` 与客户端 `ClientHookManager.requestRelease()`，当前未绑定按键。
 
 ## 索引元数据
 
@@ -156,9 +172,9 @@
 - `preview`、`preview_scale`、`preview_offset_x/y/z`、`preview_title`、`preview_detail` 仅解析与同步，预览界面与 Tooltip 定制随 F27 接入。
 
 # English
-> wiki version: `0.0.0`.7
+> wiki version: `0.0.0`.8
 
-This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and hook), and the index metadata `misc` / `tooltip_hide_flags` / `module` category is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as F03–F09 and related features are ported.
+This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, gun NBT attribute modifiers and behavior switches, bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and hook), and the index metadata `misc` / `tooltip_hide_flags` / `module` category is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as F03–F09 and related features are ported.
 
 Fields with a wrong type log a `[cgcmoverrider] Malformed extras field ...` warning and fall back to their defaults; other fields and the whole pack still load. The original JSON is preserved and sent back as-is through resource sync.
 
@@ -173,7 +189,7 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
 | `switch_ammo_condition` | `none` / `not_full` / `empty` | `none` | Condition required to switch ammo |
 | `ammo_types` | object array | none | Extra ammo types; entries described under "extra ammo" |
 | `under_barrel` | object | none | Under-barrel gun configuration |
-| `apply_builtin_attachments_modifiers` | boolean | `false` | Apply built-in attachment modifiers |
+| `apply_builtin_attachments_modifiers` | boolean | CGC default (`true`) when omitted | Apply built-in attachment modifiers; explicitly `false` skips them |
 | `durability` | int | `0` | Gun maximum durability (`0` means unlimited) |
 | `damage_probability` | number | `1.0` | Probability each shot damages durability (`0` never, `1` always) |
 | `show_vanilla_damage_bar` | boolean | `false` | Show vanilla durability bar (only when damaged) |
@@ -262,6 +278,22 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
 - With `remove_on_damaged: true`, holding a broken gun in the main hand consumes 1 gun item after `remove_delay` ticks (default `0`) on the server; pending removal tasks are cancelled when the player logs out or the server stops.
 - Durability changes are published on the Overrider internal event bus as `GunDurabilityEvent` (`ON_GUN_DAMAGED` / `ON_GUN_BROKEN` / `ON_GUN_REMOVED`) for future skill integration. No new configuration options are added.
 
+### Gun NBT attribute modifiers and behavior switches
+
+- The gun item's `Extras` compound tag and the player extras data support float multiplier keys with the same names; the final effect is `gun value × player value` (default `1.0`):
+  - `RPMModifier`: scales gun fire rate (modifier cache, clamped to `1–1200`).
+  - `AimTimeModifier`: scales aim time (modifier cache ADS value).
+  - `ReloadTimeModifier` / `BoltSpeedModifier`: scale the stages of the default reload/bolt timing; custom reload/bolt scripts can read these multipliers through the [Gun script API](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Gun-script-API#English).
+  - `DrawSpeedModifier`: scales server-side draw cooldown and put-away time.
+  - `JumpSpreadModifier`: multiplied with the base `extras.jump_spread_modifier` for airborne spread (not on ground, swimming, elytra flying, riding or climbing).
+  - `RecoilModifier` and `SpreadModifier` prefixed with `Stand` / `Move` / `Sneak` / `Lie` / `Aim` / `All`: scale recoil and spread per shoot state; CGC prone maps to `Lie`, `RIDE`/`LEVITATE` and unconfigured state keys fall back to the `All` key.
+- Behavior switches:
+  - `disable_scroll_on_aim`: blocks mouse scrolling while aiming (preventing simultaneous scope/hotbar switching).
+  - `only_bolt_on_release`: does not auto-bolt while the shoot key is held; bolts after release.
+  - `block_aim_while_reloading`: blocks aiming while reloading; an explicit gun value overrides the server `defaultBlockAimWhileReloading`; enforced on both client and server.
+  - `jump_spread_modifier`: extra airborne spread multiplier, multiplied with the NBT `JumpSpreadModifier`.
+  - `apply_builtin_attachments_modifiers`: explicit `false` skips CGC built-in attachment modifier application; keeping it omitted preserves the CGC default (applied).
+
 ### Bullet ballistics and hit effects (`extras`)
 
 - Block resistance is resolved first from the bullet's inline `extras.block_table.table` entries, then from the server config `blockResistanceTable` global entries; keys accept block IDs or `#`-prefixed block tags. Blocks without a matching resistance entry keep CGC's default block hit flow.
@@ -284,7 +316,7 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
 - Links update every server tick and detach when distance exceeds `max_length`, line of sight is blocked by blocks, the target dies/is removed/changes dimension, the shooter touches the target (target bounding box inflated by 2 blocks intersecting the shooter), the anchor block becomes air/liquid, or the link is released. `force` controls pull strength; `acceleration` is kept in sync but is not consumed by the current pull calculation.
 - Link attach/detach is synced through an S2C message to nearby players and the shooter, and clients draw a rope and a wireframe hook head. The rope starts at the entity rope-hold position (not the first-person gun muzzle), and ropes for in-flight bullets are not drawn.
 - Attach/detach events are published on the Overrider event bus as `HookEvent` (`HookTriggerType`: `ON_HOOK_ATTACH_ENTITY` / `ON_HOOK_ATTACH_BLOCK` / `ON_HOOK_DETACH_ENTITY` / `ON_HOOK_DETACH_BLOCK`) for future skill subscriptions.
-- `run_lock` / `jump_lock` / `reload_lock` / `inspect_lock` / `move_lock` / `inventory_lock` are synced with the link data; input and inventory locks are wired with F14/F15. Release entry points are server `HookManager.release` and client `ClientHookManager.requestRelease()`; no key binding is assigned yet.
+- `run_lock` / `jump_lock` / `reload_lock` / `inspect_lock` / `move_lock` / `inventory_lock` are synced with the link data; wiring the hook lock fields to actions/action locks is still pending. Release entry points are server `HookManager.release` and client `ClientHookManager.requestRelease()`; no key binding is assigned yet.
 
 ## Index metadata
 

@@ -1,9 +1,9 @@
 # 测试清单（TESTING）
 
 > 本文件只列出**你可以手动在游戏中验证**的项目；日志、编译与 Mixin 注入等由 Agent 检查，不列在这里。
-> 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md)、[docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md)、[docs/branches/feature/aim-shake-and-gun-shield.md](docs/branches/feature/aim-shake-and-gun-shield.md) 与 [docs/branches/feature/gun-durability-and-metadata.md](docs/branches/feature/gun-durability-and-metadata.md)。
+> 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md)、[docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md)、[docs/branches/feature/aim-shake-and-gun-shield.md](docs/branches/feature/aim-shake-and-gun-shield.md)、[docs/branches/feature/gun-durability-and-metadata.md](docs/branches/feature/gun-durability-and-metadata.md)、[docs/branches/feature/hook-and-dash-melee.md](docs/branches/feature/hook-and-dash-melee.md) 与 [docs/branches/feature/script-api-and-action-lock.md](docs/branches/feature/script-api-and-action-lock.md)。
 > 分支处理记录、提交记录与审查状态见对应分支文档。
-> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。F10 抓钩弹与拉拽与 F28 冲刺与近战等状态扩展尚未做运行时验证。
+> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。F10 抓钩弹与拉拽与 F28 冲刺与近战等状态扩展尚未做运行时验证。F11 枪械脚本 API 与 NBT 属性修饰与 F15 动作锁与输入/交互禁用尚未做运行时验证。
 
 ## 调试与数据指令
 
@@ -21,6 +21,7 @@
 | `/cgcmoverrider hook release <player>` | 释放指定玩家发出的全部钩爪连接（下一服务端 tick 断开并同步客户端，写入 `[cgcmoverrider-debug]` 日志） |
 | `/cgcmoverrider dash <mode> <entity> <yaw> <pitch> <speed> <durationTicks> [cooldownTicks] [drag] [impactDamage] [selfImpactDamage]` | 直接为玩家或生物触发一次冲刺；`mode` 为 `omni_directional` / `ground_follow` / `blink`，`durationTicks` 为 `0` 时不限制持续时间；`drag` 默认 `0.95`，伤害类型固定 `minecraft:in_wall`；写入 `[cgcmoverrider-debug]` 日志 |
 | `/cgcmoverrider blind <entity> <ticks>` | 设置指定生物的致盲时长（`0` 清除；写入 `[cgcmoverrider-debug]` 日志） |
+| `/cgcmoverrider actionlock <lock\|statuslock\|internal\|remove\|removestatus\|removeinternal\|statusenter\|statusleave\|clear\|disableitem\|get> ...` | 管理服务端权威动作锁（`lock <player> <action> <ticks> [id]`、`get <player>` 等；动作名 `sprint`/`aim`/`walk`/`jump`/`fire`/`reload`/`missile_fire`/`zoom`/`rotate`/`shoot_key`/`inventory`/`inspect`/`drop`；写入 `[cgcmoverrider-debug] actionlock ...` 日志） |
 
 ## F30 配置、指令与计分板（待测试）
 
@@ -154,6 +155,40 @@
 - [ ] 趴下与倍率回归：CGC 趴下/起身切换、开镜滚轮切换倍率仍正常工作，趴下状态实际变化时 `LivingEntityCrawlSetEvent` 仅发布一次（需 F12 监听观察）；`LivingEntityZoomSetEvent` 被监听取消后倍率 NBT 不被写入、恢复正常（需 F12 监听观察）
 - [ ] 致盲：对僵尸执行 `/cgcmoverrider blind <zombie> 100`，日志出现 `[cgcmoverrider-debug] blind ...`；致盲期间僵尸无法将玩家设为目标、无法通过视线判定追击；约 100 tick 后恢复正常索敌；`/cgcmoverrider blind <zombie> 0` 立即清除；对非生物目标提示“目标不是生物”，无异常日志
 - [ ] 启动日志无 `Mixin apply failed`（尤其 `LivingShooterAspectAccessor`、`LivingShooterProneMixin`、`LivingShooterZoomMixin`、`DefaultGunAttackMixin`、`LivingEntityBlindMixin`、`MobBlindMixin`），refmap 映射正常应用
+
+## F11 枪械脚本 API 与 NBT 属性修饰（待测试）
+
+> 需要枪包内使用 Lua 脚本的枪械，在脚本中调用本次新增的 `GunScriptApi` 方法（并观察服务端/客户端日志）；NBT 修饰键可直接写入枪械物品 NBT 的 `Extras` 复合标签（如 `/give` 带 NBT 的枪械）或由脚本 `setGunExtraFloat` 写入。服务端与客户端使用同一枪包。
+
+- [ ] 脚本调用 `getGunExtrasTag()` / `getGunExtraFloat/Int/String/Boolean(key[, default])`：有键时返回对应值，缺失键返回传入默认值（未传时返回 0/空串/false）；调用 `setGunExtra*` 写入后读回一致，`removeGunExtra` 移除后恢复默认；写入浮点/布尔键后下一条属性缓存读取立即反映新值
+- [ ] 玩家扩展数据：服务端脚本 `setPlayerExtraFloat/String/Boolean` 后 `getPlayerExtra*` 读回一致，重新登录后仍保留，且其他客户端/重连客户端能读取到同步值；客户端脚本写入仅更新本地状态，重启/重连后不保留（当前限制）
+- [ ] 计分板 getter/setter：服务端脚本对 `Var_<name>` / `VarFloat_<name>` / `VarString_<name>` 调用 `setPlayerScore*` 返回 `true`，随后 `/cgcmoverrider score float|string get ...` 或原版计分板 `tacz_<name>` 可读到相同值；前缀不匹配时返回 `false` 且不写入；`getPlayerScore*` 在服务端读回同一值，客户端可读取已同步整数计分板，浮点/字符串客户端读取按当前限制返回默认值
+- [ ] 脚本调用 `dispatchSignal("test_sig", 40)` 后 `/cgcmoverrider dump` 的 `signals:` 出现 `test_sig`；`getWindowWidth/Height/GuiScaledWidth/GuiScaledHeight/GuiScale` 客户端脚本返回与窗口/界面缩放一致的数值，服务端脚本均返回 `0`
+- [ ] `getUsingUnderBarrel` / `setUsingUnderBarrel`、`getCurrentExtraAmmoId` / `setCurrentExtraAmmoId`（空字符串清除）、`getUnderBarrelRootTag` / `getOrCreateUnderBarrelRootTag` / `deleteUnderBarrelRootTag` 读写结果与枪械 NBT 一致，删除后重新读取为空标签
+- [ ] 枪械 `Extras.RPMModifier: 0.5`（或脚本/玩家同名乘数）：射速明显减半；枪械与玩家扩展数据同名键同时存在时按“枪械值 × 玩家值”叠加；`AimTimeModifier` 缩放完全进入瞄准所需时间；极值（如 `0` 或过大值）不会导致除零/卡死，RPM 处于合理上下限
+- [ ] `ReloadTimeModifier` / `BoltSpeedModifier` 缩放默认换弹/拉栓各阶段时长（默认换弹枪械与默认拉栓枪械均生效）；`DrawSpeedModifier` 缩放服务端切枪/收枪延迟；脚本自定义 `TICK_RELOAD` / `TICK_BOLT` 时脚本自行调用 `getReloadTimeModifier()` / `getBoltTimeModifier()` 能取得相同乘数
+- [ ] `Stand/Move/Sneak/Lie/Aim` 前缀的 `RecoilModifier` 与 `SpreadModifier`：在各射击状态开火时后坐力与散布按对应键缩放；仅配置 `AllRecoilModifier` / `AllSpreadModifier` 时以上状态均回退生效；趴下状态读取 `Lie` 键；`getRecoilModifier()` / `getSpreadModifier()` 返回当前状态有效值
+- [ ] `JumpSpreadModifier`（枪械/玩家 NBT 或脚本）与枪械 `extras.jump_spread_modifier` 叠加影响空中散布：跳跃/空中开火时散布按乘积变化，地面开火不受跳跃倍率影响；两者缺失时保持 CGC 默认
+- [ ] 行为开关 `block_aim_while_reloading`：换弹期间按住瞄准键无法进入瞄准（完全进入瞄准被打断/阻止）；枪械未配置时跟随服务端 `defaultBlockAimWhileReloading`，配置 `true`/`false` 可覆盖该全局默认；换弹结束后恢复正常瞄准，服务端与客户端表现一致
+- [ ] 行为开关 `only_bolt_on_release: true`：按住开火键不自动拉栓，松开开火键后才开始拉栓；设为 `false` 时保持 CGC 原拉栓时机；`disable_scroll_on_aim: true` 时瞄准期间滚轮不再切换倍镜/快捷栏，取消瞄准后恢复
+- [ ] 行为开关 `apply_builtin_attachments_modifiers: false` 时枪械不再应用内置配件属性修饰（对比未配置/`true` 时的 RPM、ADS 等差异）；未配置该键的枪械保持 CGC 默认行为不变
+- [ ] `refreshVariable` / `refreshAllVariable` / `parseExpression` / `modify` / `storeLockingTarget` 在 Lua 中调用不报错（当前为预留占位/空实现）；写玩家扩展数据、枪械扩展数据、计分板后不产生并发修改/重入异常，服务端/客户端日志无脚本错误或 Mixin 报错
+
+## F15 动作锁与输入/交互禁用（待测试）
+
+> 使用权限等级 2 的服务端指令 `/cgcmoverrider actionlock ...` 验证；需要一名在线客户端玩家。动作名见调试指令表，指令执行记录 `[cgcmoverrider-debug] actionlock ...` 日志。
+
+- [ ] `/cgcmoverrider actionlock lock <player> fire 100 testid`：`get <player>` 显示 `FIRE`；锁定期内客户端无法开火，约 100 tick 后自动解锁可恢复开火；日志出现 `op=lock ... ticks=100 id=testid` 与解锁后的同步；`remove <player> fire testid` 可立即解锁；`lock ... 0 testid` 也可移除
+- [ ] 分别锁定 `aim` / `shoot_key` / `reload` / `inspect` / `zoom`：客户端与服务端均阻止对应操作；其中 `aim` 锁定时正在瞄准会被立即取消瞄准，`reload` 锁定时无法开始换弹且正在进行的换弹被中断并恢复 `NOT_RELOADING`，`zoom` 锁定无法切换倍率，`shoot_key` 阻止开火；解锁后对应操作恢复正常
+- [ ] 分别锁定 `sprint` / `walk` / `jump`：客户端锁定期间无法冲刺、前进/后退/左右移动被阻止（`walk`）、无法跳跃；服务端状态同步一致；解锁后移动与跳跃立即恢复
+- [ ] 锁定 `rotate`：锁定期内本地玩家鼠标/视角转动被阻止（外部传送或强制转向不受影响）；解锁后视角恢复正常；`missile_fire` 锁定不报错且当前无实际拦截（保留枚举）
+- [ ] 锁定 `drop`：锁定期内按丢弃键（Q/双击 Q/Ctrl+Q）不会掉落物品；在背包界面内用丢弃键、拖出/快捷移动（Shift 点击）与数字键丢弃同样被阻止，背包内容与服务端一致无不同步/回弹异常
+- [ ] 锁定 `inventory`：锁定期内无法切换快捷栏数字键、滚轮/副手交换键无效、无法点击/拖拽背包物品、无法使用右键交互与打开容器；服务端 `inventory` 锁定期间玩家掉线与重连后状态一致；解锁后背包操作与交互恢复
+- [ ] 状态锁：`statuslock <player> aim <status> sid` 后在未进入状态前 `get` 不生效；`statusenter <player> <status>` 后进入锁定，`get` 显示 `AIM`，`statusleave` 或 `removestatus` 后解除；重复进入/离开不产生重复条目或异常日志
+- [ ] 内部锁：`internal <player> sprint iid` 后持续生效（不随 tick 过期），`removeinternal` 后解除；`clear <player>` 清空全部定时/状态/内部锁并同步客户端；对无锁定玩家执行 `clear` 不报错
+- [ ] `disableitem <player> 100`：目标玩家主手物品进入约 100 tick 冷却，冷却期间无法使用/右键交互（原版与 CGC 枪械均被拦截）；冷却结束后恢复正常；`ticks` 参数必须 ≥1；日志出现 `op=disableitem ... ticks=100`
+- [ ] 网络与状态同步：多次连续锁定/解锁时客户端以 revision 递增应用（旧 revision 消息不会覆盖新状态），`get` 与服务端日志一致；被锁玩家重新登录、死亡重生、切换下界/末地维度后锁状态按服务端重新初始化且不残留客户端拦截；服务端停止/重启后无残留锁与异常
+- [ ] 启动日志无 `Mixin apply failed`（尤其 `ServerGamePacketListenerImplMixin`、`LivingShooterZoomLockMixin`、`LivingShooterBoltLockMixin`、`LocalShooter*LockMixin`、`KeyboardInputMixin`、`MinecraftKeybindMixin`、`InventorySwapPaintMixin`、`EntityTurnMixin`），refmap 映射正常应用
 
 ## 搁置测试
 
