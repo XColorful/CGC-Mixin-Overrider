@@ -24,7 +24,8 @@
     "InventorySwapPaintMixin",
     "EntityTurnMixin",
     "LocalShooterSwitchFireModeLockMixin",
-    "CameraAccessMixin"
+    "CameraAccessMixin",
+    "DefaultGunHudMixin"
   ],
   "injectors": {
     "defaultRequire": 1

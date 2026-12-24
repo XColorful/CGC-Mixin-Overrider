@@ -53,5 +53,13 @@
   "message.cgcmoverrider.display.not_display": "Target is not a custom display entity. ",
   "message.cgcmoverrider.display.updated": "Custom display updated (entity=%s). ",
   "message.cgcmoverrider.display.removed": "Custom display removed (entity=%s). ",
-  "message.cgcmoverrider.display.list": "Custom displays: %s [%s]"
+  "message.cgcmoverrider.display.list": "Custom displays: %s [%s]",
+  "message.cgcmoverrider.hud.added": "HUD %2$s sent to %1$s. ",
+  "message.cgcmoverrider.hud.removed": "HUD %2$s removed for %1$s. ",
+  "message.cgcmoverrider.hud.cleared": "All HUD elements cleared for %s. ",
+  "message.cgcmoverrider.hud.flash": "Flash triggered for %1$s (duration=%2$s ms, strength=%3$s). ",
+  "message.cgcmoverrider.hud.frostbite": "Frostbite overlay sent to %1$s for %2$s ticks. ",
+  "message.cgcmoverrider.hud.tv_started": "TV overlay started for %1$s (yaw=%2$s). ",
+  "message.cgcmoverrider.hud.tv_stopped": "TV overlay stopped for %s. ",
+  "message.cgcmoverrider.hud.invalid_argument": "Invalid HUD argument: %s. "
 }

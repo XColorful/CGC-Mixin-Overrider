@@ -86,4 +86,30 @@ public final class ClientConfig {
                 && ENABLE_ADVANCED_RENDERING_BY_DEFAULT.get()
                 && !DEFAULT_FOV_CONTROL.get();
     }
+
+    /**
+     * 安全读取弹药 HUD 淡出延迟（毫秒），配置尚未加载时回退 0（不淡出）。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getHudAmmoFadeOut() {
+        try {
+            return HUD_AMMO_FADE_OUT == null ? 0 : HUD_AMMO_FADE_OUT.get();
+        } catch (RuntimeException error) {
+            return 0;
+        }
+    }
+
+    /**
+     * 安全读取默认过热条开关，配置尚未加载时回退 true。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getShowOverheatBarByDefault() {
+        try {
+            return SHOW_OVERHEAT_BAR_BY_DEFAULT == null || SHOW_OVERHEAT_BAR_BY_DEFAULT.get();
+        } catch (RuntimeException error) {
+            return true;
+        }
+    }
 }

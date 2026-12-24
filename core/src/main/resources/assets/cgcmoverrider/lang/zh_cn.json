@@ -53,5 +53,13 @@
   "message.cgcmoverrider.display.not_display": "目标不是自定义展示实体. ",
   "message.cgcmoverrider.display.updated": "已更新自定义展示实体（实体=%s）. ",
   "message.cgcmoverrider.display.removed": "已移除自定义展示实体（实体=%s）. ",
-  "message.cgcmoverrider.display.list": "自定义展示实体：%s [%s]"
+  "message.cgcmoverrider.display.list": "自定义展示实体：%s [%s]",
+  "message.cgcmoverrider.hud.added": "已向 %1$s 下发 HUD %2$s. ",
+  "message.cgcmoverrider.hud.removed": "已移除 %1$s 的 HUD %2$s. ",
+  "message.cgcmoverrider.hud.cleared": "已清空 %s 的全部 HUD 元素. ",
+  "message.cgcmoverrider.hud.flash": "已对 %1$s 触发闪光（时长=%2$s ms，强度=%3$s）. ",
+  "message.cgcmoverrider.hud.frostbite": "已向 %1$s 下发 %2$s tick 的冻伤覆盖层. ",
+  "message.cgcmoverrider.hud.tv_started": "已为 %1$s 启动 TV 覆盖层（yaw=%2$s）. ",
+  "message.cgcmoverrider.hud.tv_stopped": "已停止 %s 的 TV 覆盖层. ",
+  "message.cgcmoverrider.hud.invalid_argument": "无效的 HUD 参数：%s. "
 }

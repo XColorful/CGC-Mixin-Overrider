@@ -12,6 +12,7 @@ import dev.xcolorful.cgcmixin.overrider.core.command.sub.DashCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.DumpCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.GunCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.HookCommand;
+import dev.xcolorful.cgcmixin.overrider.core.command.sub.HudCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.RotationCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.ScoreCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.ShakeCommand;
@@ -60,7 +61,8 @@ public final class OverriderCommands {
                 .then(GunCommand.get())
                 .then(RotationCommand.get())
                 .then(CameraCommand.get())
-                .then(CustomDisplayCommand.get());
+                .then(CustomDisplayCommand.get())
+                .then(HudCommand.get());
     }
 
     @NeedHumanReview

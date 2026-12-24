@@ -12,6 +12,7 @@ import dev.xcolorful.cgcmixin.overrider.core.dash.DashManager;
 import dev.xcolorful.cgcmixin.overrider.core.display.CustomDisplayManager;
 import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityManager;
 import dev.xcolorful.cgcmixin.overrider.core.hook.HookManager;
+import dev.xcolorful.cgcmixin.overrider.core.hud.HudManager;
 import dev.xcolorful.cgcmixin.overrider.core.network.OverriderSyncService;
 import dev.xcolorful.cgcmixin.overrider.core.rotation.RotationManager;
 import dev.xcolorful.cgcmixin.overrider.core.signal.SignalManager;
@@ -55,6 +56,7 @@ public final class ForgeOverriderEvents {
             GunDurabilityManager.onPlayerLoggedOut(player);
             HookManager.release(player);
             DashManager.onPlayerLoggedOut(player);
+            HudManager.discardPlayer(player);
         }
     }
 
@@ -73,5 +75,6 @@ public final class ForgeOverriderEvents {
         RotationManager.clearAll();
         CameraViewStateManager.clearAll();
         CustomDisplayManager.clear();
+        HudManager.clear();
     }
 }
