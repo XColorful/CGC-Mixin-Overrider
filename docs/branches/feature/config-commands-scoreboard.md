@@ -17,8 +17,8 @@
 - 修改已有代码：`CgcmOverrider.java`（init 调用 `PlayerExtrasServer.init()`）、`CgcmOverriderClient.java`（init 调用 `PlayerExtrasClient.init()`）、`OverriderDebugCommand.java`（根注册重构为 `debug()` 子节点并保留状态逻辑）、`CgcmOverriderForge.java`（构造器注册配置）、`ForgeCommandRegistry.java`（改为注册统一根指令）；属既有代码修补，未添加新标记
 - 依赖变更：无新增编译期/运行时依赖，复用已有 `customgun_maven`（`dev.xcolorful.customgun.core.api.config.*`、`dev.xcolorful.customgun.core.api.event.*`、`dev.xcolorful.customgun.core.api.network.*`、`dev.xcolorful.customgun.forge.CustomGunForge`）
 - 待审查平台 API：Forge `ModList`（版本信息）、`ModConfigEvent.Loading/Reloading`（配置重载广播）、`ClientPlayerNetworkEvent.LoggingOut`（客户端清理）、`ServerStoppingEvent`（信号清理）、`PlayerEvent.PlayerLoggedInEvent`；CGC `CustomGunForge.networkAdapter` 字段（CGC 暂无扩展模组消息注册 API）
-- 推送状态：未推送
-- PR 状态：未创建
+- 推送状态：已推送 `origin/feature/config-commands-scoreboard`
+- PR 状态：https://github.com/XColorful/CGC-Mixin-Overrider/pull/2（待审查）
 
 ## 提交记录
 
