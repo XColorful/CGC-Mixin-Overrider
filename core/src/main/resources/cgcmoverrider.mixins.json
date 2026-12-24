@@ -35,7 +35,11 @@
     "LivingShooterAimMixin",
     "ServerGamePacketListenerImplMixin",
     "LivingShooterZoomLockMixin",
-    "LivingShooterBoltLockMixin"
+    "LivingShooterBoltLockMixin",
+    "GunExtraAmmoMixin",
+    "GunProjectileConstructorMixin",
+    "GunInventoryAmmoMixin",
+    "GunItemUnderBarrelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

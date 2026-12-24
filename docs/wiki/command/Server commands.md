@@ -1,7 +1,7 @@
 [English](#English)
 
 # 服务端指令
-> wiki 版本：`0.0.0`.2
+> wiki 版本：`0.0.0`.3
 
 ## 根指令
 
@@ -53,8 +53,18 @@
 - `get`：读取在线玩家的值；未设置时字符串返回空串、浮点返回 `0.0`。
 - `unset`：移除该玩家的值。
 
+## 枪械状态与切换
+
+> _/cgcmoverrider gun info_
+> _/cgcmoverrider gun switchammo \<ammoId\>_
+> _/cgcmoverrider gun underbarrel on|off|toggle_
+
+- `info`：输出主手枪械 ID、是否使用下挂、当前弹种、弹匣/上限、枪管弹与可选弹种列表，并写入 `[cgcmoverrider-debug] gun info ...` 日志。
+- `switchammo <ammoId>`：调用服务端切弹逻辑并回复成功/拒绝；切换条件、库存统计与旧弹归还规则见[枪包扩展数据](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Extras-data)。
+- `underbarrel on|off|toggle`：调用服务端下挂切换逻辑并回复成功/拒绝；切换会取消瞄准并重置射手动作属性。客户端默认按键为 `K`（选弹）与 `I`（下挂切换）。
+
 # English
-> wiki version: `0.0.0`.2
+> wiki version: `0.0.0`.3
 
 ## Root command
 
@@ -105,3 +115,13 @@ String and float scoreboards share the same subcommand layout. Data is stored pe
 - `set`: sets a value for an online player; string accepts a string argument and float accepts a float argument.
 - `get`: reads an online player's value; unset values return an empty string for string and `0.0` for float.
 - `unset`: removes that player's value.
+
+## Gun state and switching
+
+> _/cgcmoverrider gun info_
+> _/cgcmoverrider gun switchammo \<ammoId\>_
+> _/cgcmoverrider gun underbarrel on|off|toggle_
+
+- `info`: prints the main-hand gun ID, whether the under-barrel is active, current ammo, magazine/limit, barrel ammo, and selectable ammo list; logs `[cgcmoverrider-debug] gun info ...`.
+- `switchammo <ammoId>`: runs the server-side ammo switch logic and replies with success/rejection; see [Gunpack extras](https://github.com/XColorful/CGC-Mixin-Overrider/wiki/Extras-data#English) for switch conditions, stock counting, and old-ammo return rules.
+- `underbarrel on|off|toggle`: runs the server-side under-barrel switch logic and replies with success/rejection; switching cancels aiming and resets shooter action properties. Default client keys are `K` (ammo selection) and `I` (under-barrel switch).

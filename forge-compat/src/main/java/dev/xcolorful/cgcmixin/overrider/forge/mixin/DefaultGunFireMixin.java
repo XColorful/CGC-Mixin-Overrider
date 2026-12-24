@@ -3,13 +3,22 @@ package dev.xcolorful.cgcmixin.overrider.forge.mixin;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityManager;
+import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
+import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
+import dev.xcolorful.cgcmixin.overrider.core.extras.UnderBarrel;
+import dev.xcolorful.cgcmixin.overrider.core.underbarrel.GunUnderBarrelResolver;
+import dev.xcolorful.customgun.core.api.entity.ShooterProperty;
 import dev.xcolorful.customgun.core.api.entity.ILivingShooter;
 import dev.xcolorful.customgun.core.api.gun.attack.IGunAttackRuntime;
 import dev.xcolorful.customgun.core.api.item.IGun;
+import dev.xcolorful.customgun.core.config.GunConfig;
 import dev.xcolorful.customgun.core.gun.attack._DefaultGunFire;
 import dev.xcolorful.customgun.core.resource.data.data.GunData;
+import dev.xcolorful.customgun.core.resource.data.data.gun._BulletData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -39,6 +48,38 @@ public abstract class DefaultGunFireMixin {
                                                      CallbackInfoReturnable<IGunAttackRuntime.GunFireResult> cir) {
         if (!GunDurabilityManager.isNotBroken(gunItem)) {
             cir.setReturnValue(IGunAttackRuntime.GunFireResult.ERROR);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Inject(method = "_getGunFireContext", at = @At("RETURN"), remap = false)
+    private static void cgcmoverrider$applyExtraAmmo(@Nullable ShooterProperty shooterProperty,
+                                                     IGun iGun, ItemStack gunItem,
+                                                     ILivingShooter iLivingShooter, LivingEntity livingShooter,
+                                                     GunData gunData,
+                                                     CallbackInfoReturnable<IGunAttackRuntime.GunFirePropertyCache> cir) {
+        IGunAttackRuntime.GunFirePropertyCache context = cir.getReturnValue();
+        if (context == null) {
+            return;
+        }
+        ResourceLocation currentAmmoId = GunExtraAmmoResolver.getCurrentAmmoId(gunData, gunItem);
+        if (currentAmmoId != null) {
+            context.ammoLocation = currentAmmoId;
+        }
+        _BulletData bulletData = GunExtraAmmoResolver.getCurrentBulletData(gunData, gunItem);
+        if (bulletData != null) {
+            int bulletSplitAmount = GunExtrasNbt.getOverrideBulletAmount(gunItem);
+            if (bulletSplitAmount <= 0) {
+                bulletSplitAmount = bulletData.getBulletSplitAmount();
+            }
+            context.bulletSplitAmount = Math.max(1, bulletSplitAmount);
+        }
+        UnderBarrel underBarrel = GunUnderBarrelResolver.getValidUnderBarrel(gunItem);
+        if (GunUnderBarrelResolver.isUsingUnderBarrel(gunItem) && underBarrel != null && underBarrel.ignoreSilencer()) {
+            int defaultDistance = GunConfig.DEFAULT_GUN_FIRE_SOUND_DISTANCE.get();
+            context.soundDistance = defaultDistance * gunData.getFireSoundData().getNormalMultiplier();
+            context.silenceSound = false;
         }
     }
 }

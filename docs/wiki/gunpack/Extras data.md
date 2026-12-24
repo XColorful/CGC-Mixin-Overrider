@@ -1,9 +1,9 @@
 [English](#English)
 
 # 枪包扩展数据
-> wiki 版本：`0.0.0`.8
+> wiki 版本：`0.0.0`.9
 
-本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、枪械 NBT 属性修饰与行为开关、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与钩爪（`hook`）、以及索引元数据的 `misc` / `tooltip_hide_flags` / `module` 分类行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随 F03–F09 等后续功能接入生效。
+本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、枪械 NBT 属性修饰与行为开关、多弹种与临时切弹（`ammo_types`）、下挂枪械（`under_barrel`）、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与钩爪（`hook`）、以及索引元数据的 `misc` / `tooltip_hide_flags` / `module` 分类行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随后续功能（如 F09 导弹制导）接入生效。
 
 字段类型错误时会在日志输出 `[cgcmoverrider] Malformed extras field ...` 警告并回退默认值，其余字段与整个枪包仍会继续加载。原始 JSON 会保留并随资源同步原样回传。
 
@@ -81,7 +81,7 @@
 - **`hook`**：`is_hook`、`max_length`、`type`（`pulling` / `chasing` / `converging`）、`force`、`run_lock`、`jump_lock`、`reload_lock`、`inspect_lock`、`move_lock`、`inventory_lock`、`acceleration`。
 - **`block_table`**：`reference` 或 `table` 数组；条目字段 `key`、`resistance`、`destroyable`、`show_particle`、`accumulate_damage`、`deflectable`、`bypass_global_destroy_limit`。
 
-> 当前仅内联条目可用；通过 `reference` 引用外部 `AMMO_DATA` / `RESISTANCE_TABLE_DATA` 文件的功能暂未接入。
+> 当前仅内联条目可用；通过 `reference` 引用外部 `AMMO_DATA` / `RESISTANCE_TABLE_DATA` 文件的功能暂未接入（`ammo_types` 中解析不到 `ammo_id` 的条目会被跳过）。
 
 ## 已生效的扩展行为
 
@@ -122,6 +122,24 @@
   - `block_aim_while_reloading`：换弹期间禁止瞄准；枪械显式配置优先，未配置时使用服务端 `defaultBlockAimWhileReloading`；客户端与服务端同时执行。
   - `jump_spread_modifier`：空中额外散布倍率，与 NBT 的 `JumpSpreadModifier` 相乘。
   - `apply_builtin_attachments_modifiers`：显式 `false` 时不应用 CGC 内置配件属性修饰；未配置时保持 CGC 默认（应用）。
+
+### 多弹种与临时切换弹药 `ammo_types`
+
+- 可选弹种为主弹药（`extras.ammo_types` 中 `override_gun_base_ammo: true` 的 `ammo_id`，否则为枪械默认弹药）加上枪械与已安装/内置配件 `extras.ammo_types` 中非 `inherit`、未隐藏（`hide` 或 `override_gun_base_ammo` 视为隐藏）且 `ammo_id` 非空的去重条目；外部 `reference` 尚未接入。
+- `switch_ammo_condition` 在枪械与已安装/内置配件间取最高优先级：`not_full` 要求当前弹匣未满，`empty` 要求弹匣为空（闭膛枪还要求枪管无已上膛弹），`none` 不限制。主手未持枪、换弹/拉栓中、弹种无效或与当前相同、非创造模式且库存不足时拒绝切换；创造模式跳过库存检查。
+- 默认按 `K`（`key.cgcmoverrider.switch_ammo`，可在按键设置修改）打开环形选弹界面；鼠标移动高亮扇区，左键或再次按 `K` 确认并发送切弹请求。切弹成功后服务端下发 S2C 状态，客户端在主手 NBT 同步为目标弹种后触发一次 CGC 切枪/动画刷新。
+- 库存统计背包内弹药箱与匹配弹药（沿用 CGC 无限供弹配置），全类型创造弹药箱视为全弹种可用。非创造模式或全类型创造弹药箱且 `returnAmmoAllTypeCreativeAmmoBox: true` 时调用 CGC 卸弹归还旧弹药并清零旧弹匣；闭膛枪原有的 1 发枪管弹在非创造且归还时退回库存。创造模式切入新弹种会补满新弹匣并在需要时补 1 发枪管弹（与上游清空弹匣不同，避免 CGC 创造模式仍消耗弹匣导致切弹后无法射击）。
+- 当前弹种写入 `Extras.ExtraAmmo`（等于默认弹药时移除），作用于弹药匹配、备弹上限、换弹/卸弹/掉落、弹丸数据与数量、枪声距离与消音；`Extras.OverrideBulletAmount` 大于 0 时覆盖单发弹丸数量。
+- `hidden_attachment`、`trigger_base_ammo_reload_event`、`auto_model_control`、`change_model_delay` 目前仅解析并写入 `GunAmmoSwitchEvent`，不驱动自动切换配件、基础弹药换弹事件或客户端模型切换/延迟；事件供后续技能系统订阅。
+
+### 下挂枪械 `under_barrel`
+
+- 下挂配置按“握把已安装配件 -> 枪械内置握把配件 -> 枪械自身”的顺序读取；`gun` 对应枪械资源存在时有效。`gun_display_namespace` / `gun_display_prefix`（默认 `sub_`）生成下挂显示资源 ID，客户端资源缺失时回退主枪原显示。
+- 手持带下挂的主枪按 `I`（`key.cgcmoverrider.switch_under_barrel`）或使用 `/cgcmoverrider gun underbarrel on|off|toggle` 切换主枪/下挂；换弹/拉栓中或下挂无效时拒绝，切换时取消瞄准并重置射手动作属性。
+- 使用下挂时，CGC 的枪械位置/显示位置、弹匣与枪管弹、开火模式、热量/过热/附件锁、激光颜色、Tooltip、虚拟弹药、弹药模式、经验、配件安装/卸下与配件自定义数据等状态读写全部路由到下挂枪。这些状态保存在物品 NBT 的 `Extras.UnderBarrelRoot`，主枪状态保留在原物品根标签，两者通过 `Extras.UsingUnderBarrel` 切换；下挂初始化时保留有效的 `fire_mode`，否则使用默认/首个可用开火模式。
+- 下挂的弹药、换弹、开火与后坐力等通过 CGC 现有动作流程自动使用下挂 `GunData`；F03 的弹种解析与切弹同样按当前启用的枪械读取。
+- `ignore_silencer` 为真时进入下挂会按枪械声音数据恢复普通枪声距离并关闭消音；`animation_lock_time`（秒）在进入下挂时下发客户端，锁定期间阻止本地玩家瞄准/开火/蓄力/换弹/拉栓/倍率切换/切换开火模式，并强制退出当前瞄准。
+- 客户端通过切换枪械显示位置使用下挂外观，未额外实现切枪淡出、枪口焰或独立模型特效；卸下握把不会自动清理已完成的下挂状态；`animation_lock_time` 未配套服务端动作锁；`UnderBarrelRoot` 缺少 `manager_group` 时使用默认管理组。切换事件 `UnderBarrelSwitchEvent` 已发布供后续技能订阅。
 
 ### 子弹弹道与命中效果 `extras`
 
@@ -172,9 +190,9 @@
 - `preview`、`preview_scale`、`preview_offset_x/y/z`、`preview_title`、`preview_detail` 仅解析与同步，预览界面与 Tooltip 定制随 F27 接入。
 
 # English
-> wiki version: `0.0.0`.8
+> wiki version: `0.0.0`.9
 
-This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, gun NBT attribute modifiers and behavior switches, bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and hook), and the index metadata `misc` / `tooltip_hide_flags` / `module` category is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as F03–F09 and related features are ported.
+This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, gun NBT attribute modifiers and behavior switches, extra ammo types and switching (`ammo_types`), under-barrel guns (`under_barrel`), bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and hook), and the index metadata `misc` / `tooltip_hide_flags` / `module` category is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as the remaining features (such as F09 missile guidance) are ported.
 
 Fields with a wrong type log a `[cgcmoverrider] Malformed extras field ...` warning and fall back to their defaults; other fields and the whole pack still load. The original JSON is preserved and sent back as-is through resource sync.
 
@@ -252,7 +270,7 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
 - **`hook`**: `is_hook`, `max_length`, `type` (`pulling` / `chasing` / `converging`), `force`, `run_lock`, `jump_lock`, `reload_lock`, `inspect_lock`, `move_lock`, `inventory_lock`, `acceleration`.
 - **`block_table`**: either `reference` or a `table` array; entry fields are `key`, `resistance`, `destroyable`, `show_particle`, `accumulate_damage`, `deflectable`, `bypass_global_destroy_limit`.
 
-> Only inline entries are supported for now; external `AMMO_DATA` / `RESISTANCE_TABLE_DATA` files referenced through `reference` are not wired yet.
+> Only inline entries are supported for now; external `AMMO_DATA` / `RESISTANCE_TABLE_DATA` files referenced through `reference` are not wired yet (entries whose `ammo_id` cannot be resolved are skipped).
 
 ## Active extension behavior
 
@@ -293,6 +311,24 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
   - `block_aim_while_reloading`: blocks aiming while reloading; an explicit gun value overrides the server `defaultBlockAimWhileReloading`; enforced on both client and server.
   - `jump_spread_modifier`: extra airborne spread multiplier, multiplied with the NBT `JumpSpreadModifier`.
   - `apply_builtin_attachments_modifiers`: explicit `false` skips CGC built-in attachment modifier application; keeping it omitted preserves the CGC default (applied).
+
+### Extra ammo types and switching (`ammo_types`)
+
+- Selectable ammo types are the base ammo (`ammo_id` of an `extras.ammo_types` entry with `override_gun_base_ammo: true`, otherwise the gun's default ammo) plus deduplicated entries from the gun's and installed/built-in attachments' `extras.ammo_types` that are not `inherit`, not hidden (`hide` or `override_gun_base_ammo` count as hidden), and have a non-empty `ammo_id`; external `reference` is not wired yet.
+- `switch_ammo_condition` takes the highest priority across the gun and its installed/built-in attachments: `not_full` requires the current magazine not to be full, `empty` requires an empty magazine (and no chambered barrel round for closed-bolt guns), and `none` imposes no restriction. Switching is rejected without a main-hand gun, while reloading/bolting, when the target ammo is invalid or already active, or (outside creative) when no stock is available; creative mode skips the stock check.
+- Press `K` by default (`key.cgcmoverrider.switch_ammo`, configurable in key bindings) to open the radial ammo selection screen; move the mouse to highlight a sector and left-click or press `K` again to confirm and send the switch request. After a successful switch the server sends the S2C state, and the client triggers one CGC draw/animation refresh once the main-hand NBT reflects the target ammo.
+- Stock counts ammo boxes and matching ammo in the inventory (following CGC infinite-feed settings); the All Type Creative Ammo Box counts as available for every ammo type. Outside creative mode, or with the All Type Creative Ammo Box and `returnAmmoAllTypeCreativeAmmoBox: true`, CGC unloading returns old ammo and clears the old magazine; the old chambered barrel round of closed-bolt guns is returned to the inventory when outside creative and returning. Switching in creative mode fills the new magazine and adds 1 barrel round when needed (differs from upstream clearing the magazine, because CGC still consumes magazine ammo in creative and switching would otherwise leave the gun unable to fire).
+- The current ammo type is stored in `Extras.ExtraAmmo` (removed when it equals the default ammo) and applies to ammo matching, reserve limits, reload/unload/drop, projectile data and count, and gun sound distance/silencing; `Extras.OverrideBulletAmount` greater than 0 overrides the per-shot projectile count.
+- `hidden_attachment`, `trigger_base_ammo_reload_event`, `auto_model_control`, and `change_model_delay` are currently only parsed and written to `GunAmmoSwitchEvent`; they do not drive automatic attachment changes, base-ammo reload events, or client model switching/delay. The event is available for future skill integration.
+
+### Under-barrel gun (`under_barrel`)
+
+- Under-barrel configuration is resolved in the order "installed grip attachment -> built-in grip attachment of the gun -> the gun itself"; it is valid when the gun resource named by `gun` exists. `gun_display_namespace` / `gun_display_prefix` (default `sub_`) produce the under-barrel display resource ID; the client falls back to the original main-gun display when that resource is missing.
+- Press `I` (`key.cgcmoverrider.switch_under_barrel`) with a main-hand gun that has an under-barrel, or use `/cgcmoverrider gun underbarrel on|off|toggle`, to switch between the main gun and under-barrel; switching is rejected while reloading/bolting or when no valid under-barrel exists. Switching cancels aiming and resets shooter action properties.
+- While the under-barrel is active, CGC reads and writes of gun location/display location, magazine and barrel ammo, fire mode, heat/overheat/attachment locks, laser color, tooltip mask, dummy ammo, ammo mode, gun experience, attachment install/remove, and attachment custom data are all routed to the under-barrel gun. This state is stored in the item NBT `Extras.UnderBarrelRoot`, while the main gun state stays in the original item root tag; `Extras.UsingUnderBarrel` selects between them. Initialization keeps a valid existing `fire_mode`, otherwise it uses the default/first available fire mode.
+- Under-barrel ammo, reload, firing, recoil, etc. automatically use the under-barrel `GunData` through CGC's existing action flow; F03 ammo resolution and switching also read the currently active gun.
+- With `ignore_silencer: true`, entering the under-barrel restores the normal gun sound distance from the gun's sound data and turns silencing off; `animation_lock_time` (seconds) is sent to the client when entering the under-barrel, during which the local player cannot aim/fire/charge/reload/bolt/toggle zoom/switch fire mode and any active aim is cancelled.
+- The client uses the under-barrel appearance by switching the gun display location; dedicated draw fade-out, muzzle flash, or independent model effects are not implemented. Removing the grip does not automatically clean existing under-barrel state; `animation_lock_time` has no matching server action lock; a missing `manager_group` in `UnderBarrelRoot` falls back to the default manager group. `UnderBarrelSwitchEvent` is published for future skill integration.
 
 ### Bullet ballistics and hit effects (`extras`)
 
