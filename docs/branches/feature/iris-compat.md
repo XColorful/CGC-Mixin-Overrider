@@ -7,12 +7,14 @@
 ## 基本信息
 
 - 分支：`feature/iris-compat`
+- 推送状态：已推送 `origin/feature/iris-compat`
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/20（已合并）
 - 基线：`core1.20.1`（`eb32545`，已包含 F20/F21/F22/F23 与 Mixin 配置审计）
 - 范围：`TODO.md` 中 F32 Iris / 光影兼容（在当前约束下尽可能完整实现，不可实现部分保留接口/能力探测/降级并明确记录）
 - 提交：
   - `9b333e2` feat: implement F32 Iris compatibility capabilities and PBR loaders
   - 本次文档提交：TODO / TESTING / F32 待办文档 / 分支记录 / docs/wiki 同步
-  - 本地 wiki 提交：`ef0c7d7` wiki: document F32 Iris compatibility capabilities, PBR loaders and degraded pipelines（`D:\Github\CGC-Mixin-Overrider.wiki`，未推送）
+  - 本地 wiki 提交：`ef0c7d7` wiki: document F32 Iris compatibility capabilities, PBR loaders and degraded pipelines（`D:\Github\CGC-Mixin-Overrider.wiki`，已推送）
 - 编译验证：执行 `JAVA_HOME="E:/Software/Minecraft/JDK/jdk-17" JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8 ./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline`
   - 结果：退出码 `0`，`BUILD SUCCESSFUL in 49s`
   - 警告：编译输出 22 条警告，均为仓库既有 `ResourceLocation(String, String)` 等弃用告警，无本分支新增警告/编译错误；未新增 Mixin，refmap 与现有 mixin 配置未改动；`reobfJar` 产出的 `forge-compat/build/libs/cgcmoverrider-0.0.0-forge-1.20.1.jar` 已包含 F32 新增类
