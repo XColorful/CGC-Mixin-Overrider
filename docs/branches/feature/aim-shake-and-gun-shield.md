@@ -14,14 +14,14 @@
   - `3164577` feat: implement aim shake and S2C shake sync (F06)
   - `aaaa368` feat: implement gun shield blocking and trigger events (F07)
   - 本次文档提交：TODO / TESTING / 分支记录 / docs/todo / Wiki 同步
-  - 本地 wiki 提交：`c26d6a6` wiki: document F06 aim shake and F07 gun shield behavior（`D:\Github\CGC-Mixin-Overrider.wiki`，未推送）
+  - 本地 wiki 提交：`c26d6a6` wiki: document F06 aim shake and F07 gun shield behavior（`D:\Github\CGC-Mixin-Overrider.wiki`，已推送）
 - 编译验证：提交前执行 `JAVA_HOME="E:/Software/Minecraft/JDK/jdk-17" ./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline`，`BUILD SUCCESSFUL in 12s`（F06 与 F07 各自提交前均执行；最终文档提交前再次执行，结果一致）
 - 运行时验证：未执行（未启动服务端/客户端，未做游戏内验证）
 - 新增 AI 标记：`@PureAiGenerated` 99 处、`@NeedHumanReview` 99 处（20 个新文件；修改已有代码的新增行未额外标注；record 组件 accessor 与构造器受注解 Target 限制未标注）
 - 依赖变更：无新增依赖
 - 待审查平台 API 使用：无新平台 API；F06 客户端事件通过 CGC `IEventRegister` 注册 `CLIENT_TICK_EVENT` / `COMPUTE_CAMERA_ANGLES_EVENT`，网络通过 CGC `INetworkAdapter` + `IMessage` + `SendUtils`；F07 伤害通过 CGC `ILivingAttackEvent` / `ProjectileHitEntityEvent` 与 CGC 枪械数据 API；`core` 未引入平台 import（`core` 仅使用 Minecraft 原版 API、CGC API 与 Gson）
-- 推送状态：未推送（`origin` 无本分支远端更新）
-- PR 状态：未创建 PR
+- 推送状态：已推送 `origin/feature/aim-shake-and-gun-shield`
+- PR 状态：https://github.com/XColorful/CGC-Mixin-Overrider/pull/4（待审查）
 
 ## 提交记录
 
