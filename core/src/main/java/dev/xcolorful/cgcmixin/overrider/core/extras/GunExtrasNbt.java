@@ -32,6 +32,8 @@ public final class GunExtrasNbt {
     public static final String MISSILE_FLIGHT_PROFILE_TYPE = GunKeys.MISSILE_FLIGHT_PROFILE_TYPE;
     public static final String ENFORCING_SIMPLE_LOCK_MODE = GunKeys.ENFORCING_SIMPLE_LOCK_MODE;
     public static final String OVERRIDE_TEXTURE = GunKeys.OVERRIDE_TEXTURE;
+    public static final String HIDE_AMMO_COUNT = GunKeys.HIDE_AMMO_COUNT;
+    public static final String OVERRIDE_AMMO_COUNT = GunKeys.OVERRIDE_AMMO_COUNT;
 
     private GunExtrasNbt() {
     }
@@ -307,6 +309,34 @@ public final class GunExtrasNbt {
             removeGunKey(gunItem, GunKeys.OVERRIDE_BULLET_AMOUNT);
         } else {
             setGunInt(gunItem, GunKeys.OVERRIDE_BULLET_AMOUNT, value);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean shouldHideAmmoCount(ItemStack gunItem) {
+        return getGunBoolean(gunItem, HIDE_AMMO_COUNT, false);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setHideAmmoCount(ItemStack gunItem, boolean value) {
+        setGunBoolean(gunItem, HIDE_AMMO_COUNT, value);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getOverrideAmmoCount(ItemStack gunItem) {
+        return getGunInt(gunItem, OVERRIDE_AMMO_COUNT, -1);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setOverrideAmmoCount(ItemStack gunItem, @Nullable Integer value) {
+        if (value == null || value < 0) {
+            removeGunKey(gunItem, OVERRIDE_AMMO_COUNT);
+        } else {
+            setGunInt(gunItem, OVERRIDE_AMMO_COUNT, value);
         }
     }
 

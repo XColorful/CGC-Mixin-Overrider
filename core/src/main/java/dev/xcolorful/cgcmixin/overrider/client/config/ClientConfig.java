@@ -138,4 +138,45 @@ public final class ClientConfig {
             return true;
         }
     }
+
+    /**
+     * 安全读取高级光束渲染开关（F26），配置尚未加载时回退 true。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getEnableAdvancedBeamRendering() {
+        try {
+            return ENABLE_ADVANCED_BEAM_RENDERING == null || ENABLE_ADVANCED_BEAM_RENDERING.get();
+        } catch (RuntimeException error) {
+            return true;
+        }
+    }
+
+    /**
+     * 安全读取共面分离深度（模型像素，F26），配置尚未加载时回退 0.002。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static double getCoplanarFaceSeparation() {
+        try {
+            return COPLANAR_FACE_SEPARATION == null ? 0.002 : COPLANAR_FACE_SEPARATION.get();
+        } catch (RuntimeException error) {
+            return 0.002;
+        }
+    }
+
+    /**
+     * 安全读取参与共面分离的模型命名空间列表（F26），配置尚未加载时回退仅启用 {@code tacz}。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static List<String> getCoplanarFaceSeparationNamespaces() {
+        try {
+            List<String> namespaces = COPLANAR_FACE_SEPARATION_NAMESPACES == null
+                    ? null : COPLANAR_FACE_SEPARATION_NAMESPACES.get();
+            return namespaces == null ? List.of("tacz") : List.copyOf(namespaces);
+        } catch (RuntimeException error) {
+            return List.of("tacz");
+        }
+    }
 }

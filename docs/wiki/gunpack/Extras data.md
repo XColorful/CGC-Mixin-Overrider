@@ -1,9 +1,9 @@
 [English](#English)
 
 # 枪包扩展数据
-> wiki 版本：`0.0.0`.10
+> wiki 版本：`0.0.0`.11
 
-本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、枪械 NBT 属性修饰与行为开关、多弹种与临时切弹（`ammo_types`）、下挂枪械（`under_barrel`）、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与钩爪（`hook`）、导弹（`missile`）、静态贴图覆盖与动画/声音钩子、以及索引元数据的 `misc` / `tooltip_hide_flags` / `module` 分类行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随后续功能接入生效。
+本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、枪械 NBT 属性修饰与行为开关、多弹种与临时切弹（`ammo_types`）、下挂枪械（`under_barrel`）、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与钩爪（`hook`）、导弹（`missile`）、静态贴图覆盖与动画/声音钩子、以及索引元数据的 `misc` / `tooltip_hide_flags` / `preview` / `module` 分类与预览行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随后续功能接入生效。
 
 字段类型错误时会在日志输出 `[cgcmoverrider] Malformed extras field ...` 警告并回退默认值，其余字段与整个枪包仍会继续加载。原始 JSON 会保留并随资源同步原样回传。
 
@@ -130,6 +130,7 @@
 - 默认按 `K`（`key.cgcmoverrider.switch_ammo`，可在按键设置修改）打开环形选弹界面；鼠标移动高亮扇区，左键或再次按 `K` 确认并发送切弹请求。切弹成功后服务端下发 S2C 状态，客户端在主手 NBT 同步为目标弹种后触发一次 CGC 切枪/动画刷新。
 - 库存统计背包内弹药箱与匹配弹药（沿用 CGC 无限供弹配置），全类型创造弹药箱视为全弹种可用。非创造模式或全类型创造弹药箱且 `returnAmmoAllTypeCreativeAmmoBox: true` 时调用 CGC 卸弹归还旧弹药并清零旧弹匣；闭膛枪原有的 1 发枪管弹在非创造且归还时退回库存。创造模式切入新弹种会补满新弹匣并在需要时补 1 发枪管弹（与上游清空弹匣不同，避免 CGC 创造模式仍消耗弹匣导致切弹后无法射击）。
 - 当前弹种写入 `Extras.ExtraAmmo`（等于默认弹药时移除），作用于弹药匹配、备弹上限、换弹/卸弹/掉落、弹丸数据与数量、枪声距离与消音；`Extras.OverrideBulletAmount` 大于 0 时覆盖单发弹丸数量。
+- 枪械 Tooltip 扩展：当前弹种的弹药名称/图标随 `Extras.ExtraAmmo` 更新，基础信息显示当前弹种伤害、弹丸数（受 `Extras.OverrideBulletAmount` 覆盖）、弹速、穿透与点火；`Extras.HideAmmoCount`（布尔）隐藏弹药数量，`Extras.OverrideAmmoCount`（整数，`< 0` 清除）覆盖显示数量（NORMAL 模式保留 `/上限` 后缀）。配件 Tooltip 显示 `extras.ammo_types` 与 `switch_ammo_condition`，弹药 Tooltip 显示数量、等级、最大堆叠及无限供弹/全类型弹药状态。
 - `hidden_attachment`、`trigger_base_ammo_reload_event`、`auto_model_control`、`change_model_delay` 目前仅解析并写入 `GunAmmoSwitchEvent`，不驱动自动切换配件、基础弹药换弹事件或客户端模型切换/延迟；事件供后续技能系统订阅。
 
 ### 下挂枪械 `under_barrel`
@@ -191,7 +192,7 @@
 | --- | --- | --- |
 | `hidden` / `hide_in_game` | 布尔 | 从创造模式物品栏与 JEI 中隐藏（沿用 CGC 已有字段） |
 | `misc` | 布尔 | 归类为杂项物品（枪械/配件从原分类页移至杂项页） |
-| `preview` | 布尔 | 启用物品预览（展示随 F27 接入） |
+| `preview` | 布尔 | 启用物品预览（F27 已接入界面渲染） |
 | `preview_scale` | 小数 | 预览缩放，枪械默认 `40`、弹药默认 `30` |
 | `preview_offset_x` / `preview_offset_y` / `preview_offset_z` | 小数 | 预览偏移 |
 | `preview_title` | 字符串 | 预览标题 |
@@ -205,12 +206,12 @@
 - 配件支持 `category: "module"`：`MODULE` 分类追加在 CGC `AttachmentCategory` 末尾（`NONE` 之后），可用于索引解析、`allow_attachment_types` 与 `attachment_module` NBT 键；`cgcmoverrider:module`（模块）创造页收集未隐藏、未 misc 的模块配件。
 - 模块配件安装关系沿用 CGC 的 `allow_attachment_types`（需包含 `"module"`）及 `attachment_tags` / `gun_attachments` modtags；上游 `gunpack_allow_attachments.json` 未单独移植。改装界面模块槽位复用未知配件图标，可选配件列表对齐已修正；安装弹匣卸载弹药沿用 CGC 现有行为。
 - 枪械索引 `tooltip_hide_flags` 可填写 CGC 枪械 Tooltip 部分名（`description`、`state_info`、`base_info`、`enchantment_info`、`guide_tip`、`detail_info`，大小写不敏感），对应部分会从枪械 Tooltip 隐藏；未知项忽略。配件/弹药 Tooltip 暂不支持该字段。
-- `preview`、`preview_scale`、`preview_offset_x/y/z`、`preview_title`、`preview_detail` 仅解析与同步，预览界面与 Tooltip 定制随 F27 接入。
+- `preview: true` 的枪械、配件或弹药在容器界面悬停槽位时，于界面左侧显示预览面板：按 `preview_scale` 缩放、`preview_offset_x/y/z` 偏移渲染旋转模型，并显示 `preview_title` / `preview_detail`（支持 JSON Component 或翻译键，缺失时显示占位文本）；面板使用纯色绘制，不包含额外贴图资产。
 
 # English
-> wiki version: `0.0.0`.10
+> wiki version: `0.0.0`.11
 
-This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, gun NBT attribute modifiers and behavior switches, extra ammo types and switching (`ammo_types`), under-barrel guns (`under_barrel`), bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and hook), missiles (`missile`), static texture overrides and animation/sound hooks, and the index metadata `misc` / `tooltip_hide_flags` / `module` category is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as the remaining features are ported.
+This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, gun NBT attribute modifiers and behavior switches, extra ammo types and switching (`ammo_types`), under-barrel guns (`under_barrel`), bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and hook), missiles (`missile`), static texture overrides and animation/sound hooks, and the index metadata `misc` / `tooltip_hide_flags` / `preview` / `module` categorization and preview behavior is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as the remaining features are ported.
 
 Fields with a wrong type log a `[cgcmoverrider] Malformed extras field ...` warning and fall back to their defaults; other fields and the whole pack still load. The original JSON is preserved and sent back as-is through resource sync.
 
@@ -337,6 +338,7 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
 - Press `K` by default (`key.cgcmoverrider.switch_ammo`, configurable in key bindings) to open the radial ammo selection screen; move the mouse to highlight a sector and left-click or press `K` again to confirm and send the switch request. After a successful switch the server sends the S2C state, and the client triggers one CGC draw/animation refresh once the main-hand NBT reflects the target ammo.
 - Stock counts ammo boxes and matching ammo in the inventory (following CGC infinite-feed settings); the All Type Creative Ammo Box counts as available for every ammo type. Outside creative mode, or with the All Type Creative Ammo Box and `returnAmmoAllTypeCreativeAmmoBox: true`, CGC unloading returns old ammo and clears the old magazine; the old chambered barrel round of closed-bolt guns is returned to the inventory when outside creative and returning. Switching in creative mode fills the new magazine and adds 1 barrel round when needed (differs from upstream clearing the magazine, because CGC still consumes magazine ammo in creative and switching would otherwise leave the gun unable to fire).
 - The current ammo type is stored in `Extras.ExtraAmmo` (removed when it equals the default ammo) and applies to ammo matching, reserve limits, reload/unload/drop, projectile data and count, and gun sound distance/silencing; `Extras.OverrideBulletAmount` greater than 0 overrides the per-shot projectile count.
+- Gun tooltip extensions: the ammo name/icon follows `Extras.ExtraAmmo`, and base info shows current damage, projectile count (overridden by `Extras.OverrideBulletAmount`), bullet speed, penetration, and fire aspect; `Extras.HideAmmoCount` (boolean) hides the ammo count and `Extras.OverrideAmmoCount` (integer, `< 0` clears) overrides the displayed count (NORMAL mode keeps the `/limit` suffix). Attachment tooltips show `extras.ammo_types` and `switch_ammo_condition`; ammo tooltips show count, level, max stack, and infinite-feed/all-type status.
 - `hidden_attachment`, `trigger_base_ammo_reload_event`, `auto_model_control`, and `change_model_delay` are currently only parsed and written to `GunAmmoSwitchEvent`; they do not drive automatic attachment changes, base-ammo reload events, or client model switching/delay. The event is available for future skill integration.
 
 ### Under-barrel gun (`under_barrel`)
@@ -398,7 +400,7 @@ Gun, attachment and ammo indexes support the following top-level fields:
 | --- | --- | --- |
 | `hidden` / `hide_in_game` | boolean | Hide from creative inventory and JEI (existing CGC field) |
 | `misc` | boolean | Categorize as a misc item (guns/attachments move from category tabs to the Misc tab) |
-| `preview` | boolean | Enable item preview (rendering wired with F27) |
+| `preview` | boolean | Enable item preview (UI rendering active since F27) |
 | `preview_scale` | number | Preview scale; defaults to `40` for guns and `30` for ammo |
 | `preview_offset_x` / `preview_offset_y` / `preview_offset_z` | number | Preview offset |
 | `preview_title` | string | Preview title |
@@ -412,4 +414,4 @@ Gun, attachment and ammo indexes support the following top-level fields:
 - Attachments support `category: "module"`: the `MODULE` category is appended to the end of CGC's `AttachmentCategory` (after `NONE`) and works with index parsing, `allow_attachment_types`, and the `attachment_module` NBT key; the `cgcmoverrider:module` (Module) tab lists non-hidden, non-misc module attachments.
 - Module attachment installability uses CGC's existing `allow_attachment_types` (must include `"module"`) and `attachment_tags` / `gun_attachments` modtags; upstream `gunpack_allow_attachments.json` is not ported separately. The refit screen module slot reuses the unknown-attachment icon and its selectable attachment list is aligned; magazine-install ammo unloading keeps CGC's current behavior.
 - Gun index `tooltip_hide_flags` accepts CGC gun tooltip part names (`description`, `state_info`, `base_info`, `enchantment_info`, `guide_tip`, `detail_info`, case-insensitive) and hides those parts from the gun tooltip; unknown flags are ignored. Attachment/ammo tooltips do not support this field yet.
-- `preview`, `preview_scale`, `preview_offset_x/y/z`, `preview_title`, `preview_detail` are parsed and synced only; preview rendering and tooltip customization are wired with F27.
+- Guns, attachments, or ammo with `preview: true` show a preview panel on the left side of container screens while hovering a slot: the model rotates using `preview_scale` and `preview_offset_x/y/z`, with `preview_title` / `preview_detail` (JSON Component or translation key; placeholder text when missing). The panel uses solid-color drawing and bundles no extra texture assets.
