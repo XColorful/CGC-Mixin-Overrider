@@ -2,10 +2,10 @@ package dev.xcolorful.cgcmixin.overrider.core.shield;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityManager;
 import dev.xcolorful.cgcmixin.overrider.core.event.OverriderEventBus;
 import dev.xcolorful.cgcmixin.overrider.core.extras.Extras;
 import dev.xcolorful.cgcmixin.overrider.core.extras.ExtrasLookup;
-import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraHolder;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
 import dev.xcolorful.cgcmixin.overrider.core.extras.Shield;
 import dev.xcolorful.cgcmixin.overrider.core.extras.ShieldBlockCondition;
@@ -65,11 +65,7 @@ public final class ShieldManager {
     @NeedHumanReview
     @PureAiGenerated
     public static boolean isNotBroken(ItemStack gunItem) {
-        GunExtraHolder extras = ExtrasLookup.getGunExtras(gunItem);
-        if (extras.durability() <= 0) {
-            return true;
-        }
-        return GunExtrasNbt.getDurabilityDamage(gunItem) < extras.durability();
+        return GunDurabilityManager.isNotBroken(gunItem);
     }
 
     @NeedHumanReview
@@ -151,15 +147,9 @@ public final class ShieldManager {
             return false;
         }
         ItemStack gunItem = entity.getMainHandItem();
-        GunExtraHolder extras = ExtrasLookup.getGunExtras(gunItem);
         int durabilityDamage = shield.baseDurabilityDamage()
                 + (blockingFactor > 0.0f ? shield.extraDurabilityDamageOnBlocked() : 0);
-        if (extras.durability() <= 0 || durabilityDamage <= 0) {
-            return false;
-        }
-        boolean wasBroken = !isNotBroken(gunItem);
-        GunExtrasNbt.setDurabilityDamage(gunItem, GunExtrasNbt.getDurabilityDamage(gunItem) + durabilityDamage);
-        return !wasBroken && !isNotBroken(gunItem);
+        return GunDurabilityManager.damage(gunItem, durabilityDamage, entity);
     }
 
     @NeedHumanReview

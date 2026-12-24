@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.overrider.forge;
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityManager;
 import dev.xcolorful.cgcmixin.overrider.core.network.OverriderSyncService;
 import dev.xcolorful.cgcmixin.overrider.core.signal.SignalManager;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,7 +37,17 @@ public final class ForgeOverriderEvents {
     @NeedHumanReview
     @PureAiGenerated
     @SubscribeEvent
+    public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            GunDurabilityManager.onPlayerLoggedOut(player);
+        }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @SubscribeEvent
     public static void onServerStopping(ServerStoppingEvent event) {
         SignalManager.clear();
+        GunDurabilityManager.clearPending();
     }
 }

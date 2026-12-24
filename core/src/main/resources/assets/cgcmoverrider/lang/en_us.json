@@ -11,5 +11,9 @@
   "message.cgcmoverrider.player_not_found": "Player not found. ",
   "message.cgcmoverrider.dump.written": "Dump written to %s",
   "message.cgcmoverrider.shake.triggered": "Shake triggered for %s. ",
-  "message.cgcmoverrider.shake.stopped": "Shake stopped for %s. "
+  "message.cgcmoverrider.shake.stopped": "Shake stopped for %s. ",
+  "tooltip.cgcmoverrider.durability": "Durability: %s / %s",
+  "itemGroup.cgcmoverrider.misc": "Misc",
+  "itemGroup.cgcmoverrider.module": "Module",
+  "customgun.attachmentcategory.module": "Module"
 }

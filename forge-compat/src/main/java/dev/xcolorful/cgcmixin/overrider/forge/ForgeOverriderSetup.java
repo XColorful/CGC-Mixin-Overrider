@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.overrider.forge;
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.event.OverriderEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.shield.ShieldEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.util.OverriderVersion;
@@ -36,6 +37,7 @@ public final class ForgeOverriderSetup {
             ForgeNetworkRegistry.register();
             OverriderEventHandlers.registerAll(CustomGun.getEventRegister());
             ShieldEventHandlers.registerAll(CustomGun.getEventRegister());
+            GunDurabilityEventHandlers.registerAll(CustomGun.getEventRegister());
         });
     }
 }

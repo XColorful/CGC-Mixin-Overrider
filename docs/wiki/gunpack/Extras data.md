@@ -1,9 +1,9 @@
 [English](#English)
 
 # 枪包扩展数据
-> wiki 版本：`0.0.0`.4
+> wiki 版本：`0.0.0`.5
 
-本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield` 与 `aim_shake` 的行为已生效（见“已生效的扩展行为”），其余字段的具体玩法行为随 F02–F10 等后续功能接入生效。
+本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability` 与索引元数据的 `misc` / `tooltip_hide_flags` / `module` 分类行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随 F02–F10 等后续功能接入生效。
 
 字段类型错误时会在日志输出 `[cgcmoverrider] Malformed extras field ...` 警告并回退默认值，其余字段与整个枪包仍会继续加载。原始 JSON 会保留并随资源同步原样回传。
 
@@ -19,11 +19,11 @@
 | `ammo_types` | 对象数组 | 无 | 额外弹种列表，条目见“extra ammo” |
 | `under_barrel` | 对象 | 无 | 下挂枪械配置 |
 | `apply_builtin_attachments_modifiers` | 布尔 | `false` | 应用内置配件属性 |
-| `durability` | 整数 | `0` | 枪械耐久上限 |
-| `damage_probability` | 小数 | `1.0` | 受击损坏概率 |
-| `show_vanilla_damage_bar` | 布尔 | `false` | 显示原版耐久条 |
-| `remove_on_damaged` | 布尔 | `false` | 损坏后移除 |
-| `remove_delay` | 整数 | `0` | 损坏后移除延迟 |
+| `durability` | 整数 | `0` | 枪械耐久上限（`0` 表示不限耐久） |
+| `damage_probability` | 小数 | `1.0` | 每次射击触发耐久扣减的概率（`0` 不扣减，`1` 必扣减） |
+| `show_vanilla_damage_bar` | 布尔 | `false` | 显示原版耐久条（仅在已受损时显示） |
+| `remove_on_damaged` | 布尔 | `false` | 损坏后在主手移除 |
+| `remove_delay` | 整数 | `0` | 损坏后移除延迟（tick） |
 | `show_overheat_bar` | 布尔 | 无 | 是否显示过热条 |
 | `show_hud` | 布尔 | `true` | 显示枪械 HUD |
 | `disable_scroll_on_aim` | 布尔 | `false` | 瞄准时禁用滚轮 |
@@ -98,6 +98,15 @@
 - 每次格挡按 `base_durability_damage + extra_durability_damage_on_blocked`（有效格挡因子大于 0 时）增加枪械的 `Extras.DurabilityDamage`；当 `extras.durability` 大于 0 且 `DurabilityDamage` 达到上限时护盾失效（`durability` 为 `0` 表示不限耐久）。
 - 手持斧类武器正面攻击正在格挡的护盾时，若 `can_be_disabled_by_axes` 为真，枪械进入 `cooldown` tick 的物品冷却，冷却期间无法格挡；投射物攻击不会触发该冷却。
 
+### 枪械耐久 `durability`
+
+- `durability > 0` 时启用枪械耐久，当前耐久伤害保存在物品 NBT `Extras.DurabilityDamage`（默认 `0`）；`durability` 为 `0` 表示不限耐久且不会累计伤害。
+- 每次通过 CGC 默认开火流程成功射击时，按 `damage_probability`（默认 `1.0`）随机判定是否增加 1 点耐久伤害；耐久伤害达到 `durability` 后枪械损坏，无法继续开火（取消开火并在默认开火流程入口拦截，连发后续子弹也会停止）。F07 护盾格挡产生的耐久扣除共用同一套耐久与损坏判定。
+- `show_vanilla_damage_bar: true` 且 `durability > 0`、`DurabilityDamage > 0` 时显示原版耐久条；宽度为 `round(13 - DurabilityDamage * 13 / durability)`，颜色按剩余耐久比例由绿变红。
+- 任意 `durability > 0` 的枪械物品 Tooltip 会追加灰色剩余耐久文本 `Durability: remaining / max`（中文 `耐久：剩余 / 上限`），不受 `show_vanilla_damage_bar` 开关影响。
+- `remove_on_damaged: true` 时，玩家主手持有已损坏枪械会在服务端按 `remove_delay` tick（默认 `0`）延迟消耗 1 件枪械物品；玩家登出或服务端停止时取消未执行的延迟移除任务。
+- 耐久变化会通过 Overrider 内部事件总线发布 `GunDurabilityEvent`（`ON_GUN_DAMAGED` / `ON_GUN_BROKEN` / `ON_GUN_REMOVED`），供后续技能系统接入；当前没有新增配置项。
+
 ## 索引元数据
 
 枪械索引、配件索引与弹药索引支持以下顶层字段：
@@ -105,7 +114,7 @@
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `hidden` / `hide_in_game` | 布尔 | 从创造模式物品栏与 JEI 中隐藏（沿用 CGC 已有字段） |
-| `misc` | 布尔 | 归类为杂项物品 |
+| `misc` | 布尔 | 归类为杂项物品（枪械/配件从原分类页移至杂项页） |
 | `preview` | 布尔 | 启用物品预览（展示随 F27 接入） |
 | `preview_scale` | 小数 | 预览缩放，枪械默认 `40`、弹药默认 `30` |
 | `preview_offset_x` / `preview_offset_y` / `preview_offset_z` | 小数 | 预览偏移 |
@@ -113,10 +122,19 @@
 | `preview_detail` | 字符串 | 预览详情 |
 | `tooltip_hide_flags` | 字符串数组 | 需要隐藏的 Tooltip 项 |
 
-# English
-> wiki version: `0.0.0`.4
+### 物品元数据与模块配件
 
-This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield` and `aim_shake` is active now (see "Active extension behavior"); other fields take effect as F02–F10 and related features are ported.
+- `hidden` / `hide_in_game` 继续沿用 CGC 既有逻辑从创造模式物品栏与 JEI 隐藏。
+- `misc: true` 的枪械与配件不再显示于 CGC 对应分类创造页，改为显示在新增的 `cgcmoverrider:misc`（杂项）创造页；按 `slot_sort` 排序，枪械以首个开火模式与默认弹匣构建，隐藏物品不显示。弹药索引的 `misc` 目前不消费（上游没有弹药杂项页），`hidden` 仍由 CGC 隐藏。
+- 配件支持 `category: "module"`：`MODULE` 分类追加在 CGC `AttachmentCategory` 末尾（`NONE` 之后），可用于索引解析、`allow_attachment_types` 与 `attachment_module` NBT 键；`cgcmoverrider:module`（模块）创造页收集未隐藏、未 misc 的模块配件。
+- 模块配件安装关系沿用 CGC 的 `allow_attachment_types`（需包含 `"module"`）及 `attachment_tags` / `gun_attachments` modtags；上游 `gunpack_allow_attachments.json` 未单独移植。改装界面模块槽位复用未知配件图标，可选配件列表对齐已修正；安装弹匣卸载弹药沿用 CGC 现有行为。
+- 枪械索引 `tooltip_hide_flags` 可填写 CGC 枪械 Tooltip 部分名（`description`、`state_info`、`base_info`、`enchantment_info`、`guide_tip`、`detail_info`，大小写不敏感），对应部分会从枪械 Tooltip 隐藏；未知项忽略。配件/弹药 Tooltip 暂不支持该字段。
+- `preview`、`preview_scale`、`preview_offset_x/y/z`、`preview_title`、`preview_detail` 仅解析与同步，预览界面与 Tooltip 定制随 F27 接入。
+
+# English
+> wiki version: `0.0.0`.5
+
+This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, and the index metadata `misc` / `tooltip_hide_flags` / `module` category is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as F02–F10 and related features are ported.
 
 Fields with a wrong type log a `[cgcmoverrider] Malformed extras field ...` warning and fall back to their defaults; other fields and the whole pack still load. The original JSON is preserved and sent back as-is through resource sync.
 
@@ -132,11 +150,11 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
 | `ammo_types` | object array | none | Extra ammo types; entries described under "extra ammo" |
 | `under_barrel` | object | none | Under-barrel gun configuration |
 | `apply_builtin_attachments_modifiers` | boolean | `false` | Apply built-in attachment modifiers |
-| `durability` | int | `0` | Gun maximum durability |
-| `damage_probability` | number | `1.0` | Damage probability when hit |
-| `show_vanilla_damage_bar` | boolean | `false` | Show vanilla durability bar |
-| `remove_on_damaged` | boolean | `false` | Remove when damaged |
-| `remove_delay` | int | `0` | Delay before removal when damaged |
+| `durability` | int | `0` | Gun maximum durability (`0` means unlimited) |
+| `damage_probability` | number | `1.0` | Probability each shot damages durability (`0` never, `1` always) |
+| `show_vanilla_damage_bar` | boolean | `false` | Show vanilla durability bar (only when damaged) |
+| `remove_on_damaged` | boolean | `false` | Remove from main hand when broken |
+| `remove_delay` | int | `0` | Delay before removal (ticks) |
 | `show_overheat_bar` | boolean | none | Whether to show the overheat bar |
 | `show_hud` | boolean | `true` | Show gun HUD |
 | `disable_scroll_on_aim` | boolean | `false` | Disable scroll wheel while aiming |
@@ -211,6 +229,15 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
 - Each block adds `base_durability_damage + extra_durability_damage_on_blocked` (when the blocking factor is greater than 0) to the gun's `Extras.DurabilityDamage`. When `extras.durability` is greater than 0 and `DurabilityDamage` reaches it, the shield stops working (`durability` of `0` means unlimited durability).
 - Striking a blocking shield in melee with an axe (when `can_be_disabled_by_axes` is true) puts the gun on a `cooldown`-tick item cooldown during which it cannot block; projectile hits do not trigger this cooldown.
 
+### Gun durability `durability`
+
+- Durability is enabled when `durability > 0`. Current durability damage is stored in the item NBT key `Extras.DurabilityDamage` (default `0`); `durability` of `0` means unlimited durability and no damage is accumulated.
+- Each shot that succeeds through CGC's default firing flow rolls `damage_probability` (default `1.0`) and adds 1 durability damage on success. Once durability damage reaches `durability`, the gun is broken and cannot fire (firing events are cancelled and the default fire flow is blocked, including remaining burst shots). Durability damage from F07 shield blocking shares the same durability and broken checks.
+- The vanilla durability bar is shown when `show_vanilla_damage_bar: true`, `durability > 0` and `DurabilityDamage > 0`; its width is `round(13 - DurabilityDamage * 13 / durability)` and its color shifts from green to red with remaining durability.
+- Every gun item with `durability > 0` appends a gray remaining-durability tooltip line `Durability: remaining / max` (Chinese `耐久：剩余 / 上限`), independent of `show_vanilla_damage_bar`.
+- With `remove_on_damaged: true`, holding a broken gun in the main hand consumes 1 gun item after `remove_delay` ticks (default `0`) on the server; pending removal tasks are cancelled when the player logs out or the server stops.
+- Durability changes are published on the Overrider internal event bus as `GunDurabilityEvent` (`ON_GUN_DAMAGED` / `ON_GUN_BROKEN` / `ON_GUN_REMOVED`) for future skill integration. No new configuration options are added.
+
 ## Index metadata
 
 Gun, attachment and ammo indexes support the following top-level fields:
@@ -218,10 +245,19 @@ Gun, attachment and ammo indexes support the following top-level fields:
 | Field | Type | Description |
 | --- | --- | --- |
 | `hidden` / `hide_in_game` | boolean | Hide from creative inventory and JEI (existing CGC field) |
-| `misc` | boolean | Categorize as a misc item |
+| `misc` | boolean | Categorize as a misc item (guns/attachments move from category tabs to the Misc tab) |
 | `preview` | boolean | Enable item preview (rendering wired with F27) |
 | `preview_scale` | number | Preview scale; defaults to `40` for guns and `30` for ammo |
 | `preview_offset_x` / `preview_offset_y` / `preview_offset_z` | number | Preview offset |
 | `preview_title` | string | Preview title |
 | `preview_detail` | string | Preview detail |
 | `tooltip_hide_flags` | string array | Tooltip parts to hide |
+
+### Item metadata and module attachment
+
+- `hidden` / `hide_in_game` keeps using CGC's existing behavior to hide items from creative tabs and JEI.
+- Guns and attachments with `misc: true` are removed from their CGC category creative tabs and shown in the new `cgcmoverrider:misc` (Misc) tab instead, sorted by `slot_sort`; guns are built with the first fire mode and default magazine, and hidden items are excluded. The ammo index `misc` field is parsed but not consumed (upstream has no ammo misc tab); `hidden` still hides ammo through CGC.
+- Attachments support `category: "module"`: the `MODULE` category is appended to the end of CGC's `AttachmentCategory` (after `NONE`) and works with index parsing, `allow_attachment_types`, and the `attachment_module` NBT key; the `cgcmoverrider:module` (Module) tab lists non-hidden, non-misc module attachments.
+- Module attachment installability uses CGC's existing `allow_attachment_types` (must include `"module"`) and `attachment_tags` / `gun_attachments` modtags; upstream `gunpack_allow_attachments.json` is not ported separately. The refit screen module slot reuses the unknown-attachment icon and its selectable attachment list is aligned; magazine-install ammo unloading keeps CGC's current behavior.
+- Gun index `tooltip_hide_flags` accepts CGC gun tooltip part names (`description`, `state_info`, `base_info`, `enchantment_info`, `guide_tip`, `detail_info`, case-insensitive) and hides those parts from the gun tooltip; unknown flags are ignored. Attachment/ammo tooltips do not support this field yet.
+- `preview`, `preview_scale`, `preview_offset_x/y/z`, `preview_title`, `preview_detail` are parsed and synced only; preview rendering and tooltip customization are wired with F27.
