@@ -76,5 +76,14 @@
   "message.cgcmoverrider.incompatible.downgrade": "检测到不兼容的 Mod：请将 %s 降级至 %s 版本。",
   "message.cgcmoverrider.sound.played": "已向 %1$s 下发动态音效 %2$s（分组=%3$s，距离=%4$s，音量=%5$s，音高=%6$s，单声道=%7$s）. ",
   "message.cgcmoverrider.sound.stopped": "已停止 %1$s 的动态音效分组 %2$s. ",
-  "message.cgcmoverrider.sound.invalid_name": "无效的音效名称：%s"
+  "message.cgcmoverrider.sound.invalid_name": "无效的音效名称：%s",
+  "message.cgcmoverrider.skill.reload_success": "技能已重载：本地=%s，数据包=%s. ",
+  "message.cgcmoverrider.skill.reload_failed": "技能重载失败，详见服务端日志. ",
+  "message.cgcmoverrider.skill.list": "技能=%s [%s]；命名条件=%s；命名动作=%s",
+  "message.cgcmoverrider.skill.triggered": "技能 %s %s 已对 %s 触发（magicNum=%s）. ",
+  "message.cgcmoverrider.skill.unknown_trigger": "未知技能触发器：%s. ",
+  "message.cgcmoverrider.skill.cancelled": "已取消 %2$s 的技能 %1$s（duration=%3$s）. ",
+  "message.cgcmoverrider.skill.eval": "表达式结果：%s",
+  "message.cgcmoverrider.skill.conditions": "已加载命名条件：%s",
+  "message.cgcmoverrider.skill.actions": "已加载命名动作：%s"
 }

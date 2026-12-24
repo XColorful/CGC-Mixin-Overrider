@@ -15,12 +15,15 @@ import dev.xcolorful.cgcmixin.overrider.core.hook.HookEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.missile.MissileEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.rotation.RotationEventHandlers;
 import dev.xcolorful.cgcmixin.overrider.core.shield.ShieldEventHandlers;
+import dev.xcolorful.cgcmixin.overrider.core.skill.SkillEventHandlers;
+import dev.xcolorful.cgcmixin.overrider.core.skill.reload.SkillConfigDirectory;
 import dev.xcolorful.cgcmixin.overrider.core.util.OverriderVersion;
 import dev.xcolorful.customgun.CustomGun;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.loading.FMLPaths;
 
 /**
  * 模组加载阶段的平台初始化：版本信息、CGC 网络消息注册与 CGC 事件处理器注册。
@@ -43,6 +46,7 @@ public final class ForgeOverriderSetup {
                     .map(container -> container.getModInfo().getVersion().toString())
                     .orElse("Unknown");
             OverriderVersion.init(version);
+            SkillConfigDirectory.setConfigDirectory(FMLPaths.CONFIGDIR.get().resolve(CgcmOverrider.MOD_ID));
             ForgeNetworkRegistry.register();
             OverriderEventHandlers.registerAll(CustomGun.getEventRegister());
             ShieldEventHandlers.registerAll(CustomGun.getEventRegister());
@@ -56,6 +60,7 @@ public final class ForgeOverriderSetup {
             RotationEventHandlers.registerAll(CustomGun.getEventRegister());
             CameraEventHandlers.registerAll(CustomGun.getEventRegister());
             MissileEventHandlers.registerAll(CustomGun.getEventRegister());
+            SkillEventHandlers.registerAll(CustomGun.getEventRegister());
         });
     }
 }

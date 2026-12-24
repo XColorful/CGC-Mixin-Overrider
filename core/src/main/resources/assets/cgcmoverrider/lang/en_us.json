@@ -76,5 +76,14 @@
   "message.cgcmoverrider.incompatible.downgrade": "Incompatible MOD detected: Please downgrade %s to version %s.",
   "message.cgcmoverrider.sound.played": "Dynamic sound %2$s sent to %1$s (group=%3$s, distance=%4$s, volume=%5$s, pitch=%6$s, mono=%7$s). ",
   "message.cgcmoverrider.sound.stopped": "Dynamic sound group %2$s stopped for %1$s. ",
-  "message.cgcmoverrider.sound.invalid_name": "Invalid sound name: %s"
+  "message.cgcmoverrider.sound.invalid_name": "Invalid sound name: %s",
+  "message.cgcmoverrider.skill.reload_success": "Skills reloaded: local=%s, pack=%s. ",
+  "message.cgcmoverrider.skill.reload_failed": "Skill reload failed; see server log for details. ",
+  "message.cgcmoverrider.skill.list": "Skills=%s [%s]; conditions=%s; actions=%s",
+  "message.cgcmoverrider.skill.triggered": "Skill %s %s for %s (magicNum=%s). ",
+  "message.cgcmoverrider.skill.unknown_trigger": "Unknown skill trigger: %s. ",
+  "message.cgcmoverrider.skill.cancelled": "Skill %s cancelled for %s (duration=%s). ",
+  "message.cgcmoverrider.skill.eval": "Expression result: %s",
+  "message.cgcmoverrider.skill.conditions": "Loaded conditions: %s",
+  "message.cgcmoverrider.skill.actions": "Loaded actions: %s"
 }

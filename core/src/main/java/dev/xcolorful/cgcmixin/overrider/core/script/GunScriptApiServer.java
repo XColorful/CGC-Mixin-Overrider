@@ -4,6 +4,7 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.missile.MissileManager;
 import dev.xcolorful.cgcmixin.overrider.core.signal.SignalManager;
+import dev.xcolorful.cgcmixin.overrider.core.skill.action.Actions;
 import dev.xcolorful.cgcmixin.overrider.core.skill.context.SkillContext;
 import dev.xcolorful.cgcmixin.overrider.core.skill.expression.ExpressionHelper;
 import dev.xcolorful.cgcmixin.overrider.core.storage.DataStorage;
@@ -233,7 +234,16 @@ public final class GunScriptApiServer {
         @NeedHumanReview
         @PureAiGenerated
         public void modify(LivingEntity player, String name, String action, String expression) {
-            // F12/F14 动作参数系统入口，当前未实现
+            if (!(player instanceof ServerPlayer serverPlayer) || !"set".equalsIgnoreCase(action)) {
+                return;
+            }
+            try {
+                double value = ExpressionHelper.evaluate(expression, new SkillContext(serverPlayer),
+                        serverPlayer, serverPlayer, java.util.Map.of()).asDouble();
+                Actions.applyModifyParameter(serverPlayer, name, value, null);
+            } catch (RuntimeException exception) {
+                CustomGun.LOGGER.warn("[cgcmoverrider] Failed to apply script modify '{}' ({})", name, expression, exception);
+            }
         }
 
         @Override
