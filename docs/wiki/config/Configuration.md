@@ -1,7 +1,7 @@
 [English](#English)
 
 # 配置项
-> wiki 版本：`0.0.0`.5
+> wiki 版本：`0.0.0`.6
 
 首次启动后 Forge 会按模组 ID 生成配置文件：
 
@@ -47,9 +47,9 @@
 | `enableRenderFunc` | 布尔 | `true` | 启用自定义渲染功能 |
 | `enableAdvancedRenderingByDefault` | 布尔 | `false` | 默认启用高级渲染（配件 `advanced_rendering`） |
 | `defaultFovControl` | 布尔 | `true` | 对默认高级渲染的瞄具应用模型 FOV 缩放 |
-| `hudAmmoFadeOut` | 整数（ms） | `0` | 弹药 HUD 淡出延迟 |
+| `hudAmmoFadeOut` | 整数（ms） | `0` | 弹药 HUD 淡出延迟（自 F24 起生效，`0` 表示不淡出） |
 | `enableAdvancedBeamRendering` | 布尔 | `true` | 启用高级光束渲染 |
-| `showOverheatBarByDefault` | 布尔 | `true` | 默认显示过热条（枪械 `show_overheat_bar`） |
+| `showOverheatBarByDefault` | 布尔 | `true` | 默认显示过热条（枪械 `extras.show_overheat_bar` 可覆盖；自 F24 起生效） |
 | `coplanarFaceSeparation` | 小数（0–0.1） | `0.002` | 模型共面重叠面分离深度（模型像素），下次资源重载生效 |
 | `coplanarFaceSeparationNamespaces` | 字符串列表 | `["tacz"]` | 参与共面分离的模型命名空间（精确匹配），空列表表示全部禁用 |
 
@@ -89,7 +89,7 @@
 - 服务端导弹干扰/雷达、激光等配置的消费逻辑随 F09/F15 等功能接入；`defaultBlockAimWhileReloading` 已随 F11 生效，`returnAmmoAllTypeCreativeAmmoBox` 已随 F03 生效。
 
 # English
-> wiki version: `0.0.0`.5
+> wiki version: `0.0.0`.6
 
 After the first launch Forge generates config files from the mod ID:
 
@@ -135,9 +135,9 @@ Each `blockResistanceTable` line has the format `key,resistance,destroyable,show
 | `enableRenderFunc` | boolean | `true` | Enable custom rendering functions |
 | `enableAdvancedRenderingByDefault` | boolean | `false` | Enable advanced rendering by default (attachment `advanced_rendering`) |
 | `defaultFovControl` | boolean | `true` | Apply model FOV scaling to scopes enabled by the default advanced rendering setting |
-| `hudAmmoFadeOut` | int (ms) | `0` | Ammo HUD fadeout delay |
+| `hudAmmoFadeOut` | int (ms) | `0` | Ammo HUD fadeout delay (active since F24; `0` disables fading) |
 | `enableAdvancedBeamRendering` | boolean | `true` | Enable advanced beam rendering |
-| `showOverheatBarByDefault` | boolean | `true` | Show overheat bar by default (gun `show_overheat_bar`) |
+| `showOverheatBarByDefault` | boolean | `true` | Show overheat bar by default (overridden by gun `extras.show_overheat_bar`; active since F24) |
 | `coplanarFaceSeparation` | double (0–0.1) | `0.002` | Depth gap in model pixels for overlapping flush faces; takes effect on next resource reload |
 | `coplanarFaceSeparationNamespaces` | string list | `["tacz"]` | Model namespaces eligible for coplanar face separation (exact matches); empty list disables it for all models |
 

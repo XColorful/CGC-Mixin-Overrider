@@ -25,6 +25,8 @@
 | `/cgcmoverrider gun info` / `switchammo <ammoId>` / `underbarrel on\|off\|toggle` | 查询主手枪械状态并切换弹种/下挂枪（写入 `[cgcmoverrider-debug] gun info ...` 与 `switch ammo ...` / `switch underbarrel ...` 日志） |
 | `/cgcmoverrider rotation <limit\|statuslock\|unlock\|unlockstatus\|statusenter\|statusleave\|force\|stopforce\|clear\|get> ...` | 管理旋转范围限制、状态限制与强制转向（写入 `[cgcmoverrider-debug] rotation op=...` 日志） |
 | `/cgcmoverrider camera <path\|remote\|stop\|state\|trace> ...` | 触发镜头路径/远程相机、停止并恢复视角、查询服务端解析视角、按视角射线追踪（写入 `[cgcmoverrider-debug] camera op=...` 日志） |
+| `/cgcmoverrider display <spawn\|update\|remove\|list> ...` | 生成/更新/移除/列出 F18 自定义展示实体（写入 `[cgcmoverrider-debug] display ...` 日志） |
+| `/cgcmoverrider hud <add\|remove\|clear\|flash\|frostbite\|tv\|tvstop> ...` | 下发/移除自定义 HUD 元素并触发闪光、冻伤与 TV 覆盖层（写入 `[cgcmoverrider-debug] hud ...` 日志） |
 
 ## F30 配置、指令与计分板（待测试）
 
@@ -243,6 +245,34 @@
 - [ ] 视角状态与射线追踪：镜头路径或远程相机激活时，`/cgcmoverrider camera state <player>` 输出的 `pathSession`/`remoteEntity` 与服务端解析视角 `origin`/`dir` 随相机变化并写入日志；`/cgcmoverrider camera trace <player>` 使用当前相机视角命中前方方块/实体并输出 `type`/`distance`/`entity`/`block`；无相机激活或客户端停止上报超过 5 tick 后回退为玩家自身眼位与视线
 - [ ] 协同与相机回归：镜头路径/远程相机激活时执行 `rotation force`/限制，不崩溃且强制转向仅作用于玩家实体逻辑视角，停止相机后恢复正常；CGC 开镜/瞄具/手部渲染/第一人称显示在相机路径结束、远程相机结束及异常退出后均正常；`/cgcmoverrider camera stop` 后 `state` 无残留会话
 - [ ] 启动与网络：启动日志无 `Mixin apply failed`（尤其 `CameraAccessMixin`、`KeyboardInputMixin`、`EntityTurnMixin`），refmap 含 `Camera#setPosition` 映射；客户端上报 `C2SMessageViewState` 与 `UPDATE_CLIENT_CAMERA` 无解码异常/日志刷屏；消息 ID 1010–1015 与服务端注册一致
+
+## F18 自定义展示实体（待测试）
+
+> 需要客户端与服务端同时使用本分支构建；服务端指令需要权限等级 2。展示实体参数通过原版实体同步发送，建议在客户端 `F3` 观察实体与日志；模型资源 ID 可先用不存在值验证退化线框。
+
+- [ ] `/cgcmoverrider display spawn <player> "<modelId>" "<textureId>"` 在玩家位置生成展示实体，日志出现 `[cgcmoverrider-debug] display spawn ... entityId=...`；`/cgcmoverrider display list` 列出该实体 ID 与坐标；默认 `life=40` 后约 2 秒实体自动消失且列表为空
+- [ ] 使用不存在的模型/贴图 ID 生成：客户端显示橙色线框调试盒（无模型时），`visible`、`scale` 更新后盒子立即隐藏/显示或缩放；`/cgcmoverrider display update <entity> visible false`、`scale 2.0`、`animation "idle"` 分别返回成功并写入对应日志，客户端同步变化
+- [ ] 使用 CGC 可加载的模型与贴图资源 ID 生成：客户端按实体位置/朝向渲染模型与贴图，`life=-1` 时持续存在直到 `/cgcmoverrider display remove <entity>`；移除后实体消失、映射清理且日志记录 `display remove entityId=...`
+- [ ] `spawn` 参数链：先 `life`，再 `animationId animationName`，再 `scale`，最后 `visible`；`visible=false` 时生成后不渲染模型但仍可被 `list`/`update`/`remove` 操作；缺省值时 `life=40`、`scale=1.0`、`visible=true`、无动画
+- [ ] 多实体与生命周期：连续生成多个展示实体后 `list` 数量与坐标正确；登出重进/切换维度后实体不持久化（重启/重载后无残留）；服务端停止无异常；`display remove` 对非展示实体提示“目标不是自定义展示实体”
+- [ ] 启动与同步：客户端/服务端启动日志无 `Mixin apply failed`、无实体类型/属性注册异常；`custom_display` 实体同步参数无解码错误；死亡动画、最大生命、免疫表、观看者过滤与粒子接口（F19 空实现）当前未由指令暴露，需结合后续 F12/F14 或自定义调用验证
+
+## F24 附加 HUD 与状态覆盖层（待测试）
+
+> 需要客户端与服务端同时使用本分支构建；服务端指令需要权限等级 2。建议准备带 `extras.ammo_types`、`extras.show_hud`、`extras.show_overheat_bar` 的枪械数据用于 HUD 扩展测试。
+
+- [ ] `/cgcmoverrider hud add <player> test1 screen center top_left 10 10 0 1 "Hello"`：客户端屏幕左上角显示带阴影白色文字，日志出现 `[cgcmoverrider-debug] hud add ...`；`hud remove <player> test1` 后消失；`hud clear <player>` 清空该玩家全部 HUD，重复 remove 不报错
+- [ ] 变量与格式：`hud add <player> var1 screen center top_left 10 40 0 1 "%VarName% %VarX$2% %VarID$1$(N/A)% %VarNotExist% %VarNotExist$(fallback)%"` 后在客户端显示玩家名、两位小数 X 坐标、默认值/未知回退；服务端日志无变量解析异常；`/cgcmoverrider score ...` 改变可观察变量后约 5 秒内刷新；`Var_/VarFloat_/VarString_` 计分板变量可通过 `hud add` 读取
+- [ ] HUD 锚点/对齐/缩放/图片：分别使用 `screen/world`、`left/center/right` 与九宫格锚点及不同 `scale` 添加元素，位置随锚点/对齐变化；带 `imagePath`（已注册贴图资源位置）与 `imageWidth/imageHeight` 的 HUD 显示贴图；非法 `renderSpace`/`alignment`/`anchor` 返回无效参数提示且不添加
+- [ ] 世界空间 HUD：`hud add <player> w1 world center center <x> <y> <z> 1 "World"`（坐标位于玩家前方约 5 格）显示在对应世界位置，转动视角时跟随投影移动、背对时隐藏；距离超过约 128 格或相机后方不显示；客户端无投影/矩阵异常
+- [ ] HUD 同步生命周期：添加若干 HUD 后玩家死亡重生、切换维度、退出重进，客户端重新收到并显示已保存元素；`hud clear` 后重进不再出现；登出后服务端记录清除；隐藏 GUI（F1）时 HUD 与覆盖层不渲染
+- [ ] 闪光覆盖层：`/cgcmoverrider hud flash <player> 1000 200 400 80` 后客户端全屏白色按 200ms 淡入、持续 1000ms、400ms 淡出，最大不透明度约 80%；`duration/strength` 边界（`strength 1/100`、`fadeIn 0`、`fadeOut 0`）不崩溃/不除零；日志记录 `[cgcmoverrider-debug] hud flash ...`
+- [ ] 冻伤覆盖层：`/cgcmoverrider hud frostbite <player> 100` 后客户端显示细雪轮廓贴图并在约 5 秒后消失；玩家自身进入细雪/冻结状态（`getTicksFrozen()>0`）时不显示额外轮廓；`ticks 0` 立即清除；日志记录 `hud frostbite ...`
+- [ ] TV 覆盖层：`/cgcmoverrider hud tv <player> 90 5.0 10.0 20.0` 后客户端显示左侧速度条、右侧高度条、顶部罗盘与右侧数值；`hud tv ... /invalid/path.png` 时背景贴图安全忽略不崩溃；`hud tvstop <player>` 立即停止绘制；日志记录 `hud tv ...` 与 `hud tvstop ...`
+- [ ] 枪械 HUD 开关：主手枪械 `extras.show_hud: false` 时 CGC 默认 action bar 枪械 HUD 与归零文字不显示（`DefaultGunHudMixin`），F24 弹药图标与过热条也不显示；`show_hud: true`（或未配置）时恢复显示；`SelectAmmoScreen`（F03）与耐久条（F05）不受影响
+- [ ] 附加弹药图标与淡出：主手持带 `extras.ammo_types` 的枪械显示当前弹种图标于屏幕右下角；切换弹种后图标位置/物品变化，客户端 `hudAmmoFadeOut` 设为如 `2000` 时切换后约 2 秒开始淡出并在 1 秒内消失，设为 `0` 时始终不淡出且不受开火/切枪干扰
+- [ ] 过热条：持带 `heat_data` 且 `show_overheat_bar: true`（或未配置时跟随 `showOverheatBarByDefault=true`）的枪械开火后显示右下方过热条，颜色随热量由绿变红；配置 `show_overheat_bar: false` 或 `showOverheatBarByDefault=false` 时不显示；无 `heat_data` 的枪械不显示
+- [ ] 启动与网络：启动日志无 `Mixin apply failed`（尤其 `DefaultGunHudMixin`），refmap 正常；消息 ID 1016–1022 与服务端注册一致；客户端 `C2SMessageGetVariable` 定期请求无解码错误/日志刷屏；断开世界后 HUD/覆盖层/变量缓存清空，重新连接无残留或重复元素
 
 ## 搁置测试
 

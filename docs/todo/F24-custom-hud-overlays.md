@@ -33,3 +33,14 @@
 - 变量替换可复用 CGC 的 `core/text/placeholder/`（`PlaceholderManager`、`IPlaceholderParser`、`ZeroingParser`、`GunAmmoParser`）——注意这是 CGC 物品/枪械文本占位符，不等同于 Bukkit PlaceholderAPI（F34）。
 - 选弹 UI、TV/Flash/Frostbite 覆盖层分别依赖 F03/F09/F14；客户端配置项由 F30 承载。
 - 风险：HUD 渲染事件与 CGC 内置 overlay 的绘制顺序需协调；变量替换机制需要定义作用域；未做运行时验证。
+
+## 实现进度
+
+- 已完成（commit `9a86d29`）：
+  - 网络消息（1016–1022）：`S2CAddHUD/S2CRemoveHUD` 对应 `S2CMessageAddHUD`/`S2CMessageRemoveHUD`，`S2CMessageFlash`、`S2CMessageFrostbite`、`S2CMessageTVOverlay`、`C2SMessageGetVariable`、`S2CMessageSendVariable`；经 `ForgeNetworkRegistry` 复用 CGC `INetworkAdapter` 注册。
+  - 服务端 `HudManager`（按玩家维护 HUD 元素、登录/重生/切维度重发、登出/停服清理、flash/frostbite/tv 发送）与 `VariableService`（内置变量、F11/F30 `Var_/VarFloat_/VarString_`、玩家扩展数据、可插拔 resolver）。
+  - 客户端 `CustomHUDOverlay`（屏幕/世界空间、锚点/缩放/贴图/文本）、`VariableManager`（5 秒缓存、`%VarX$2$(默认值)%` 格式）、`PapiManager`（复用 F34）。
+  - `FlashOverlay`、`FrostbiteOverlay`、`TVOverlay`（消息驱动，接口供 F09 使用）。
+  - `GunContextManager` 最小实现（`S2CSendVariable` 的 `UTIL_API`/`VOLATILE` 状态、下挂锁定时间、弹药 HUD 淡出）；`CustomGunHudOverlay` 绘制附加弹药图标与过热条，`DefaultGunHudMixin` 在 `show_hud=false` 时隐藏 CGC `DefaultGunHud`；`hudAmmoFadeOut`/`showOverheatBarByDefault` 通过 `ClientConfig` 安全读取；`show_vanilla_damage_bar` 复用 F05，`SelectAmmoScreen` 复用 F03。
+  - 调试指令 `/cgcmoverrider hud add|remove|clear|flash|frostbite|tv|tvstop`，日志 `[cgcmoverrider-debug] hud ...`。
+- 暂缓/限制：F09 导弹 TV 相机与数据源、F13 表达式解析器、F23 `ScopeManager`、F27 `ItemPreviewManager` 未实现；`feed` 表面纹理路由与 F09/F21 联动未接入；`GunContextManager` 模型部件渲染钩子未接入；F25/F26 等不属于 F24；未做运行时验证。详见 `docs/branches/feature/custom-display-and-hud-overlays.md`。

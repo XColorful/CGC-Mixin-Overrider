@@ -41,7 +41,7 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 | F15 | [动作锁与输入/交互禁用](docs/todo/F15-action-lock-and-input-disable.md) | 🚧 部分完成 | 已实现 `ActionLockManager` 定时/状态/内部锁、`S2CActionLockState`（1006）revision 同步、客户端输入屏蔽与服务端丢弃/背包/交互拦截、`DisableItem` 物品冷却及 F11/F14/F16 接口；`MISSILE_FIRE` 仅保留枚举，F10 钩爪锁字段待消费，未做运行时验证 |
 | F16 | [视角旋转限制与强制转向](docs/todo/F16-rotation-limits-and-force-rotation.md) | 🚧 部分完成 | 已实现 `RotationLimit`/`RotationMath`/`RotationSpec`/`ForceRotationSpec`、服务端 `RotationManager` 定时/状态限制与平滑强制转向、`S2CMessageRotationState`（1010）/`S2CMessageForceRotation`（1011）同步、客户端 `RotationController` 输入钳制与强制转向、F15 `ROTATE`/状态锁联动及 `/cgcmoverrider rotation` 调试指令；F12/F14 动作配置与技能触发仅提供接口未接入，未做运行时验证 |
 | F17 | [镜头路径、远程相机与视角状态](docs/todo/F17-camera-path-and-view-state.md) | 🚧 部分完成 | 已实现 `CameraPath`/`CoordinateType`/`CameraInterpolation`、服务端 `CameraPathSession`/`CameraViewStateManager`/`CameraRaycastService` 与远程相机、`S2CMessageCameraPath`（1013）等 4 个网络包、客户端 `CameraManager` 路径插值（`CameraAccessMixin`）/远程相机/视角采样及 `/cgcmoverrider camera` 调试指令；F21 `SurfaceCamera` 屏幕相机未实现，F09 TV/无人机绑定与 F12/F14 `SetCamera` 动作未接入，未做运行时验证 |
-| F18 | [自定义展示实体](docs/todo/F18-custom-display-entity.md) | ⚠️ 待办 | `CustomDisplayEntity` 注册、渲染、免疫表、tick/死亡委托与控制动作 |
+| F18 | [自定义展示实体](docs/todo/F18-custom-display-entity.md) | 🚧 部分完成 | 已实现 `cgcmoverrider:custom_display` 实体注册、`SynchedEntityData` 参数同步、`CustomDisplayManager` 生成/更新/移除/tick/死亡/免疫表/观看者过滤委托、客户端 CGC 基岩模型/动画渲染与退化线框盒、`/cgcmoverrider display` 调试指令；Snowstorm 粒子受 F19 阻塞仅留 `CustomDisplayParticleHook` 接口，F12/F14 技能动作与 F08 弹道联动未接入，未做运行时验证 |
 
 ## 客户端视觉、音频与交互
 
@@ -52,7 +52,7 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 | F21 | [屏幕画面与监控台系统](docs/todo/F21-surface-system.md) | ⚠️ 待办 | `SurfaceConfig` / `SurfaceEngine`、相机画面源、面渲染、HUD 路由与 PBR |
 | F22 | [手电筒与体积光渲染](docs/todo/F22-flashlight-rendering.md) | ⚠️ 待办 | `FlashlightData`、发光体/眩光/LOD/depth/后处理 shader、按键切换与 Embeddium/Iris 兼容 |
 | F23 | [瞄具夜视 / 热成像 / 单色](docs/todo/F23-scope-night-vision-thermal.md) | ⚠️ 待办 | `advanced_rendering`、热成像/夜视/单色镜片后处理、flicker 修复与资源预加载 |
-| F24 | [附加 HUD 与状态覆盖层](docs/todo/F24-custom-hud-overlays.md) | ⚠️ 待办 | `S2CAddHUD`、`CustomHUDOverlay`、`TVOverlay`、`FlashOverlay`、`FrostbiteOverlay`、变量替换与 HUD 开关 |
+| F24 | [附加 HUD 与状态覆盖层](docs/todo/F24-custom-hud-overlays.md) | 🚧 部分完成 | 已实现 `S2CAddHUD`/`S2CRemoveHUD` 等 7 个消息（1016–1022）、`HudManager`、`CustomHUDOverlay`、`VariableManager`/`VariableService`、`PapiManager`、`FlashOverlay`/`FrostbiteOverlay`/`TVOverlay`、`GunContextManager` 最小实现、枪械 HUD 扩展（`show_hud`、`hudAmmoFadeOut`、附加弹药图标、过热条）与 `DefaultGunHudMixin`、`/cgcmoverrider hud` 调试指令；`SelectAmmoScreen`（F03）与耐久条（F05）复用既有实现，F09 TV 数据源、F13 表达式、F23 `ScopeManager`、F27 `ItemPreviewManager` 未接入，未做运行时验证 |
 | F25 | [动态音效与动画/声音钩子](docs/todo/F25-dynamic-sound-and-animation-hooks.md) | ⚠️ 待办 | `DynamicSoundManager`、`SoundPlayManager` 全钩子、`ObjectAnimationRunner` 扩展与默认状态机替换 |
 | F26 | [模型渲染增强与兼容钩子](docs/todo/F26-model-render-enhancements.md) | ⚠️ 待办 | 共面分离、基岩模型部件钩子、光束/药壳/枪口焰/弹药实体渲染覆盖与第一人称适配 |
 | F27 | [物品预览、提示框与改装界面扩展](docs/todo/F27-item-preview-tooltip-refit.md) | ⚠️ 待办 | `ItemPreviewManager`、preview 元数据、Tooltip 自定义子弹数据/弹药覆盖、改装界面槽位偏移与涂装入口 |

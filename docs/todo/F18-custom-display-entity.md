@@ -31,3 +31,12 @@
 - 服务端实例管理与委托为纯逻辑，可迁移 `CustomDisplayManager` 并用 `IServerTickEvent` 驱动；与技能动作的同步可走 `INetworkAdapter` 或实体数据。
 - 若展示效果涉及 Snowstorm 粒子运行时（`SnowstormParticles`），则受 F19 阻塞，需要移除或替换粒子实现。
 - 风险：自定义实体渲染需与 CGC 的渲染管线/光影兼容；实体注册需遵守 CGC 的 `IRegistrar` 与数据同步约定；未做运行时验证。
+
+## 实现进度
+
+- 已完成（commit `9293119`）：
+  - 通过 `IRegistrarFactory.createEntityTypes` 注册 `cgcmoverrider:custom_display`（直接 `EntityType.Builder` 注册，避免 `IRegistrar.registerEntity` 仅支持 `GunProjectile` 的限制）；Forge 平台层注册 `EntityAttributeCreationEvent` 属性与客户端 `EntityRenderersEvent.RegisterRenderers` 渲染器。
+  - `CustomDisplayEntity`（继承 `LivingEntity`，`SynchedEntityData COMPOUND_TAG` 同步模型/贴图/动画/可见性/缩放/尺寸/最大生命）、`CustomDisplaySpec`、`CustomDisplayInstance`、`CustomDisplayManager`（`spawn/spawnAt/update/remove/list/tick/死亡委托/免疫表/broadcastToPlayer 观看者过滤/clear`）。
+  - 客户端 `CustomDisplayClientManager`/`CustomDisplayClientInstance`/`CustomDisplayEntityRenderer` 通过 CGC `ClientResourceApi.getBedrockModel/getBedrockAnimation` 与 `GunModelObject.fromPojo` 加载模型与动画，模型缺失时绘制橙色线框盒。
+  - 调试指令 `/cgcmoverrider display spawn|update|remove|list`，日志 `[cgcmoverrider-debug] display ...`。
+- 暂缓/限制：Snowstorm 粒子受 F19 阻塞，仅提供 `CustomDisplayParticleHook` 空接口；F12/F14 技能动作 `CustomDisplay` 配置解析与触发、F08 弹道生成联动未接入；最大生命/免疫表/死亡动画/实体名等高级参数未在调试指令暴露；未做运行时验证。详见 `docs/branches/feature/custom-display-and-hud-overlays.md`。
