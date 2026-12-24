@@ -16,8 +16,8 @@
 - 新增 AI 标记：`@PureAiGenerated` 50 处、`@NeedHumanReview` 50 处（覆盖 12 个新类型与 38 个新方法；内部类构造器与私有构造器受注解 Target 限制未标注）
 - 修改已有代码：`forge-compat/src/main/java/dev/xcolorful/cgcmixin/overrider/forge/CgcmOverriderForge.java` 构造器新增 `BukkitHelper.init(new ForgeBukkitPlatform())` 与 import；属于既有代码修补，按规范未添加新标记
 - 依赖变更：无新增编译期/运行时依赖，Bukkit / MythicMobs / PlaceholderAPI 全部反射访问
-- 推送状态：未推送
-- PR 状态：未创建
+- 推送状态：已推送 `feat/bukkit-integration`
+- PR 状态：已创建 https://github.com/XColorful/CGC-Mixin-Overrider/pull/1（待审查）
 
 ## 提交记录
 
