@@ -33,3 +33,10 @@
 - CGC 已有 `IGunExpAccess`（`core/src/main/java/dev/xcolorful/customgun/core/api/item/gun/IGunExpAccess.java`）提供扩展数据访问；`GunManager` / `GunManagerGroup` 可承载玩家/枪械附加状态。
 - 服务端指令与计分板可基于 CGC 的指令注册与 `IServerPlayerTickEvent` 实现；玩家数据生命周期挂在登录/登出事件（CGC 事件或平台事件）上。
 - 风险：CGC 脚本 API 与 TaCZ `GunScriptApi` 签名不同，需要适配层；行为开关需覆盖 CGC 的瞄准/换弹/切枪流程，可能涉及 Mixin；未做运行时验证。
+
+
+## 实现进度（feature/script-api-and-action-lock）
+
+- 已实现：新增 `core/extras/GunKeys`（NBT 修饰键与按射击状态回退）、`GunExtrasNbt` 扩展读写与属性修饰键存取；`GunScriptApiCommon` / `GunScriptApiServer` / `GunScriptApiClient` 通过 `GunScriptApiMixin` 向 CGC `GunScriptApi` 暴露计分板与变量读写、信号触发、扩展数据/玩家扩展数据、下挂与临时弹药、属性修饰乘数读取、窗口信息及预留钩子；`GunModifierCacheEventHandler` / `ShooterGunModifierCacheMixin` 应用 RPM、ADS 与内置配件修饰开关；`DefaultGunActionTimingMixin`、`GunAttackManagerMixin`、`GunCameraHelperMixin`、`LivingShooterDrawMixin` 分别缩放换弹/拉栓时长、散布与跳跃散布、后坐力与切枪时长；`LivingShooterAimMixin` / `LocalShooterAimMixin` 实现 `block_aim_while_reloading`，`LocalShooterBoltMixin` 实现 `only_bolt_on_release`，`GunExtrasClientEventHandlers` 实现 `disable_scroll_on_aim`；计分板复用 F30 `DataStorage` 与 `/cgcmoverrider score`。
+- 未完成/限制：`refreshVariable` / `refreshAllVariable`、`parseExpression`、`modify`、`storeLockingTarget` 为后续 F12/F13/F14 预留接口（当前占位/空实现）；客户端 `getPlayerScoreFloat/String` 待 F13 客户端变量缓存；客户端写入玩家扩展数据仅更新本地缓存，不持久化；换弹/拉栓/切枪乘数仅作用于 CGC 默认流程，脚本自定义 `TICK_RELOAD` / `TICK_BOLT` 需自行读取 getter；后坐力乘数仅缩放客户端 `_RecoilData` 克隆；`apply_builtin_attachments_modifiers` 未配置时保持 CGC 默认 `true`；未做游戏内运行时验证。
+- 分支记录：[feature/script-api-and-action-lock.md](../branches/feature/script-api-and-action-lock.md)。

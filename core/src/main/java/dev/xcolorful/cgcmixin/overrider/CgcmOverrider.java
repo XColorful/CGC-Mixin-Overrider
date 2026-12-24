@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider;
 
 import com.mojang.logging.LogUtils;
+import dev.xcolorful.cgcmixin.overrider.core.script.GunScriptApiServer;
 import dev.xcolorful.cgcmixin.overrider.core.storage.PlayerExtrasServer;
 import org.slf4j.Logger;
 
@@ -14,6 +15,7 @@ public class CgcmOverrider {
         if (initialized) return;
 
         PlayerExtrasServer.init();
+        GunScriptApiServer.init();
         initialized = true;
     }
 }

@@ -1,7 +1,7 @@
 [English](#English)
 
 # 配置项
-> wiki 版本：`0.0.0`.3
+> wiki 版本：`0.0.0`.4
 
 首次启动后 Forge 会按模组 ID 生成配置文件：
 
@@ -35,7 +35,7 @@
 | --- | --- | --- | --- |
 | `rayTraceDistance` | 整数 | `128` | 默认最大射线追踪距离 |
 | `defaultLaserState` | 布尔 | `false` | 默认开启激光指示器 |
-| `defaultBlockAimWhileReloading` | 布尔 | `false` | 换弹时默认禁止瞄准；该值通过 S2CConfig 在登录、重生、切换维度及服务端配置重载时下发客户端 |
+| `defaultBlockAimWhileReloading` | 布尔 | `false` | 换弹时默认禁止瞄准；枪械 `extras.block_aim_while_reloading` 可覆盖；通过 S2CConfig 在登录、重生、切换维度及服务端配置重载时下发客户端 |
 | `returnAmmoAllTypeCreativeAmmoBox` | 布尔 | `false` | 使用全类型创造弹药箱切换弹种时是否归还原弹药 |
 
 ## 客户端配置
@@ -86,10 +86,10 @@
 ## 待接入功能说明
 
 - 客户端视觉/涂装/瞄具/预加载配置的消费逻辑随 F20（涂装）、F22（手电筒）、F23（瞄具夜视/热成像/单色）、F25（动态音效/状态机）、F26（模型渲染增强）接入。
-- 服务端导弹干扰/雷达、激光、换弹瞄准、创造弹药箱归还等配置的消费逻辑随 F09/F11/F15 等功能接入。
+- 服务端导弹干扰/雷达、激光、创造弹药箱归还等配置的消费逻辑随 F09/F15 等功能接入；`defaultBlockAimWhileReloading` 已随 F11 生效。
 
 # English
-> wiki version: `0.0.0`.3
+> wiki version: `0.0.0`.4
 
 After the first launch Forge generates config files from the mod ID:
 
@@ -123,7 +123,7 @@ Each `blockResistanceTable` line has the format `key,resistance,destroyable,show
 | --- | --- | --- | --- |
 | `rayTraceDistance` | int | `128` | Default maximum raytrace distance |
 | `defaultLaserState` | boolean | `false` | Enable laser by default |
-| `defaultBlockAimWhileReloading` | boolean | `false` | Block aiming while reloading by default; sent to the client via S2CConfig on login, respawn, dimension change, and server config reload |
+| `defaultBlockAimWhileReloading` | boolean | `false` | Block aiming while reloading by default; overridden by gun `extras.block_aim_while_reloading`; sent to the client via S2CConfig on login, respawn, dimension change, and server config reload |
 | `returnAmmoAllTypeCreativeAmmoBox` | boolean | `false` | Return the original ammo when switching ammo types while the ammo source is the All Type Creative Ammo Box |
 
 ## Client config
@@ -174,4 +174,4 @@ Client runtime config is not written to disk: `defaultBlockAimWhileReloading` is
 ## Pending features
 
 - Client visual/paint/scope/preload options are consumed as F20 (paint), F22 (flashlight), F23 (scope night vision/thermal/monochrome), F25 (dynamic sound/state machine), and F26 (model render enhancements) are ported.
-- Server missile jamming/radar, laser, reload aiming, and creative ammo box options are consumed as F09/F11/F15 and related features are ported.
+- Server missile jamming/radar, laser, and creative ammo box options are consumed as F09/F15 and related features are ported; `defaultBlockAimWhileReloading` is active since F11.

@@ -7,7 +7,22 @@
     "ItemDurabilityBarMixin",
     "ClientGunTooltipContextMixin",
     "AttachmentCategorySlotMixin",
-    "GunRefitScreenMixin"
+    "GunRefitScreenMixin",
+    "LocalShooterAspectAccessor",
+    "LocalShooterAimMixin",
+    "LocalShooterBoltMixin",
+    "GunCameraHelperMixin",
+    "LocalShooterAimLockMixin",
+    "LocalShooterShootLockMixin",
+    "LocalShooterReloadLockMixin",
+    "LocalShooterBoltLockMixin",
+    "LocalShooterZoomLockMixin",
+    "LocalShooterInspectLockMixin",
+    "LocalShooterSprintLockMixin",
+    "KeyboardInputMixin",
+    "MinecraftKeybindMixin",
+    "InventorySwapPaintMixin",
+    "EntityTurnMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,10 +1,14 @@
 package dev.xcolorful.cgcmixin.overrider.core.event;
 
+import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockManager;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.network.OverriderSyncService;
+import dev.xcolorful.cgcmixin.overrider.core.script.GunModifierCacheEventHandler;
 import dev.xcolorful.cgcmixin.overrider.core.signal.SignalManager;
+import dev.xcolorful.customgun.core.api.event.CustomEventType;
 import dev.xcolorful.customgun.core.api.event.EventType;
+import dev.xcolorful.customgun.core.api.event.ICustomEventRegister;
 import dev.xcolorful.customgun.core.api.event.IEntityTravelDimensionEvent;
 import dev.xcolorful.customgun.core.api.event.IEvent;
 import dev.xcolorful.customgun.core.api.event.IEventHandler;
@@ -33,6 +37,9 @@ public final class OverriderEventHandlers implements IEventHandler {
         register.register(INSTANCE, EventType.SERVER_TICK_EVENT);
         register.register(INSTANCE, EventType.PLAYER_RESPAWN_EVENT);
         register.register(INSTANCE, EventType.ENTITY_TRAVEL_DIMENSION_EVENT);
+        if (register instanceof ICustomEventRegister customRegister) {
+            customRegister.register(GunModifierCacheEventHandler.get(), CustomEventType.SHOOTER_GUN_MODIFIER_CACHE_EVENT);
+        }
     }
 
     @Override
@@ -47,14 +54,19 @@ public final class OverriderEventHandlers implements IEventHandler {
     @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
-            case SERVER_TICK_EVENT -> SignalManager.onServerTick();
+            case SERVER_TICK_EVENT -> {
+                SignalManager.onServerTick();
+                ActionLockManager.onServerTick();
+            }
             case PLAYER_RESPAWN_EVENT -> {
                 if (event instanceof IPlayerRespawnEvent respawnEvent && respawnEvent.getEntity() instanceof ServerPlayer player) {
+                    ActionLockManager.reinitialize(player);
                     OverriderSyncService.syncPlayer(player);
                 }
             }
             case ENTITY_TRAVEL_DIMENSION_EVENT -> {
                 if (event instanceof IEntityTravelDimensionEvent travelEvent && travelEvent.getEntity() instanceof ServerPlayer player) {
+                    ActionLockManager.reinitialize(player);
                     OverriderSyncService.syncPlayer(player);
                 }
             }

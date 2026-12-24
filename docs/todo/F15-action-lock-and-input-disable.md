@@ -31,3 +31,10 @@
 - 服务端拦截可基于平台事件或 Mixin CGC/原版网络监听；`DisableItem` 可用 `core/api/event/` 的物品使用/交互事件或物品属性修改实现。
 - 网络状态同步使用 `INetworkAdapter` 注册自建消息；如果仅影响客户端本地输入，也可走 CGC 的客户端 tick 事件与本地状态。
 - 风险：CGC 的输入与操作流程可能与 TaCZ `KeyInputs` 不同，需要逐一映射；服务端丢弃/背包锁需确认 CGC 是否已有对应拦截点；未做运行时验证。
+
+
+## 实现进度（feature/script-api-and-action-lock）
+
+- 已实现：`core/action/ActionLockAction` 与 `ActionLockManager` 提供服务端权威定时锁、状态锁、内部锁及 F11/F14/F16 接口（`hasStatus` / `notifyStatusEntry` / `notifyStatusLeave`、`disableItem` / `disableMainHandItem` / `isItemDisabled`）；`S2CMessageActionLockState`（S2C ID 1006，带 revision）同步到 `ClientActionLockState`；`ActionLockEventHandlers` / `ActionLockInteractionEventHandlers` 拦截开火、瞄准、换弹、检视、交互与禁用物品；客户端 `ActionLockClientEventHandlers` 通过 CGC `IClientTickEvent` 与 `client/api/input/*` 事件屏蔽输入，并以 `LocalShooter*LockMixin`、`KeyboardInputMixin`、`MinecraftKeybindMixin`、`InventorySwapPaintMixin`、`EntityTurnMixin` 兜底实际输入/动作；服务端 `ServerGamePacketListenerImplMixin` 拦截丢弃、背包点击与快捷栏切换，`LivingShooterZoomLockMixin` / `LivingShooterBoltLockMixin` 拦截服务端倍率与拉栓；调试指令 `/cgcmoverrider actionlock ...`。
+- 未完成/限制：`MISSILE_FIRE` 仅保留枚举（CGC 1.20.1 无导弹系统，未做客户端/服务端拦截）；F10 钩爪锁定字段（`run_lock` / `jump_lock` / `reload_lock` / `inspect_lock` / `move_lock` / `inventory_lock`）尚未消费，待 F10/F14 接入；定时锁使用服务端全局 tick 计数；状态锁/内部锁由 F12/F14 调用接口；客户端取消当前换弹通过反射访问 `LocalPlayer.cgc$localReload`；`inventory` 锁额外拦截副手交换、快捷栏切换与所有容器点击并触发背包重同步，`drop` 锁同时拦截容器内丢弃、快捷移动与数字键丢弃；未做游戏内运行时验证。
+- 分支记录：[feature/script-api-and-action-lock.md](../branches/feature/script-api-and-action-lock.md)。

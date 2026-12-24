@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.overrider.forge;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageReleaseHook;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageActionLockState;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageConfig;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageHook;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageShake;
@@ -16,7 +17,7 @@ import dev.xcolorful.customgun.forge.CustomGunForge;
  * 复用 CGC 的 {@link INetworkAdapter} 与既有通道注册本模组的 S2C 消息。
  * <p>
  * CGC 当前未公开扩展模组消息注册入口，这里直接使用 CGC Forge 入口暴露的
- * networkAdapter 字段注册；消息 ID 使用 1000-1005，避开 CGC 内部从 0 递增的 ID。
+ * networkAdapter 字段注册；消息 ID 使用 1000-1006，避开 CGC 内部从 0 递增的 ID。
  * 待 CGC 提供公开注册 API 后应改为走官方入口。
  */
 @NeedHumanReview
@@ -29,6 +30,7 @@ public final class ForgeNetworkRegistry {
     private static final int S2C_STOP_SHAKE_MESSAGE_ID = 1003;
     private static final int C2S_RELEASE_HOOK_MESSAGE_ID = 1004;
     private static final int S2C_HOOK_MESSAGE_ID = 1005;
+    private static final int S2C_ACTION_LOCK_STATE_MESSAGE_ID = 1006;
 
     private static boolean registered;
 
@@ -51,6 +53,7 @@ public final class ForgeNetworkRegistry {
         adapter.registerMessage(S2C_STOP_SHAKE_MESSAGE_ID, S2CMessageStopShake.class, S2CMessageStopShake::decode, MessageDirection.SERVER_TO_CLIENT);
         adapter.registerMessage(C2S_RELEASE_HOOK_MESSAGE_ID, C2SMessageReleaseHook.class, C2SMessageReleaseHook::decode, MessageDirection.CLIENT_TO_SERVER);
         adapter.registerMessage(S2C_HOOK_MESSAGE_ID, S2CMessageHook.class, S2CMessageHook::decode, MessageDirection.SERVER_TO_CLIENT);
+        adapter.registerMessage(S2C_ACTION_LOCK_STATE_MESSAGE_ID, S2CMessageActionLockState.class, S2CMessageActionLockState::decode, MessageDirection.SERVER_TO_CLIENT);
         registered = true;
     }
 }
