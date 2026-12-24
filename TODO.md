@@ -26,7 +26,7 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 | F05 | [枪械耐久与损坏](docs/todo/F05-gun-durability.md) | 🚧 部分完成 | 已完成服务端耐久/损坏概率/延迟移除/护盾联动与耐久触发器事件、客户端原版耐久条与剩余耐久 Tooltip；技能消费（F12/F14）与脚本写入（F11）待后续接入 |
 | F06 | [瞄准抖动](docs/todo/F06-aim-shake.md) | 🚧 部分完成 | 已完成 `aim_shake` 客户端瞄准抖动、CGC 相机事件叠加、枪械/玩家 NBT 倍率读取、S2C 抖动网络同步与调试指令；NBT/脚本写入接口待 F11，服务端自动瞄准触发无需网络（按上游客户端计算） |
 | F07 | [枪械护盾](docs/todo/F07-gun-shield.md) | 🚧 部分完成 | 已完成 `shield` 格挡条件、角度、威力上限与覆盖值、冷却、耐久扣除与斧破盾、原版/枪射物伤害拦截、Overrider 事件总线触发器；技能消费（F12/F14）、HUD/状态同步（F24）、完整耐久系统（F05）与穿透衰减（F08）待后续接入 |
-| F08 | [子弹扩展弹道与命中效果](docs/todo/F08-bullet-ballistics-and-hit-effects.md) | ⚠️ 待办 | 穿透与衰减、抗性表、方块累积破坏、偏转、近炸引信、弹孔开关 |
+| F08 | [子弹扩展弹道与命中效果](docs/todo/F08-bullet-ballistics-and-hit-effects.md) | 🚧 部分完成 | 已实现穿透/衰减、内联与全局抗性表、方块破坏/累积破坏、偏转、近炸引信、命中后延迟起爆、弹孔开关与子弹事件（`ON_BULLET_SPAWN/DISCARD/PENETRATE/DEFLECT/EXPLOSION_HURT/EXPLOSION_KILL`）；`block_table.reference` 外部 `RESISTANCE_TABLE_DATA` 仍随 F01 暂缓，`accumulate_damage` 沿上游在子弹流程中不关闭累积；未做运行时验证 |
 | F09 | [导弹制导与锁定对抗](docs/todo/F09-missile-guidance-and-locking.md) | ⚠️ 待办 | `MissileData` 制导、飞行剖面、TV/无人机/雷达、锁定与干扰、`TVOverlay` |
 | F10 | [抓钩弹与拉拽](docs/todo/F10-hook-projectile.md) | ⚠️ 待办 | `HookData` / `HookType`、实体与方块抓捕、拉拽锁定、客户端钩爪渲染 |
 
@@ -57,7 +57,7 @@ CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/T
 | F26 | [模型渲染增强与兼容钩子](docs/todo/F26-model-render-enhancements.md) | ⚠️ 待办 | 共面分离、基岩模型部件钩子、光束/药壳/枪口焰/弹药实体渲染覆盖与第一人称适配 |
 | F27 | [物品预览、提示框与改装界面扩展](docs/todo/F27-item-preview-tooltip-refit.md) | ⚠️ 待办 | `ItemPreviewManager`、preview 元数据、Tooltip 自定义子弹数据/弹药覆盖、改装界面槽位偏移与涂装入口 |
 | F28 | [冲刺与近战等状态扩展](docs/todo/F28-dash-and-melee-state.md) | ⚠️ 待办 | `DashManager`、近战伤害/命中/击杀事件、爬行/瞄准事件与生物致盲等玩法扩展 |
-| F29 | [可视化方块破坏进度](docs/todo/F29-visual-break-progress.md) | ⚠️ 待办 | `BreakProgressManager`、方块累积伤害与破坏进度通知包 |
+| F29 | [可视化方块破坏进度](docs/todo/F29-visual-break-progress.md) | ✅ 已完成 | 已实现服务端 `BreakProgressManager` / `BlockHolder` 累积破坏进度、`shouldDestroyBlock` 与抗性表联动、原版破坏裂纹协议（`ClientboundBlockDestructionPacket`）向区块跟踪玩家同步与 100 tick 衰减清理；未新增网络 ID，未做运行时验证 |
 
 ## 配置、工具与兼容
 

@@ -3,7 +3,7 @@
 > 本文件只列出**你可以手动在游戏中验证**的项目；日志、编译与 Mixin 注入等由 Agent 检查，不列在这里。
 > 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md)、[docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md)、[docs/branches/feature/aim-shake-and-gun-shield.md](docs/branches/feature/aim-shake-and-gun-shield.md) 与 [docs/branches/feature/gun-durability-and-metadata.md](docs/branches/feature/gun-durability-and-metadata.md)。
 > 分支处理记录、提交记录与审查状态见对应分支文档。
-> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。
+> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。
 
 ## 调试与数据指令
 
@@ -100,6 +100,32 @@
 - [ ] 枪械索引 `tooltip_hide_flags`（如 `["description", "state_info"]`，大小写混用）隐藏 CGC 枪械 Tooltip 对应部分（`description` / `state_info` / `base_info` / `enchantment_info` / `guide_tip` / `detail_info`），其他部分正常显示；未知 flag 不报错；未配置时 Tooltip 与原版 CGC 一致
 - [ ] 弹药索引 `hidden` 隐藏行为正常；弹药 `misc` 字段不改变弹药创造页归类（当前不消费）
 - [ ] 资源重载/客户端重连后 `MODULE` 分类、新创造页与元数据行为保持正常；无 Mixin 应用失败/枚举相关异常日志
+
+## F08 子弹扩展弹道与命中效果（待测试）
+
+> 需要含子弹 `extras` 的枪械/弹药数据与服务端 `config/cgcmoverrider-server.toml` 的 Bullet Settings；建议准备内联 `block_table.table` 条目，例如 `oak_planks`（`resistance: 1, destroyable: true, show_particle: true, deflectable: false`）、`stone`（`resistance: 2, destroyable: true, show_particle: true, deflectable: false`）、`#minecraft:logs`（`resistance: 3, destroyable: false, show_particle: true, deflectable: true`）。全局 `blockResistanceTable` 每行格式为 `键,resistance,destroyable,showParticle,accumulateDamage,deflectable`。服务端与客户端使用同一枪包。
+
+- [ ] 穿透足够（如 `penetration: 2`）射击 `oak_planks`（抗性 1）：方块被破坏并发出破坏粒子/音效，子弹继续穿透；剩余穿透为 1 后命中 `stone`（抗性 2）时不再直接穿透，而是进入累积破坏
+- [ ] `penetration_decay: true` 穿透方块后：子弹速度与后续伤害按“剩余穿透 / 初始穿透”比例下降（剩余为 0 时低于速度阈值停止），弹道明显变慢/停住；`penetration_decay: false` 时速度与后续伤害不衰减
+- [ ] 关闭 `shouldDestroyBlock`（`false`）时：`destroyable: true` 的方块不再被直接破坏或累积进度，穿透时仅按 `show_particle` 显示粒子并按 `render_penetration_bullet_hole` 显示弹孔；内联条目标记 `bypass_global_destroy_limit: true` 时仍可破坏方块与累积进度
+- [ ] 全局 `blockResistanceTable` 添加 `minecraft:stone,2,true,true,true,false` 与 `#minecraft:logs,3,false,true,true,true`：对应方块按配置生效；配置触发重载后新表立即生效；写入格式错误行（字段数不足/非布尔/非法方块 ID）时日志输出 `[cgcmoverrider] Invalid blockResistanceTable entry ...` 警告并忽略该行，其余条目仍生效
+- [ ] 穿透不足（如 `penetration: 1` 对 `resistance: 2`）：每次命中不破坏方块而累积 `0.5` 进度，画面出现原版方块裂纹并逐次加深；第二次命中累计满后方块破坏，子弹按溢出伤害继续穿透（未破坏前子弹停在方块处）
+- [ ] 偏转：`deflection: true`、`max_deflection_count: 2`、`deflection_speed_factor: 0.5`、`deflection_damage_factor: 0.5`、`min_incidence_angle: 30` 射击 `deflectable: true` 方块：擦射（入射角 ≥ 30°）发生反射、速度减半、后续命中实体伤害逐次减半，超过 2 次后不再偏转；接近垂直命中（入射角 < 30°）不偏转；`render_deflection_bullet_hole` 控制偏转弹孔显示
+- [ ] 近炸引信：启用 CGC 爆炸的子弹设置 `proximity_fuze_range > 0`、`proximity_fuze_arming_ticks` / `proximity_fuze_arming_distance`、`proximity_fuze_min_speed`：子弹达到解锁 tick 与距离且速度足够后，从目标附近掠过会在范围内引爆；未解锁、速度不足或超出范围时不会触发；未启用爆炸的子弹不触发
+- [ ] `start_explosion_delay_on_impact: true`：向空中射击并等待超过引信时长，子弹不在命中前空中起爆；随后命中实体或方块时正常爆炸；设为 `false` 时引信超时在原行为下起爆
+- [ ] 弹孔开关：`render_normal_bullet_hole: false` 时普通方块命中不显示 CGC 默认弹孔；`render_penetration_bullet_hole: false` / `render_deflection_bullet_hole: false` 分别关闭穿透（含出口）与偏转弹孔，设为 `true` 时对应弹孔正常显示且不重复
+- [ ] 未配置抗性表的方块保持 CGC 默认命中行为（单次命中、普通弹孔/爆炸/丢弃正常），无重复粒子、重复弹孔或重复破坏；服务端/客户端日志无异常
+- [ ] 与 F07 护盾联动：`penetration: 2` 子弹先穿透 `oak_planks`（消耗 1）后再命中 `blocking_power: 2` 的护盾时，按剩余穿透 1（小于上限）被格挡；未穿透方块的同种子弹（穿透 2，达到上限）不被格挡
+## F29 可视化方块破坏进度（待测试）
+
+> 与 F08 共用抗性表与方块破坏流程；需要客户端与服务端同时进入世界，并准备另一名位于同一区块的玩家用于观察同步。
+
+- [ ] 子弹多次命中 `destroyable: true` 方块且穿透不足时：方块保持存在，附近玩家看到原版破坏裂纹按进度从阶段 0 逐步加深到 9；进度打满后方块破坏并产生粒子/音效，裂纹清除
+- [ ] 进度未满时停止射击：方块裂纹保留；超过约 100 tick（5 秒）未再受击后，在每 50 tick（2.5 秒）检查的时机裂纹自动清除；期间再次命中会刷新计时并从当前进度继续累积
+- [ ] 多玩家同步：同一区块内的其他玩家看到相同的裂纹阶段；远离方块或位于其他维度的玩家不显示该裂纹；中途新登录/进入跟踪范围的玩家不会立即看到已有裂纹（需下一次命中或清理）
+- [ ] 进度不持久化：存在未满进度时重启服务端或退出重进世界，原方块进度归零且无残留裂纹；服务端停止后重新启动无异常
+- [ ] `shouldDestroyBlock: false` 时打不破可破坏方块且不出现累积裂纹；内联抗性条目 `bypass_global_destroy_limit: true` 仍可正常累积进度、显示裂纹并破坏
+- [ ] 与 CGC 默认流程协调：同一方块只触发一次破坏（无重复粒子/音效/破坏事件），无抗性条目的方块保持 CGC 默认行为；带爆炸的子弹仍按 CGC 爆炸逻辑破坏方块且不与累积进度冲突
 
 ## 搁置测试
 

@@ -30,3 +30,12 @@
 - `BreakProgressManager` / `BlockHolder` 为服务端独立逻辑，可迁移并用 `MockPlayer`/原版协议（`ClientboundBlockDestructionPacket` 类粒子/破坏进度）或自建通知包向客户端发送进度；CGC 有 `IServerTickEvent` 用于进度衰减/清理。
 - 抗性表资源由 F01 扩展；NBT/方块状态持久化可复用 CGC 数据存储或 `DataStorage`（F30）。
 - 风险：CGC 可能已有自己的方块破坏/穿透逻辑，需避免重复破坏；进度通知包的客户端显示需与原版/光影渲染兼容；未做运行时验证。
+
+
+## 实现进度（feature/bullet-ballistics-and-break-progress）
+
+- 已实现：`core/breakprogress/` 下的 `BreakProgressManager`、`BlockHolder`、`BreakProgressTickHandler` 与 `BreakProgressEventHandlers`；通过 CGC `SERVER_TICK_EVENT` 做衰减检查，通过 Overrider 服务端停止事件清理；F08 子弹穿透不足时调用 `BreakProgressManager.updateDamage` 累积进度并在打满后破坏方块。
+- 可视化：复用原版 `ClientboundBlockDestructionPacket` 向跟踪目标区块的玩家发送裂纹阶段 0–9（超时发送 -1 清除），不新增网络消息 ID。
+- 控制与配合：`ServerConfig.shouldDestroyBlock`（默认 `true`）全局控制破坏，内联抗性条目 `bypass_global_destroy_limit` 可绕过；仅对命中抗性表且 `destroyable` 的方块生效，未命中条目继续走 CGC 默认流程，避免重复破坏。
+- 未完成/限制：进度不持久化；玩家在进度存在期间进入跟踪范围不会立即看到当前裂纹（需下一次命中或衰减清除）；未做游戏内运行时验证。
+- 分支记录：[feature/bullet-ballistics-and-break-progress.md](../branches/feature/bullet-ballistics-and-break-progress.md)。

@@ -1,7 +1,7 @@
 [English](#English)
 
 # 配置项
-> wiki 版本：`0.0.0`.2
+> wiki 版本：`0.0.0`.3
 
 首次启动后 Forge 会按模组 ID 生成配置文件：
 
@@ -18,6 +18,8 @@
 | --- | --- | --- | --- |
 | `shouldDestroyBlock` | 布尔 | `true` | 配置抗性表后允许子弹破坏方块 |
 | `blockResistanceTable` | 字符串列表 | 空 | 子弹全局方块抗性表（`bullet: block_table`） |
+
+`blockResistanceTable` 每行格式为 `键,resistance,destroyable,showParticle,accumulateDamage,deflectable`（6 个逗号分隔字段；键可为方块 ID 或 `#` 开头的方块标签；条目内空格会被去除；非法条目会输出日志警告并忽略）。自 F08 起 `shouldDestroyBlock` 与 `blockResistanceTable` 均已生效。
 
 ### Missile Settings
 
@@ -84,10 +86,10 @@
 ## 待接入功能说明
 
 - 客户端视觉/涂装/瞄具/预加载配置的消费逻辑随 F20（涂装）、F22（手电筒）、F23（瞄具夜视/热成像/单色）、F25（动态音效/状态机）、F26（模型渲染增强）接入。
-- 服务端方块破坏、导弹干扰/雷达、激光、换弹瞄准、创造弹药箱归还等配置的消费逻辑随 F08/F09/F11/F15 等功能接入。
+- 服务端导弹干扰/雷达、激光、换弹瞄准、创造弹药箱归还等配置的消费逻辑随 F09/F11/F15 等功能接入。
 
 # English
-> wiki version: `0.0.0`.2
+> wiki version: `0.0.0`.3
 
 After the first launch Forge generates config files from the mod ID:
 
@@ -104,6 +106,8 @@ Some options correspond to features that have not been ported yet; they currentl
 | --- | --- | --- | --- |
 | `shouldDestroyBlock` | boolean | `true` | Allow bullets to destroy blocks when a resistance table is configured |
 | `blockResistanceTable` | string list | empty | Global block resistance table for bullets (`bullet: block_table`) |
+
+Each `blockResistanceTable` line has the format `key,resistance,destroyable,showParticle,accumulateDamage,deflectable` (6 comma-separated fields; the key is a block ID or a `#`-prefixed block tag; spaces are stripped; invalid entries are ignored with a warning log). Both `shouldDestroyBlock` and `blockResistanceTable` are active since F08.
 
 ### Missile Settings
 
@@ -170,4 +174,4 @@ Client runtime config is not written to disk: `defaultBlockAimWhileReloading` is
 ## Pending features
 
 - Client visual/paint/scope/preload options are consumed as F20 (paint), F22 (flashlight), F23 (scope night vision/thermal/monochrome), F25 (dynamic sound/state machine), and F26 (model render enhancements) are ported.
-- Server block destruction, missile jamming/radar, laser, reload aiming, and creative ammo box options are consumed as F08/F09/F11/F15 and related features are ported.
+- Server missile jamming/radar, laser, reload aiming, and creative ammo box options are consumed as F09/F11/F15 and related features are ported.

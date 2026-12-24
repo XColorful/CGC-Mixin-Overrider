@@ -75,6 +75,39 @@ public final class ServerConfig {
     }
 
     /**
+     * 读取 shouldDestroyBlock，配置尚未加载时回退到默认值 true。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean getShouldDestroyBlock() {
+        if (SHOULD_DESTROY_BLOCK == null) {
+            return true;
+        }
+        try {
+            return SHOULD_DESTROY_BLOCK.get();
+        } catch (IllegalStateException notLoaded) {
+            return true;
+        }
+    }
+
+    /**
+     * 读取 blockResistanceTable，配置尚未加载时回退到空列表。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static List<String> getBlockResistanceTable() {
+        if (BLOCK_RESISTANCE_TABLE == null) {
+            return Collections.emptyList();
+        }
+        try {
+            List<String> value = BLOCK_RESISTANCE_TABLE.get();
+            return value == null ? Collections.emptyList() : value;
+        } catch (IllegalStateException notLoaded) {
+            return Collections.emptyList();
+        }
+    }
+
+    /**
      * 读取 defaultBlockAimWhileReloading，配置尚未加载时回退到默认值 false。
      */
     @NeedHumanReview

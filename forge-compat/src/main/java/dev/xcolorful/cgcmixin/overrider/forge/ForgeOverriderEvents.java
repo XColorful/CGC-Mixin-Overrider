@@ -3,6 +3,8 @@ package dev.xcolorful.cgcmixin.overrider.forge;
 import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.breakprogress.BreakProgressManager;
+import dev.xcolorful.cgcmixin.overrider.core.bullet.BulletRuntimeStates;
 import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityManager;
 import dev.xcolorful.cgcmixin.overrider.core.network.OverriderSyncService;
 import dev.xcolorful.cgcmixin.overrider.core.signal.SignalManager;
@@ -49,5 +51,7 @@ public final class ForgeOverriderEvents {
     public static void onServerStopping(ServerStoppingEvent event) {
         SignalManager.clear();
         GunDurabilityManager.clearPending();
+        BreakProgressManager.clear();
+        BulletRuntimeStates.clear();
     }
 }

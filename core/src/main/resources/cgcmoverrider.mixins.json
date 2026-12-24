@@ -14,7 +14,13 @@
     "DefaultGunFireMixin",
     "AttachmentCategoryMixin",
     "GunTabMixin",
-    "AttachmentTabMixin"
+    "AttachmentTabMixin",
+    "GunProjectileProcessMixin",
+    "EntityProjectileDiscardMixin",
+    "ProjectilePhysicsManagerMixin",
+    "ProjectileImpactManagerMixin",
+    "TempExplodeMixin",
+    "TempExplodeProjectileExplosionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

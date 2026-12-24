@@ -2,6 +2,7 @@ package dev.xcolorful.cgcmixin.overrider.core.shield;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.bullet.BulletRuntimeStates;
 import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityManager;
 import dev.xcolorful.cgcmixin.overrider.core.event.OverriderEventBus;
 import dev.xcolorful.cgcmixin.overrider.core.extras.Extras;
@@ -20,6 +21,7 @@ import dev.xcolorful.customgun.core.resource.instance.data.GunIndexInstance;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -189,9 +191,8 @@ public final class ShieldManager {
     }
 
     /**
-     * 从枪射物命中事件读取子弹穿透值；F01 已解析的子弹 {@code extras.penetration}。
-     * <p>
-     * CGC 的穿透衰减尚未随 F08 接入，这里使用静态配置值，F08 接入后应改为读取子弹运行时剩余穿透。
+     * 从枪射物命中事件读取子弹当前剩余穿透值：F01 已解析的子弹 {@code extras.penetration}
+     * 作为初始值，F08 方块穿透衰减后优先使用运行时剩余穿透。
      */
     @NeedHumanReview
     @PureAiGenerated
@@ -208,7 +209,12 @@ public final class ShieldManager {
         if (bulletData == null) {
             return 0;
         }
-        return Extras.getBulletExtras(bulletData).penetration();
+        int basePenetration = Extras.getBulletExtras(bulletData).penetration();
+        Entity projectileEntity = event.getGunProjectile();
+        if (projectileEntity != null) {
+            return BulletRuntimeStates.getRemainingPenetration(projectileEntity, basePenetration);
+        }
+        return basePenetration;
     }
 
     /**
