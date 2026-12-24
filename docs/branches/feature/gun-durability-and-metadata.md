@@ -28,8 +28,8 @@
   - F05：CGC `IEventRegister` 注册 `SERVER_TICK_EVENT` / `SERVER_PLAYER_TICK_EVENT`，`ICustomEventRegister` 注册 `SHOOTER_FIRE_EVENT` / `GUN_FIRE_EVENT`；Mixin 注入 CGC `_DefaultGunFire#doGunFire` 与原版 `Item#isBarVisible/getBarWidth/getBarColor`；Forge `PlayerEvent.PlayerLoggedOutEvent` 清理延迟移除任务；`ServerPlayer.inventoryMenu.broadcastChanges()` 同步物品栏耐久 NBT
   - F02：CGC `IRegistrarFactory.createCreativeTabs(CgcmOverrider.MOD_ID)` 注册 `misc` / `module` 创造页，Forge 构造函数通过 `FMLJavaModLoadingContext.get().getModEventBus()` 调用 `IRegistrar.registerAll(Object)`；`CreativeModeTab.builder().withTabsBefore(ModCreativeTabs.*.getRegistryName())` 调整页序；Mixin 注入 CGC `AttachmentCategory`（`<clinit>` + `@Invoker("<init>")` + `@Shadow $VALUES/CATEGORIES`）、`GunTab#buildGunItems`、`AttachmentTab#buildAttachmentItems`、`ClientGunTooltip$Context#<init>`、`AttachmentCategorySlot#getSlotTextureXOffset`、`GunRefitScreen#_addInventoryAttachmentButtons`（`@Redirect ordinal`）
   - `core` 未引入平台 import（`core` 仅使用 Minecraft 原版 API、CGC API）
-- 推送状态：未推送（`feature/gun-durability-and-metadata` 为本分支；本地 wiki 仅本地提交，均未 push）
-- PR 状态：未创建
+- 推送状态：已推送 `feature/gun-durability-and-metadata` 与本地 wiki
+- PR：https://github.com/XColorful/CGC-Mixin-Overrider/pull/5（待审查）
 
 ## 提交记录
 
