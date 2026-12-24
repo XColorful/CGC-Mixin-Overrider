@@ -1,0 +1,69 @@
+# TODO
+
+CGC Mixin Overrider（上游基线：TaCZ Arcana，上游仓库 [Hamster-Baron/TACZ-Arcana](https://github.com/Hamster-Baron/TACZ-Arcana)，分支 `main`，提交 `238a9aa fix: update TacZ Addon compatibility`）功能统计与 CGC 接入评估。CGC 基线为 `Custom-Gun-Continued` `core1.20.1`（提交 `f0991ebbb`）。
+
+上游 README 声明 Arcana 1.4.2 hotfix（Forge 1.20.1，依赖 TaCZ 1.2.0），`version.properties` 为 `VERSION_NAME=1.4`、`VERSION_INCREMENT=2`。仓库为多模块 Kotlin/Java 工程（`0common`、`client`、`server`、`0server-bukkit`、`loader`、`zHybrid`），公开源码不含受保护的 gunpack / skill pack 加载与保护组件。
+
+状态说明：
+
+- **⚠️ 待办**：尚未在 CGC Mixin Overrider 实现；CGC 侧具备对应结构，可通过 CGC 公开 API/事件或 Mixin CGC 内部实现接入。
+- **✅ 已完成**：已在 CGC Mixin Overrider 实现（当前无已完成项）。
+- **✅ CGC 已内置**：CGC 本体已提供等价功能，无需迁移。
+- **❌ 阻塞**：不能直接接到 CGC，已在文档中留下说明，暂不研究适配方式。
+- **❌ 不适用**：仅服务于 TaCZ 版本 / 其他模组生态适配，不属于 CGC 迁移范围。
+
+每个功能的详细说明、源码位置与接入判断见 `docs/todo/` 下对应文档。
+
+## 枪包数据与玩法扩展
+
+| 编号 | 功能 | 当前状态 | 简述 |
+| --- | --- | --- | --- |
+| F01 | [扩展枪包数据解析与同步](docs/todo/F01-extras-data-sync.md) | ⚠️ 待办 | `GunExtraHolder` / `AttachmentExtraHolder` / `BulletExtraHolder` 反序列化，`AMMO_DATA`、`RESISTANCE_TABLE_DATA` 资源管理与同步 |
+| F02 | [模块配件与物品元数据](docs/todo/F02-module-attachment-and-item-metadata.md) | ⚠️ 待办 | 配置注入 `MODULE` 配件类型、misc/module 创造页、hidden / preview / tooltip_hide_flags 等物品元数据 |
+| F03 | [多弹种与临时切换弹药](docs/todo/F03-switch-ammo-types.md) | ⚠️ 待办 | `ammo_types` / `switch_ammo_condition`、选弹界面、切弹动作、模型控制与弹药归还 |
+| F04 | [下挂枪械切换](docs/todo/F04-under-barrel-gun.md) | ⚠️ 待办 | `under_barrel` 独立下挂枪械的状态、弹药、开火模式、显示与按键切换 |
+| F05 | [枪械耐久与损坏](docs/todo/F05-gun-durability.md) | ⚠️ 待办 | `durability` / `damage_probability` / `remove_on_damaged` / 原版耐久条显示 |
+| F06 | [瞄准抖动](docs/todo/F06-aim-shake.md) | ⚠️ 待办 | `aim_shake` 数据、服务端/客户端 `ShakeManager` 同步与 NBT 乘数 |
+| F07 | [枪械护盾](docs/todo/F07-gun-shield.md) | ⚠️ 待办 | `shield` 格挡条件、角度、威力、冷却、耐久与斧破坏、护盾事件触发 |
+| F08 | [子弹扩展弹道与命中效果](docs/todo/F08-bullet-ballistics-and-hit-effects.md) | ⚠️ 待办 | 穿透与衰减、抗性表、方块累积破坏、偏转、近炸引信、弹孔开关 |
+| F09 | [导弹制导与锁定对抗](docs/todo/F09-missile-guidance-and-locking.md) | ⚠️ 待办 | `MissileData` 制导、飞行剖面、TV/无人机/雷达、锁定与干扰、`TVOverlay` |
+| F10 | [抓钩弹与拉拽](docs/todo/F10-hook-projectile.md) | ⚠️ 待办 | `HookData` / `HookType`、实体与方块抓捕、拉拽锁定、客户端钩爪渲染 |
+
+## 技能、脚本与运行时状态
+
+| 编号 | 功能 | 当前状态 | 简述 |
+| --- | --- | --- | --- |
+| F11 | [枪械脚本 API 与 NBT 属性修饰](docs/todo/F11-gun-script-api-and-nbt-modifiers.md) | ⚠️ 待办 | `GunScriptAPICommon` 扩展、`GunKeys` NBT 乘数、计分板 getter/setter 与行为开关 |
+| F12 | [技能系统定义与触发](docs/todo/F12-skill-system.md) | ⚠️ 待办 | YAML 技能定义、触发类型、冷却、分组、条件匹配、重载事务与正则匹配 |
+| F13 | [条件系统与表达式引擎](docs/todo/F13-conditions-and-expressions.md) | ⚠️ 待办 | 条件列表、EvalEx 表达式、变量与选择器、相机射线追踪条件 |
+| F14 | [技能动作库](docs/todo/F14-skill-actions.md) | ⚠️ 待办 | Dash / ForceFire / ForceRotation / GenerateBullet / SetAmmoType / SetHUD / NBTEdit / RunCommand / Summon 等动作 |
+| F15 | [动作锁与输入/交互禁用](docs/todo/F15-action-lock-and-input-disable.md) | ⚠️ 待办 | `ActionManager`、`S2CActionLockState`、按键输入状态、服务端丢弃与背包锁 |
+| F16 | [视角旋转限制与强制转向](docs/todo/F16-rotation-limits-and-force-rotation.md) | ⚠️ 待办 | `RotationLimit`、`RotationManager`、强制转向动作与旋转状态同步 |
+| F17 | [镜头路径、远程相机与视角状态](docs/todo/F17-camera-path-and-view-state.md) | ⚠️ 待办 | `CameraPath`、远程相机会话、视角插值与 `C2SViewState` / `CameraViewStateManager` |
+| F18 | [自定义展示实体](docs/todo/F18-custom-display-entity.md) | ⚠️ 待办 | `CustomDisplayEntity` 注册、渲染、免疫表、tick/死亡委托与控制动作 |
+
+## 客户端视觉、音频与交互
+
+| 编号 | 功能 | 当前状态 | 简述 |
+| --- | --- | --- | --- |
+| F19 | [Snowstorm 粒子特效同步](docs/todo/F19-snowstorm-particles.md) | ❌ 阻塞 | `S2CParticleEffect` 与 Snowstorm 粒子加载器；强依赖 SimpleBedrockModel 粒子运行时，CGC 不使用 SBM |
+| F20 | [涂装系统](docs/todo/F20-paint-system.md) | ⚠️ 待办 | `PaintState` / 更新协议、`PaintCompositor`、PBR、材质解析缓存、涂装编辑器与改装界面集成 |
+| F21 | [屏幕画面与监控台系统](docs/todo/F21-surface-system.md) | ⚠️ 待办 | `SurfaceConfig` / `SurfaceEngine`、相机画面源、面渲染、HUD 路由与 PBR |
+| F22 | [手电筒与体积光渲染](docs/todo/F22-flashlight-rendering.md) | ⚠️ 待办 | `FlashlightData`、发光体/眩光/LOD/depth/后处理 shader、按键切换与 Embeddium/Iris 兼容 |
+| F23 | [瞄具夜视 / 热成像 / 单色](docs/todo/F23-scope-night-vision-thermal.md) | ⚠️ 待办 | `advanced_rendering`、热成像/夜视/单色镜片后处理、flicker 修复与资源预加载 |
+| F24 | [附加 HUD 与状态覆盖层](docs/todo/F24-custom-hud-overlays.md) | ⚠️ 待办 | `S2CAddHUD`、`CustomHUDOverlay`、`TVOverlay`、`FlashOverlay`、`FrostbiteOverlay`、变量替换与 HUD 开关 |
+| F25 | [动态音效与动画/声音钩子](docs/todo/F25-dynamic-sound-and-animation-hooks.md) | ⚠️ 待办 | `DynamicSoundManager`、`SoundPlayManager` 全钩子、`ObjectAnimationRunner` 扩展与默认状态机替换 |
+| F26 | [模型渲染增强与兼容钩子](docs/todo/F26-model-render-enhancements.md) | ⚠️ 待办 | 共面分离、基岩模型部件钩子、光束/药壳/枪口焰/弹药实体渲染覆盖与第一人称适配 |
+| F27 | [物品预览、提示框与改装界面扩展](docs/todo/F27-item-preview-tooltip-refit.md) | ⚠️ 待办 | `ItemPreviewManager`、preview 元数据、Tooltip 自定义子弹数据/弹药覆盖、改装界面槽位偏移与涂装入口 |
+| F28 | [冲刺与近战等状态扩展](docs/todo/F28-dash-and-melee-state.md) | ⚠️ 待办 | `DashManager`、近战伤害/命中/击杀事件、爬行/瞄准事件与生物致盲等玩法扩展 |
+| F29 | [可视化方块破坏进度](docs/todo/F29-visual-break-progress.md) | ⚠️ 待办 | `BreakProgressManager`、方块累积伤害与破坏进度通知包 |
+
+## 配置、工具与兼容
+
+| 编号 | 功能 | 当前状态 | 简述 |
+| --- | --- | --- | --- |
+| F30 | [配置、服务端指令与计分板](docs/todo/F30-config-commands-scoreboard.md) | ⚠️ 待办 | Client/Server/Preload/Runtime 配置、`taczexpands` 指令族、`DataStorage` 计分板与玩家扩展数据生命周期 |
+| F31 | [核心加载器与混合包构建](docs/todo/F31-coremod-loader-hybrid.md) | ❌ 不适用 | ASM coremod transformers、`ModLocator`、`zHybrid` 混合 jar 构建；面向 TaCZ 类结构 |
+| F32 | [Iris / 光影兼容](docs/todo/F32-iris-integration.md) | ⚠️ 待办 | 渲染能力探测与契约、涂装/屏幕/手电筒/瞄具管线接入 Iris，`MixinIris` 适配 |
+| F33 | [TaCZ 生态兼容](docs/todo/F33-tacz-ecosystem-compat.md) | ❌ 不适用 | TaCZ Addon / TaCZ Tweaks / SimpleBedrockModel / SuperbWarfare 兼容钩子 |
+| F34 | [Bukkit / MythicMobs / PlaceholderAPI 集成](docs/todo/F34-bukkit-mythicmobs-placeholderapi.md) | ⚠️ 待办 | 反射调用 MythicMobs 技能与 PlaceholderAPI 变量、Bukkit 环境探测 |
