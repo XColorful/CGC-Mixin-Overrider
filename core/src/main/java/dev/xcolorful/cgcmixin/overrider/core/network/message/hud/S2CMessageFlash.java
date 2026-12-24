@@ -18,8 +18,6 @@ public record S2CMessageFlash(long durationMillis, long fadeInMillis, long fadeO
         implements IMessage<S2CMessageFlash> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeLong(this.durationMillis);
         buffer.writeLong(this.fadeInMillis);
@@ -27,15 +25,11 @@ public record S2CMessageFlash(long durationMillis, long fadeInMillis, long fadeO
         buffer.writeInt(this.strength);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageFlash decode(FriendlyByteBuf buffer) {
         return new S2CMessageFlash(buffer.readLong(), buffer.readLong(), buffer.readLong(), buffer.readInt());
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageFlash message = this;

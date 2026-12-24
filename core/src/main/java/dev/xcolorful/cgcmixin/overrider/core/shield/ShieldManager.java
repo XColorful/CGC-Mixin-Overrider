@@ -37,14 +37,10 @@ public final class ShieldManager {
     private ShieldManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Shield getShield(LivingEntity entity) {
         return ExtrasLookup.getGunExtras(entity.getMainHandItem()).shield();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean matchesCondition(LivingEntity entity, ShieldBlockCondition condition) {
         ILivingShooter shooter = ILivingShooterGetter.cgc$fromLivingEntity(entity);
         return switch (condition) {
@@ -54,8 +50,6 @@ public final class ShieldManager {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isUsingGunShield(LivingEntity entity) {
         Shield shield = getShield(entity);
         return shield != null && matchesCondition(entity, shield.blockingCondition());
@@ -64,21 +58,15 @@ public final class ShieldManager {
     /**
      * 枪械未损坏判定（上游 {@code GunDurabilityManager.isNotBroken}）：未配置耐久上限或未达上限时可用。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isNotBroken(ItemStack gunItem) {
         return GunDurabilityManager.isNotBroken(gunItem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float getEffectiveBlockingPower(ItemStack gunItem, Shield shield) {
         Float override = GunExtrasNbt.getOverrideBlockingPower(gunItem);
         return override != null ? override : shield.blockingPower();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldBlock(LivingEntity entity, @Nullable Vec3 damagePos, @Nullable Integer penetration) {
         if (damagePos == null) {
             return false;
@@ -113,8 +101,6 @@ public final class ShieldManager {
         return penetration < getEffectiveBlockingPower(gunItem, shield);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float getBlockingFactor(LivingEntity entity, @Nullable Integer penetration) {
         if (penetration == null) {
             return 1.0f;
@@ -141,8 +127,6 @@ public final class ShieldManager {
      *
      * @return 本次扣除是否使枪械从可用变为损坏（用于触发 {@link ShieldTriggerType#ON_SHIELD_BREAK}）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean dispatchBlock(LivingEntity entity, float damage, float blockingFactor) {
         Shield shield = getShield(entity);
         if (shield == null) {
@@ -154,8 +138,6 @@ public final class ShieldManager {
         return GunDurabilityManager.damage(gunItem, durabilityDamage, entity);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void attackedByAxe(LivingEntity entity) {
         if (!(entity instanceof ServerPlayer player)) {
             return;
@@ -170,8 +152,6 @@ public final class ShieldManager {
                 player, shield, gunItem, null, 0.0f, null, false, 0.0f));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ShieldEvent fireBlockEvent(ShieldTriggerType triggerType, LivingEntity entity, Shield shield,
                                              ItemStack gunItem, @Nullable DamageSource source, float damageAmount,
                                              @Nullable Integer penetration, boolean blocked, float blockingFactor) {
@@ -181,8 +161,6 @@ public final class ShieldManager {
         return event;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void fireBreakEvent(LivingEntity entity, Shield shield, ItemStack gunItem,
                                       @Nullable DamageSource source, float damageAmount,
                                       @Nullable Integer penetration) {
@@ -194,8 +172,6 @@ public final class ShieldManager {
      * 从枪射物命中事件读取子弹当前剩余穿透值：F01 已解析的子弹 {@code extras.penetration}
      * 作为初始值，F08 方块穿透衰减后优先使用运行时剩余穿透。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getBulletPenetration(ProjectileHitEntityEvent event) {
         IGunProjectile projectile = event.getIGunProjectile();
         GunIndexInstance gunIndexInstance = projectile != null ? projectile.getGunIndexInstanceCache() : null;
@@ -221,8 +197,6 @@ public final class ShieldManager {
      * CGC 枪械伤害（子弹/爆炸等）由 {@code ProjectileHitEntityEvent} 处理，通用伤害事件忽略这些来源，
      * 对应上游忽略 TaCZ 命名空间伤害源的逻辑。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isCgcDamageSource(DamageSource source) {
         String namespace = source.typeHolder().unwrapKey()
                 .map(key -> key.location().getNamespace())

@@ -15,11 +15,7 @@ import java.util.Map;
 @PureAiGenerated(comments = {"F21 屏幕画面系统：立方体面绑定访问接口"})
 public interface SurfaceCubeAccess {
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cgcmoverrider$bindSurfaceFaces(List<SurfaceConfig.Face> faces);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable Map<BedrockPolygon, SurfaceFace> cgcmoverrider$surfaceFaces();
 }

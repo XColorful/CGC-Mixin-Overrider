@@ -16,29 +16,21 @@ public class FloatScoreData extends ScoreData<Float> {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected int tagType() {
         return Tag.TAG_FLOAT;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected Float getDefaultValue() {
         return 0.0f;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected Float get(CompoundTag dataTag, String uuid) {
         return dataTag.getFloat(uuid);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void set(CompoundTag dataTag, String uuid, Float value) {
         dataTag.putFloat(uuid, value);
     }

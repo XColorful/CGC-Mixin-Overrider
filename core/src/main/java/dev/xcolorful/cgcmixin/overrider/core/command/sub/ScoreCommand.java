@@ -30,8 +30,6 @@ public final class ScoreCommand {
     private ScoreCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("score")
                 .then(Commands.literal("string")
@@ -56,8 +54,6 @@ public final class ScoreCommand {
                         .then(unsetNode(DataType.FLOAT)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static <T, S extends ScoreData<T>> LiteralArgumentBuilder<CommandSourceStack> createNode(DataType<T, S> type) {
         return Commands.literal("create")
                 .then(Commands.argument("name", CommandArgument._string())
@@ -73,8 +69,6 @@ public final class ScoreCommand {
                         }));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static <T, S extends ScoreData<T>> LiteralArgumentBuilder<CommandSourceStack> removeNode(DataType<T, S> type) {
         return Commands.literal("remove")
                 .then(Commands.argument("name", CommandArgument._string())
@@ -90,8 +84,6 @@ public final class ScoreCommand {
                         }));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static <T, S extends ScoreData<T>> LiteralArgumentBuilder<CommandSourceStack> getNode(
             DataType<T, S> type, Function<T, String> formatter) {
         return Commands.literal("get")
@@ -112,8 +104,6 @@ public final class ScoreCommand {
                                 })));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static <T, S extends ScoreData<T>> LiteralArgumentBuilder<CommandSourceStack> unsetNode(DataType<T, S> type) {
         return Commands.literal("unset")
                 .then(Commands.argument("name", CommandArgument._string())
@@ -133,8 +123,6 @@ public final class ScoreCommand {
                                 })));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int setString(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         String name = CommandArgument.getString(context, "name");
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
@@ -150,8 +138,6 @@ public final class ScoreCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int setFloat(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         String name = CommandArgument.getString(context, "name");
         ServerPlayer player = CommandArgument.getPlayer(context, "player");

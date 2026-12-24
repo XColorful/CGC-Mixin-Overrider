@@ -11,8 +11,6 @@ public final class _S2CMessageStopShake {
     private _S2CMessageStopShake() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply() {
         ShakeManager.stopTriggeredShakes();
     }

@@ -34,8 +34,6 @@ public final class DynamicSoundCommand {
     private DynamicSoundCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         var playMono = Commands.argument("mono", CommandArgument._bool()).executes(DynamicSoundCommand::play);
         var playPitch = Commands.argument("pitch", CommandArgument._float(0.01f, 10.0f))
@@ -59,8 +57,6 @@ public final class DynamicSoundCommand {
         return Commands.literal("sound").then(play).then(stop);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int play(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         String group = CommandArgument.getString(context, "group");
@@ -86,8 +82,6 @@ public final class DynamicSoundCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int stop(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         String group = CommandArgument.getString(context, "group");
@@ -99,8 +93,6 @@ public final class DynamicSoundCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasArgument(CommandContext<CommandSourceStack> context, String name) {
         return context.getNodes().stream().anyMatch(node -> node.getNode().getName().equals(name));
     }

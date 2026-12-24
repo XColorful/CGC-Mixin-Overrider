@@ -27,8 +27,6 @@ public final class SurfaceCubeRenderer {
     /**
      * @return true 表示已完整替代原 {@code compile} 流程（调用方应 cancel）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean compile(BedrockPolygon[] polygons,
                                   Map<BedrockPolygon, SurfaceFace> faces,
                                   PoseStack.Pose pose,

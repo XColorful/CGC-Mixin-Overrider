@@ -59,8 +59,6 @@ public final class SkillPlayerTracker {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onPlayerLoggedIn(ServerPlayer player) {
         State state = new State(player);
         STATES.put(player.getUUID(), state);
@@ -78,16 +76,12 @@ public final class SkillPlayerTracker {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onPlayerLoggedOut(ServerPlayer player) {
         STATES.remove(player.getUUID());
         ATTACHMENT_SNAPSHOTS.remove(player.getUUID());
         SkillManager.onPlayerLoggedOut(player);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void resetPlayer(ServerPlayer player) {
         STATES.put(player.getUUID(), new State(player));
         ATTACHMENT_SNAPSHOTS.remove(player.getUUID());
@@ -95,15 +89,11 @@ public final class SkillPlayerTracker {
         SkillManager.resetPlayer(player);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         STATES.clear();
         ATTACHMENT_SNAPSHOTS.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onPlayerTick(ServerPlayer player) {
         State state = STATES.computeIfAbsent(player.getUUID(), key -> new State(player));
         ILivingShooter shooter = ILivingShooterGetter.cgc$fromLivingEntity(player);
@@ -179,8 +169,6 @@ public final class SkillPlayerTracker {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onAimEvent(ServerPlayer player, boolean aiming) {
         State state = STATES.computeIfAbsent(player.getUUID(), key -> new State(player));
         if (aiming) {
@@ -268,8 +256,6 @@ public final class SkillPlayerTracker {
         return ItemStack.isSameItemSameTags(first, second);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void snapshotAttachments(ServerPlayer player) {
         Map<String, String> snapshot = new LinkedHashMapWrapper().map;
         for (var category : dev.xcolorful.customgun.core.api.item.attachment.AttachmentCategory.values()) {
@@ -288,8 +274,6 @@ public final class SkillPlayerTracker {
         ATTACHMENT_SNAPSHOTS.put(player.getUUID(), snapshot);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onAttachmentCacheEvent(ServerPlayer player) {
         Map<String, String> previous = ATTACHMENT_SNAPSHOTS.get(player.getUUID());
         Map<String, String> current = new java.util.LinkedHashMap<>();

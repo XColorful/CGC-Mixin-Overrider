@@ -23,8 +23,6 @@ public final class BukkitForge {
         bridge = newBridge;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable
     public static Entity bukkitToForge(@Nullable Object bukkitEntity) {
         IBukkitBridge current = bridge;
@@ -32,8 +30,6 @@ public final class BukkitForge {
         return current.bukkitToForge(bukkitEntity);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable
     public static Object forgeToBukkit(@Nullable Entity forgeEntity) {
         IBukkitBridge current = bridge;
@@ -41,8 +37,6 @@ public final class BukkitForge {
         return current.forgeToBukkit(forgeEntity);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasPermission(@Nullable Player player, @Nullable String permission) {
         IBukkitBridge current = bridge;
         if (current == null || player == null || permission == null || !BukkitHelper.hasBukkit()) return false;

@@ -122,48 +122,34 @@ public final class MissileManager {
 
     // --------Player locking tick / API--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     static PlayerState getPlayerState(ServerPlayer player) {
         return PLAYER_STATES.computeIfAbsent(player.getUUID(), ignored -> new PlayerState());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Entity getLockingTarget(ServerPlayer player) {
         PlayerState state = PLAYER_STATES.get(player.getUUID());
         return state == null ? null : state.lockingTarget;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getLockingTime(ServerPlayer player) {
         PlayerState state = PLAYER_STATES.get(player.getUUID());
         return state == null ? 0 : state.lockingTime;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Entity getSkillLockingTarget(ServerPlayer player) {
         PlayerState state = PLAYER_STATES.get(player.getUUID());
         return state == null ? null : state.skillLockingTarget;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Vec3 getSkillLockingPosition(ServerPlayer player) {
         PlayerState state = PLAYER_STATES.get(player.getUUID());
         return state == null ? null : state.skillLockingPos;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setSkillLockingTarget(ServerPlayer player, @Nullable Entity target) {
         getPlayerState(player).skillLockingTarget = target;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setSkillLockingPosition(ServerPlayer player, @Nullable Vec3 position) {
         getPlayerState(player).skillLockingPos = position;
     }
@@ -173,8 +159,6 @@ public final class MissileManager {
      *
      * @return true 表示可以继续生成 TV 导弹；false 表示已有活跃/等待中的 TV 相机，应跳过本次生成
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean beginTvGuidance(ServerPlayer player) {
         if (player == null) {
             return false;
@@ -195,8 +179,6 @@ public final class MissileManager {
     /**
      * F14 Modify(Locking) 支持：直接写入当前锁定目标（不改变锁定计时以外的客户端绑定流程）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setLockingTargetState(ServerPlayer player, @Nullable Entity target) {
         if (player == null) {
             return;
@@ -207,8 +189,6 @@ public final class MissileManager {
     /**
      * F14 Modify(LockingTime) 支持：写入锁定计时。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setLockingTimeState(ServerPlayer player, int lockingTime) {
         if (player == null) {
             return;
@@ -216,8 +196,6 @@ public final class MissileManager {
         getPlayerState(player).lockingTime = Math.max(0, lockingTime);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void storeScriptLockingTarget(ServerPlayer player, @Nullable Entity target) {
         getPlayerState(player).scriptStoredTarget = target;
     }
@@ -227,8 +205,6 @@ public final class MissileManager {
      *
      * @return true 表示索引有效并已写入；false 表示导弹为空或索引越界
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean setBulletFlightProfileType(@Nullable Entity missile, int index) {
         if (missile == null) {
             return false;
@@ -244,8 +220,6 @@ public final class MissileManager {
     /**
      * F14/F13 表达式变量 BulletFlightProfileType：读取导弹当前运行时飞行剖面索引，未知返回 -1。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getBulletFlightProfileType(@Nullable Entity missile) {
         if (missile == null) {
             return -1;
@@ -257,32 +231,22 @@ public final class MissileManager {
         return state.flightProfileType.ordinal();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setLockingTargetBuffer(ServerPlayer player, @Nullable Entity target) {
         getPlayerState(player).lockingTargetBuffer = target;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Entity getPlayerLockingTarget(ServerPlayer player) {
         return LockingTargetResolver.resolve(player, LockingTargetResolver.Mode.SIMPLE, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Entity getPlayerLockingTarget(ServerPlayer player, boolean bypassAiming) {
         return LockingTargetResolver.resolve(player, LockingTargetResolver.Mode.SIMPLE, !bypassAiming);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable BulletExtraHolder getMainHandBulletExtras(ServerPlayer player) {
         return getGunBulletExtras(player.getMainHandItem());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable BulletExtraHolder getGunBulletExtras(ItemStack gunItem) {
         if (gunItem.isEmpty() || IGunGetter.fromItemStack(gunItem) == null) {
             return null;
@@ -298,8 +262,6 @@ public final class MissileManager {
         return Extras.getBulletExtras(bulletData);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isMainHandMissileGun(ServerPlayer player) {
         BulletExtraHolder extras = getMainHandBulletExtras(player);
         return extras != null && extras.missileData().isMissile();
@@ -308,8 +270,6 @@ public final class MissileManager {
     /**
      * 服务端玩家 tick：更新锁定目标、锁定时间、必须锁定动作锁与客户端绑定状态。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onPlayerTick(ServerPlayer player) {
         PlayerState state = getPlayerState(player);
         BulletExtraHolder extras = getMainHandBulletExtras(player);
@@ -337,8 +297,6 @@ public final class MissileManager {
         updateClientLockingStatus(player, state, extras, missileData);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void updatePlayerTarget(ServerPlayer player, PlayerState state, MissileData missileData) {
         if (state.lockingTarget != null) {
             if (!isInLockingAngle(player, state.lockingTarget, missileData)) {
@@ -370,8 +328,6 @@ public final class MissileManager {
         state.lockingRemainingTime = 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void setLockingTarget(PlayerState state, @Nullable Entity newTarget) {
         Entity oldTarget = state.lockingTarget;
         if (oldTarget != newTarget) {
@@ -384,8 +340,6 @@ public final class MissileManager {
         state.lockingTarget = newTarget;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void updateFireStatus(ServerPlayer player, PlayerState state, @Nullable MissileData missileData) {
         boolean shouldLock = false;
         if (missileData != null && missileData.isMissile()) {
@@ -420,8 +374,6 @@ public final class MissileManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void updateClientLockingStatus(ServerPlayer player, PlayerState state,
                                                   BulletExtraHolder extras, MissileData missileData) {
         if (missileData.isSimpleLocking() || GunExtrasNbt.getEnforcingSimpleLocking(player.getMainHandItem())) {
@@ -445,8 +397,6 @@ public final class MissileManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isAiming(ServerPlayer player) {
         ShooterProperty property = ILivingShooterGetter.cgc$fromLivingEntity(player).cgc$getShooterProperty();
         return property != null && property.isAiming;
@@ -458,8 +408,6 @@ public final class MissileManager {
      * CGC {@code GunFireEvent} 处理：必须锁定校验、取消已存在 TV 引导时的重复射击、
      * 记录锁定目标缓冲并为本次射击创建 TV/无人机相机状态。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onGunFire(ServerPlayer player, ItemStack gunItem, GunFireEvent event) {
         if (ActionLockManager.shouldCancel(player, ActionLockAction.MISSILE_FIRE)) {
             event.setCanceled(true);
@@ -507,8 +455,6 @@ public final class MissileManager {
      *
      * @return 是否取消了本次 {@code physicTick}（近炸引信起爆并丢弃导弹时为 true）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean onMissilePhysicTickHead(IProjectileProcessRuntime.TickContext tickContext,
                                                   IGunProjectile iGunProjectile, Entity gunProjectile) {
         if (!tickContext.logicalSide.isServer()) {
@@ -557,8 +503,6 @@ public final class MissileManager {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void initMissileState(ServerPlayer owner, Entity gunProjectile,
                                          BulletExtraHolder extras, MissileData missileData,
                                          MissileRuntimeState state) {
@@ -579,8 +523,6 @@ public final class MissileManager {
         playerState.lockingTargetBuffer = null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean handleRemoteCameraGuidance(ServerPlayer owner, Entity gunProjectile,
                                                       BulletExtraHolder extras, MissileData missileData,
                                                       MissileRuntimeState state, @Nullable CameraData cameraData) {
@@ -637,8 +579,6 @@ public final class MissileManager {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean handleLockingGuidance(ServerPlayer owner, Entity gunProjectile,
                                                  IGunProjectile iGunProjectile, BulletExtraHolder extras,
                                                  MissileData missileData, MissileRuntimeState state) {
@@ -692,8 +632,6 @@ public final class MissileManager {
         return finishLockingTick(owner, gunProjectile, iGunProjectile, extras, missileData, state);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean finishLockingTick(ServerPlayer owner, Entity gunProjectile,
                                              IGunProjectile iGunProjectile, BulletExtraHolder extras,
                                              MissileData missileData, MissileRuntimeState state) {
@@ -791,8 +729,6 @@ public final class MissileManager {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Vec3 handleTopAttack(Entity gunProjectile, Entity target,
                                                   @Nullable Vec3 targetPos, MissileData missileData,
                                                   MissileRuntimeState state) {
@@ -823,8 +759,6 @@ public final class MissileManager {
         return targetPos;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void triggerExplosion(Entity gunProjectile, IGunProjectile iGunProjectile) {
         Vec3 hitPos = gunProjectile.position();
         boolean exploded = _TempExplode.explode(hitPos, iGunProjectile, gunProjectile);
@@ -834,8 +768,6 @@ public final class MissileManager {
         onMissileDiscarded(gunProjectile);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec3 currentGuidedVelocity(Entity gunProjectile, MissileRuntimeState state) {
         if (state.guidedVelocity == null) {
             state.guidedVelocity = gunProjectile.getDeltaMovement();
@@ -848,8 +780,6 @@ public final class MissileManager {
      * 制导速度写入 {@link MissileRuntimeState#guidedVelocity} 并同步到实体 deltaMovement，
      * 再由 CGC 的 physicMove 执行位移。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static void applyPositionGuidance(Entity missile, @Nullable Vec3 target, MissileData missileData,
                                               MissileRuntimeState state, @Nullable Vec3 direction,
                                               boolean isDrone) {
@@ -910,8 +840,6 @@ public final class MissileManager {
         setGuidedVelocity(missile, state, finalVelocity, missileData.maxSpeedPerTick());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void setGuidedVelocity(Entity missile, MissileRuntimeState state, Vec3 velocity,
                                           float maxSpeedPerTick) {
         double maxSpeedSqr = (double) maxSpeedPerTick * (double) maxSpeedPerTick;
@@ -925,8 +853,6 @@ public final class MissileManager {
 
     // --------Camera state / client sync--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void sendCameraSync(ServerPlayer owner, Entity missile, CameraData cameraData,
                                        MissileData missileData, MissileRuntimeState state) {
         Vec3 velocity = currentGuidedVelocity(missile, state);
@@ -952,8 +878,6 @@ public final class MissileManager {
                 relativeHeight, missileData.tvOverlayTexture());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float computeRelativeHeight(Entity missile) {
         BlockPos pos = missile.blockPosition();
         int topY = missile.level().getHeight(Heightmap.Types.WORLD_SURFACE, pos.getX(), pos.getZ());
@@ -963,8 +887,6 @@ public final class MissileManager {
     /**
      * 处理客户端 TV/无人机相机控制消息（网络 ID 1024）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void handleControl(ServerPlayer player, C2SMessageMissileControl message) {
         if (player == null || message == null) {
             return;
@@ -992,8 +914,6 @@ public final class MissileManager {
         cameraData.input = input;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void unbindCamera(ServerPlayer player) {
         if (player == null) {
             return;
@@ -1007,8 +927,6 @@ public final class MissileManager {
     /**
      * 由 F17 远程相机控制消息（UNBIND_CAMERA）通知解绑时调用；不重复调用 stopRemoteCamera。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onRemoteCameraUnbound(ServerPlayer player) {
         if (player == null) {
             return;
@@ -1016,8 +934,6 @@ public final class MissileManager {
         detachCamera(player);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean detachCamera(ServerPlayer player) {
         CameraData cameraData = TV_GUIDANCE_PLAYERS.remove(player.getUUID());
         if (cameraData == null) {
@@ -1029,8 +945,6 @@ public final class MissileManager {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearLocking(ServerPlayer player) {
         PlayerState state = getPlayerState(player);
         state.lockingTarget = null;
@@ -1042,8 +956,6 @@ public final class MissileManager {
         state.scriptStoredTarget = null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String describeCamera(ServerPlayer player) {
         CameraData cameraData = TV_GUIDANCE_PLAYERS.get(player.getUUID());
         if (cameraData == null) {
@@ -1057,8 +969,6 @@ public final class MissileManager {
 
     // --------Lifecycle--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onMissileDiscarded(Entity missile) {
         if (missile == null) {
             return;
@@ -1088,8 +998,6 @@ public final class MissileManager {
         CameraViewStateManager.stopRemoteCamera(owner, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void discardPlayer(ServerPlayer player) {
         if (player == null) {
             return;
@@ -1098,8 +1006,6 @@ public final class MissileManager {
         PLAYER_STATES.remove(player.getUUID());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearPlayer(ServerPlayer player) {
         if (player == null) {
             return;
@@ -1108,8 +1014,6 @@ public final class MissileManager {
         PLAYER_STATES.remove(player.getUUID());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         STATES.clear();
         TV_GUIDANCE_PLAYERS.clear();
@@ -1118,8 +1022,6 @@ public final class MissileManager {
 
     // --------Geometry / visibility helpers--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean matchesTargetable(MissileData missileData, ServerPlayer player, Entity entity) {
         List<String> types = missileData.targetableEntityTypes();
         if (types == null || types.isEmpty()) {
@@ -1145,8 +1047,6 @@ public final class MissileManager {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean matchesEntityType(Entity entity, String line) {
         boolean tag = line.startsWith("#");
         var id = ResourceLocation.tryParse(tag ? line.substring(1) : line);
@@ -1161,8 +1061,6 @@ public final class MissileManager {
         return type != null && entity.getType() == type;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isOffTheGround(Entity entity) {
         Level level = entity.level();
         BlockPos base = entity.blockPosition();
@@ -1174,8 +1072,6 @@ public final class MissileManager {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Entity resolveDragonPart(Entity entity) {
         if (entity instanceof EnderDragonPart part && part.parentMob != null) {
             return part.parentMob;
@@ -1183,8 +1079,6 @@ public final class MissileManager {
         return entity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Vec3 centerOf(Entity entity) {
         if (entity instanceof IGunProjectile) {
             return entity.position();
@@ -1192,8 +1086,6 @@ public final class MissileManager {
         return entity.getBoundingBox().getCenter();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec3 fixedLookAngle(Entity entity) {
         if (entity instanceof IGunProjectile) {
             return MissileMath.fixedLookAngle(entity.getXRot(), entity.getYRot());
@@ -1201,8 +1093,6 @@ public final class MissileManager {
         return entity.getLookAngle();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isInLockingAngle(ServerPlayer player, Entity target, MissileData missileData) {
         if (target.level() != player.level() || target.isRemoved()) {
             return false;
@@ -1215,8 +1105,6 @@ public final class MissileManager {
         return canSee(player, target, missileData.maxLockingDistance());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isOutOfMaxGuidanceAngle(Entity missile, Entity target, MissileData missileData) {
         if (target.level() != missile.level() || target.isRemoved()) {
             return true;
@@ -1226,8 +1114,6 @@ public final class MissileManager {
         return angle > MissileMath.degToRad(missileData.maxOffAxisAngleOnGuidance());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isOutOfMaxGuidanceAngle(Entity missile, Vec3 targetPos, MissileData missileData) {
         Vec3 vecToTarget = targetPos.subtract(centerOf(missile));
         double angle = MissileMath.angleBetweenRad(fixedLookAngle(missile), vecToTarget);
@@ -1237,8 +1123,6 @@ public final class MissileManager {
         return !canSee(missile, targetPos, missileData.maxLockingDistance());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isRayIntersectingSphere(Vec3 rayOrigin, Vec3 rayEnd, Vec3 sphereCenter,
                                                    double sphereRadius) {
         Vec3 rayDelta = rayEnd.subtract(rayOrigin);
@@ -1254,8 +1138,6 @@ public final class MissileManager {
         return discriminant >= 0.0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isBoundingBoxOccludedBySphere(Vec3 sourcePos, Entity targetEntity,
                                                          Vec3 sphereCenter, double sphereRadius) {
         AABB box = targetEntity.getBoundingBox();
@@ -1277,8 +1159,6 @@ public final class MissileManager {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean canSee(Entity viewer, Entity target, double maxDistance) {
         if (viewer.level() != target.level()) {
             return false;
@@ -1292,8 +1172,6 @@ public final class MissileManager {
                 ClipContext.Fluid.NONE, viewer)).getType() == HitResult.Type.MISS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean canSee(Entity viewer, Vec3 position, double maxDistance) {
         Vec3 start = centerOf(viewer);
         if (start.distanceToSqr(position) > maxDistance * maxDistance) {
@@ -1303,8 +1181,6 @@ public final class MissileManager {
                 ClipContext.Fluid.NONE, viewer)).getType() == HitResult.Type.MISS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Entity findTargetInLineOfSight(Entity viewer, double maxDistance,
                                                             @Nullable Predicate<Entity> predicate) {
         Vec3 startVec = viewer.getEyePosition();
@@ -1320,8 +1196,6 @@ public final class MissileManager {
         return hit == null ? null : hit.getEntity();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<Entity> getEntitiesInConeFromCenter(Entity sourceEntity, double coneRadius,
                                                             double coneAngleDeg) {
         List<Entity> result = new ArrayList<>();
@@ -1348,8 +1222,6 @@ public final class MissileManager {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static HitResult taczPick(ServerPlayer player, double maxDistance) {
         Vec3 start = player.getEyePosition();
         Vec3 end = start.add(player.getLookAngle().scale(maxDistance));
@@ -1359,8 +1231,6 @@ public final class MissileManager {
 
     // --------State helpers--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static MissileRuntimeState getOrCreateState(Entity missile) {
         synchronized (STATES) {
             MissileRuntimeState state = STATES.get(missile);
@@ -1372,8 +1242,6 @@ public final class MissileManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static long currentTick(ServerPlayer player) {
         MinecraftServer server = player.server;
         return server == null ? 0L : server.getTickCount();

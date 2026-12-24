@@ -29,8 +29,6 @@ public abstract class ShellRenderMixin {
     @Final
     private GunModelObject gunModelObject;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "render",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/resource/data/data/GunData;getAmmoLocation()Lnet/minecraft/resources/ResourceLocation;"),

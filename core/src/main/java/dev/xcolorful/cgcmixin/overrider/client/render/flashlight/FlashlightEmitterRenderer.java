@@ -40,8 +40,6 @@ public final class FlashlightEmitterRenderer {
     private FlashlightEmitterRenderer() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void render(PoseStack poseStack,
                               ItemDisplayContext transformType,
                               FlashlightData data,
@@ -91,8 +89,6 @@ public final class FlashlightEmitterRenderer {
     /**
      * 将局部空间的光锥顶点/方向经当前视图矩阵逆变换回世界空间，与当前视锥求交。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isConeVisible(Matrix4f localPose, float range, float angle) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.gameRenderer == null) {
@@ -117,8 +113,6 @@ public final class FlashlightEmitterRenderer {
         return views == null || views.affects(worldOrigin, direction, range, angle);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void drawLamp(VertexConsumer consumer, Matrix4f pose, float alpha) {
         if (alpha <= 0.0f) {
             return;
@@ -143,8 +137,6 @@ public final class FlashlightEmitterRenderer {
                 r, g, b, alphaInt);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void quad(VertexConsumer consumer, Matrix4f pose,
                              float ax, float ay, float az,
                              float bx, float by, float bz,
@@ -157,8 +149,6 @@ public final class FlashlightEmitterRenderer {
         vertex(consumer, pose, dx, dy, dz, r, g, b, alpha, 0.0f, 1.0f);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void drawCone(VertexConsumer consumer, Matrix4f pose,
                                  float length, float angleDegrees, float baseAlpha) {
         if (baseAlpha <= 0.0f) {
@@ -212,14 +202,10 @@ public final class FlashlightEmitterRenderer {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clampAlpha(float alpha) {
         return Math.max(0, Math.min(255, (int) (alpha * 255.0f)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void vertex(VertexConsumer consumer, Matrix4f pose,
                                float x, float y, float z,
                                int r, int g, int b, int a,
@@ -235,8 +221,6 @@ public final class FlashlightEmitterRenderer {
     /**
      * 第三人称/其他视角下把灯头投影到屏幕，排队给 {@link FlashlightGlareOverlay} 绘制。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static void submitGlare(Matrix4f localPose, float range, float angle, float intensity) {
         Matrix4f view = new Matrix4f(RenderSystem.getModelViewMatrix()).mul(localPose);
         Vector3f center = view.transformPosition(new Vector3f());

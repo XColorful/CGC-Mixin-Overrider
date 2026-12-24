@@ -37,8 +37,6 @@ import java.util.function.Supplier;
 @Mixin(value = _DefaultGunFire.class, remap = false)
 public abstract class DefaultGunFireMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "doGunFire", at = @At("HEAD"), cancellable = true, remap = false)
     private static void cgcmoverrider$blockBrokenGun(IGunAttackRuntime.GunFirePropertyCache context,
                                                      IGun iGun, ItemStack gunItem,
@@ -51,8 +49,6 @@ public abstract class DefaultGunFireMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "_getGunFireContext", at = @At("RETURN"), remap = false)
     private static void cgcmoverrider$applyExtraAmmo(@Nullable ShooterProperty shooterProperty,
                                                      IGun iGun, ItemStack gunItem,

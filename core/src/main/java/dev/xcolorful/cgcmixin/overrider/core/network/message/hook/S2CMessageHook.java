@@ -21,8 +21,6 @@ import java.util.function.Consumer;
 public record S2CMessageHook(HookInstance hook) implements IMessage<S2CMessageHook> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         HookData data = this.hook.data();
         buffer.writeInt(this.hook.type().ordinal());
@@ -44,8 +42,6 @@ public record S2CMessageHook(HookInstance hook) implements IMessage<S2CMessageHo
         buffer.writeFloat(data.accelerationPerTick());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageHook decode(FriendlyByteBuf buffer) {
         HookInstance.Type[] hookTypes = HookInstance.Type.values();
         int typeOrdinal = buffer.readInt();
@@ -74,8 +70,6 @@ public record S2CMessageHook(HookInstance hook) implements IMessage<S2CMessageHo
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageHook message = this;

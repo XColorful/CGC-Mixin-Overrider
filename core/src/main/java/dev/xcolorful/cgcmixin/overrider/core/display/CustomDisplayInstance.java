@@ -34,26 +34,18 @@ public final class CustomDisplayInstance {
         this.onDeath = spec.onDeath();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public CustomDisplayEntity getEntity() {
         return this.entity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Entity getTarget() {
         return this.target;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public CustomDisplaySpec getSpec() {
         return this.spec;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void tick() {
         int life = this.spec.life();
         if (life >= 0 && this.entity.tickCount > life) {
@@ -61,8 +53,6 @@ public final class CustomDisplayInstance {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void onDeath() {
         if (this.triggeredOnDeath) {
             return;
@@ -74,8 +64,6 @@ public final class CustomDisplayInstance {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Boolean isBroadcastTo(ServerPlayer player) {
         if (this.viewers == null) {
             return null;

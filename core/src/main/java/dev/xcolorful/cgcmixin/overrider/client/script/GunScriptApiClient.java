@@ -27,8 +27,6 @@ public final class GunScriptApiClient {
     private GunScriptApiClient() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         GunScriptApiCommon.setClientDelegate(new Delegate());
     }
@@ -38,8 +36,6 @@ public final class GunScriptApiClient {
     private static final class Delegate implements GunScriptApiCommon.ClientDelegate {
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getPlayerScoreInt(LivingEntity player, String name) {
             if (player != Minecraft.getInstance().player) {
                 return 0;
@@ -50,15 +46,11 @@ public final class GunScriptApiClient {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public float getPlayerScoreFloat(LivingEntity player, String name) {
             return getPlayerScoreInt(player, name);
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public String getPlayerScoreString(LivingEntity player, String name) {
             if (player != Minecraft.getInstance().player) {
                 return "";
@@ -69,50 +61,36 @@ public final class GunScriptApiClient {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void refreshVariable(LivingEntity player, String variable) {
             // F13 客户端变量缓存刷新入口
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void refreshAllVariable(LivingEntity player) {
             // F13 客户端变量缓存刷新入口
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getWindowWidth() {
             return Minecraft.getInstance().getWindow().getWidth();
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getWindowHeight() {
             return Minecraft.getInstance().getWindow().getHeight();
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getGuiScaledWidth() {
             return Minecraft.getInstance().getWindow().getGuiScaledWidth();
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getGuiScaledHeight() {
             return Minecraft.getInstance().getWindow().getGuiScaledHeight();
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public double getGuiScale() {
             return Minecraft.getInstance().getWindow().getGuiScale();
         }

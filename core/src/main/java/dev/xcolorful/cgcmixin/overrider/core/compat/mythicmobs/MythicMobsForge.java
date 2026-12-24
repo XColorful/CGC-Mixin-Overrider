@@ -24,8 +24,6 @@ public final class MythicMobsForge {
         backend = newBackend;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isUsable() {
         IMythicMobsBackend current = backend;
         return current != null && current.isUsable();
@@ -34,8 +32,6 @@ public final class MythicMobsForge {
     /**
      * 通过 MythicMobs API 触发指定技能；触发成功返回 true，插件不可用、技能不存在或调用失败返回 false。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean callSkill(@Nullable String skillName, @Nullable Entity caster, @Nullable Entity trigger,
                                     @Nullable Map<String, String> parameters) {
         IMythicMobsBackend current = backend;

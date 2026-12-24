@@ -17,20 +17,14 @@ import java.util.function.Consumer;
 public record S2CMessageStopShake() implements IMessage<S2CMessageStopShake> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageStopShake decode(FriendlyByteBuf buffer) {
         return new S2CMessageStopShake();
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             handler.accept(_S2CMessageStopShake::apply);

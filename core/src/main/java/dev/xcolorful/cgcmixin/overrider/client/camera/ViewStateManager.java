@@ -28,8 +28,6 @@ public final class ViewStateManager {
     private ViewStateManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onRenderLevelStage(IRenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStage.AFTER_ENTITIES || SurfaceRenderer.isWorldPass()) {
             return;
@@ -66,15 +64,11 @@ public final class ViewStateManager {
                 sequence));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         lastSampleTick = Integer.MIN_VALUE;
         sequence = 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void invalidateSample() {
         lastSampleTick = Integer.MIN_VALUE;
     }

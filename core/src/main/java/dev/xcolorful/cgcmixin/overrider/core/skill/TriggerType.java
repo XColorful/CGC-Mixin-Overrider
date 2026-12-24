@@ -134,26 +134,18 @@ public enum TriggerType {
         this.subTypes = subTypes == null ? null : Collections.unmodifiableList(subTypes);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isReversible() {
         return this.reversible;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable List<TriggerType> getSubTypes() {
         return this.subTypes;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<TriggerType> getSuperTypes() {
         return SUPER_TYPES.getOrDefault(this, List.of());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable TriggerType fromString(@Nullable String name) {
         if (name == null) {
             return null;

@@ -72,20 +72,14 @@ public final class Variables {
     private Variables() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register(String name, VariableGetter getter) {
         VARIABLES.put(name.toLowerCase(Locale.ROOT), getter);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean has(String name) {
         return name != null && VARIABLES.containsKey(name.toLowerCase(Locale.ROOT));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionValue get(String name, SkillContext context, @Nullable Entity target) {
         if (name == null || context == null) {
             return ExpressionValue.nullValue();
@@ -101,8 +95,6 @@ public final class Variables {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void registerAll() {
         register("Damage", (context, target) -> ExpressionValue.of(context.getDamageAmount()));
         register("HitPos", (context, target) -> {
@@ -242,8 +234,6 @@ public final class Variables {
         registerBulletVariables();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void registerModifierVariables() {
         register("RPMModifier", (context, target) -> gunModifierValue(context, target, 1.0,
                 (shooter, gunItem) -> GunExtrasNbt.getRpmModifier(shooter, gunItem)));
@@ -308,8 +298,6 @@ public final class Variables {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void registerBulletVariables() {
         register("RequestedAmmoId", AmmoVariables::requestedAmmoId);
         register("BulletAmmoId", AmmoVariables::bulletAmmoId);
@@ -511,20 +499,14 @@ public final class Variables {
                 ExpressionValue.of(context.getSignal() == null ? -1 : SignalManager.getSignalLife(context.getSignal())));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ExpressionValue emptyArray() {
         return ExpressionValue.arrayOf(java.util.List.of());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Entity resolveEntity(SkillContext context, @Nullable Entity target) {
         return target != null ? target : context.getSelf();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ItemStack mainHand(SkillContext context, @Nullable Entity target) {
         Entity entity = resolveEntity(context, target);
         return entity instanceof LivingEntity living ? living.getMainHandItem() : ItemStack.EMPTY;
@@ -537,8 +519,6 @@ public final class Variables {
         float get(@Nullable LivingEntity shooter, ItemStack gunItem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ExpressionValue gunModifierValue(SkillContext context, @Nullable Entity target,
                                                     double missingValue, GunModifierGetter getter) {
         Entity entity = resolveEntity(context, target);
@@ -559,8 +539,6 @@ public final class Variables {
         float get(IGunProjectile projectile, Entity bullet);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ExpressionValue bulletFloat(SkillContext context, BulletFloatGetter getter) {
         Entity bullet = context.getBullet();
         IGunProjectile projectile = IGunProjectileGetter.fromEntity(bullet);
@@ -570,8 +548,6 @@ public final class Variables {
         return ExpressionValue.of(getter.get(projectile, bullet));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable _ExplosionData bulletExplosion(SkillContext context) {
         Entity bullet = context.getBullet();
         IGunProjectile projectile = IGunProjectileGetter.fromEntity(bullet);

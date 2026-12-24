@@ -22,8 +22,6 @@ public record S2CMessageForceRotation(float startYaw, float startPitch, float ta
         implements IMessage<S2CMessageForceRotation> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeFloat(this.startYaw);
         buffer.writeFloat(this.startPitch);
@@ -32,8 +30,6 @@ public record S2CMessageForceRotation(float startYaw, float startPitch, float ta
         buffer.writeVarInt(Math.max(0, this.durationTicks));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageForceRotation decode(FriendlyByteBuf buffer) {
         float startYaw = buffer.readFloat();
         float startPitch = buffer.readFloat();
@@ -44,8 +40,6 @@ public record S2CMessageForceRotation(float startYaw, float startPitch, float ta
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageForceRotation message = this;

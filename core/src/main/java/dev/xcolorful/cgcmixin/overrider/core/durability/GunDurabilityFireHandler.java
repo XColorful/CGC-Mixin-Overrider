@@ -22,22 +22,16 @@ public final class GunDurabilityFireHandler implements ICustomEventHandler {
     private GunDurabilityFireHandler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static GunDurabilityFireHandler get() {
         return INSTANCE;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-durability-fire";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         switch (eventType) {
             case SHOOTER_FIRE_EVENT -> {

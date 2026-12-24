@@ -27,8 +27,6 @@ public record S2CMessageShake(
 ) implements IMessage<S2CMessageShake> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeFloat(this.amplitudeYRot);
         buffer.writeFloat(this.amplitudeXRot);
@@ -46,8 +44,6 @@ public record S2CMessageShake(
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageShake decode(FriendlyByteBuf buffer) {
         float amplitudeYRot = buffer.readFloat();
         float amplitudeXRot = buffer.readFloat();
@@ -62,8 +58,6 @@ public record S2CMessageShake(
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageShake message = this;

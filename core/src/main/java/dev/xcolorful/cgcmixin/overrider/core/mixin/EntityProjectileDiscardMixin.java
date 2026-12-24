@@ -19,8 +19,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Entity.class)
 public abstract class EntityProjectileDiscardMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "remove", at = @At("HEAD"))
     private void cgcmoverrider$onRemove(Entity.RemovalReason reason, CallbackInfo ci) {
         Entity self = (Entity) (Object) this;

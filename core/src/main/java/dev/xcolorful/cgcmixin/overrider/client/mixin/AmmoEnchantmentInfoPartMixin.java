@@ -21,16 +21,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = AmmoEnchantmentInfoPart.class, remap = false)
 public abstract class AmmoEnchantmentInfoPartMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "build(Ldev/xcolorful/customgun/client/gui/tooltip/ammo/ClientAmmoTooltip$Context;Lnet/minecraft/client/gui/Font;)V",
             at = @At("TAIL"), remap = false)
     private void cgcmoverrider$buildAmmoInfo(ClientAmmoTooltip.Context context, Font font, CallbackInfo ci) {
         TooltipExtensionHelper.buildAmmoEnchantmentInfo(context, font);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "measureHeight(Ldev/xcolorful/customgun/client/gui/tooltip/ammo/ClientAmmoTooltip$Context;)I",
             at = @At("RETURN"), cancellable = true, remap = false)
     private void cgcmoverrider$measureAmmoInfo(ClientAmmoTooltip.Context context,

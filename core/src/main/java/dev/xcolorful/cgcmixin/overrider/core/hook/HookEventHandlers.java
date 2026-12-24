@@ -17,8 +17,6 @@ public final class HookEventHandlers {
     private HookEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(ICustomEventRegister register) {
         HookProjectileEventHandler handler = HookProjectileEventHandler.get();
         register.register(handler, CustomEventType.PROJECTILE_HIT_ENTITY_EVENT, EventPriority.HIGHEST, false);

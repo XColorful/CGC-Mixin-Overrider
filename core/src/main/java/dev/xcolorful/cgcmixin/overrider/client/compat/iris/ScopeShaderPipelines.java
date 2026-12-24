@@ -17,26 +17,18 @@ public final class ScopeShaderPipelines {
     private ScopeShaderPipelines() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasShaderResources() {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isAvailable() {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isLightweightScope() {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String unavailableReason() {
         return "Scope post-process shader pipelines are unavailable: no scope shader/post-process assets are bundled "
                 + "(F32 constraint); F23 uses the HUD tint overlay instead; "

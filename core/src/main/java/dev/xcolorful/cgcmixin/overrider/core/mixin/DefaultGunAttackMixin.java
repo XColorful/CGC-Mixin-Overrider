@@ -32,8 +32,6 @@ public abstract class DefaultGunAttackMixin {
         throw new AssertionError();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "_doMelee",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/gun/attack/_DefaultGunAttack;_doPerLivingHurt(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;FFLjava/util/List;)V"),

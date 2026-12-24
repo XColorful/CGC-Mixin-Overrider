@@ -61,8 +61,6 @@ public final class ForgeClientOverriderEvents {
     private ForgeClientOverriderEvents() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         PlayerExtrasClient.reset();
@@ -99,15 +97,11 @@ public final class ForgeClientOverriderEvents {
         SurfaceClient.onLogout();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onScreenRenderPost(ScreenEvent.Render.Post event) {
         ItemPreviewManager.onScreenRenderPost(event.getScreen(), event.getGuiGraphics());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onScreenOpening(ScreenEvent.Opening event) {
         if (event.getNewScreen() instanceof InventoryScreen
@@ -121,8 +115,6 @@ public final class ForgeClientOverriderEvents {
      * {@code enableRenderFunc} 关闭时提示进阶渲染不可用；开启 {@code enableModsCompatibilityCheck}
      * 时检测已知不兼容的 TaCZ Tweaks v3（CGC 无上游版本探测工具，按 modid + 主版本号判断）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
         LocalPlayer player = event.getPlayer();
@@ -140,8 +132,6 @@ public final class ForgeClientOverriderEvents {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isTacztweaksV3OrNewer() {
         return ModList.get().getModContainerById("tacztweaks")
                 .map(container -> container.getModInfo().getVersion().toString())
@@ -150,8 +140,6 @@ public final class ForgeClientOverriderEvents {
                 .orElse(false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int parseMajorVersion(String version) {
         Matcher matcher = Pattern.compile("(\\d+)").matcher(version);
         if (!matcher.find()) {

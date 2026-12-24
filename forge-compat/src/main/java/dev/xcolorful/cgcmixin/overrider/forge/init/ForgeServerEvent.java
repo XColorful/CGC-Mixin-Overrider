@@ -48,8 +48,6 @@ public final class ForgeServerEvent {
     private ForgeServerEvent() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
         SkillReloadResult result = SkillReloadCoordinator.onServerStarted();
@@ -70,8 +68,6 @@ public final class ForgeServerEvent {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
@@ -88,8 +84,6 @@ public final class ForgeServerEvent {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onServerStopping(ServerStoppingEvent event) {
         SignalManager.clear();

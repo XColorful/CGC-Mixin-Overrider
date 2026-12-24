@@ -23,8 +23,6 @@ public record S2CMessageTVOverlay(boolean active, float yaw, float speed, float 
         implements IMessage<S2CMessageTVOverlay> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeBoolean(this.active);
         buffer.writeFloat(this.yaw);
@@ -37,8 +35,6 @@ public record S2CMessageTVOverlay(boolean active, float yaw, float speed, float 
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageTVOverlay decode(FriendlyByteBuf buffer) {
         boolean active = buffer.readBoolean();
         float yaw = buffer.readFloat();
@@ -50,8 +46,6 @@ public record S2CMessageTVOverlay(boolean active, float yaw, float speed, float 
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageTVOverlay message = this;

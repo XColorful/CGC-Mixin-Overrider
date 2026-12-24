@@ -20,8 +20,6 @@ public record Shield(
         int extraDurabilityDamageOnBlocked
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Shield parse(@Nullable JsonObject raw, String context) {
         JsonObject object = raw == null ? new JsonObject() : raw;
         return new Shield(

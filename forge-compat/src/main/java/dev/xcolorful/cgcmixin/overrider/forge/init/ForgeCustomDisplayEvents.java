@@ -21,8 +21,6 @@ public final class ForgeCustomDisplayEvents {
     private ForgeCustomDisplayEvents() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
         event.put(CustomDisplayEntities.CUSTOM_DISPLAY.get(), CustomDisplayEntity.createAttributes().build());

@@ -22,8 +22,6 @@ import java.util.List;
 @Mixin(value = GunTab.class, remap = false)
 public abstract class GunTabMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "buildGunItems", at = @At("RETURN"), remap = false)
     private static void cgcmoverrider$filterMisc(GunCategory gunCategory,
                                                  CallbackInfoReturnable<List<ItemStack>> cir) {

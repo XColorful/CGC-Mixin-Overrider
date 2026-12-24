@@ -30,7 +30,6 @@ public class CgcmOverriderForge {
         McSide mcSide = dist.isClient() ? McSide.CLIENT : McSide.DEDICATED_SERVER;
 
         CgcmOverrider.init(mcSide, CgcmOverriderForge.networkAdapter);
-        ForgeOverriderConfig.register(mcSide);
         CustomDisplayEntities.registerAll(FMLJavaModLoadingContext.get().getModEventBus());
         ModInfoProvider.setProvider(new ForgeModInfoProvider());
         OverriderCreativeTabs.registerAll(FMLJavaModLoadingContext.get().getModEventBus());

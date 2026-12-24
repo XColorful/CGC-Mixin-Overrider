@@ -35,14 +35,10 @@ public final class GunDurabilityEvent {
         this.maxDurability = maxDurability;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public DurabilityTriggerType getTriggerType() {
         return this.triggerType;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ItemStack getGunItem() {
         return this.gunItem;
     }
@@ -50,32 +46,22 @@ public final class GunDurabilityEvent {
     /**
      * 事件关联实体：开火扣减时为射手，护盾格挡扣减时为受击者，延迟移除时为目标玩家；可能为 null。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable LivingEntity getEntity() {
         return this.entity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getPreviousDamage() {
         return this.previousDamage;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getNewDamage() {
         return this.newDamage;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getMaxDurability() {
         return this.maxDurability;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getRemainingDurability() {
         return Math.max(0, this.maxDurability - this.newDamage);
     }

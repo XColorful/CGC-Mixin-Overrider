@@ -31,16 +31,12 @@ public final class PackSkillsManager extends SimplePreparableReloadListener<Map<
     private static final PackSkillsManager INSTANCE = new PackSkillsManager();
     private static final String FILE_NAME = "gunpack_skills.json";
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static PackSkillsManager get() {
         return INSTANCE;
     }
     private static final Map<String, Map<ResourceLocation, List<String>>> DATA_MAP = new LinkedHashMap<>();
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected Map<String, Map<ResourceLocation, List<String>>> prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
         Map<String, Map<ResourceLocation, List<String>>> output = new LinkedHashMap<>();
         for (String namespace : resourceManager.getNamespaces()) {
@@ -80,16 +76,12 @@ public final class PackSkillsManager extends SimplePreparableReloadListener<Map<
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void apply(Map<String, Map<ResourceLocation, List<String>>> prepared,
                          ResourceManager resourceManager, ProfilerFiller profiler) {
         DATA_MAP.clear();
         DATA_MAP.putAll(prepared);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<String> getSkills(ResourceLocation gunLocation) {
         if (gunLocation == null) {
             return List.of();
@@ -104,8 +96,6 @@ public final class PackSkillsManager extends SimplePreparableReloadListener<Map<
         return new ArrayList<>(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation listenerLocation() {
         return new ResourceLocation("cgcmoverrider", "pack_skills");
     }

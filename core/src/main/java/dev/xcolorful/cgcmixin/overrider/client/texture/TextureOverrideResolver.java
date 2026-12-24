@@ -31,8 +31,6 @@ public final class TextureOverrideResolver {
     /**
      * 解析物品的静态贴图覆盖；未配置、解析失败或资源不存在时返回 {@code null}。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ResourceLocation resolveStaticOverride(@Nullable ItemStack stack) {
         if (stack == null || stack.isEmpty()) {
             return null;
@@ -47,21 +45,15 @@ public final class TextureOverrideResolver {
     /**
      * 若物品存在有效静态覆盖则返回覆盖贴图，否则返回原贴图。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ResourceLocation resolve(@Nullable ItemStack stack, @Nullable ResourceLocation original) {
         var override = resolveStaticOverride(stack);
         return override != null ? override : original;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearCache() {
         STATIC_OVERRIDES.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Optional<ResourceLocation> parseAndCheck(String key) {
         var location = ResourceLocation.tryParse(key);
         if (location == null) {

@@ -21,8 +21,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = AttachmentBaseInfoPart.class, remap = false)
 public abstract class AttachmentBaseInfoPartMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "build(Ldev/xcolorful/customgun/client/gui/tooltip/attachment/ClientAttachmentTooltip$Context;Lnet/minecraft/client/gui/Font;)V",
             at = @At("TAIL"), remap = false)
     private void cgcmoverrider$buildBaseInfo(ClientAttachmentTooltip.Context context, Font font,
@@ -30,8 +28,6 @@ public abstract class AttachmentBaseInfoPartMixin {
         TooltipExtensionHelper.buildAttachmentBaseInfo(context, font);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "measureHeight(Ldev/xcolorful/customgun/client/gui/tooltip/attachment/ClientAttachmentTooltip$Context;)I",
             at = @At("RETURN"), cancellable = true, remap = false)
     private void cgcmoverrider$measureBaseInfo(ClientAttachmentTooltip.Context context,

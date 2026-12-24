@@ -14,8 +14,6 @@ public enum HookType {
     CHASING,
     CONVERGING;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable HookType fromString(String value) {
         return switch (value) {
             case "pulling" -> PULLING;

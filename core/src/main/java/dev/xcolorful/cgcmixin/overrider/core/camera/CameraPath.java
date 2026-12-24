@@ -35,8 +35,6 @@ public record CameraPath(@Nullable Double x, @Nullable Double y, @Nullable Doubl
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void writeTo(FriendlyByteBuf buffer) {
         writeOptionalDouble(buffer, this.x);
         writeOptionalDouble(buffer, this.y);
@@ -48,8 +46,6 @@ public record CameraPath(@Nullable Double x, @Nullable Double y, @Nullable Doubl
         buffer.writeVarInt(this.coordinateType.ordinal());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static CameraPath readFrom(FriendlyByteBuf buffer) {
         Double x = readOptionalDouble(buffer);
         Double y = readOptionalDouble(buffer);

@@ -19,8 +19,6 @@ public final class SkillReloadCoordinator {
     private SkillReloadCoordinator() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static synchronized void requestResourceReload() {
         resourceGeneration++;
         if (!serverStarted || reloadScheduled) {
@@ -29,8 +27,6 @@ public final class SkillReloadCoordinator {
         reloadScheduled = true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SkillReloadResult onServerStarted() {
         long generation;
         synchronized (SkillReloadCoordinator.class) {
@@ -44,8 +40,6 @@ public final class SkillReloadCoordinator {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SkillReloadResult reloadNow() {
         long generation;
         synchronized (SkillReloadCoordinator.class) {
@@ -58,8 +52,6 @@ public final class SkillReloadCoordinator {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onServerTick() {
         boolean run;
         long generation;
@@ -80,16 +72,12 @@ public final class SkillReloadCoordinator {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static synchronized void onServerStopping() {
         serverStarted = false;
         reloadScheduled = false;
         loadedResourceGeneration = -1L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static synchronized boolean isReloadScheduled() {
         return reloadScheduled;
     }

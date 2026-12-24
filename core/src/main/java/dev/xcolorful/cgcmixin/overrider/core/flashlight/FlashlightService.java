@@ -31,8 +31,6 @@ public final class FlashlightService {
     private FlashlightService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean toggleFlashlight(ServerPlayer player) {
         if (player == null) {
             return false;
@@ -40,8 +38,6 @@ public final class FlashlightService {
         return setFlashlight(player, !GunExtrasNbt.getFlashlight(player.getMainHandItem()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean setFlashlight(ServerPlayer player, boolean enabled) {
         if (player == null) {
             return false;

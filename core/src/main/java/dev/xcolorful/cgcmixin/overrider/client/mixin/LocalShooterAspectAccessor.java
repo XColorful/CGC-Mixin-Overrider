@@ -16,13 +16,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(value = LocalShooterAspect.class, remap = false)
 public interface LocalShooterAspectAccessor {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Accessor("localShooter")
     LocalPlayer cgcmoverrider$getLocalShooter();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Accessor("localShooterProperty")
     LocalShooterProperty cgcmoverrider$getLocalShooterProperty();
 }

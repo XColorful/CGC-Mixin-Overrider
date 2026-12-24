@@ -37,8 +37,6 @@ public final class ShakeManager {
     private ShakeManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onClientTick() {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
@@ -78,27 +76,19 @@ public final class ShakeManager {
         aimShake.setFrequencyHz(data.frequencyHz() * GunExtrasNbt.getAimShakeFrequencyModifier(player, gun));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void add(Shake shake) {
         TRIGGERED_SHAKES.add(shake);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void stopTriggeredShakes() {
         TRIGGERED_SHAKES.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         TRIGGERED_SHAKES.clear();
         aimShake = null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void applyToCamera(IComputeCameraAnglesEvent event) {
         long now = System.currentTimeMillis();
         float pitch = event.getPitch();

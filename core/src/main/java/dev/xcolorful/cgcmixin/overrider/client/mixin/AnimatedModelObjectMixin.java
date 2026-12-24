@@ -21,8 +21,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = AnimatedModelObject.class, remap = false)
 public abstract class AnimatedModelObjectMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "supplyListeners", at = @At("RETURN"), cancellable = true, remap = false)
     private void cgcmoverrider$replaceTranslateListener(String nodeName,
                                                         AnimationChannelType type,

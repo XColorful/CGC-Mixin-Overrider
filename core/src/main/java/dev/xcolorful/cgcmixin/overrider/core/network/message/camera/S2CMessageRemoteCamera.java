@@ -22,8 +22,6 @@ public record S2CMessageRemoteCamera(boolean active, int entityId, boolean allow
         implements IMessage<S2CMessageRemoteCamera> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeBoolean(this.active);
         buffer.writeVarInt(this.entityId);
@@ -32,8 +30,6 @@ public record S2CMessageRemoteCamera(boolean active, int entityId, boolean allow
         buffer.writeVarInt(Math.max(0, this.durationTicks));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageRemoteCamera decode(FriendlyByteBuf buffer) {
         return new S2CMessageRemoteCamera(
                 buffer.readBoolean(),
@@ -44,8 +40,6 @@ public record S2CMessageRemoteCamera(boolean active, int entityId, boolean allow
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageRemoteCamera message = this;

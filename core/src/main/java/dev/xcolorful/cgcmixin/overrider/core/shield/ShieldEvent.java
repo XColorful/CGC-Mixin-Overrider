@@ -44,8 +44,6 @@ public final class ShieldEvent {
         this.blockingFactor = blockingFactor;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ShieldTriggerType getTriggerType() {
         return this.triggerType;
     }
@@ -53,74 +51,50 @@ public final class ShieldEvent {
     /**
      * @param listened 监听方关心的触发器类型（支持 {@link ShieldTriggerType#ON_SHIELD_BLOCK} 上位类型）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean matches(ShieldTriggerType listened) {
         return listened.matches(this.triggerType);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LivingEntity getEntity() {
         return this.entity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Shield getShield() {
         return this.shield;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ItemStack getGunItem() {
         return this.gunItem;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable DamageSource getSource() {
         return this.source;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getDamageAmount() {
         return this.damageAmount;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setDamageAmount(float damageAmount) {
         this.damageAmount = damageAmount;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Integer getPenetration() {
         return this.penetration;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isBlocked() {
         return this.blocked;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setBlocked(boolean blocked) {
         this.blocked = blocked;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getBlockingFactor() {
         return this.blockingFactor;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setBlockingFactor(float blockingFactor) {
         this.blockingFactor = blockingFactor;
     }

@@ -35,8 +35,6 @@ public final class GunUnderBarrelService {
     private GunUnderBarrelService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean switchUnderBarrel(ServerPlayer player) {
         if (player == null) {
             return false;
@@ -44,8 +42,6 @@ public final class GunUnderBarrelService {
         return setUsingUnderBarrel(player, !GunUnderBarrelResolver.isUsingUnderBarrel(player.getMainHandItem()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean setUsingUnderBarrel(ServerPlayer player, boolean usingUnderBarrel) {
         if (player == null) {
             return false;

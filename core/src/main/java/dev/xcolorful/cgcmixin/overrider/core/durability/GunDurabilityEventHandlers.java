@@ -16,8 +16,6 @@ public final class GunDurabilityEventHandlers {
     private GunDurabilityEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(ICustomEventRegister register) {
         GunDurabilityTickHandler tickHandler = GunDurabilityTickHandler.get();
         register.register(tickHandler, EventType.SERVER_TICK_EVENT);

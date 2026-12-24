@@ -17,23 +17,17 @@ import java.util.function.Consumer;
 public record S2CMessageConfig(boolean defaultBlockAimWhileReloading, boolean enablePaintSystem, boolean enableSurfaceSystem) implements IMessage<S2CMessageConfig> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeBoolean(this.defaultBlockAimWhileReloading);
         buffer.writeBoolean(this.enablePaintSystem);
         buffer.writeBoolean(this.enableSurfaceSystem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageConfig decode(FriendlyByteBuf buffer) {
         return new S2CMessageConfig(buffer.readBoolean(), buffer.readBoolean(), buffer.readBoolean());
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageConfig message = this;

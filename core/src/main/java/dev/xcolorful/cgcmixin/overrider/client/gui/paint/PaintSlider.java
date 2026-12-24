@@ -41,8 +41,6 @@ final class PaintSlider extends AbstractWidget {
             this.precision = precision;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         static Format forAxis(int axis) {
             return switch (axis) {
                 case 0 -> HUE;
@@ -88,35 +86,25 @@ final class PaintSlider extends AbstractWidget {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     PaintSlider track(DoubleToIntFunction track) {
         this.track = track;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     PaintSlider presetMark(double fraction) {
         this.presetMark = fraction;
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     double getValue() {
         return this.value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private double normalized() {
         return this.maxValue > this.minValue
                 ? (this.value - this.minValue) / (this.maxValue - this.minValue) : 0.0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void setValue(double next) {
         double clamped = Math.max(this.minValue, Math.min(this.maxValue, next));
         if (clamped != this.value) {
@@ -127,37 +115,27 @@ final class PaintSlider extends AbstractWidget {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void setValueFromMouse(double mouseX) {
         double fraction = (mouseX - (this.getX() + 4)) / (this.width - 8);
         this.setValue(this.minValue + (this.maxValue - this.minValue) * Math.max(0, Math.min(1, fraction)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private String valueString() {
         return String.format(java.util.Locale.ROOT, "%." + Math.max(0, Math.min(10, this.precision)) + "f", this.value);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void onClick(double mouseX, double mouseY) {
         this.setValueFromMouse(mouseX);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void onDrag(double mouseX, double mouseY, double dragX, double dragY) {
         this.setValueFromMouse(mouseX);
         super.onDrag(mouseX, mouseY, dragX, dragY);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         var font = Minecraft.getInstance().font;
         var skin = PaintTheme.skin();
@@ -196,8 +174,6 @@ final class PaintSlider extends AbstractWidget {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (!this.active || !this.visible) {
             return false;
@@ -211,8 +187,6 @@ final class PaintSlider extends AbstractWidget {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void updateWidgetNarration(NarrationElementOutput output) {
         this.defaultButtonNarrationText(output);
     }

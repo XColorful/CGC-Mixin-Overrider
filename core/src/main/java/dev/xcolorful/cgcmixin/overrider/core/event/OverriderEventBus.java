@@ -19,14 +19,10 @@ public final class OverriderEventBus {
     private OverriderEventBus() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> void subscribe(Class<T> eventClass, Consumer<T> listener) {
         LISTENERS.computeIfAbsent(eventClass, key -> new CopyOnWriteArrayList<>()).add(listener);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> void unsubscribe(Class<T> eventClass, Consumer<T> listener) {
         CopyOnWriteArrayList<Consumer<?>> listeners = LISTENERS.get(eventClass);
         if (listeners != null) {
@@ -37,8 +33,6 @@ public final class OverriderEventBus {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static <T> T post(T event) {
         CopyOnWriteArrayList<Consumer<?>> listeners = LISTENERS.get(event.getClass());

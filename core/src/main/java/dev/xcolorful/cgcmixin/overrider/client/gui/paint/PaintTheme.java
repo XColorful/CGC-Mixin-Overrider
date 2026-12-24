@@ -34,15 +34,11 @@ public final class PaintTheme {
     private PaintTheme() {}
 
     /** Configured in taczexpands-client.toml; read live so a config edit applies on the next frame. */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Skin skin() {
         return PaintUiConfig.style() == PaintUiConfig.Style.TACZ ? TACZ : WORKSHOP;
     }
 
     /** Filled box with a 1px border; a transparent border leaves the fill visible. */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void frame(GuiGraphics graphics, int x0, int y0, int x1, int y1, int fill, int border) {
         if ((border >>> 24) == 0) {
             graphics.fill(x0, y0, x1, y1, fill);
@@ -56,16 +52,12 @@ public final class PaintTheme {
     }
 
     /** Horizontal gradient sampled in two-pixel strips using GuiGraphics. */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void hGradient(GuiGraphics graphics, int x0, int y0, int x1, int y1, DoubleToIntFunction color) {
         int span = Math.max(1, x1 - x0 - 1);
         for (int x = x0; x < x1; x += 2)
             graphics.fill(x, y0, Math.min(x1, x + 2), y1, 0xff000000 | color.applyAsInt((x - x0) / (double) span));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int lerp(int from, int to, double t) {
         t = Math.max(0, Math.min(1, t));
         int r = (int) Math.round(((from >> 16) & 255) + (((to >> 16) & 255) - ((from >> 16) & 255)) * t);
@@ -74,8 +66,6 @@ public final class PaintTheme {
         return r << 16 | g << 8 | b;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void swatch(GuiGraphics graphics, int x0, int y0, int x1, int y1, int rgb) {
         graphics.fill(x0, y0, x1, y1, 0xff000000);
         graphics.fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, 0xff000000 | rgb);
@@ -87,8 +77,6 @@ public final class PaintTheme {
      * Real recipe pattern as the region would show it: tiles sized by the pattern scale, then the
      * base color laid over with (1 - mix) opacity, mirroring the compositor's linear blend.
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void pattern(GuiGraphics graphics, int x0, int y0, int x1, int y1, ResourceLocation texture,
                                int rgb, double mix, double scale) {
         int tile = Math.max(4, (int) Math.round((y1 - y0) * scale));
@@ -104,8 +92,6 @@ public final class PaintTheme {
         if (alpha > 0) graphics.fill(x0, y0, x1, y1, alpha << 24 | rgb & 0xffffff);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String fit(Font font, String text, int width) {
         if (font.width(text) <= width) return text;
         return font.plainSubstrByWidth(text, Math.max(0, width - font.width("…"))) + "…";

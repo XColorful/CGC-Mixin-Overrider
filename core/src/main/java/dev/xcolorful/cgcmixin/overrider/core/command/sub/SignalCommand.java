@@ -17,8 +17,6 @@ public final class SignalCommand {
     private SignalCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("signal")
                 .then(Commands.argument("name", CommandArgument._string())

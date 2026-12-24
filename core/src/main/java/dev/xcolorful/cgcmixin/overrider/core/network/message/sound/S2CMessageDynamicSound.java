@@ -37,8 +37,6 @@ public record S2CMessageDynamicSound(
         STOP
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageDynamicSound play(String group, String soundName, int sourceType,
                                               int distance, float volume, float pitch, boolean mono,
                                               double sourceX, double sourceY, double sourceZ,
@@ -47,16 +45,12 @@ public record S2CMessageDynamicSound(
                 volume, pitch, mono, sourceX, sourceY, sourceZ, sourceEntityId);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageDynamicSound stop(String group) {
         return new S2CMessageDynamicSound(Action.STOP, group, null, 0, 0,
                 0.0f, 0.0f, true, 0.0, 0.0, 0.0, -1);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         NetworkUtils.writeUtf(buffer, this.action.name());
         NetworkUtils.writeUtf(buffer, this.group);
@@ -75,8 +69,6 @@ public record S2CMessageDynamicSound(
         buffer.writeInt(this.sourceEntityId);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageDynamicSound decode(FriendlyByteBuf buffer) {
         String actionName = NetworkUtils.readUtf(buffer);
         Action action;
@@ -101,8 +93,6 @@ public record S2CMessageDynamicSound(
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageDynamicSound message = this;

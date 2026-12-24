@@ -12,8 +12,6 @@ public final class _S2CMessageRotationState {
     private _S2CMessageRotationState() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageRotationState message) {
         RotationController.acceptState(message);
     }

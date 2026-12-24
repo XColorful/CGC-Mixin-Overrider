@@ -51,34 +51,24 @@ public final class BreakProgressManager {
      * 对应 {@code ServerConfig.shouldDestroyBlock}：全局开关关闭时仅允许
      * {@code bypass_global_destroy_limit} 为真的方块条目破坏方块。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldAllowDestruction(boolean bypassGlobalDestroyLimit) {
         return ServerConfig.getShouldDestroyBlock() || bypassGlobalDestroyLimit;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static BlockHolder getOrCreateHolder(ServerLevel level, BlockPos pos) {
         Map<Long, BlockHolder> map = PROGRESS_MAP.computeIfAbsent(level.dimension(), key -> new HashMap<>());
         return map.computeIfAbsent(pos.asLong(), key -> new BlockHolder());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable BlockHolder getHolder(ServerLevel level, BlockPos pos) {
         Map<Long, BlockHolder> map = PROGRESS_MAP.get(level.dimension());
         return map == null ? null : map.get(pos.asLong());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void putHolder(ServerLevel level, BlockPos pos, BlockHolder holder) {
         PROGRESS_MAP.computeIfAbsent(level.dimension(), key -> new HashMap<>()).put(pos.asLong(), holder);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void removeHolder(ServerLevel level, BlockPos pos) {
         Map<Long, BlockHolder> map = PROGRESS_MAP.get(level.dimension());
         if (map != null) {
@@ -89,8 +79,6 @@ public final class BreakProgressManager {
     /**
      * 对指定方块追加破坏进度（对应上游 {@code updateDamage}）：进度达到 1 时移除记录并广播清除裂纹。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static BreakResult updateDamage(ServerLevel level, BlockPos pos, float damage) {
         if (damage <= 0.0f) {
             return new BreakResult(0.0f, false);
@@ -119,8 +107,6 @@ public final class BreakProgressManager {
      *
      * @param stage 0–9 为裂纹阶段，{@code -1} 清除裂纹
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void notify(ServerLevel level, BlockPos pos, int stage) {
         int id = pos.hashCode();
         BlockPos immutablePos = pos.immutable();
@@ -132,8 +118,6 @@ public final class BreakProgressManager {
     /**
      * 服务端 tick 清理：每 50 tick 检查一次，超过 100 tick 未更新的方块发送清除裂纹并移除记录。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onServerTick() {
         MinecraftServer server = CustomGun.getMinecraftServer();
         if (server == null) {
@@ -160,8 +144,6 @@ public final class BreakProgressManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         PROGRESS_MAP.clear();
     }

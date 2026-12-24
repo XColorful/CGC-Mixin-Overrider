@@ -28,8 +28,6 @@ public final class PaintRefitEditor implements RefitScreenExtensions.PaintEditor
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void onRefitInit(Screen screen, ItemStack gunItem) {
         if (!(screen instanceof PaintRefitScreenHost host)) {
             return;
@@ -42,8 +40,6 @@ public final class PaintRefitEditor implements RefitScreenExtensions.PaintEditor
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void onRefitRender(Screen screen, GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         if (this.controller != null && this.activeScreen == screen) {
             this.controller.validate();
@@ -51,8 +47,6 @@ public final class PaintRefitEditor implements RefitScreenExtensions.PaintEditor
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void beforeRefit(Screen screen, int gunSlot, AttachmentCategory category) {
         if (this.controller != null && this.activeScreen == screen) {
             this.controller.invalidateIfModule(gunSlot, category);
@@ -60,8 +54,6 @@ public final class PaintRefitEditor implements RefitScreenExtensions.PaintEditor
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void onRefitClose(Screen screen, ItemStack gunItem) {
         if (this.controller != null && this.activeScreen == screen) {
             this.controller.close();
@@ -70,8 +62,6 @@ public final class PaintRefitEditor implements RefitScreenExtensions.PaintEditor
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean mouseReleased(Screen screen, double x, double y, int button) {
         for (PaintRefitEditor editor : EDITORS) {
             if (button == 0 && editor.activeScreen == screen && editor.controller != null
@@ -82,8 +72,6 @@ public final class PaintRefitEditor implements RefitScreenExtensions.PaintEditor
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void invalidate(Screen screen) {
         for (PaintRefitEditor editor : EDITORS) {
             if (editor.activeScreen == screen && editor.controller != null) {
@@ -92,8 +80,6 @@ public final class PaintRefitEditor implements RefitScreenExtensions.PaintEditor
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onScreenRemoved(Screen screen) {
         for (PaintRefitEditor editor : EDITORS) {
             if (editor.activeScreen == screen && editor.controller != null) {

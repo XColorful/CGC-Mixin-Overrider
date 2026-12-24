@@ -12,8 +12,6 @@ public final class _S2CMessageCameraPath {
     private _S2CMessageCameraPath() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageCameraPath message) {
         if (message.cameraPathList().size() < 2) {
             CameraManager.reset(false);

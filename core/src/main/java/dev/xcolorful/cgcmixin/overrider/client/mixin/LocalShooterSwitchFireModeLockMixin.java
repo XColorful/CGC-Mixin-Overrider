@@ -17,8 +17,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LocalShooterSwitchFireMode.class, remap = false)
 public abstract class LocalShooterSwitchFireModeLockMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "switchFireMode", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$blockSwitchFireModeWhileLocked(CallbackInfo ci) {
         if (ClientGunSwitchState.isLocked()) {

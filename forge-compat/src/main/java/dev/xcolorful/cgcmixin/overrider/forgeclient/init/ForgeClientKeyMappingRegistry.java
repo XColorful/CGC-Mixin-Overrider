@@ -19,8 +19,6 @@ public final class ForgeClientKeyMappingRegistry {
     private ForgeClientKeyMappingRegistry() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         CLIENT_KEY_MAPPING_REGISTRY.registerInputCategories((category) -> {});

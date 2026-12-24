@@ -26,8 +26,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LocalShooterAim.class, remap = false)
 public abstract class LocalShooterAimMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "tickAimingProgress", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$blockAimWhileReloading(CallbackInfo ci) {
         LocalShooterAspectAccessor accessor = (LocalShooterAspectAccessor) this;

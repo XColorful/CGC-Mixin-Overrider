@@ -22,8 +22,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = GunDisplayInstance.class, remap = false)
 public abstract class GunDisplayInstanceMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "resetCache",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/client/api/resource/ClientResourceApi;getAssetsScript(Lnet/minecraft/resources/ResourceLocation;)Ldev/xcolorful/customgun/client/resource/assets/script/AssetsScript;"),

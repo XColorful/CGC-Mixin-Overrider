@@ -36,8 +36,6 @@ final class PaintTexture extends AbstractTexture {
         this.input = input;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override public int getId() {
         RenderSystem.assertOnRenderThreadOrInit();
         if (closed) return MissingTextureAtlasSprite.getTexture().getId();
@@ -54,8 +52,6 @@ final class PaintTexture extends AbstractTexture {
                 : resident.getId();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void installPrepared() {
         RenderSystem.assertOnRenderThreadOrInit();
         if (!closed && preparation != null && preparation.isDone()) {
@@ -71,8 +67,6 @@ final class PaintTexture extends AbstractTexture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void requestPbr() {
         if (!closed && input.hasPatternPbr()) {
             preparePbr = true;
@@ -80,14 +74,10 @@ final class PaintTexture extends AbstractTexture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static NativeImage prepare(PaintInput input) {
         return pixels(input, input.compose());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static NativeImage pixels(PaintInput input, int[] result) {
         if (result == null) return null;
         NativeImage pixels = new NativeImage(input.width(), input.height(), false);
@@ -107,11 +97,7 @@ final class PaintTexture extends AbstractTexture {
     @PureAiGenerated
     record Prepared(NativeImage color, NativeImage normal, NativeImage specular, PaintPbr.Sources pbr, boolean patternPbr)
             implements AutoCloseable {
-        @NeedHumanReview
-        @PureAiGenerated
         int maps() { return 1 + (normal == null ? 0 : 1) + (specular == null ? 0 : 1); }
-        @NeedHumanReview
-        @PureAiGenerated
         @Override public void close() {
             color.close();
             if (normal != null) normal.close();
@@ -119,8 +105,6 @@ final class PaintTexture extends AbstractTexture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Prepared prepareMaterial(PaintInput input, boolean pbr) {
         NativeImage color = prepare(input), normal = null, specular = null;
         boolean complete = false;
@@ -141,8 +125,6 @@ final class PaintTexture extends AbstractTexture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void discardPreparation() {
         if (preparation != null) {
             preparation.thenAccept(Prepared::close);
@@ -150,8 +132,6 @@ final class PaintTexture extends AbstractTexture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void update(PaintInput next) {
         if (closed || input.equals(next)) return;
         discardPreparation();
@@ -160,30 +140,20 @@ final class PaintTexture extends AbstractTexture {
         dirty = true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     PaintInput input() { return input; }
 
-    @NeedHumanReview
-    @PureAiGenerated
     long touched() {
         return touched;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void touch() {
         touched = PaintBudget.frame();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     long bytes() {
         return resident == null ? 0 : bytes;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void releaseResident() {
         discardPreparation();
         preparePbr = false;
@@ -195,36 +165,26 @@ final class PaintTexture extends AbstractTexture {
         bytes = 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override public void releaseId() {
         if (RenderSystem.isOnRenderThreadOrInit()) releaseResident();
         else RenderSystem.recordRenderCall(this::releaseResident);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override public void setFilter(boolean blur, boolean mipmap) {
         this.blur = blur;
         this.mipmap = mipmap;
         if (resident != null) resident.setFilter(blur, mipmap);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override public void load(ResourceManager manager) {
         // Prepared before publication.
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override public void reset(TextureManager manager, ResourceManager resources, ResourceLocation id, Executor executor) {
         // Resource publication creates the next generation; this callback releases the old resident.
         if (!closed) releaseId();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override public void close() {
         if (closed) return;
         closed = true;

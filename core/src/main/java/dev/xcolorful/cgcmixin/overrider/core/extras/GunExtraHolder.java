@@ -37,8 +37,6 @@ public record GunExtraHolder(
         JsonObject rawJson
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static GunExtraHolder parse(@Nullable JsonObject raw, String context) {
         JsonObject object = raw == null ? new JsonObject() : raw;
         List<GunExtraAmmo> ammoTypes = ExtrasJson.getObjectListOrNull(object, "ammo_types", context,

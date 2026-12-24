@@ -43,8 +43,6 @@ public final class IrisPaintPbr {
     private IrisPaintPbr() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static synchronized void register() {
         if (attempted) {
             return;
@@ -79,14 +77,10 @@ public final class IrisPaintPbr {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isRegistered() {
         return registered;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Object invoke(Object proxy, Method method, Object[] args) {
         return switch (method.getName()) {
             case "load" -> {
@@ -104,8 +98,6 @@ public final class IrisPaintPbr {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void load(PaintResidentTexture resident, ResourceManager manager, Object consumer) {
         try {
             resident.requestPbr();
@@ -127,8 +119,6 @@ public final class IrisPaintPbr {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static AbstractTexture map(ResourceLocation id, ResourceManager manager) {
         if (id == null || manager.getResource(id).isEmpty()) {
             return null;
@@ -146,8 +136,6 @@ public final class IrisPaintPbr {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void logFailure(Throwable failure) {
         if (FAILURE_LOGGED.compareAndSet(false, true)) {
             CgcmOverrider.LOGGER.warn(
@@ -168,34 +156,24 @@ public final class IrisPaintPbr {
             this.owner = owner;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public int getId() {
             return owner.getId();
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void setFilter(boolean blur, boolean mipmap) {
             owner.setFilter(blur, mipmap);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void load(ResourceManager manager) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void close() {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void releaseId() {
         }

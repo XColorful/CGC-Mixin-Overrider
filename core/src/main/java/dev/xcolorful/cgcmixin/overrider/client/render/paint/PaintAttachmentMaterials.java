@@ -23,8 +23,6 @@ public final class PaintAttachmentMaterials {
     private PaintAttachmentMaterials() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation textureKey(ItemStack gun, ResourceLocation gunTexture) {
         if (gunTexture == null) {
             return new ResourceLocation("cgcmoverrider", "paint/material/empty");

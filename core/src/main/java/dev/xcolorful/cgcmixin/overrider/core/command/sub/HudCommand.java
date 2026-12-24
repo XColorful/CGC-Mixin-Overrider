@@ -27,8 +27,6 @@ public final class HudCommand {
     private HudCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         var imageHeight = Commands.argument("imageHeight", CommandArgument._int(1, 4096))
                 .executes(HudCommand::add);
@@ -108,8 +106,6 @@ public final class HudCommand {
                 .then(tvStop);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int add(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         String identifier = CommandArgument.getString(context, "identifier");
@@ -148,8 +144,6 @@ public final class HudCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int remove(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         String identifier = CommandArgument.getString(context, "identifier");
@@ -161,8 +155,6 @@ public final class HudCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clear(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         HudManager.clearPlayer(player);
@@ -173,8 +165,6 @@ public final class HudCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int flash(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         long durationMillis = CommandArgument.getLong(context, "durationMillis");
@@ -190,8 +180,6 @@ public final class HudCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int frostbite(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         int ticks = CommandArgument.getInteger(context, "ticks");
@@ -203,8 +191,6 @@ public final class HudCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int tv(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         float yaw = CommandArgument.getFloat(context, "yaw");
@@ -222,8 +208,6 @@ public final class HudCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int tvStop(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         HudManager.sendTvOverlay(player, false, 0.0f, 0.0f, 0.0f, 0.0f, null);
@@ -234,8 +218,6 @@ public final class HudCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasArgument(CommandContext<CommandSourceStack> context, String name) {
         for (var node : context.getNodes()) {
             if (name.equals(node.getNode().getName())) {
@@ -245,8 +227,6 @@ public final class HudCommand {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static <E extends Enum<E>> E parseEnum(Class<E> enumType, String raw) {
         if (raw == null) {
             return null;

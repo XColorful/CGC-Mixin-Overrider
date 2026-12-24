@@ -12,8 +12,6 @@ public final class _S2CMessageFlash {
     private _S2CMessageFlash() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageFlash message) {
         FlashOverlay.startEffect(message.durationMillis(), message.fadeInMillis(),
                 message.fadeOutMillis(), message.strength());

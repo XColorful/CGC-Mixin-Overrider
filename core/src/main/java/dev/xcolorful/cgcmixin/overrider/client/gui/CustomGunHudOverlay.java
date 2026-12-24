@@ -44,8 +44,6 @@ public final class CustomGunHudOverlay {
     private CustomGunHudOverlay() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void render(IRenderGuiEvent event, int screenWidth, int screenHeight) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -70,8 +68,6 @@ public final class CustomGunHudOverlay {
         renderOverheatBar(graphics, screenWidth, screenHeight, iGun, gunData, stack, extras);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isGunHudEnabled() {
         try {
             return RenderConfig.ENABLE_GUN_HUD == null || RenderConfig.ENABLE_GUN_HUD.get();
@@ -80,8 +76,6 @@ public final class CustomGunHudOverlay {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderAmmoIcon(GuiGraphics graphics, int screenWidth, int screenHeight,
                                        IGun iGun, GunData gunData, ItemStack stack) {
         var ammoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(gunData, stack);
@@ -115,8 +109,6 @@ public final class CustomGunHudOverlay {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderOverheatBar(GuiGraphics graphics, int screenWidth, int screenHeight,
                                           IGun iGun, GunData gunData, ItemStack stack, GunExtraHolder extras) {
         if (gunData == null) {

@@ -41,8 +41,6 @@ public abstract class PaintAttachmentRenderMixin {
     private static final ThreadLocal<ArrayDeque<Context>> CGCMOVERRIDER$PAINT_CONTEXT =
             ThreadLocal.withInitial(ArrayDeque::new);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderAttachment", at = @At("HEAD"), remap = false)
     private static void cgcmoverrider$pushPaintContext(PoseStack poseStack,
                                                        ItemDisplayContext transformType,
@@ -55,8 +53,6 @@ public abstract class PaintAttachmentRenderMixin {
         CGCMOVERRIDER$PAINT_CONTEXT.get().push(new Context(gunItem, location));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderAttachment", at = @At("RETURN"), remap = false)
     private static void cgcmoverrider$popPaintContext(PoseStack poseStack,
                                                       ItemDisplayContext transformType,
@@ -74,8 +70,6 @@ public abstract class PaintAttachmentRenderMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "renderAttachment",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/client/resource/assets/display/AttachmentDisplay;getTextureLocation()Lnet/minecraft/resources/ResourceLocation;"),
@@ -89,8 +83,6 @@ public abstract class PaintAttachmentRenderMixin {
         return PaintResolver.resolveAttachment(context.gun(), context.attachmentLocation(), original, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "renderAttachment",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/client/resource/assets/display/_LodDisplay;getTextureLocation()Lnet/minecraft/resources/ResourceLocation;"),

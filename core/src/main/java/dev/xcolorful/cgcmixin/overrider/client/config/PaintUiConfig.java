@@ -31,8 +31,6 @@ public final class PaintUiConfig {
     private PaintUiConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init(IModConfigSpecBuilder builder) {
         if (STYLE != null) {
             throw new IllegalStateException("Paint editor settings registered twice");
@@ -48,8 +46,6 @@ public final class PaintUiConfig {
         builder.finishBuild();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Style style() {
         if (STYLE == null) {
             return Style.WORKSHOP;
@@ -61,8 +57,6 @@ public final class PaintUiConfig {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Layout layout() {
         if (LAYOUT == null) {
             return Layout.LEFT;

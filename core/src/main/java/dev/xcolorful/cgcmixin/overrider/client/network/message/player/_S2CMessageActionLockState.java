@@ -12,8 +12,6 @@ public final class _S2CMessageActionLockState {
     private _S2CMessageActionLockState() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageActionLockState message) {
         ClientActionLockState.apply(message.actions(), message.revision());
     }

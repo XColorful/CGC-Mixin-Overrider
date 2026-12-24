@@ -45,8 +45,6 @@ public record S2CMessageSurfaceCamera(@Nullable String identifier, boolean remov
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isValidIdentifier(@Nullable String identifier) {
         if (identifier == null || identifier.isBlank() || identifier.length() > MAX_IDENTIFIER_LENGTH) {
             return false;
@@ -56,8 +54,6 @@ public record S2CMessageSurfaceCamera(@Nullable String identifier, boolean remov
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeBoolean(this.identifier != null);
         if (this.identifier != null) {
@@ -93,8 +89,6 @@ public record S2CMessageSurfaceCamera(@Nullable String identifier, boolean remov
         writeOptionalString(buffer, values.bone());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageSurfaceCamera decode(FriendlyByteBuf buffer) {
         String identifier = buffer.readBoolean() ? buffer.readUtf(MAX_IDENTIFIER_LENGTH) : null;
         boolean remove = buffer.readBoolean();
@@ -120,8 +114,6 @@ public record S2CMessageSurfaceCamera(@Nullable String identifier, boolean remov
                 fov, distance, vision, shaders, bone));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void writeOptionalString(FriendlyByteBuf buffer, @Nullable String value) {
         buffer.writeBoolean(value != null);
         if (value != null) {
@@ -129,14 +121,10 @@ public record S2CMessageSurfaceCamera(@Nullable String identifier, boolean remov
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable String readOptionalString(FriendlyByteBuf buffer) {
         return buffer.readBoolean() ? buffer.readUtf(MAX_VALUE_STRING_LENGTH) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void writeOptionalDouble(FriendlyByteBuf buffer, @Nullable Double value) {
         buffer.writeBoolean(value != null);
         if (value != null) {
@@ -144,14 +132,10 @@ public record S2CMessageSurfaceCamera(@Nullable String identifier, boolean remov
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Double readOptionalDouble(FriendlyByteBuf buffer) {
         return buffer.readBoolean() ? buffer.readDouble() : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void writeOptionalFloat(FriendlyByteBuf buffer, @Nullable Float value) {
         buffer.writeBoolean(value != null);
         if (value != null) {
@@ -159,15 +143,11 @@ public record S2CMessageSurfaceCamera(@Nullable String identifier, boolean remov
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Float readOptionalFloat(FriendlyByteBuf buffer) {
         return buffer.readBoolean() ? buffer.readFloat() : null;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageSurfaceCamera message = this;

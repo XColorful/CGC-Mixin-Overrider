@@ -15,8 +15,6 @@ public final class _S2CMessageSurfaceCamera {
     private _S2CMessageSurfaceCamera() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageSurfaceCamera message) {
         if (message.remove()) {
             SurfaceEngine.removeCamera(message.identifier());

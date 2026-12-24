@@ -27,8 +27,6 @@ public final class PaintQueries {
     private PaintQueries() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static PaintResources.Recipe preparedRecipe(ItemStack stack) {
         @Nullable IGun gun = IGunGetter.fromItemStack(stack);
         if (gun == null) {
@@ -41,15 +39,11 @@ public final class PaintQueries {
         return PaintResources.recipe(gun.getAttachmentLocation(stack, module));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static PaintConfig.Recipe recipe(ItemStack stack) {
         PaintResources.Recipe recipe = preparedRecipe(stack);
         return recipe == null ? null : recipe.config();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean[] editableRegions(ItemStack stack) {
         boolean[] result = new boolean[3];
         PaintResources.Recipe recipe = preparedRecipe(stack);
@@ -71,8 +65,6 @@ public final class PaintQueries {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void addRegions(boolean[] result, PaintResources.Surface surface,
                                    PaintResources.Recipe recipe) {
         if (surface == null || !PaintResources.ready(surface, recipe)) {
@@ -86,8 +78,6 @@ public final class PaintQueries {
     /**
      * 返回当前显示配置的区域翻译键或字面文本。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static String regionLabel(ItemStack stack, int region) {
         String fallback = PaintConfig.defaultRegionLabel(region);
         @Nullable IGun iGun = IGunGetter.fromItemStack(stack);

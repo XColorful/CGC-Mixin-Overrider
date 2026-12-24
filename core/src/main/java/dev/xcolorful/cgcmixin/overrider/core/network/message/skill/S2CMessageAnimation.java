@@ -29,8 +29,6 @@ public record S2CMessageAnimation(Action action, int track, String name, String 
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.action.ordinal());
         buffer.writeVarInt(this.track);
@@ -41,8 +39,6 @@ public record S2CMessageAnimation(Action action, int track, String name, String 
         buffer.writeFloat(this.transitionTime);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageAnimation decode(FriendlyByteBuf buffer) {
         int ordinal = buffer.readVarInt();
         Action[] actions = Action.values();
@@ -57,8 +53,6 @@ public record S2CMessageAnimation(Action action, int track, String name, String 
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageAnimation message = this;

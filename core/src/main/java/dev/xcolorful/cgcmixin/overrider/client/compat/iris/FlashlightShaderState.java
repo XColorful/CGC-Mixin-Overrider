@@ -18,14 +18,10 @@ public final class FlashlightShaderState {
     private FlashlightShaderState() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isAvailable() {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String unavailableReason() {
         return "Flashlight depth-view Iris state capture is unavailable: F22 has no depth FBO/post-process view "
                 + "in Overrider 1.20.1 (no shader assets); " + IrisViewPipelines.unavailableReason();

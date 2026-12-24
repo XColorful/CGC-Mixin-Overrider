@@ -18,8 +18,6 @@ public final class MythicMobsHelper {
     private MythicMobsHelper() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasMythicMobs() {
         try {
             return BukkitHelper.hasBukkit() && BukkitHelper.isPluginEnabled(PLUGIN_NAME);

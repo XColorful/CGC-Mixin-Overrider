@@ -10,7 +10,8 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * 服务端配置定义，复用 CGC 的配置构建器接口，由平台层在模组构造阶段注册。
+ * 服务端配置定义，复用 CGC 的配置构建器接口，由 {@link dev.xcolorful.cgcmixin.overrider.core.init.ModConfig}
+ * 在模组构造阶段注册。
  * <p>
  * 部分配置项对应尚未实现的功能（F08/F09/F11/F15/F20 等），当前仅提供配置读取入口，
  * 具体消费随对应功能接入。
@@ -35,8 +36,6 @@ public final class ServerConfig {
     private ServerConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init(IModConfigSpecBuilder builder) {
         builder.startBuild(ModConfigTag.bulletSettings_path);
 
@@ -90,8 +89,6 @@ public final class ServerConfig {
     /**
      * 读取 shouldDestroyBlock，配置尚未加载时回退到默认值 true。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getShouldDestroyBlock() {
         if (SHOULD_DESTROY_BLOCK == null) {
             return true;
@@ -106,8 +103,6 @@ public final class ServerConfig {
     /**
      * 读取 blockResistanceTable，配置尚未加载时回退到空列表。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<String> getBlockResistanceTable() {
         if (BLOCK_RESISTANCE_TABLE == null) {
             return Collections.emptyList();
@@ -124,8 +119,6 @@ public final class ServerConfig {
     /**
      * 读取 jammingCheckDelay，配置尚未加载时回退到默认值 20。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getJammingCheckDelay() {
         if (JAMMING_CHECK_DELAY == null) {
             return 20;
@@ -140,8 +133,6 @@ public final class ServerConfig {
     /**
      * 读取 jammingEntities，配置尚未加载时回退到空列表。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<String> getJammingEntities() {
         if (JAMMING_ENTITIES == null) {
             return Collections.emptyList();
@@ -157,8 +148,6 @@ public final class ServerConfig {
     /**
      * 读取 radarCheckDelay，配置尚未加载时回退到默认值 5。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getRadarCheckDelay() {
         if (RADAR_CHECK_DELAY == null) {
             return 5;
@@ -173,8 +162,6 @@ public final class ServerConfig {
     /**
      * 读取 rayTraceDistance，配置尚未加载时回退到默认值 128。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getRayTraceDistance() {
         if (RAY_TRACE_DISTANCE == null) {
             return 128.0;
@@ -189,8 +176,6 @@ public final class ServerConfig {
     /**
      * 读取 defaultFlashlightState，配置尚未加载时回退到默认值 false。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getDefaultFlashlightState() {
         if (DEFAULT_FLASHLIGHT_STATE == null) {
             return false;
@@ -205,8 +190,6 @@ public final class ServerConfig {
     /**
      * 读取 defaultBlockAimWhileReloading，配置尚未加载时回退到默认值 false。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getDefaultBlockAimWhileReloading() {
         if (DEFAULT_BLOCK_AIM_WHILE_RELOADING == null) {
             return false;
@@ -221,8 +204,6 @@ public final class ServerConfig {
     /**
      * 读取 returnAmmoAllTypeCreativeAmmoBox，配置尚未加载时回退到默认值 false。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getReturnAmmoAllTypeCreativeAmmoBox() {
         if (RETURN_AMMO_ALL_TYPE_CREATIVE_AMMO_BOX == null) {
             return false;
@@ -237,8 +218,6 @@ public final class ServerConfig {
     /**
      * 读取 enablePaintSystem，配置尚未加载时回退到默认值 true。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getEnablePaintSystem() {
         if (ENABLE_PAINT_SYSTEM == null) {
             return true;
@@ -253,8 +232,6 @@ public final class ServerConfig {
     /**
      * 读取 enableSurfaceSystem，配置尚未加载时回退到默认值 true。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getEnableSurfaceSystem() {
         if (ENABLE_SURFACE_SYSTEM == null) {
             return true;

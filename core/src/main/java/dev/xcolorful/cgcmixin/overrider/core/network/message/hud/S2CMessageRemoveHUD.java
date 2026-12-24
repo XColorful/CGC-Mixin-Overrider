@@ -20,8 +20,6 @@ import java.util.function.Consumer;
 public record S2CMessageRemoveHUD(@Nullable String identifier) implements IMessage<S2CMessageRemoveHUD> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeBoolean(this.identifier != null);
         if (this.identifier != null) {
@@ -29,15 +27,11 @@ public record S2CMessageRemoveHUD(@Nullable String identifier) implements IMessa
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageRemoveHUD decode(FriendlyByteBuf buffer) {
         return new S2CMessageRemoveHUD(buffer.readBoolean() ? NetworkUtils.readUtf(buffer) : null);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageRemoveHUD message = this;

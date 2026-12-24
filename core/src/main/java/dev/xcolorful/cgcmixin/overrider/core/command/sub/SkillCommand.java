@@ -34,8 +34,6 @@ public final class SkillCommand {
     private SkillCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("skill")
                 .then(Commands.literal("reload")

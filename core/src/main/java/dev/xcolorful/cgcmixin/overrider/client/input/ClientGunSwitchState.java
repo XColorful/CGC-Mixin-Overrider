@@ -35,26 +35,18 @@ public final class ClientGunSwitchState {
     private ClientGunSwitchState() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isLocked() {
         return System.currentTimeMillis() < lockUntilMillis;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getLastUsingUnderBarrel() {
         return lastUsingUnderBarrel;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String getLastAmmoId() {
         return lastAmmoId;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(dev.xcolorful.cgcmixin.overrider.core.network.message.gun.S2CMessageGunSwitchState message) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.player.getId() != message.entityId()) {
@@ -82,8 +74,6 @@ public final class ClientGunSwitchState {
      * 客户端 tick 检查主手枪械 NBT 是否已同步到目标弹种，匹配后再触发 CGC 客户端切枪流程
      * （{@code cgc$clientDraw} 会发送 C2SMessageShooterDraw 并刷新配件修饰缓存/动画状态）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void tick(LocalPlayer player) {
         if (pendingAmmoDrawId == null) {
             return;
@@ -111,8 +101,6 @@ public final class ClientGunSwitchState {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         lastUsingUnderBarrel = false;
         lastAmmoId = "";

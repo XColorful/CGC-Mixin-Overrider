@@ -36,62 +36,42 @@ public final class YamlNode {
         this.value = value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static YamlNode map(Map<String, YamlNode> value) {
         return new YamlNode(Kind.MAP, Collections.unmodifiableMap(new LinkedHashMap<>(value)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static YamlNode list(List<YamlNode> value) {
         return new YamlNode(Kind.LIST, Collections.unmodifiableList(new ArrayList<>(value)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static YamlNode scalar(String value) {
         return new YamlNode(Kind.SCALAR, value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static YamlNode nullNode() {
         return new YamlNode(Kind.NULL, null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Kind kind() {
         return this.kind;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isMap() {
         return this.kind == Kind.MAP;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isList() {
         return this.kind == Kind.LIST;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isScalar() {
         return this.kind == Kind.SCALAR;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isNull() {
         return this.kind == Kind.NULL;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public Map<String, YamlNode> asMap() {
         if (this.kind != Kind.MAP) {
@@ -100,8 +80,6 @@ public final class YamlNode {
         return (Map<String, YamlNode>) this.value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public List<YamlNode> asList() {
         if (this.kind != Kind.LIST) {
@@ -110,8 +88,6 @@ public final class YamlNode {
         return (List<YamlNode>) this.value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String asString() {
         if (this.kind == Kind.NULL) {
             return "";
@@ -122,8 +98,6 @@ public final class YamlNode {
         return (String) this.value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String asString(String fallback) {
         if (this.kind == Kind.SCALAR) {
             return (String) this.value;
@@ -131,8 +105,6 @@ public final class YamlNode {
         return fallback;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean asBoolean(boolean fallback) {
         if (this.kind != Kind.SCALAR) {
             return fallback;
@@ -147,8 +119,6 @@ public final class YamlNode {
         return fallback;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int asInt(int fallback) {
         if (this.kind != Kind.SCALAR) {
             return fallback;
@@ -160,8 +130,6 @@ public final class YamlNode {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double asDouble(double fallback) {
         if (this.kind != Kind.SCALAR) {
             return fallback;
@@ -173,14 +141,10 @@ public final class YamlNode {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean has(String key) {
         return this.kind == Kind.MAP && this.asMap().containsKey(key);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable YamlNode get(String key) {
         if (this.kind != Kind.MAP) {
             return null;
@@ -188,8 +152,6 @@ public final class YamlNode {
         return this.asMap().get(key);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable YamlNode getIgnoreCase(String key) {
         if (this.kind != Kind.MAP) {
             return null;
@@ -202,36 +164,26 @@ public final class YamlNode {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getString(String key, String fallback) {
         YamlNode node = this.get(key);
         return node == null ? fallback : node.asString(fallback);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean getBoolean(String key, boolean fallback) {
         YamlNode node = this.get(key);
         return node == null ? fallback : node.asBoolean(fallback);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getInt(String key, int fallback) {
         YamlNode node = this.get(key);
         return node == null ? fallback : node.asInt(fallback);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getDouble(String key, double fallback) {
         YamlNode node = this.get(key);
         return node == null ? fallback : node.asDouble(fallback);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<YamlNode> getList(String key) {
         YamlNode node = this.get(key);
         if (node == null || node.isNull()) {
@@ -240,14 +192,10 @@ public final class YamlNode {
         return node.asList();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable YamlNode getMap(String key) {
         return this.get(key);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<String> getStringList(String key) {
         List<String> result = new ArrayList<>();
         for (YamlNode node : this.getList(key)) {
@@ -259,8 +207,6 @@ public final class YamlNode {
     /**
      * 将标量推断为表达式可用的基础 Java 值；映射/列表返回 {@code null}（不支持嵌套 values）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Object asInferredScalar() {
         if (this.kind == Kind.NULL) {
             return null;
@@ -291,8 +237,6 @@ public final class YamlNode {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String toString() {
         return switch (this.kind) {
             case MAP -> this.asMap().toString();

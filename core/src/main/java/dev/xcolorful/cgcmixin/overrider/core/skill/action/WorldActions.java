@@ -110,15 +110,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             MobEffect effect = null;
             if (this.type != null) {
@@ -204,15 +200,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             var typeLocation = ResourceLocation.tryParse(this.type);
             EntityType<?> entityType = typeLocation == null ? null : CustomGun.getMcRegistry().getEntityType(typeLocation);
@@ -256,8 +248,6 @@ public final class WorldActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static double parseDoubleOr(String text, double fallback) {
             try {
                 return Double.parseDouble(text.trim());
@@ -307,15 +297,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) throws Exception {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -394,15 +380,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             if (!MythicMobsForge.isUsable()) {
                 if (!this.warnedUnavailable) {
@@ -455,15 +437,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -505,8 +483,6 @@ public final class WorldActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private void select(ServerPlayer player, @Nullable ResourceLocation ammoLocation, SkillContext context) {
             if (ammoLocation == null) {
                 return;
@@ -586,14 +562,10 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private @Nullable AttachmentCategory category() {
             return switch (this.slot) {
                 case SCOPE -> AttachmentCategory.SCOPE;
@@ -607,8 +579,6 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             AttachmentCategory category = category();
             if (category == null) {
@@ -685,8 +655,6 @@ public final class WorldActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static void returnItem(ServerPlayer player, ItemStack itemStack) {
             if (itemStack.isEmpty()) {
                 return;
@@ -719,15 +687,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -765,8 +729,6 @@ public final class WorldActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static double parseCoordinate(@Nullable String expression, SkillContext context, ServerPlayer target) {
             if (expression == null) {
                 return 0.0;
@@ -798,15 +760,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -844,15 +802,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             if (!this.warnedLimitation) {
                 this.warnedLimitation = true;
@@ -939,15 +893,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -998,8 +948,6 @@ public final class WorldActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private @Nullable String evaluateVision(SkillContext context, Entity recipient) {
             if (this.vision == null) {
                 return null;
@@ -1010,8 +958,6 @@ public final class WorldActions {
             return ActionSupport.evaluateString(this.vision, context, recipient);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private @Nullable Boolean evaluateBoolean(@Nullable String expression, SkillContext context, Entity recipient) {
             if (expression == null) {
                 return null;
@@ -1076,15 +1022,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             if (!this.warnedLimitation) {
                 this.warnedLimitation = true;
@@ -1115,15 +1057,11 @@ public final class WorldActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             if (!this.warnedLimitation) {
                 this.warnedLimitation = true;

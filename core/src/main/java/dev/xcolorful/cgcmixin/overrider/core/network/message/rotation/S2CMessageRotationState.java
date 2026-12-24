@@ -35,8 +35,6 @@ public record S2CMessageRotationState(long revision, int entityId, String dimens
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeLong(this.revision);
         buffer.writeInt(this.entityId);
@@ -51,8 +49,6 @@ public record S2CMessageRotationState(long revision, int entityId, String dimens
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageRotationState decode(FriendlyByteBuf buffer) {
         long revision = buffer.readLong();
         int entityId = buffer.readInt();
@@ -74,8 +70,6 @@ public record S2CMessageRotationState(long revision, int entityId, String dimens
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageRotationState message = this;

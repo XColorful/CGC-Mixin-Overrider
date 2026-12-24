@@ -38,56 +38,38 @@ public final class ExpressionData {
         this.self = self;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionData of(String expression) {
         return new ExpressionData(expression, Map.of(), false, false, null, null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getExpression() {
         return this.expression;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Map<String, ExpressionData> getVariables() {
         return this.variables;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isInstant() {
         return this.instant;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isCacheOnGet() {
         return this.cacheOnGet;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable SelectorData getTarget() {
         return this.target;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable SelectorData getSelf() {
         return this.self;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ExpressionData fromYamlNullable(@Nullable YamlNode node) {
         return node == null || node.isNull() ? null : fromYaml(node);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ExpressionData fromYaml(YamlNode node) {
         if (node == null || node.isNull()) {
             return of("");
@@ -113,16 +95,12 @@ public final class ExpressionData {
         return new ExpressionData(expression, variables, instant, cacheOnGet, target, self);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ExpressionInstance create(SkillContext context) {
         ExpressionInstance instance = new ExpressionInstance(this);
         instance.prepare(context);
         return instance;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<ExpressionInstance> createList(@Nullable List<ExpressionData> dataList, SkillContext context) {
         if (dataList == null || dataList.isEmpty()) {
             return Collections.emptyList();
@@ -134,8 +112,6 @@ public final class ExpressionData {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Map<String, ExpressionInstance> createMap(@Nullable Map<String, ExpressionData> dataMap, SkillContext context) {
         if (dataMap == null || dataMap.isEmpty()) {
             return Collections.emptyMap();

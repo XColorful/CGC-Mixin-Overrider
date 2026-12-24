@@ -26,14 +26,10 @@ public final class DataType<T, S extends ScoreData<T>> {
         this.constructor = constructor;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getTypeName() {
         return typeName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public S create(DataStorage storage, String name, Map<String, T> data) {
         return constructor.create(storage, name, data);
     }

@@ -59,8 +59,6 @@ public final class TooltipExtensionHelper {
     private TooltipExtensionHelper() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void buildGunBaseInfo(ClientGunTooltip.Context context, Font font) {
         try {
             List<FormattedCharSequence> lines = new ArrayList<>();
@@ -93,8 +91,6 @@ public final class TooltipExtensionHelper {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void buildAttachmentBaseInfo(ClientAttachmentTooltip.Context context, Font font) {
         try {
             List<FormattedCharSequence> lines = new ArrayList<>();
@@ -125,8 +121,6 @@ public final class TooltipExtensionHelper {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void buildAmmoEnchantmentInfo(ClientAmmoTooltip.Context context, Font font) {
         try {
             List<FormattedCharSequence> lines = new ArrayList<>();
@@ -158,8 +152,6 @@ public final class TooltipExtensionHelper {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getHeight(Object context, BaseTooltipContext<?> tooltipContext) {
         List<FormattedCharSequence> lines = getLines(context);
         if (lines.isEmpty()) {
@@ -172,26 +164,18 @@ public final class TooltipExtensionHelper {
         return lines.size() * (LINE_HEIGHT + LINE_SPACING);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void renderGunBaseInfo(ClientGunTooltip.Context context, int startX, int startY) {
         render(context, context, startX, startY, GUN_COLOR);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void renderAttachmentBaseInfo(ClientAttachmentTooltip.Context context, int startX, int startY) {
         render(context, context, startX, startY, ATTACHMENT_COLOR);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void renderAmmoEnchantmentInfo(ClientAmmoTooltip.Context context, int startX, int startY) {
         render(context, context, startX, startY, AMMO_COLOR);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void render(Object context, BaseTooltipContext<?> tooltipContext,
                                int startX, int startY, int color) {
         List<FormattedCharSequence> lines = getLines(context);
@@ -203,27 +187,19 @@ public final class TooltipExtensionHelper {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearCache() {
         LINES.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<FormattedCharSequence> getLines(Object context) {
         List<FormattedCharSequence> lines = LINES.get(context);
         return lines == null ? List.of() : lines;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void put(Object context, List<FormattedCharSequence> lines) {
         LINES.put(context, List.copyOf(lines));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void appendSplit(List<FormattedCharSequence> lines, Component component, Font font) {
         List<FormattedCharSequence> split = font.split(component, MAX_LINE_WIDTH);
         if (!split.isEmpty()) {
@@ -231,8 +207,6 @@ public final class TooltipExtensionHelper {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String formatFloat(float value) {
         if (Math.abs(value - Math.rint(value)) < 0.0001f) {
             return String.valueOf((int) Math.rint(value));

@@ -31,15 +31,11 @@ public final class SkillEventHandler implements IEventHandler {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-skill";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
             case SERVER_TICK_EVENT -> {

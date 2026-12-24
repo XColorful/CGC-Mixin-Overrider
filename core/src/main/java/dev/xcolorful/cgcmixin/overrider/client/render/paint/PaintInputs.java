@@ -52,8 +52,6 @@ final class PaintInputs {
             this.loader = loader;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         synchronized T load() {
             T current = value;
             if (current != null || failed) return current;
@@ -67,14 +65,10 @@ final class PaintInputs {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     synchronized Slot<PaintPbr.Image> image(ResourceLocation id, int width, int height) {
         return images.computeIfAbsent(id, ignored -> new Slot<>((long) width * height * 4, () -> read(id)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private synchronized Slot<PaintPbr.Image> pbrImage(ResourceLocation id) {
         if (id == null || missingPbr.contains(id)) return null;
         var cached = images.get(id);
@@ -87,8 +81,6 @@ final class PaintInputs {
         return size == null ? null : image(id, size.width(), size.height());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     Slot<PaintCompositor.Template> template(ResourceLocation id, int width, int height) {
         return templates.computeIfAbsent(id, ignored -> new Slot<>((long) width * height * 3, () -> {
             var image = read(id);
@@ -109,8 +101,6 @@ final class PaintInputs {
         }));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     Slot<PaintCompositor.Pattern> pattern(ResourceLocation id, int width, int height) {
         return patterns.computeIfAbsent(id, ignored -> new Slot<>((long) width * height * 4, () -> {
             var image = read(id);
@@ -124,8 +114,6 @@ final class PaintInputs {
         }));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private PaintPbr.Image read(ResourceLocation id) {
         try (var stream = manager.open(id); var image = NativeImage.read(stream)) {
             int[] pixels = image.getPixelsRGBA();
@@ -140,8 +128,6 @@ final class PaintInputs {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private synchronized void acquire(Collection<Slot<?>> slots) {
         long now = System.nanoTime();
         for (var slot : slots) {
@@ -150,15 +136,11 @@ final class PaintInputs {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private synchronized void release(Collection<Slot<?>> slots) {
         for (var slot : slots) slot.users--;
         trim();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private List<Slot<?>> slots(PaintInput input) {
         var result = new ArrayList<Slot<?>>();
         result.add(input.surface().image());
@@ -172,8 +154,6 @@ final class PaintInputs {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void prepare(PaintResources.Surface surface) {
         var slots = List.<Slot<?>>of(surface.image(), surface.template());
         acquire(slots);
@@ -184,8 +164,6 @@ final class PaintInputs {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void prepare(PaintResources.Recipe recipe) {
         var slots = new ArrayList<Slot<?>>();
         for (var slot : recipe.patterns()) {
@@ -206,8 +184,6 @@ final class PaintInputs {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     int[] compose(PaintInput input) {
         var slots = slots(input);
         acquire(slots);
@@ -234,8 +210,6 @@ final class PaintInputs {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     int[] composePbr(PaintInput input, boolean normal) {
         var slots = new ArrayList<Slot<?>>();
         @SuppressWarnings("unchecked")
@@ -268,8 +242,6 @@ final class PaintInputs {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean ready(PaintResources.Surface surface, PaintResources.Recipe recipe) {
         boolean ready = surface.ready() & recipe.ready();
         if (!ready && (!surface.prepared || !recipe.prepared)) {
@@ -279,14 +251,10 @@ final class PaintInputs {
         return ready;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     synchronized void pin(PaintInput input) {
         pinned.addAll(slots(input));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void endFrame() {
         for (var surface : surfaces) surface.poll();
         for (var recipe : recipes) recipe.poll();
@@ -310,8 +278,6 @@ final class PaintInputs {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void trim() {
         var slots = new ArrayList<Slot<?>>();
         slots.addAll(images.values());
@@ -332,8 +298,6 @@ final class PaintInputs {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     synchronized void retire() {
         retired = true;
         pinned.clear();

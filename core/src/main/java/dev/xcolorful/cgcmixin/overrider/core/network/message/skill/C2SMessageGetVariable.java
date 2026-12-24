@@ -20,21 +20,15 @@ import java.util.function.Consumer;
 public record C2SMessageGetVariable(String variable) implements IMessage<C2SMessageGetVariable> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         NetworkUtils.writeUtf(buffer, this.variable);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageGetVariable decode(FriendlyByteBuf buffer) {
         return new C2SMessageGetVariable(NetworkUtils.readUtf(buffer));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.CLIENT_TO_SERVER) {
             C2SMessageGetVariable message = this;

@@ -40,8 +40,6 @@ public abstract class GunItemRendererMixin {
     @Unique
     private static ThreadLocal<@Nullable ItemStack> CGCMOVERRIDER$CURRENT_ITEM = new ThreadLocal<>();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getTextureLocation", at = @At("RETURN"), cancellable = true, remap = false)
     private void cgcmoverrider$overrideTextureLocation(ItemStack gunItem,
                                                        CallbackInfoReturnable<ResourceLocation> cir) {
@@ -55,8 +53,6 @@ public abstract class GunItemRendererMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderFirstPerson", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$captureFirstPersonItem(PoseStack poseStack, IRenderHandEvent event,
                                                       ItemDisplayContext ctx, int light, float partialTick,
@@ -64,8 +60,6 @@ public abstract class GunItemRendererMixin {
         CGCMOVERRIDER$CURRENT_ITEM.set(gunItem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderFirstPerson", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$clearFirstPersonItem(PoseStack poseStack, IRenderHandEvent event,
                                                     ItemDisplayContext ctx, int light, float partialTick,
@@ -73,8 +67,6 @@ public abstract class GunItemRendererMixin {
         CGCMOVERRIDER$CURRENT_ITEM.remove();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "renderFirstPerson",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/client/resource/assets/display/GunDisplay;getTextureLocation()Lnet/minecraft/resources/ResourceLocation;"),
@@ -88,8 +80,6 @@ public abstract class GunItemRendererMixin {
                 : PaintResolver.resolve(stack, display, original, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderByItem", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$captureItem(ItemStack gunItem, ItemDisplayContext transformType,
                                            PoseStack poseStack, MultiBufferSource bufferSource,
@@ -97,8 +87,6 @@ public abstract class GunItemRendererMixin {
         CGCMOVERRIDER$CURRENT_ITEM.set(gunItem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderByItem", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$clearItem(ItemStack gunItem, ItemDisplayContext transformType,
                                          PoseStack poseStack, MultiBufferSource bufferSource,
@@ -106,8 +94,6 @@ public abstract class GunItemRendererMixin {
         CGCMOVERRIDER$CURRENT_ITEM.remove();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "renderByItem",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/client/resource/assets/display/GunDisplay;getTextureLocation()Lnet/minecraft/resources/ResourceLocation;"),
@@ -121,8 +107,6 @@ public abstract class GunItemRendererMixin {
                 : PaintResolver.resolve(stack, display, original, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "renderByItem",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/client/resource/assets/display/_LodDisplay;getTextureLocation()Lnet/minecraft/resources/ResourceLocation;"),

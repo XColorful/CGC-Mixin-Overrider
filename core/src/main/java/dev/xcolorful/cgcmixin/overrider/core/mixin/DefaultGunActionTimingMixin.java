@@ -42,8 +42,6 @@ public abstract class DefaultGunActionTimingMixin {
         throw new AssertionError();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "tickBolt", at = @At("HEAD"), cancellable = true, remap = false)
     private static void cgcmoverrider$tickBoltWithModifier(ShooterProperty shooterProperty,
                                                           IGun iGun, ItemStack gunItem,
@@ -57,8 +55,6 @@ public abstract class DefaultGunActionTimingMixin {
         cir.cancel();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean cgcmoverrider$tickBoltModified(ShooterProperty shooterProperty,
                                                          IGun iGun, ItemStack gunItem,
                                                          LivingEntity livingShooter, float modifier) {
@@ -88,8 +84,6 @@ public abstract class DefaultGunActionTimingMixin {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "tickReload", at = @At("HEAD"), cancellable = true, remap = false)
     private static void cgcmoverrider$tickReloadWithModifier(ShooterProperty shooterProperty,
                                                             IGun iGun, ItemStack gunItem,
@@ -103,8 +97,6 @@ public abstract class DefaultGunActionTimingMixin {
         cir.cancel();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ReloadState cgcmoverrider$tickReloadModified(ShooterProperty shooterProperty,
                                                                IGun iGun, ItemStack gunItem,
                                                                ILivingShooter iLivingShooter, LivingEntity livingShooter,

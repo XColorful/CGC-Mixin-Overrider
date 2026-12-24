@@ -15,28 +15,18 @@ import net.minecraft.world.entity.Entity;
 @PureAiGenerated
 public interface CustomDisplayParticleHook {
 
-    @NeedHumanReview
-    @PureAiGenerated
     default void onServerSpawn(CustomDisplayEntity entity, CustomDisplaySpec spec) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     default void onClientSpawn(CustomDisplayEntity entity) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     default void onServerTick(CustomDisplayEntity entity) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     default void onClientTick(CustomDisplayEntity entity) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     default void onRemove(Entity entity) {
     }
 }

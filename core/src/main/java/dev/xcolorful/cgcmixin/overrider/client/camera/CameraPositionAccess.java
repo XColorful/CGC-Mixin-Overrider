@@ -11,7 +11,5 @@ import net.minecraft.world.phys.Vec3;
 @PureAiGenerated
 public interface CameraPositionAccess {
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cgcmoverrider$setCameraPosition(Vec3 position);
 }

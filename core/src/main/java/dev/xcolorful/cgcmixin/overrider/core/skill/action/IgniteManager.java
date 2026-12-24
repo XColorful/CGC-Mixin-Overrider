@@ -20,8 +20,6 @@ public final class IgniteManager {
     private IgniteManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setExtraDamage(Entity entity, float damage) {
         if (entity == null) {
             return;
@@ -35,8 +33,6 @@ public final class IgniteManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float getExtraDamage(Entity entity) {
         if (entity == null) {
             return 0.0f;
@@ -46,8 +42,6 @@ public final class IgniteManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear(Entity entity) {
         if (entity == null) {
             return;
@@ -57,8 +51,6 @@ public final class IgniteManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearAll() {
         synchronized (EXTRA_DAMAGE) {
             EXTRA_DAMAGE.clear();

@@ -45,22 +45,16 @@ public final class VariableService {
     private VariableService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerResolver(VariableResolver resolver) {
         if (resolver != null) {
             RESOLVERS.addIfAbsent(resolver);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void unregisterResolver(VariableResolver resolver) {
         RESOLVERS.remove(resolver);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String resolve(ServerPlayer player, String variable) {
         if (player == null || variable == null || variable.isEmpty()) {
             return UNKNOWN;
@@ -91,8 +85,6 @@ public final class VariableService {
         return resolveBuiltin(player, variable);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String resolveBuiltin(ServerPlayer player, String variable) {
         return switch (variable) {
             case "VarName" -> player.getGameProfile().getName();
@@ -113,8 +105,6 @@ public final class VariableService {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isValidVariableName(String variable) {
         for (int i = 0; i < variable.length(); i++) {
             char c = variable.charAt(i);
@@ -125,14 +115,10 @@ public final class VariableService {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String formatCoordinate(double value) {
         return String.format(Locale.ROOT, "%.2f", value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String resolveGunId(ServerPlayer player) {
         @Nullable IGun iGun = IGunGetter.fromItemStack(player.getMainHandItem());
         if (iGun == null) {
@@ -142,24 +128,18 @@ public final class VariableService {
         return location == null ? UNKNOWN : location.toString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String resolveGunAmmo(ServerPlayer player) {
         ItemStack stack = player.getMainHandItem();
         @Nullable IGun iGun = IGunGetter.fromItemStack(stack);
         return iGun == null ? UNKNOWN : String.valueOf(iGun.getMagAmmoCount(stack));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String resolveGunAmmoId(ServerPlayer player) {
         ItemStack stack = player.getMainHandItem();
         var ammoLocation = GunExtraAmmoResolver.getCurrentAmmoLocation(stack);
         return ammoLocation == null ? UNKNOWN : ammoLocation.toString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String resolveGunMagSize(ServerPlayer player) {
         ItemStack stack = player.getMainHandItem();
         @Nullable IGun iGun = IGunGetter.fromItemStack(stack);

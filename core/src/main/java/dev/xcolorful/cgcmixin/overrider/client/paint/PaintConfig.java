@@ -23,8 +23,6 @@ public final class PaintConfig {
     @PureAiGenerated
     public record RegionLabels(String r, String g, String b) {
         public static final RegionLabels EMPTY = new RegionLabels(null, null, null);
-        @NeedHumanReview
-        @PureAiGenerated
         public String label(int index) {
             return switch (index) {
                 case 0 -> r;
@@ -60,16 +58,12 @@ public final class PaintConfig {
             this(mask, repeatU, repeatV, lodMask, RegionLabels.EMPTY, null, null);
         }
         /** A pack translation key or literal text, with stable generic player-facing fallbacks. */
-        @NeedHumanReview
-        @PureAiGenerated
         public String regionLabel(int index) {
             String label = regionLabels.label(index);
             return label == null ? defaultRegionLabel(index) : label;
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String defaultRegionLabel(int index) {
         if (index < 0 || index > 2) throw new IndexOutOfBoundsException(index);
         return "gui.cgcmoverrider.paint.region_" + (index + 1);
@@ -78,16 +72,10 @@ public final class PaintConfig {
     @NeedHumanReview
     @PureAiGenerated
     public record Axis(double preset, double min, double max, boolean ranged) {
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean editable() { return ranged && min < max; }
-        @NeedHumanReview
-        @PureAiGenerated
         public double resolve(int q) {
             return editable() && q >= 0 ? min + (max - min) * (q / 65535.0) : preset;
         }
-        @NeedHumanReview
-        @PureAiGenerated
         public int quantize(double value) {
             if (!editable()) return -1;
             return (int) Math.round(65535 * Math.max(0, Math.min(1, (value - min) / (max - min))));
@@ -102,8 +90,6 @@ public final class PaintConfig {
                        ResourceLocation texture, Axis scale) {
             this(baseRgb, h, s, v, mix, texture, scale, null);
         }
-        @NeedHumanReview
-        @PureAiGenerated
         public Axis axis(int index) {
             return switch (index) {
                 case 0 -> h;
@@ -125,8 +111,6 @@ public final class PaintConfig {
         public Recipe(Channel r, Channel g, Channel b) {
             this(r, g, b, false);
         }
-        @NeedHumanReview
-        @PureAiGenerated
         public Channel channel(int index) {
             return switch (index) {
                 case 0 -> r;
@@ -135,13 +119,9 @@ public final class PaintConfig {
                 default -> throw new IndexOutOfBoundsException(index);
             };
         }
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean empty() { return r == null && g == null && b == null && base == null; }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Surface compileSurface(JsonElement input, ResourceLocation displayLocation, Consumer<String> diagnostics) {
         if (input == null || input.isJsonNull()) return null;
         try {
@@ -165,8 +145,6 @@ public final class PaintConfig {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Map<String, Base> compileBases(JsonElement input, ResourceLocation displayLocation,
                                                    Consumer<String> diagnostics) {
         if (input == null) return Map.of();
@@ -196,8 +174,6 @@ public final class PaintConfig {
     }
 
     // Skip malformed optional UI labels while retaining the paint surface.
-    @NeedHumanReview
-    @PureAiGenerated
     private static RegionLabels compileLabels(JsonElement input, ResourceLocation displayLocation, Consumer<String> diagnostics) {
         if (input == null) return RegionLabels.EMPTY;
         JsonObject labels;
@@ -223,15 +199,11 @@ public final class PaintConfig {
         return new RegionLabels(values[0], values[1], values[2]);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Pbr compilePbr(JsonElement input, String path, ResourceLocation displayLocation,
                                   Consumer<String> diagnostics) {
         return compilePbr(input, path, message -> diagnostics.accept(displayLocation + ": " + message));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Pbr compilePbr(JsonElement input, String path, Consumer<String> diagnostics) {
         if (input == null) return null;
         try {
@@ -246,8 +218,6 @@ public final class PaintConfig {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Recipe compileRecipe(JsonElement input, ResourceLocation displayLocation, Consumer<String> diagnostics) {
         if (input == null || input.isJsonNull()) return null;
         JsonObject channels;
@@ -288,8 +258,6 @@ public final class PaintConfig {
         return new Recipe(result[0], result[1], result[2], switchPbr, base);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Channel channel(JsonObject input, String path, List<String> warnings) {
         JsonObject base = object(input.get("base_color"), path + ".base_color");
         String hex = string(base.get("value"), path + ".base_color.value");
@@ -319,8 +287,6 @@ public final class PaintConfig {
         return new Channel(rgb, h, s, v, mix, texture, scale, pbr);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Axis scale(JsonElement input, String path, List<String> warnings) {
         if (input == null) return new Axis(1, 1, 1, false);
         if (input.isJsonPrimitive()) {
@@ -339,8 +305,6 @@ public final class PaintConfig {
         return new Axis(projected, min, max, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Axis axis(double preset, JsonElement range, String path, boolean hue,
                              boolean grayHue, List<String> warnings) {
         if (range == null) return new Axis(preset, preset, preset, false);
@@ -355,8 +319,6 @@ public final class PaintConfig {
     }
 
     /** Closest equivalent hue to an unfolded interval; a tie selects the lower angle. */
-    @NeedHumanReview
-    @PureAiGenerated
     static double nearestHue(double hue, double min, double max) {
         double lower = hue + 360 * Math.floor((min - hue) / 360);
         double upper = lower + 360;
@@ -364,28 +326,18 @@ public final class PaintConfig {
         return lowerDistance <= upperDistance ? lower : upper;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double distance(double x, double min, double max) { return Math.max(min - x, Math.max(x - max, 0)); }
-    @NeedHumanReview
-    @PureAiGenerated
     private static double clamp(double x, double min, double max) { return Math.max(min, Math.min(max, x)); }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static JsonObject object(JsonElement value, String path) {
         if (value == null || !value.isJsonObject()) throw invalid(path, "expected object");
         return value.getAsJsonObject();
     }
-    @NeedHumanReview
-    @PureAiGenerated
     private static String string(JsonElement value, String path) {
         if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString())
             throw invalid(path, "expected string");
         return value.getAsString();
     }
-    @NeedHumanReview
-    @PureAiGenerated
     private static double number(JsonElement value, String path) {
         if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber())
             throw invalid(path, "expected finite number");
@@ -393,21 +345,15 @@ public final class PaintConfig {
         if (!Double.isFinite(number)) throw invalid(path, "expected finite number");
         return number;
     }
-    @NeedHumanReview
-    @PureAiGenerated
     private static double positive(double value, String path) {
         if (!(value > 0)) throw invalid(path, "expected positive finite number");
         return value;
     }
-    @NeedHumanReview
-    @PureAiGenerated
     private static double[] pair(JsonElement value, String path) {
         if (value == null || !value.isJsonArray() || value.getAsJsonArray().size() != 2)
             throw invalid(path, "expected two numbers");
         return new double[] {number(value.getAsJsonArray().get(0), path + "[0]"), number(value.getAsJsonArray().get(1), path + "[1]")};
     }
-    @NeedHumanReview
-    @PureAiGenerated
     private static ResourceLocation resource(JsonElement value, String path) {
         String id = string(value, path);
         // Require an explicit namespace for author-supplied resource locations.
@@ -415,8 +361,6 @@ public final class PaintConfig {
         if (parsed == null) throw invalid(path, "expected full namespace:path resource location");
         return parsed;
     }
-    @NeedHumanReview
-    @PureAiGenerated
     private static Invalid invalid(String path, String message) { return new Invalid(path + ": " + message); }
     @NeedHumanReview
     @PureAiGenerated

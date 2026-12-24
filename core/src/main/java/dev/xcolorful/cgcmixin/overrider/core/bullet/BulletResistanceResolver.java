@@ -43,8 +43,6 @@ public final class BulletResistanceResolver {
                                  @Nullable TagKey<Block> tag,
                                  BlockResistanceData data) {
 
-        @NeedHumanReview
-        @PureAiGenerated
         private boolean matches(BlockState state) {
             if (this.tag != null) {
                 return state.is(this.tag);
@@ -56,8 +54,6 @@ public final class BulletResistanceResolver {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable BlockResistanceData resolve(BulletExtraHolder extras, BlockState state) {
         for (BlockEntry entry : extras.resistanceTable().entries()) {
             ResolvedEntry resolved = resolveEntry(entry.key(), entry.resistance(), entry.destroyable(),
@@ -74,8 +70,6 @@ public final class BulletResistanceResolver {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<ResolvedEntry> getGlobalEntries() {
         List<String> source = ServerConfig.getBlockResistanceTable();
         List<String> cachedSource = cachedConfigSource;
@@ -117,8 +111,6 @@ public final class BulletResistanceResolver {
         return cachedGlobalEntries;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable ResolvedEntry resolveEntry(@Nullable String key, int resistance,
                                                         boolean destroyable, boolean showParticle,
                                                         boolean accumulateDamage, boolean deflectable,
@@ -144,8 +136,6 @@ public final class BulletResistanceResolver {
         return new ResolvedEntry(location, null, data);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Integer parseIntOrNull(String value) {
         try {
             return Integer.parseInt(value);
@@ -154,8 +144,6 @@ public final class BulletResistanceResolver {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Boolean parseStrictBoolean(String value) {
         if ("true".equals(value)) {
             return Boolean.TRUE;

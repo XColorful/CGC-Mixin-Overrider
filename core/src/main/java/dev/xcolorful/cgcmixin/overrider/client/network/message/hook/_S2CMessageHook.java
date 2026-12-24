@@ -12,8 +12,6 @@ public final class _S2CMessageHook {
     private _S2CMessageHook() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageHook message) {
         ClientHookManager.processHook(message.hook());
     }

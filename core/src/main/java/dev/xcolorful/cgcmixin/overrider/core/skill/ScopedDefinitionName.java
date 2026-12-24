@@ -11,8 +11,6 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 public record ScopedDefinitionName(String scope, String name) {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String toString() {
         return this.scope + ":" + this.name;
     }

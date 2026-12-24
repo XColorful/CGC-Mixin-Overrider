@@ -37,8 +37,6 @@ public final class GunDurabilityManager {
     /**
      * 枪械未损坏判定（上游 {@code GunDurabilityManager.isNotBroken}）：未配置耐久上限或未达上限时可用。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isNotBroken(ItemStack gunItem) {
         GunExtraHolder extras = ExtrasLookup.getGunExtras(gunItem);
         if (extras.durability() <= 0) {
@@ -52,8 +50,6 @@ public final class GunDurabilityManager {
      *
      * @return 本次扣减是否使枪械从可用变为损坏（用于护盾 {@code ON_SHIELD_BREAK} 等判定）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean damage(ItemStack gunItem, int damage, @Nullable LivingEntity entity) {
         if (gunItem.isEmpty() || damage <= 0) {
             return false;
@@ -79,8 +75,6 @@ public final class GunDurabilityManager {
     /**
      * 按 {@code damage_probability} 掷骰并扣除 1 点开火耐久（对应上游 {@code postShootOnce}）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean damageByShot(ItemStack gunItem, @Nullable LivingEntity shooter) {
         GunExtraHolder extras = ExtrasLookup.getGunExtras(gunItem);
         if (extras.durability() <= 0) {
@@ -99,8 +93,6 @@ public final class GunDurabilityManager {
     /**
      * 检查主手枪械是否已损坏且配置了 {@code remove_on_damaged}，是则按 {@code remove_delay} 登记延迟移除任务。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void updateRemove(ServerPlayer player) {
         ItemStack gunItem = player.getMainHandItem();
         if (gunItem.isEmpty() || isNotBroken(gunItem)) {
@@ -116,8 +108,6 @@ public final class GunDurabilityManager {
         PENDING_REMOVALS.add(new PendingRemoval(player, gunItem, Math.max(0, extras.removeDelay())));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onPlayerTick(ServerPlayer player) {
         updateRemove(player);
     }
@@ -125,8 +115,6 @@ public final class GunDurabilityManager {
     /**
      * 服务端 tick 推进延迟移除任务（对应上游 {@code ServerTickEvent.END} 递减 {@code SCHEDULED_TASKS}）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onServerTick() {
         if (PENDING_REMOVALS.isEmpty()) {
             return;
@@ -151,14 +139,10 @@ public final class GunDurabilityManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onPlayerLoggedOut(ServerPlayer player) {
         PENDING_REMOVALS.removeIf(task -> task.player.getUUID().equals(player.getUUID()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearPending() {
         PENDING_REMOVALS.clear();
     }
@@ -166,8 +150,6 @@ public final class GunDurabilityManager {
     /**
      * 原版耐久条可见性（对应上游 {@code isBarVisible}）：仅当 {@code show_vanilla_damage_bar} 开启且已受损。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isBarVisible(ItemStack gunItem) {
         GunExtraHolder extras = ExtrasLookup.getGunExtras(gunItem);
         return extras.showVanillaDamageBar()
@@ -178,8 +160,6 @@ public final class GunDurabilityManager {
     /**
      * 原版耐久条宽度（对应上游 {@code getBarWidth}）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getBarWidth(ItemStack gunItem) {
         GunExtraHolder extras = ExtrasLookup.getGunExtras(gunItem);
         int maxDurability = extras.durability();
@@ -192,8 +172,6 @@ public final class GunDurabilityManager {
     /**
      * 原版耐久条颜色（对应上游 {@code getBarColor}，按剩余耐久从红到绿）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getBarColor(ItemStack gunItem) {
         GunExtraHolder extras = ExtrasLookup.getGunExtras(gunItem);
         int maxDurability = extras.durability();
@@ -205,8 +183,6 @@ public final class GunDurabilityManager {
         return Mth.hsvToRgb(remainingRatio / 3.0f, 1.0f, 1.0f);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasPending(ServerPlayer player, ItemStack gunItem) {
         for (PendingRemoval task : PENDING_REMOVALS) {
             if (task.player.getUUID().equals(player.getUUID()) && task.gunItem == gunItem) {

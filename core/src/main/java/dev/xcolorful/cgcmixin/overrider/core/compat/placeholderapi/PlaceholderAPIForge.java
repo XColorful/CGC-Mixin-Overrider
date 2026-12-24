@@ -22,15 +22,11 @@ public final class PlaceholderAPIForge {
         backend = newBackend;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isUsable() {
         IPlaceholderAPIBackend current = backend;
         return current != null && current.isUsable();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable
     public static String setPlaceholders(@Nullable Player player, @Nullable String message) {
         IPlaceholderAPIBackend current = backend;

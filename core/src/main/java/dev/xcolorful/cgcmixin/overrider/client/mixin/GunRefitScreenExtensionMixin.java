@@ -29,15 +29,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = GunRefitScreen.class, remap = false)
 public abstract class GunRefitScreenExtensionMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "m_7856_", at = @At("TAIL"), remap = false)
     private void cgcmoverrider$onInit(CallbackInfo ci) {
         RefitScreenExtensions.onRefitInit((Screen) (Object) this);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "m_88315_", at = @At("TAIL"), remap = false)
     private void cgcmoverrider$onRender(GuiGraphics graphics, int mouseX, int mouseY,
                                         float partialTick, CallbackInfo ci) {
@@ -45,8 +41,6 @@ public abstract class GunRefitScreenExtensionMixin {
                 mouseX, mouseY, partialTick);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "_onInstallButtonPress", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$beforeInstall(Button button, LocalPlayer localPlayer,
                                              Inventory inventory, CallbackInfo ci) {
@@ -54,8 +48,6 @@ public abstract class GunRefitScreenExtensionMixin {
                 InventoryUtils.getSelectedSlot(inventory), RefitScreenTransformState.get().getCurrentTransformType());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "_onUnloadButtonPress", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$beforeUnload(LocalPlayer localPlayer, Inventory inventory,
                                             AttachmentCategorySlot button, CallbackInfo ci) {
@@ -63,8 +55,6 @@ public abstract class GunRefitScreenExtensionMixin {
                 InventoryUtils.getSelectedSlot(inventory), button.getCategory());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "m_7379_", at = @At("TAIL"), remap = false)
     private void cgcmoverrider$onClose(CallbackInfo ci) {
         RefitScreenExtensions.onRefitClose((Screen) (Object) this);

@@ -31,8 +31,6 @@ public final class OverriderEventHandlers implements IEventHandler {
     private OverriderEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(IEventRegister register) {
         register.register(INSTANCE, EventType.SERVER_TICK_EVENT);
         register.register(INSTANCE, EventType.PLAYER_RESPAWN_EVENT);
@@ -43,15 +41,11 @@ public final class OverriderEventHandlers implements IEventHandler {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
             case SERVER_TICK_EVENT -> {

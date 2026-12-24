@@ -50,15 +50,11 @@ public final class DefaultStateMachineReplacement {
     /**
      * 注册替代默认状态机的脚本位置（需为客户端脚本管理器可解析的资源）；传入 {@code null} 清除。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setReplacementScriptLocation(@Nullable ResourceLocation location) {
         registeredLocation = location;
         warnedMissing = false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         registeredLocation = null;
         cachedFilePath = null;
@@ -71,8 +67,6 @@ public final class DefaultStateMachineReplacement {
     /**
      * 在默认状态机脚本位置解析时返回替代脚本；未开启、无替代或替代无效时返回 {@code null}（调用方回退原脚本）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable AssetsScript resolve(@Nullable AssetsScript original) {
         if (!PreLoadConfig.isDefaultStateMachineReplacementEnabled()) {
             return null;
@@ -91,8 +85,6 @@ public final class DefaultStateMachineReplacement {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable AssetsScript resolveReplacement() {
         if (registeredLocation != null) {
             AssetsScript script = ClientResourceApi.getAssetsScript(registeredLocation);
@@ -111,8 +103,6 @@ public final class DefaultStateMachineReplacement {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable AssetsScript resolveConfigFileScript() {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.gameDirectory == null) {

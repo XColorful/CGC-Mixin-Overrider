@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = LocalShooterShoot.class, remap = false)
 public abstract class LocalShooterShootLockMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "shoot", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$blockLockedShoot(CallbackInfoReturnable<ShootResult> cir) {
         if (isFireLocked()) {
@@ -29,8 +27,6 @@ public abstract class LocalShooterShootLockMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "doCharge_isChargeEnough", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$blockLockedCharge(boolean doShoot, CallbackInfoReturnable<Boolean> cir) {
         if (doShoot && isFireLocked()) {

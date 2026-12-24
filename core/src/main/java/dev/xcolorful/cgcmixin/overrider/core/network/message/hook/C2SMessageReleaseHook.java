@@ -18,20 +18,14 @@ import java.util.function.Consumer;
 public record C2SMessageReleaseHook() implements IMessage<C2SMessageReleaseHook> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageReleaseHook decode(FriendlyByteBuf buffer) {
         return new C2SMessageReleaseHook();
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.CLIENT_TO_SERVER) {
             handler.accept(() -> {

@@ -30,8 +30,6 @@ public final class ClientConfig {
     private ClientConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init(IModConfigSpecBuilder builder) {
         builder.startBuild(ClientModConfigTag.visualSettings_path);
 
@@ -72,8 +70,6 @@ public final class ClientConfig {
     /**
      * 与上游一致：启用自定义渲染、默认高级渲染且未开启 defaultFovControl 时跳过默认模型 FOV 缩放。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldSkipDefaultModelFov() {
         return ENABLE_RENDER_FUNC.get()
                 && ENABLE_ADVANCED_RENDERING_BY_DEFAULT.get()
@@ -83,8 +79,6 @@ public final class ClientConfig {
     /**
      * 安全读取弹药 HUD 淡出延迟（毫秒），配置尚未加载时回退 0（不淡出）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getHudAmmoFadeOut() {
         try {
             return HUD_AMMO_FADE_OUT == null ? 0 : HUD_AMMO_FADE_OUT.get();
@@ -96,8 +90,6 @@ public final class ClientConfig {
     /**
      * 安全读取默认过热条开关，配置尚未加载时回退 true。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getShowOverheatBarByDefault() {
         try {
             return SHOW_OVERHEAT_BAR_BY_DEFAULT == null || SHOW_OVERHEAT_BAR_BY_DEFAULT.get();
@@ -109,8 +101,6 @@ public final class ClientConfig {
     /**
      * 安全读取进阶渲染开关，配置尚未加载时回退 true（F25 登录提示使用）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getEnableRenderFunc() {
         try {
             return ENABLE_RENDER_FUNC == null || ENABLE_RENDER_FUNC.get();
@@ -122,8 +112,6 @@ public final class ClientConfig {
     /**
      * 安全读取默认高级渲染开关，配置尚未加载时回退 false（F23 瞄具高级渲染回退值）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getEnableAdvancedRenderingByDefault() {
         try {
             return ENABLE_ADVANCED_RENDERING_BY_DEFAULT != null && ENABLE_ADVANCED_RENDERING_BY_DEFAULT.get();
@@ -135,8 +123,6 @@ public final class ClientConfig {
     /**
      * 安全读取模组兼容性检查开关，配置尚未加载时回退 true（F25 登录提示使用）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getEnableModsCompatibilityCheck() {
         try {
             return ENABLE_MODS_COMPATIBILITY_CHECK == null || ENABLE_MODS_COMPATIBILITY_CHECK.get();
@@ -148,8 +134,6 @@ public final class ClientConfig {
     /**
      * 安全读取高级光束渲染开关（F26），配置尚未加载时回退 true。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean getEnableAdvancedBeamRendering() {
         try {
             return ENABLE_ADVANCED_BEAM_RENDERING == null || ENABLE_ADVANCED_BEAM_RENDERING.get();
@@ -161,8 +145,6 @@ public final class ClientConfig {
     /**
      * 安全读取共面分离深度（模型像素，F26），配置尚未加载时回退 0.002。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getCoplanarFaceSeparation() {
         try {
             return COPLANAR_FACE_SEPARATION == null ? 0.002 : COPLANAR_FACE_SEPARATION.get();
@@ -174,8 +156,6 @@ public final class ClientConfig {
     /**
      * 安全读取参与共面分离的模型命名空间列表（F26），配置尚未加载时回退仅启用 {@code tacz}。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<String> getCoplanarFaceSeparationNamespaces() {
         try {
             List<String> namespaces = COPLANAR_FACE_SEPARATION_NAMESPACES == null

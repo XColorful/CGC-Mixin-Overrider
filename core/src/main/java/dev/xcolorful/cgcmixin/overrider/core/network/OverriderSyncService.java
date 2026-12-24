@@ -22,8 +22,6 @@ public final class OverriderSyncService {
     private OverriderSyncService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void syncConfig(ServerPlayer player) {
         SendUtils.sendMessageToPlayer(player, new S2CMessageConfig(
                 ServerConfig.getDefaultBlockAimWhileReloading(),
@@ -34,8 +32,6 @@ public final class OverriderSyncService {
     /**
      * 玩家登录、重生、切换维度后重新下发服务端配置与已有玩家扩展数据。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void syncPlayer(ServerPlayer player) {
         syncConfig(player);
         PlayerExtrasServer.notify(player);
@@ -43,8 +39,6 @@ public final class OverriderSyncService {
         SurfaceCameraService.syncPlayer(player);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void syncConfigToAllOnlinePlayers() {
         MinecraftServer server = CustomGun.getMinecraftServer();
         if (server == null) {

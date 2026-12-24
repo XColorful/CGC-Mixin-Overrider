@@ -29,8 +29,6 @@ public final class DynamicSoundService {
     /**
      * 向单个玩家下发动态音效播放消息。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void play(ServerPlayer player, String group, String soundName, SoundSource source,
                             int distance, float volume, float pitch, boolean mono,
                             Vec3 sourcePos, @Nullable Entity sourceEntity) {
@@ -55,8 +53,6 @@ public final class DynamicSoundService {
     /**
      * 以实体为声源（跟随实体位置并随实体移动）下发动态音效。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void playAttached(ServerPlayer player, String group, String soundName,
                                     Entity sourceEntity, int distance, float volume, float pitch,
                                     boolean mono) {
@@ -70,8 +66,6 @@ public final class DynamicSoundService {
     /**
      * 向单个玩家下发停止指定分组动态音效消息。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void stop(ServerPlayer player, String group) {
         if (player == null) {
             return;
@@ -79,8 +73,6 @@ public final class DynamicSoundService {
         SendUtils.sendMessageToPlayer(player, S2CMessageDynamicSound.stop(normalizeGroup(group)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String normalizeGroup(String group) {
         return group == null || group.isBlank() ? DEFAULT_GROUP : group;
     }

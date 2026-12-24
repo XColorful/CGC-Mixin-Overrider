@@ -29,8 +29,6 @@ public abstract class TempExplodeProjectileExplosionMixin {
     @Final
     private Entity owner;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "explode",
             at = @At(value = "INVOKE", target = "Ldev/xcolorful/customgun/core/util/EntityUtils;hurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;F)Z", remap = false))
     private boolean cgcmoverrider$onExplosionHurt(Entity victim, DamageSource source, float amount) {

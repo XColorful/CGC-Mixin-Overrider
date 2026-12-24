@@ -22,8 +22,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Item.class)
 public abstract class ItemDurabilityBarMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "isBarVisible", at = @At("HEAD"), cancellable = true)
     private void cgcmoverrider$isBarVisible(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
         if (stack.getItem() instanceof IGun) {
@@ -31,8 +29,6 @@ public abstract class ItemDurabilityBarMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getBarWidth", at = @At("HEAD"), cancellable = true)
     private void cgcmoverrider$getBarWidth(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
         if (stack.getItem() instanceof IGun) {
@@ -40,8 +36,6 @@ public abstract class ItemDurabilityBarMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getBarColor", at = @At("HEAD"), cancellable = true)
     private void cgcmoverrider$getBarColor(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
         if (stack.getItem() instanceof IGun) {

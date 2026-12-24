@@ -39,8 +39,6 @@ public final class ForgeCommonSetup {
     private ForgeCommonSetup() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {

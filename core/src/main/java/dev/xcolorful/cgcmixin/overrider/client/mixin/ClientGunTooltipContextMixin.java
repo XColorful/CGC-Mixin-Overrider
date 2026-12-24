@@ -32,8 +32,6 @@ public abstract class ClientGunTooltipContextMixin {
     @Final
     public EnumSet<GunTooltipMask> visibleParts;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "<init>", at = @At("TAIL"), remap = false)
     private void cgcmoverrider$applyTooltipHideFlags(ClientGunTooltip.View view, GunTooltip gunTooltip,
                                                      CallbackInfo ci) {

@@ -18,20 +18,14 @@ import java.util.function.Consumer;
 public record C2SMessageToggleFlashlight() implements IMessage<C2SMessageToggleFlashlight> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageToggleFlashlight decode(FriendlyByteBuf buffer) {
         return new C2SMessageToggleFlashlight();
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.CLIENT_TO_SERVER) {
             handler.accept(() -> {

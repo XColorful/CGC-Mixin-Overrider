@@ -15,8 +15,6 @@ public final class BreakProgressEventHandlers {
     private BreakProgressEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(ICustomEventRegister register) {
         register.register(BreakProgressTickHandler.get(), EventType.SERVER_TICK_EVENT);
     }

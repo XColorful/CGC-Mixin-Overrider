@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = ClientResourceApi.class, remap = false)
 public abstract class ClientResourceApiMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getBedrockModel", at = @At("RETURN"), remap = false)
     private static void cgcmoverrider$separateCoplanarFaces(ResourceLocation bedrockModelLocation,
                                                             CallbackInfoReturnable<BedrockModel> cir) {

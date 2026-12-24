@@ -31,8 +31,6 @@ public final class ActionLockCommand {
     private ActionLockCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("actionlock")
                 .then(Commands.literal("lock")

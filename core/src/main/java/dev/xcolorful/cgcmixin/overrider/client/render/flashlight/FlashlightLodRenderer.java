@@ -31,8 +31,6 @@ public final class FlashlightLodRenderer {
     private FlashlightLodRenderer() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<BedrockPart> resolvePath(@Nullable ModelObject model) {
         if (model == null) {
             return List.of();
@@ -58,8 +56,6 @@ public final class FlashlightLodRenderer {
         return path;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearCache() {
         PATH_CACHE.clear();
     }

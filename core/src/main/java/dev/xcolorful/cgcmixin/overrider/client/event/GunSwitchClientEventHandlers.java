@@ -28,22 +28,16 @@ public final class GunSwitchClientEventHandlers implements IEventHandler {
     private GunSwitchClientEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(IEventRegister register) {
         register.register(INSTANCE, EventType.CLIENT_TICK_EVENT, EventPriority.NORMAL, false);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-client-gun-switch";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
             case CLIENT_TICK_EVENT -> {
@@ -55,8 +49,6 @@ public final class GunSwitchClientEventHandlers implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onClientTick() {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;

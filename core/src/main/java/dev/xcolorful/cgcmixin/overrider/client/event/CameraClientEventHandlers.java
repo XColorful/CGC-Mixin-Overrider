@@ -34,8 +34,6 @@ public final class CameraClientEventHandlers implements IEventHandler {
     private CameraClientEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(IEventRegister register) {
         register.register(INSTANCE, EventType.CLIENT_TICK_EVENT, EventPriority.NORMAL, false);
         register.register(INSTANCE, EventType.COMPUTE_CAMERA_ANGLES_EVENT, EventPriority.LOWEST, false);
@@ -43,15 +41,11 @@ public final class CameraClientEventHandlers implements IEventHandler {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-client-camera";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
             case CLIENT_TICK_EVENT -> {

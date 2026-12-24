@@ -29,8 +29,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = _DefaultGunInventory.class, remap = false)
 public abstract class GunInventoryAmmoMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "retrieveAmmoFromGun", at = @At("HEAD"), remap = false)
     private static void cgcmoverrider$pushFromGun(IGun iGun, ItemStack gunItem,
                                                   @Nullable ILivingShooter iLivingShooter,
@@ -39,8 +37,6 @@ public abstract class GunInventoryAmmoMixin {
         pushForGun(gunItem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "retrieveAmmoFromGun", at = @At("RETURN"), remap = false)
     private static void cgcmoverrider$popFromGun(IGun iGun, ItemStack gunItem,
                                                  @Nullable ILivingShooter iLivingShooter,
@@ -49,8 +45,6 @@ public abstract class GunInventoryAmmoMixin {
         GunAmmoScopes.popAmmoLocation();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "retrieveAmmoToInventory", at = @At("HEAD"), remap = false)
     private static void cgcmoverrider$pushToInventory(IGun iGun, ItemStack gunItem,
                                                       LivingEntity livingShooter, GunData gunData,
@@ -59,8 +53,6 @@ public abstract class GunInventoryAmmoMixin {
         pushForGun(gunItem, gunData);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "retrieveAmmoToInventory", at = @At("RETURN"), remap = false)
     private static void cgcmoverrider$popToInventory(IGun iGun, ItemStack gunItem,
                                                      LivingEntity livingShooter, GunData gunData,
@@ -69,8 +61,6 @@ public abstract class GunInventoryAmmoMixin {
         GunAmmoScopes.popAmmoLocation();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "dropAmmoToWorld", at = @At("HEAD"), remap = false)
     private static void cgcmoverrider$pushToWorld(IGun iGun, ItemStack gunItem,
                                                   LivingEntity livingShooter, GunData gunData,
@@ -79,8 +69,6 @@ public abstract class GunInventoryAmmoMixin {
         pushForGun(gunItem, gunData);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "dropAmmoToWorld", at = @At("RETURN"), remap = false)
     private static void cgcmoverrider$popToWorld(IGun iGun, ItemStack gunItem,
                                                  LivingEntity livingShooter, GunData gunData,
@@ -89,22 +77,16 @@ public abstract class GunInventoryAmmoMixin {
         GunAmmoScopes.popAmmoLocation();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void pushForGun(ItemStack gunItem) {
         pushForGun(gunItem, GunExtraAmmoResolver.getGunData(gunItem));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void pushForGun(ItemStack gunItem, @Nullable GunData gunData) {
         var ammoLocation = gunData == null ? ResourceTag.NULL_LOCATION
                 : GunExtraAmmoResolver.getCurrentAmmoLocation(gunData, gunItem);
         GunAmmoScopes.pushAmmoLocation(ammoLocation == null ? ResourceTag.NULL_LOCATION : ammoLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "retrieveAmmoFromGun",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/resource/data/data/GunData;getAmmoLocation()Lnet/minecraft/resources/ResourceLocation;"),
@@ -113,8 +95,6 @@ public abstract class GunInventoryAmmoMixin {
         return GunAmmoScopes.peekAmmoLocation(gunData.getAmmoLocation());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "retrieveAmmoToInventory",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/resource/data/data/GunData;getAmmoLocation()Lnet/minecraft/resources/ResourceLocation;"),
@@ -123,8 +103,6 @@ public abstract class GunInventoryAmmoMixin {
         return GunAmmoScopes.peekAmmoLocation(gunData.getAmmoLocation());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "dropAmmoToWorld",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/resource/data/data/GunData;getAmmoLocation()Lnet/minecraft/resources/ResourceLocation;"),

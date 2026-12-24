@@ -18,15 +18,11 @@ public final class MeleeEventManager {
     private MeleeEventManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static MeleeDamageEvent dispatchMeleeHit(LivingEntity user, LivingEntity target, float damage) {
         MeleeHitEvent hitEvent = OverriderEventBus.post(new MeleeHitEvent(user, target, damage));
         return OverriderEventBus.post(new MeleeDamageEvent(user, target, hitEvent.getDamage()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void dispatchMeleeKill(LivingEntity user, LivingEntity target, float damage) {
         OverriderEventBus.post(new MeleeKillEvent(user, target, damage));
     }

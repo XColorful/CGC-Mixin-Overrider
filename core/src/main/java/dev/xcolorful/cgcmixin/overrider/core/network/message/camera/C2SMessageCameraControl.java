@@ -32,8 +32,6 @@ public record C2SMessageCameraControl(Action action, @Nullable Float yaw, @Nulla
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.action.ordinal());
         buffer.writeBoolean(this.yaw != null);
@@ -46,8 +44,6 @@ public record C2SMessageCameraControl(Action action, @Nullable Float yaw, @Nulla
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageCameraControl decode(FriendlyByteBuf buffer) {
         int ordinal = buffer.readVarInt();
         Action[] actions = Action.values();
@@ -59,8 +55,6 @@ public record C2SMessageCameraControl(Action action, @Nullable Float yaw, @Nulla
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.CLIENT_TO_SERVER) {
             C2SMessageCameraControl message = this;

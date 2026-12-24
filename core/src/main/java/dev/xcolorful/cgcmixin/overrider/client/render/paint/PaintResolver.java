@@ -33,8 +33,6 @@ public final class PaintResolver {
     private PaintResolver() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation resolve(ItemStack stack, GunDisplayInstance display,
                                            ResourceLocation original, boolean useGunLod) {
         if (display == null || original == null) {
@@ -64,8 +62,6 @@ public final class PaintResolver {
     /**
      * 解析配件贴图；CGC 没有配件变体/槽位适配器索引，直接按配件位置查表面。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation resolveAttachment(ItemStack gun, ResourceLocation attachmentLocation,
                                                      ResourceLocation original, boolean useLod) {
         if (original == null) {
@@ -89,8 +85,6 @@ public final class PaintResolver {
                 surface, recipe, original);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ResourceLocation painted(ItemStack stack, String kind, ResourceLocation display,
                                             ResourceLocation model, PaintConfig.Surface config,
                                             PaintResources.Surface surface, PaintResources.Recipe recipe,
@@ -127,8 +121,6 @@ public final class PaintResolver {
                         recipe.displayLocation(), input);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean independentLod(GunDisplayInstance display, PaintResources.Gun gun,
                                           ResourceLocation original, boolean useGunLod) {
         if (!useGunLod) {
@@ -145,8 +137,6 @@ public final class PaintResolver {
                 && !Objects.equals(display.getPojo().getModelLocation(), lod.getModelLocation());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void clear() {
         // 静态覆盖缓存由 F25 TextureOverrideResolver 统一在资源重载/登出时清理。
     }

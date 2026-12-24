@@ -17,15 +17,11 @@ import java.util.Set;
 public final class ForgeModInfoProvider implements ModInfoProvider.Provider {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isModLoaded(String modId) {
         return modId != null && ModList.get().isLoaded(modId);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable String getModVersion(String modId) {
         if (modId == null) {
             return null;
@@ -40,8 +36,6 @@ public final class ForgeModInfoProvider implements ModInfoProvider.Provider {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public Set<String> getLoadedModIds() {
         Set<String> result = new LinkedHashSet<>();
         try {

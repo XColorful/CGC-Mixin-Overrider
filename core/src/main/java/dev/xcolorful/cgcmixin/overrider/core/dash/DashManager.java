@@ -31,8 +31,6 @@ public final class DashManager {
     /**
      * 为实体启动一次冲刺；实体已失效、正在冲刺、处于冷却或参数非法时返回 {@code false}。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean startDash(LivingEntity entity, DashSpec spec) {
         if (entity.level().isClientSide() || !entity.isAlive() || entity.isRemoved()) {
             return false;
@@ -73,8 +71,6 @@ public final class DashManager {
     /**
      * 主动停止实体当前冲刺；正常结束或主动停止均施加该次冲刺配置的冷却。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean stopDash(LivingEntity entity) {
         DashInstance instance = ACTIVE_DASHES.remove(entity.getUUID());
         if (instance == null) {
@@ -87,20 +83,14 @@ public final class DashManager {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isDashing(LivingEntity entity) {
         return ACTIVE_DASHES.containsKey(entity.getUUID());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getCooldownTicks(LivingEntity entity) {
         return COOLDOWNS.getOrDefault(entity.getUUID(), 0);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable DashInstance getActiveDash(LivingEntity entity) {
         return ACTIVE_DASHES.get(entity.getUUID());
     }
@@ -108,8 +98,6 @@ public final class DashManager {
     /**
      * 玩家登出时移除冲刺与冷却，不施加新冷却，避免重新登录后残留状态。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onPlayerLoggedOut(LivingEntity player) {
         DashInstance instance = ACTIVE_DASHES.remove(player.getUUID());
         if (instance != null) {
@@ -118,8 +106,6 @@ public final class DashManager {
         COOLDOWNS.remove(player.getUUID());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onServerTick() {
         if (ACTIVE_DASHES.isEmpty() && COOLDOWNS.isEmpty()) {
             return;
@@ -144,8 +130,6 @@ public final class DashManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         for (DashInstance instance : ACTIVE_DASHES.values()) {
             instance.finish();
@@ -157,8 +141,6 @@ public final class DashManager {
     /**
      * 由 yaw/pitch 计算单位方向向量（与上游 {@code DashManager.getDirectionVec} 一致）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Vec3 getDirectionVec(float yaw, float pitch) {
         float yawRad = (float) Math.toRadians(yaw);
         float pitchRad = (float) Math.toRadians(-pitch);
@@ -173,8 +155,6 @@ public final class DashManager {
     /**
      * 按模式计算冲刺方向：仅 {@link DashMode#OMNI_DIRECTIONAL} 使用 pitch，其余模式水平冲刺。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Vec3 getDashDirection(DashMode mode, float yaw, float pitch) {
         return getDirectionVec(yaw, mode == DashMode.OMNI_DIRECTIONAL ? pitch : 0.0f);
     }

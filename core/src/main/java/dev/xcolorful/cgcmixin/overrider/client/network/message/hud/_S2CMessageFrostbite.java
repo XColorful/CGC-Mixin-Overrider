@@ -12,8 +12,6 @@ public final class _S2CMessageFrostbite {
     private _S2CMessageFrostbite() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageFrostbite message) {
         FrostbiteOverlay.setTime(message.ticks());
     }

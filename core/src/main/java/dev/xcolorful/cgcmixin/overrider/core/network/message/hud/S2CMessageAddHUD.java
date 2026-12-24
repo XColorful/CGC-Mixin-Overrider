@@ -18,21 +18,15 @@ import java.util.function.Consumer;
 public record S2CMessageAddHUD(HudElement element) implements IMessage<S2CMessageAddHUD> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         this.element.encode(buffer);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageAddHUD decode(FriendlyByteBuf buffer) {
         return new S2CMessageAddHUD(HudElement.decode(buffer));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageAddHUD message = this;

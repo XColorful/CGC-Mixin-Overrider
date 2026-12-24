@@ -36,8 +36,6 @@ public final class MissileCommand {
     private MissileCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("missile")
                 .then(Commands.literal("info").executes(MissileCommand::info))
@@ -63,8 +61,6 @@ public final class MissileCommand {
                                                 .executes(MissileCommand::skillPos)))));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int info(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack mainHand = player.getMainHandItem();
@@ -90,8 +86,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int lock(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         Entity raw = LockingTargetResolver.resolve(player, LockingTargetResolver.Mode.RAW, false);
@@ -107,8 +101,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clear(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         MissileManager.clearLocking(player);
@@ -119,8 +111,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int camera(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         String camera = MissileManager.describeCamera(player);
@@ -131,8 +121,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int unbind(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         MissileManager.unbindCamera(player);
@@ -143,8 +131,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int enforcing(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         boolean value = CommandArgument.getBool(context, "value");
@@ -156,8 +142,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int profile(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         int index = CommandArgument.getInteger(context, "index");
@@ -171,8 +155,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int skillTarget(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         Entity entity = CommandArgument.getEntity(context, "entity");
@@ -184,8 +166,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clearSkillTarget(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         MissileManager.setSkillLockingTarget(player, null);
@@ -195,8 +175,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int skillPos(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         Vec3 pos = new Vec3(CommandArgument.getDouble(context, "x"),
@@ -210,8 +188,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clearSkillPos(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         MissileManager.setSkillLockingPosition(player, null);
@@ -221,8 +197,6 @@ public final class MissileCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String describeEntity(Entity entity) {
         return entity == null ? "none" : entity.getName().getString() + "#" + entity.getId();
     }

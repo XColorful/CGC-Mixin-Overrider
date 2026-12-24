@@ -22,8 +22,6 @@ public final class ForgeClientCustomDisplayRenderer {
     private ForgeClientCustomDisplayRenderer() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(CustomDisplayEntities.CUSTOM_DISPLAY.get(), CustomDisplayEntityRenderer::new);

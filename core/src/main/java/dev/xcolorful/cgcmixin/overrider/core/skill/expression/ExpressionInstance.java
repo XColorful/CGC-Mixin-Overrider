@@ -27,8 +27,6 @@ public final class ExpressionInstance {
         this.data = data;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void prepare(SkillContext context) {
         if (this.data.getTarget() != null) {
             this.targetSelector = new SelectorInstance(this.data.getTarget());
@@ -44,8 +42,6 @@ public final class ExpressionInstance {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ExpressionValue get(SkillContext context, @Nullable Entity defaultTarget) {
         if (this.cachedValue != null) {
             return this.cachedValue;
@@ -57,8 +53,6 @@ public final class ExpressionInstance {
         return this.eval(context, defaultTarget);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private ExpressionValue eval(SkillContext context, @Nullable Entity defaultTarget) {
         Entity target = this.targetSelector != null ? this.targetSelector.getTarget(context) : defaultTarget;
         Entity self = this.selfSelector != null ? this.selfSelector.getTarget(context) : null;
@@ -69,8 +63,6 @@ public final class ExpressionInstance {
         return ExpressionHelper.evaluate(this.data.getExpression(), context, target, self, locals);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ExpressionInstance createNullable(@Nullable ExpressionData data, SkillContext context) {
         if (data == null) {
             return null;

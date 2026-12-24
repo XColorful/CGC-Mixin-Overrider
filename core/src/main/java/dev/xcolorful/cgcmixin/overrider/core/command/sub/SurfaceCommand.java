@@ -35,8 +35,6 @@ public final class SurfaceCommand {
     private SurfaceCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("surface")
                 .then(Commands.literal("camera")
@@ -57,8 +55,6 @@ public final class SurfaceCommand {
                                         .executes(SurfaceCommand::state))));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static LiteralArgumentBuilder<CommandSourceStack> worldBranch() {
         return Commands.literal("world")
                 .then(Commands.argument("player", CommandArgument._player())
@@ -66,8 +62,6 @@ public final class SurfaceCommand {
                                 .then(coordinates(ctx -> set(ctx, "world", null, null)))));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static LiteralArgumentBuilder<CommandSourceStack> playerBranch() {
         return Commands.literal("player")
                 .then(Commands.argument("player", CommandArgument._player())
@@ -75,8 +69,6 @@ public final class SurfaceCommand {
                                 .then(coordinates(ctx -> set(ctx, "player", null, null)))));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static LiteralArgumentBuilder<CommandSourceStack> entityBranch() {
         return Commands.literal("entity")
                 .then(Commands.argument("player", CommandArgument._player())
@@ -88,8 +80,6 @@ public final class SurfaceCommand {
                                         })))));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static LiteralArgumentBuilder<CommandSourceStack> boneBranch() {
         return Commands.literal("bone")
                 .then(Commands.argument("player", CommandArgument._player())
@@ -105,8 +95,6 @@ public final class SurfaceCommand {
         int execute(CommandContext<CommandSourceStack> context) throws CommandSyntaxException;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, Double> coordinates(
             SetExecutor terminal) {
         return Commands.argument("x", CommandArgument._double())
@@ -123,8 +111,6 @@ public final class SurfaceCommand {
     }
 
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int set(CommandContext<CommandSourceStack> context, String space, Integer anchor, String bone)
             throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
@@ -161,8 +147,6 @@ public final class SurfaceCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int remove(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         String identifier = CommandArgument.getString(context, "identifier");
@@ -176,8 +160,6 @@ public final class SurfaceCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clear(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         SurfaceCameraService.remove(player, null);
@@ -186,8 +168,6 @@ public final class SurfaceCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int state(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         Map<String, SurfaceCameraUpdate> overrides = SurfaceCameraService.snapshot(player);

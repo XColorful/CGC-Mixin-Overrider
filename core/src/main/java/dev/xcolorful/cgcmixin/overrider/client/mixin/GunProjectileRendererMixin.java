@@ -22,8 +22,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = GunProjectileRenderer.class, remap = false)
 public abstract class GunProjectileRendererMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "render", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$beforeProjectileRender(GunProjectile gunProjectile,
                                                       float entityYaw,
@@ -41,8 +39,6 @@ public abstract class GunProjectileRendererMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "render", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$afterProjectileRender(GunProjectile gunProjectile,
                                                      float entityYaw,

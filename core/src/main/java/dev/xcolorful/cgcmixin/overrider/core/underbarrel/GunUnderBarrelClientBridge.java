@@ -15,8 +15,6 @@ public final class GunUnderBarrelClientBridge {
     private GunUnderBarrelClientBridge() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean exists(ResourceLocation displayLocation) {
         return ClientResourceApi.getGunDisplayInstance(displayLocation) != null;
     }

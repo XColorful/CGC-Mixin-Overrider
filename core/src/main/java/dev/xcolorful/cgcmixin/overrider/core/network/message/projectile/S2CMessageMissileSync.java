@@ -31,16 +31,12 @@ public record S2CMessageMissileSync(
         float maxSpeedPerTick
 ) implements IMessage<S2CMessageMissileSync> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageMissileSync inactive(int entityId) {
         return new S2CMessageMissileSync(entityId, false, 0.0, 0.0, 0.0, 0.0f, 0.0f,
                 0.0, 0.0, 0.0, false, false, 0.0f, 0.0f, 0.0f, 0.0f);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.entityId);
         buffer.writeBoolean(this.active);
@@ -60,8 +56,6 @@ public record S2CMessageMissileSync(
         buffer.writeFloat(this.maxSpeedPerTick);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageMissileSync decode(FriendlyByteBuf buffer) {
         int entityId = buffer.readVarInt();
         boolean active = buffer.readBoolean();
@@ -85,8 +79,6 @@ public record S2CMessageMissileSync(
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageMissileSync message = this;

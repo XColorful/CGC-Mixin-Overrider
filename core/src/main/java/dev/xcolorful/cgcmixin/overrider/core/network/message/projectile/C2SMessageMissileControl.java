@@ -30,22 +30,16 @@ public record C2SMessageMissileControl(Action action, float yaw, float pitch,
         UNBIND
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageMissileControl update(float yaw, float pitch,
                                                   double inputX, double inputY, double inputZ) {
         return new C2SMessageMissileControl(Action.UPDATE, yaw, pitch, inputX, inputY, inputZ);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageMissileControl unbind() {
         return new C2SMessageMissileControl(Action.UNBIND, 0.0f, 0.0f, 0.0, 0.0, 0.0);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.action.ordinal());
         buffer.writeFloat(this.yaw);
@@ -55,8 +49,6 @@ public record C2SMessageMissileControl(Action action, float yaw, float pitch,
         buffer.writeDouble(this.inputZ);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageMissileControl decode(FriendlyByteBuf buffer) {
         int ordinal = buffer.readVarInt();
         Action[] actions = Action.values();
@@ -70,8 +62,6 @@ public record C2SMessageMissileControl(Action action, float yaw, float pitch,
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.CLIENT_TO_SERVER) {
             C2SMessageMissileControl message = this;

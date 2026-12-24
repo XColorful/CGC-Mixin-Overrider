@@ -13,8 +13,6 @@ public final class _S2CMessageShake {
     private _S2CMessageShake() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageShake message) {
         ShakeManager.add(new Shake(
                 message.amplitudeYRot(),

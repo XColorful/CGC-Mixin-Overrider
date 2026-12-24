@@ -18,8 +18,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = LocalShooterSprint.class, remap = false)
 public abstract class LocalShooterSprintLockMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "onSprint", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$blockLockedSprint(boolean isSprint, CallbackInfoReturnable<Boolean> cir) {
         if (isSprint && (ClientActionLockState.isLocked(ActionLockAction.SPRINT)

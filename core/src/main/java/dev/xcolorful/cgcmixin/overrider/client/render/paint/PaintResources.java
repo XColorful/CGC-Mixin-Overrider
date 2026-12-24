@@ -92,62 +92,42 @@ public final class PaintResources {
             owner.surfaces.add(this);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         ResourceLocation original() {
             return original;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         ResourceLocation mask() {
             return mask;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         int width() {
             return width;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         int height() {
             return height;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         PaintConfig.Pbr pbr() {
             return pbr;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         Base base(String name) {
             return name == null ? null : bases.get(name);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         PaintInputs.Slot<PaintPbr.Image> image() {
             return image;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         PaintInputs.Slot<PaintCompositor.Template> template() {
             return template;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         PaintInputs owner() {
             return owner;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         void poll() {
             if (preparation != null && preparation.isDone()) {
                 preparation.join();
@@ -156,8 +136,6 @@ public final class PaintResources {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         boolean ready() {
             poll();
             if (!prepared && preparation == null) {
@@ -166,8 +144,6 @@ public final class PaintResources {
             return prepared && valid;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         boolean hasRegion(int region) {
             return template.counts != null && template.counts[region] > 0;
         }
@@ -198,26 +174,18 @@ public final class PaintResources {
             owner.recipes.add(this);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         ResourceLocation displayLocation() {
             return displayLocation;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         PaintConfig.Recipe config() {
             return config;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         PaintInputs.Slot<PaintCompositor.Pattern>[] patterns() {
             return patterns;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         void poll() {
             if (preparation != null && preparation.isDone()) {
                 preparation.join();
@@ -226,8 +194,6 @@ public final class PaintResources {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         boolean ready() {
             poll();
             if (!prepared && preparation == null) {
@@ -237,14 +203,10 @@ public final class PaintResources {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static boolean ready(Surface surface, Recipe recipe) {
         return surface.owner().ready(surface, recipe);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void endFrame() {
         if (inputs != null) {
             inputs.endFrame();
@@ -257,32 +219,22 @@ public final class PaintResources {
                       ResourceLocation model, ResourceLocation lodModel, Surface near, Surface far) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static long epoch() {
         return epoch;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static Gun gun(ResourceLocation displayLocation) {
         return guns.get(displayLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static Recipe recipe(ResourceLocation attachmentLocation) {
         return recipes.get(attachmentLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static Attachment attachment(ResourceLocation attachmentLocation) {
         return attachments.get(attachmentLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         if (!RenderSystem.isOnRenderThreadOrInit()) {
             Minecraft.getInstance().execute(PaintResources::clear);
@@ -302,8 +254,6 @@ public final class PaintResources {
         epoch++;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reload() {
         if (!RenderSystem.isOnRenderThreadOrInit()) {
             Minecraft.getInstance().execute(PaintResources::reload);
@@ -385,8 +335,6 @@ public final class PaintResources {
                 epoch, guns.size(), recipes.size(), attachments.size());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Recipe compileRecipe(ResourceLocation attachmentLocation, ResourceLocation displayLocation,
                                         PaintConfig.Recipe config, ResourceManager manager,
                                         Map<ResourceLocation, Dimensions> images, Set<ResourceLocation> failed) {
@@ -427,8 +375,6 @@ public final class PaintResources {
     private record DisplayPaint(PaintConfig.Surface surface, PaintConfig.Recipe recipe) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static DisplayPaint compileAttachmentPaint(ResourceManager manager, ResourceLocation displayLocation) {
         JsonElement paint = displayPaint(manager, "attachments", displayLocation);
         PaintConfig.Surface surface = null;
@@ -447,8 +393,6 @@ public final class PaintResources {
         return new DisplayPaint(surface, recipe);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static JsonElement displayPaint(ResourceManager manager, String folder, ResourceLocation displayLocation) {
         JsonElement display = readJson(manager,
                 new ResourceLocation(displayLocation.getNamespace(), "cgc_display/" + folder + "/" + displayLocation.getPath() + ".json"));
@@ -463,8 +407,6 @@ public final class PaintResources {
                 new ResourceLocation(displayLocation.getNamespace(), "paint_defaults/" + folder + "/" + displayLocation.getPath() + ".json"));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static JsonElement readJson(ResourceManager manager, ResourceLocation file) {
         var resource = manager.getResource(file);
         if (resource.isEmpty()) {
@@ -480,8 +422,6 @@ public final class PaintResources {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Surface surface(ResourceLocation displayLocation, ResourceLocation original,
                                    PaintConfig.Surface config, boolean lod, ResourceManager manager,
                                    Map<ResourceLocation, Dimensions> images, Set<ResourceLocation> failed) {
@@ -522,16 +462,12 @@ public final class PaintResources {
                 availablePbr(displayLocation, lod ? config.lodPbr() : config.pbr(), manager), bases, inputs);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static PaintConfig.Pbr availablePbr(ResourceLocation displayLocation, PaintConfig.Pbr pbr,
                                                 ResourceManager manager) {
         return pbr == null ? null : new PaintConfig.Pbr(
                 pbrMap(displayLocation, pbr.normal(), manager), pbrMap(displayLocation, pbr.specular(), manager));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ResourceLocation pbrMap(ResourceLocation displayLocation, ResourceLocation map, ResourceManager manager) {
         if (map == null || manager.getResource(map).isPresent()) {
             return map;
@@ -540,8 +476,6 @@ public final class PaintResources {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ResourceLocation patternMap(ResourceLocation map, ResourceManager manager,
                                                Map<ResourceLocation, Dimensions> images,
                                                Set<ResourceLocation> failed) {
@@ -561,8 +495,6 @@ public final class PaintResources {
     record Dimensions(int width, int height) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static Dimensions dimensions(ResourceLocation id, ResourceManager manager,
                                  Map<ResourceLocation, Dimensions> sizes, Set<ResourceLocation> failed) {
         if (id == null || failed.contains(id)) {
@@ -592,14 +524,10 @@ public final class PaintResources {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static int swapRedBlue(int pixel) {
         return (pixel & 0xff00ff00) | ((pixel & 255) << 16) | ((pixel >>> 16) & 255);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void diagnostic(String message) {
         CgcmOverrider.LOGGER.warn("[cgcmoverrider-debug] paint: {}", message);
     }

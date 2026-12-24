@@ -15,18 +15,12 @@ import org.jetbrains.annotations.Nullable;
 @PureAiGenerated
 public interface Action {
 
-    @NeedHumanReview
-    @PureAiGenerated
     default int getDelay() {
         return 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void execute(Skill skill, SkillContext context) throws Exception;
 
-    @NeedHumanReview
-    @PureAiGenerated
     default void perform(Skill skill, SkillContext context) {
         if (!skill.isActive()) {
             return;

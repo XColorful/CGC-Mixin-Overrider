@@ -23,8 +23,6 @@ public final class FlashOverlay {
     private FlashOverlay() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static synchronized void startEffect(long durationMillis, long fadeInMillis,
                                                 long fadeOutMillis, int strength) {
         long currentTime = System.currentTimeMillis();
@@ -53,8 +51,6 @@ public final class FlashOverlay {
         return fadeInMillis;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static synchronized void render(GuiGraphics graphics, int screenWidth, int screenHeight) {
         if (!active) {
             return;
@@ -84,8 +80,6 @@ public final class FlashOverlay {
         graphics.fill(0, 0, screenWidth, screenHeight, color);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static synchronized void reset() {
         active = false;
     }

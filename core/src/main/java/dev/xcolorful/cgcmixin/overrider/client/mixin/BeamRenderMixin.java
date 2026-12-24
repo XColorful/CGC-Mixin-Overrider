@@ -23,8 +23,6 @@ import java.util.List;
 @Mixin(value = BeamRender.class, remap = false)
 public abstract class BeamRenderMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "render", at = @At("HEAD"), cancellable = true, remap = false)
     private static void cgcmoverrider$advancedBeamRender(PoseStack poseStack,
                                                          ItemDisplayContext transformType,

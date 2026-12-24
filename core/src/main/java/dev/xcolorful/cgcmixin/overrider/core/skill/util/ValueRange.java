@@ -22,8 +22,6 @@ public final class ValueRange {
         this.max = max;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ValueRange parse(String range) {
         if (range == null) {
             throw new IllegalArgumentException("Range must not be null");
@@ -50,8 +48,6 @@ public final class ValueRange {
         return new ValueRange(lower, upper);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double parseNumber(String text, String wholeRange) {
         try {
             double value = Double.parseDouble(text);
@@ -64,26 +60,18 @@ public final class ValueRange {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean matches(double value) {
         return value >= this.min && value <= this.max;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean matches(int value) {
         return this.matches((double) value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getMin() {
         return this.min;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getMax() {
         return this.max;
     }

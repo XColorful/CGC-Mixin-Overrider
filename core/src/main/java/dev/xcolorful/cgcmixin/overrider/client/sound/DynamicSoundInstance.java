@@ -55,30 +55,22 @@ public class DynamicSoundInstance extends AbstractTickableSoundInstance {
         this.volume = this.computeVolume();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setStop() {
         this.stopped = true;
         Minecraft.getInstance().getSoundManager().stop(this);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isStopped() {
         return this.stopped;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean canPlaySound() {
         return !this.stopped && (this.entity == null || !this.entity.isSilent());
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void tick() {
         Entity tracked = this.entity;
         if (tracked == null) {
@@ -95,8 +87,6 @@ public class DynamicSoundInstance extends AbstractTickableSoundInstance {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable WeighedSoundEvents resolve(SoundManager soundManager) {
         WeighedSoundEvents events = super.resolve(soundManager);
         if (events != null) {
@@ -119,38 +109,26 @@ public class DynamicSoundInstance extends AbstractTickableSoundInstance {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public Sound getSound() {
         return this.redirectedSound == null ? super.getSound() : this.redirectedSound;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getSoundName() {
         return this.soundName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getDistance() {
         return this.distance;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isMono() {
         return this.mono;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SoundSource getSoundSource() {
         return this.soundSource;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private float computeVolume() {
         var player = Minecraft.getInstance().player;
         if (player == null) {

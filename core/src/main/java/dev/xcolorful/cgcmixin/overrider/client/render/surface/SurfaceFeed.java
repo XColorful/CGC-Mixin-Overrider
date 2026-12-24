@@ -56,60 +56,42 @@ public final class SurfaceFeed extends AbstractTexture {
         this.shaderRenderType = RenderType.entityCutoutNoCull(this.texture);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String id() {
         return this.id;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SurfaceDefinition definition() {
         return this.definition;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable SurfaceDefinition.Camera cameraSpec() {
         return this.cameraSpec;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable SurfaceCameraPose cameraPose() {
         return this.cameraPose;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean boneCamera() {
         SurfaceDefinition.Camera spec = this.cameraSpec();
         return spec != null && "bone".equals(spec.space());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable String boneName() {
         return this.cameraOverride == null || this.cameraOverride.values == null
                 ? null : this.cameraOverride.values.bone();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean hasCamera() {
         return this.cameraSpec != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cameraOverride(@Nullable SurfaceCameraOverride value) {
         this.cameraOverride = value;
         this.cameraSpec = value == null ? this.definition.camera()
                 : value.enabled() ? SurfaceCameraOverride.settings(value.values, this.definition.camera()) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void resolveCamera(float partialTick, long now) {
         SurfaceDefinition.Camera spec = this.cameraSpec();
         if (spec == null) {
@@ -134,110 +116,74 @@ public final class SurfaceFeed extends AbstractTexture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable String cameraFailure() {
         return this.cameraFailure;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cameraFailure(@Nullable String reason) {
         this.cameraFailure = reason;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public long updates() {
         return this.updates;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public long renderNanos() {
         return this.renderNanos;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     List<dev.xcolorful.cgcmixin.overrider.core.hud.HudElement> staticHud() {
         return this.staticHud;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     RenderType renderType() {
         return SurfaceBackend.shaderPackActive() ? this.shaderRenderType : this.renderType;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     ResourceLocation texture() {
         return this.texture;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable TextureTarget target() {
         return this.target;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable TextureTarget viewTarget() {
         return this.viewTarget;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     long seenFrame() {
         return this.seenFrame;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void markSeen(long frame) {
         this.seenFrame = frame;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean readyCamera() {
         return this.cameraPose != null && this.cameraFailure == null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     long nextUpdate() {
         return this.lastUpdate + this.interval;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean due(long frame, long now) {
         return frame - this.seenFrame <= 2 && now >= this.nextUpdate();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void updated(long now) {
         this.lastUpdate = now;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void recordUpdate() {
         this.updates++;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void recordRenderTime(long nanos) {
         this.renderNanos += nanos;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void allocate() {
         if (this.target != null) {
             return;
@@ -250,8 +196,6 @@ public final class SurfaceFeed extends AbstractTexture {
         SurfaceIrisPbr.track(this);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     TextureTarget allocateView() {
         if (this.viewTarget == null) {
             this.viewTarget = new TextureTarget(this.definition.width(), this.definition.height(), true, Minecraft.ON_OSX);
@@ -259,8 +203,6 @@ public final class SurfaceFeed extends AbstractTexture {
         return this.viewTarget;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void release() {
         if (this.target != null) {
             Minecraft.getInstance().getTextureManager().release(this.texture);
@@ -271,21 +213,15 @@ public final class SurfaceFeed extends AbstractTexture {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public int getId() {
         return this.target == null ? -1 : this.target.getColorTextureId();
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void load(ResourceManager resources) {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void close() {
         if (this.viewTarget != null) {
             this.viewTarget.destroyBuffers();
@@ -298,8 +234,6 @@ public final class SurfaceFeed extends AbstractTexture {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void releaseId() {
         this.close();
     }

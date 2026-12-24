@@ -38,8 +38,6 @@ public abstract class GunFirstPersonRenderMixin {
     private static final ThreadLocal<Deque<Boolean>> CGCMOVERRIDER$DRAW_STACK =
             ThreadLocal.withInitial(ArrayDeque::new);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderFirstPerson", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$beforeFirstPersonRender(PoseStack poseStack,
                                                        IRenderHandEvent event,
@@ -58,8 +56,6 @@ public abstract class GunFirstPersonRenderMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderFirstPerson",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/client/animation/statemachine/LuaAnimStateMachine;update()V",
@@ -78,8 +74,6 @@ public abstract class GunFirstPersonRenderMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderFirstPerson", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$afterFirstPersonRender(PoseStack poseStack,
                                                       IRenderHandEvent event,
@@ -101,8 +95,6 @@ public abstract class GunFirstPersonRenderMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static GunModelObject resolveModel(ItemStack gunItem) {
         GunDisplayInstance displayInstance = ClientResourceApi.getGunDisplayInstance(gunItem);
         return displayInstance == null ? null : displayInstance.getGunModel();

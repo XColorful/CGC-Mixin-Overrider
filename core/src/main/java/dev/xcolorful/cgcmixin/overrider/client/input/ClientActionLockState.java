@@ -29,26 +29,18 @@ public final class ClientActionLockState {
     private ClientActionLockState() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isLocked(ActionLockAction action) {
         return lockedActions.contains(action);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Set<ActionLockAction> getLockedActions() {
         return Collections.unmodifiableSet(lockedActions);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long getRevision() {
         return revision;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(Set<ActionLockAction> actions, long newRevision) {
         if (newRevision <= revision) {
             return;
@@ -74,8 +66,6 @@ public final class ClientActionLockState {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         lockedActions = EnumSet.noneOf(ActionLockAction.class);
         revision = -1L;

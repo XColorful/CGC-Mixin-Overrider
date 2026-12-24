@@ -24,8 +24,6 @@ public abstract class EntitySkillCompatMixin {
     @Shadow
     private int remainingFireTicks;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "baseTick", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
     private boolean cgcmoverrider$igniteExtraDamage(Entity instance, DamageSource source, float amount) {
@@ -42,8 +40,6 @@ public abstract class EntitySkillCompatMixin {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "isAlliedTo(Lnet/minecraft/world/entity/Entity;)Z", at = @At("RETURN"), cancellable = true)
     private void cgcmoverrider$summonOwnerAllied(Entity entity, CallbackInfoReturnable<Boolean> cir) {
         if (Boolean.TRUE.equals(cir.getReturnValue())) {

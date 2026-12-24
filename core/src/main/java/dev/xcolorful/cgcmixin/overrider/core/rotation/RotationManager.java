@@ -134,8 +134,6 @@ public final class RotationManager {
     /**
      * 添加定时旋转限制；{@code durationTicks <= 0} 时移除同 identifier 的定时限制。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void applyLimit(ServerPlayer player, RotationSpec spec, int durationTicks, String identifier) {
         if (player == null || spec == null || identifier == null) {
             return;
@@ -156,8 +154,6 @@ public final class RotationManager {
     /**
      * 添加状态旋转限制；状态离开或不存在时自动释放（与 F15/F12 状态锁共用状态集合）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void applyStatusLimit(ServerPlayer player, RotationSpec spec, String status, String identifier) {
         if (player == null || spec == null || status == null || identifier == null) {
             return;
@@ -184,8 +180,6 @@ public final class RotationManager {
         LAST_APPLIED.remove(player.getUUID());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void removeLimit(ServerPlayer player, String identifier) {
         if (player == null || identifier == null) {
             return;
@@ -193,8 +187,6 @@ public final class RotationManager {
         removeKey(player, new SourceKey(null, identifier), true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void removeStatusLimit(ServerPlayer player, String status, String identifier) {
         if (player == null || status == null || identifier == null) {
             return;
@@ -205,8 +197,6 @@ public final class RotationManager {
     /**
      * 状态离开时移除该状态下的所有旋转限制（供 F12/F15 状态离开调用）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void leaveStatus(ServerPlayer player, String status) {
         if (player == null || status == null) {
             return;
@@ -240,8 +230,6 @@ public final class RotationManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasLimits(ServerPlayer player) {
         if (player == null) {
             return false;
@@ -250,8 +238,6 @@ public final class RotationManager {
         return entries != null && !entries.isEmpty();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<RotationLimit> getLimits(ServerPlayer player) {
         if (player == null) {
             return List.of();
@@ -268,8 +254,6 @@ public final class RotationManager {
     /**
      * 对指定玩家开始强制转向；{@code durationTicks <= 0} 时立即生效。返回是否成功应用。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean forceRotation(ServerPlayer player, ForceRotationSpec spec) {
         if (player == null || spec == null || !player.isAlive()) {
             return false;
@@ -299,8 +283,6 @@ public final class RotationManager {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void stopForceRotation(ServerPlayer player) {
         if (player == null) {
             return;
@@ -313,16 +295,12 @@ public final class RotationManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isForcingRotation(ServerPlayer player) {
         return player != null && FORCES.containsKey(player.getUUID());
     }
 
     // --------Lifecycle / tick--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear(ServerPlayer player) {
         if (player == null) {
             return;
@@ -341,8 +319,6 @@ public final class RotationManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearAll() {
         LIMITS.clear();
         FORCES.clear();
@@ -353,8 +329,6 @@ public final class RotationManager {
     /**
      * 玩家登出/重构时丢弃状态（不再发包）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void discardPlayer(ServerPlayer player) {
         if (player == null) {
             return;
@@ -366,8 +340,6 @@ public final class RotationManager {
         LAST_APPLIED.remove(uuid);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onServerTick() {
         MinecraftServer server = CustomGun.getMinecraftServer();
         if (server == null) {
@@ -405,8 +377,6 @@ public final class RotationManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onPlayerTick(ServerPlayer player) {
         if (player == null) {
             return;

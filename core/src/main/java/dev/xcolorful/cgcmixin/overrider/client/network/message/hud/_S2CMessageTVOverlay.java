@@ -12,8 +12,6 @@ public final class _S2CMessageTVOverlay {
     private _S2CMessageTVOverlay() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageTVOverlay message) {
         TVOverlay.setState(message.active(), message.yaw(), message.speed(), message.maxSpeed(),
                 message.relativeHeight(), message.texture());

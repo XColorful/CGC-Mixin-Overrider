@@ -105,15 +105,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             var parsedDamageType = ResourceLocation.tryParse(this.damageType);
             if (parsedDamageType == null) {
@@ -154,15 +150,11 @@ public final class CombatActions {
             this.data = List.of(data);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private ExpressionInstanceHolder prepare(SkillContext context) {
             this.instances = ExpressionData.createList(this.data, context);
             return this;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private dev.xcolorful.cgcmixin.overrider.core.skill.expression.ExpressionValue value(
                 int index, SkillContext context, @Nullable Entity target) {
             return this.instances.get(index).get(context, target);
@@ -187,15 +179,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -232,15 +220,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             if (!this.triggerAnimation && !this.warnedAnimation) {
                 this.warnedAnimation = true;
@@ -297,8 +281,6 @@ public final class CombatActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static @Nullable RotationSpec parseRotation(@Nullable YamlNode node) {
             if (node == null || node.isNull()) {
                 return null;
@@ -322,15 +304,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             String sourceIdentifier = this.identifier != null ? this.identifier
                     : "cgcmoverrider_anon_" + Integer.toHexString(System.identityHashCode(this));
@@ -362,8 +340,6 @@ public final class CombatActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private boolean handleRotation(List<Entity> targets, String sourceIdentifier) {
             if (this.status == null && this.duration == null) {
                 return this.rotation != null;
@@ -412,15 +388,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -461,15 +433,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -508,15 +476,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -576,15 +540,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -632,15 +592,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -693,15 +649,11 @@ public final class CombatActions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             var gunLocation = ResourceLocation.tryParse(this.gunId);
             if (gunLocation == null) {
@@ -789,8 +741,6 @@ public final class CombatActions {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static double parseDoubleOr(String text, double fallback) {
             if (text == null || text.isBlank()) {
                 return fallback;

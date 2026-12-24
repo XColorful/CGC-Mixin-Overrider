@@ -53,14 +53,10 @@ public final class ExtrasCapture {
     private ExtrasCapture() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void push(ExtrasKind kind) {
         FRAMES.get().push(new Frame(kind));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void completeGun(Object pojo) {
         Frame frame = popFrame();
         if (frame == null || frame.kind != ExtrasKind.GUN || frame.extrasJson == null) {
@@ -71,8 +67,6 @@ public final class ExtrasCapture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void completeAttachment(Object pojo) {
         Frame frame = popFrame();
         if (frame == null || frame.kind != ExtrasKind.ATTACHMENT || frame.extrasJson == null) {
@@ -83,8 +77,6 @@ public final class ExtrasCapture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void completeBullet(Object pojo) {
         Frame frame = popFrame();
         if (frame == null || frame.kind != ExtrasKind.BULLET || frame.extrasJson == null) {
@@ -95,8 +87,6 @@ public final class ExtrasCapture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void completeIndex(Object pojo, float defaultPreviewScale, String context) {
         Frame frame = popFrame();
         if (frame == null || !isIndexKind(frame.kind) || frame.indexMetadataJson == null) {
@@ -107,8 +97,6 @@ public final class ExtrasCapture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean captureCustomKey(Object owner, String key, JsonReader reader) throws IOException {
         Frame frame = FRAMES.get().peek();
         if (frame == null || !matches(frame.kind, owner)) {
@@ -135,8 +123,6 @@ public final class ExtrasCapture {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void writeCustomValue(Object owner, JsonWriter writer) {
         if (!(owner instanceof PojoExtrasHolder holder)) {
             return;
@@ -166,8 +152,6 @@ public final class ExtrasCapture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void copyExtras(Object from, Object to) {
         if (!(from instanceof PojoExtrasHolder source) || !(to instanceof PojoExtrasHolder target)) {
             return;
@@ -178,16 +162,12 @@ public final class ExtrasCapture {
         target.setOverriderIndexExtras(source.getOverriderIndexExtras());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void writeExtras(JsonWriter writer, @Nullable JsonObject rawJson) throws IOException {
         if (rawJson != null) {
             writer.name(EXTRAS_KEY).jsonValue(rawJson.toString());
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Frame popFrame() {
         Deque<Frame> stack = FRAMES.get();
         Frame frame = stack.poll();
@@ -201,8 +181,6 @@ public final class ExtrasCapture {
         return frame;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean matches(ExtrasKind kind, Object owner) {
         return switch (kind) {
             case GUN -> owner instanceof GunData;
@@ -214,8 +192,6 @@ public final class ExtrasCapture {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String contextPath(ExtrasKind kind) {
         return switch (kind) {
             case GUN -> "gun.extras";
@@ -242,14 +218,10 @@ public final class ExtrasCapture {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isDataKind(@Nullable ExtrasKind kind) {
         return kind == ExtrasKind.GUN || kind == ExtrasKind.ATTACHMENT || kind == ExtrasKind.BULLET;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isIndexKind(@Nullable ExtrasKind kind) {
         return kind == ExtrasKind.GUN_INDEX || kind == ExtrasKind.ATTACHMENT_INDEX || kind == ExtrasKind.AMMO_INDEX;
     }

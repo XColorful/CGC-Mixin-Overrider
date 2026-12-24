@@ -16,8 +16,6 @@ public final class RotationMath {
     private RotationMath() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double wrap(double angle) {
         double wrapped = angle % 360;
         return wrapped >= 180 ? wrapped - 360 : wrapped < -180 ? wrapped + 360 : wrapped;
@@ -30,8 +28,6 @@ public final class RotationMath {
     /**
      * 将请求的偏航/俯仰限制到所有 active limit 的交集范围内；交集为空或输入非法时保留旧角度。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static double[] apply(List<RotationLimit> limits, double oldYaw, double oldPitch,
                                  double requestedYaw, double requestedPitch) {
         if (!Double.isFinite(oldYaw) || !Double.isFinite(oldPitch)

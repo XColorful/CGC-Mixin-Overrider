@@ -107,8 +107,6 @@ public final class SurfaceConfig {
         public boolean mirror = false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void validate() {
         if (feeds == null) {
             throw new IllegalArgumentException("feeds must be an object");
@@ -116,8 +114,6 @@ public final class SurfaceConfig {
         feeds.forEach(SurfaceConfig::validateFeed);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void validateFeed(String id, Feed f) {
         try {
             if (id == null || id.isBlank() || f == null) {
@@ -154,8 +150,6 @@ public final class SurfaceConfig {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<Face> parseFaces(Face[] definitions) {
         if (definitions == null) {
             return List.of();
@@ -165,8 +159,6 @@ public final class SurfaceConfig {
         return List.copyOf(faces);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void validateFaces(List<Face> faces) {
         Set<String> seen = new HashSet<>();
         for (int i = 0; i < faces.size(); i++) {
@@ -187,8 +179,6 @@ public final class SurfaceConfig {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void validateCamera(Camera c) {
         if (c == null || c.space == null || c.vision == null
                 || !Set.of("player", "world").contains(c.space)
@@ -208,8 +198,6 @@ public final class SurfaceConfig {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int faceIndex(String name) {
         if (name == null) {
             throw new IllegalArgumentException("Face name must not be null");
@@ -225,8 +213,6 @@ public final class SurfaceConfig {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String anchor(String value) {
         if (value == null) {
             throw new IllegalArgumentException("HUD anchor/pivot must not be null");

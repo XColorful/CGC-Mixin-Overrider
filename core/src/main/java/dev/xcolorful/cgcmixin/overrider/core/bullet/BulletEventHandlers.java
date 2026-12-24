@@ -16,8 +16,6 @@ public final class BulletEventHandlers {
     private BulletEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(ICustomEventRegister register) {
         BulletProjectileEventHandler handler = BulletProjectileEventHandler.get();
         register.register(handler, CustomEventType.PROJECTILE_HIT_ENTITY_EVENT, EventPriority.NORMAL, true);

@@ -36,16 +36,12 @@ public final class PaintColorPicker extends AbstractWidget {
         this.changed = changed;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double fraction(double value, PaintConfig.Axis axis) {
         return axis.editable()
                 ? Math.max(0, Math.min(1, (value - axis.min()) / (axis.max() - axis.min())))
                 : 0.5;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void update(double mouseX, double mouseY) {
         double x = Math.max(0, Math.min(1, (mouseX - getX()) / (width - 1.0)));
         double y = Math.max(0, Math.min(1, (mouseY - getY()) / (height - 1.0)));
@@ -58,22 +54,16 @@ public final class PaintColorPicker extends AbstractWidget {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void onClick(double mouseX, double mouseY) {
         update(mouseX, mouseY);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void onDrag(double mouseX, double mouseY, double deltaX, double deltaY) {
         update(mouseX, mouseY);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean keyPressed(int key, int scanCode, int modifiers) {
         double[] current = hsv.get();
         if ((key == 263 || key == 262) && saturation.editable()) {
@@ -90,8 +80,6 @@ public final class PaintColorPicker extends AbstractWidget {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         double[] current = hsv.get();
         graphics.fill(getX() - 1, getY() - 1, getX() + width + 1, getY() + height + 1,
@@ -125,8 +113,6 @@ public final class PaintColorPicker extends AbstractWidget {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void updateWidgetNarration(NarrationElementOutput output) {
         defaultButtonNarrationText(output);
     }

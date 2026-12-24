@@ -24,8 +24,6 @@ public final class HookCommand {
     private HookCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("hook")
                 .then(Commands.literal("release")
@@ -33,8 +31,6 @@ public final class HookCommand {
                                 .executes(HookCommand::release)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int release(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         int count = HookManager.release(player);

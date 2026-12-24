@@ -33,8 +33,6 @@ public final class RotationCommand {
     private RotationCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("rotation")
                 .then(Commands.literal("limit")

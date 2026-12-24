@@ -28,8 +28,6 @@ public final class FlashlightAttachmentRenderer {
     private FlashlightAttachmentRenderer() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void render(PoseStack poseStack,
                               ItemDisplayContext transformType,
                               ItemStack gunItem,

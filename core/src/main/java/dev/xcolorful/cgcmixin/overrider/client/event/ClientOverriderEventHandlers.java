@@ -30,8 +30,6 @@ public final class ClientOverriderEventHandlers implements IEventHandler {
     private ClientOverriderEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(IEventRegister register) {
         register.register(INSTANCE, EventType.CLIENT_TICK_EVENT, EventPriority.NORMAL, false);
         register.register(INSTANCE, EventType.COMPUTE_CAMERA_ANGLES_EVENT, EventPriority.LOW, false);
@@ -40,15 +38,11 @@ public final class ClientOverriderEventHandlers implements IEventHandler {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-client";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
             case CLIENT_TICK_EVENT -> {

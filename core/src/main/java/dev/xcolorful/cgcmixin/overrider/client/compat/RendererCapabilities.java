@@ -40,38 +40,26 @@ public final class RendererCapabilities {
                          String paintPbrFailure,
                          String surfacePbrFailure) {
 
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean irisApi() {
             return packagePrefix != null && apiFailure == null;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean irisViews() {
             return irisApi() && viewFailure == null;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean terrainBindings() {
             return irisViews() && terrainFailure == null;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean paintPbr() {
             return packagePrefix != null && paintPbrFailure == null;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean surfacePbr() {
             return paintPbr() && surfacePbrFailure == null;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public String cameraFailure() {
             if (packagePrefix == null) {
                 return apiFailure;
@@ -83,8 +71,6 @@ public final class RendererCapabilities {
     private RendererCapabilities() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static synchronized Result current() {
         if (detected != null) {
             return detected;
@@ -94,8 +80,6 @@ public final class RendererCapabilities {
         return detected;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Result detect() {
         if (!RendererCapabilitiesPresence.shaderModPresent()) {
             String missing = "Oculus/Iris is not installed";
@@ -147,8 +131,6 @@ public final class RendererCapabilities {
                 paintPbrFailure, surfacePbrFailure);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void log(Result result) {
         String modId = RendererCapabilitiesPresence.shaderModId();
         String version = RendererCapabilitiesPresence.shaderModVersion();

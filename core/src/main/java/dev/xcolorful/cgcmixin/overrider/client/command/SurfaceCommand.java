@@ -27,8 +27,6 @@ public final class SurfaceCommand {
     private SurfaceCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("cgcmoverrider_surface")
                 .then(Commands.literal("reload").executes(context -> {
@@ -51,8 +49,6 @@ public final class SurfaceCommand {
                 })));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Component statistics(SurfaceFeed feed) {
         double averageMs = feed.updates() == 0 ? 0.0 : feed.renderNanos() / 1e6 / feed.updates();
         String summary = String.format(Locale.ROOT, "%s: %d updates, CPU submission avg %.2f ms",

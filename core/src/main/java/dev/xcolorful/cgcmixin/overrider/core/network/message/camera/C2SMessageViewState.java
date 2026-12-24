@@ -38,8 +38,6 @@ public record C2SMessageViewState(Source source, double originX, double originY,
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.source.ordinal());
         buffer.writeDouble(this.originX);
@@ -58,8 +56,6 @@ public record C2SMessageViewState(Source source, double originX, double originY,
         buffer.writeLong(this.sequence);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageViewState decode(FriendlyByteBuf buffer) {
         int ordinal = buffer.readVarInt();
         Source[] sources = Source.values();
@@ -77,8 +73,6 @@ public record C2SMessageViewState(Source source, double originX, double originY,
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.CLIENT_TO_SERVER) {
             C2SMessageViewState message = this;

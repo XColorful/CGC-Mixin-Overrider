@@ -42,8 +42,6 @@ public final class ModelRenderHooks {
     @NeedHumanReview
     @PureAiGenerated
     public interface ModelRenderHook<T extends ModelObject> {
-        @NeedHumanReview
-        @PureAiGenerated
         default boolean beforeModelRender(T model,
                                           PoseStack poseStack,
                                           ItemDisplayContext transformType,
@@ -51,16 +49,12 @@ public final class ModelRenderHooks {
             return false;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void afterModelRender(T model,
                                       PoseStack poseStack,
                                       ItemDisplayContext transformType,
                                       int light, int overlay) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void beforeFirstPersonRender(T model,
                                              ItemStack itemStack,
                                              PoseStack poseStack,
@@ -68,8 +62,6 @@ public final class ModelRenderHooks {
                                              int light, int overlay) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void afterFirstPersonRender(T model,
                                             ItemStack itemStack,
                                             PoseStack poseStack,
@@ -77,8 +69,6 @@ public final class ModelRenderHooks {
                                             int light, int overlay) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void beforeLodRender(T model,
                                      ItemStack itemStack,
                                      PoseStack poseStack,
@@ -86,8 +76,6 @@ public final class ModelRenderHooks {
                                      int light, int overlay) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void afterLodRender(T model,
                                     ItemStack itemStack,
                                     PoseStack poseStack,
@@ -102,8 +90,6 @@ public final class ModelRenderHooks {
     @NeedHumanReview
     @PureAiGenerated
     public interface PartRenderHook<T extends BedrockPart> {
-        @NeedHumanReview
-        @PureAiGenerated
         default boolean beforePartRender(T part,
                                          PoseStack poseStack,
                                          ItemDisplayContext transformType,
@@ -111,40 +97,30 @@ public final class ModelRenderHooks {
             return false;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void afterPartRender(T part,
                                      PoseStack poseStack,
                                      ItemDisplayContext transformType,
                                      int light, int overlay) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void beforePartStatus(T part,
                                       PoseStack poseStack,
                                       ItemDisplayContext transformType,
                                       int light, int overlay) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void afterPartStatus(T part,
                                      PoseStack poseStack,
                                      ItemDisplayContext transformType,
                                      int light, int overlay) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void beforePartGeometry(T part,
                                         PoseStack poseStack,
                                         ItemDisplayContext transformType,
                                         int light, int overlay) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void afterPartGeometry(T part,
                                        PoseStack poseStack,
                                        ItemDisplayContext transformType,
@@ -158,15 +134,11 @@ public final class ModelRenderHooks {
     @NeedHumanReview
     @PureAiGenerated
     public interface CubeRenderHook<T extends IBedrockCube> {
-        @NeedHumanReview
-        @PureAiGenerated
         default void beforeCubeRender(T cube,
                                       PoseStack.Pose pose,
                                       int light, int overlay) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void afterCubeRender(T cube,
                                      PoseStack.Pose pose,
                                      int light, int overlay) {
@@ -179,15 +151,11 @@ public final class ModelRenderHooks {
     @NeedHumanReview
     @PureAiGenerated
     public interface PolygonRenderHook {
-        @NeedHumanReview
-        @PureAiGenerated
         default void beforePolygonRender(BedrockPolygon polygon,
                                          PoseStack.Pose pose,
                                          int light, int overlay) {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default void afterPolygonRender(BedrockPolygon polygon,
                                         PoseStack.Pose pose,
                                         int light, int overlay) {
@@ -207,61 +175,43 @@ public final class ModelRenderHooks {
     private ModelRenderHooks() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static <T extends ModelObject> void registerModelHook(Class<T> type, ModelRenderHook<? super T> hook) {
         MODEL_HOOKS.add(new TypedHook<>((Class<? extends ModelObject>) type, hook));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static <T extends BedrockPart> void registerPartHook(Class<T> type, PartRenderHook<? super T> hook) {
         PART_HOOKS.add(new TypedHook<>((Class<? extends BedrockPart>) type, hook));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static <T extends IBedrockCube> void registerCubeHook(Class<T> type, CubeRenderHook<? super T> hook) {
         CUBE_HOOKS.add(new TypedHook<>((Class<? extends IBedrockCube>) type, hook));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerPolygonHook(PolygonRenderHook hook) {
         POLYGON_HOOKS.add(hook);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean unregisterModelHook(ModelRenderHook<?> hook) {
         return MODEL_HOOKS.removeIf(entry -> entry.hook() == hook);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean unregisterPartHook(PartRenderHook<?> hook) {
         return PART_HOOKS.removeIf(entry -> entry.hook() == hook);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean unregisterCubeHook(CubeRenderHook<?> hook) {
         return CUBE_HOOKS.removeIf(entry -> entry.hook() == hook);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean unregisterPolygonHook(PolygonRenderHook hook) {
         return POLYGON_HOOKS.removeIf(entry -> entry == hook);
     }
 
     // --------Model dispatch--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static boolean dispatchModelRenderBefore(ModelObject model,
                                                     PoseStack poseStack,
@@ -282,8 +232,6 @@ public final class ModelRenderHooks {
         return cancel;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static void dispatchModelRenderAfter(ModelObject model,
                                                 PoseStack poseStack,
@@ -302,8 +250,6 @@ public final class ModelRenderHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static void dispatchFirstPersonRenderBefore(ModelObject model,
                                                        ItemStack itemStack,
@@ -323,8 +269,6 @@ public final class ModelRenderHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static void dispatchFirstPersonRenderAfter(ModelObject model,
                                                       ItemStack itemStack,
@@ -344,8 +288,6 @@ public final class ModelRenderHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static void dispatchLodRenderBefore(ModelObject model,
                                                ItemStack itemStack,
@@ -365,8 +307,6 @@ public final class ModelRenderHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static void dispatchLodRenderAfter(ModelObject model,
                                               ItemStack itemStack,
@@ -388,8 +328,6 @@ public final class ModelRenderHooks {
 
     // --------Part dispatch--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static boolean dispatchPartRenderBefore(BedrockPart part,
                                                    PoseStack poseStack,
@@ -410,8 +348,6 @@ public final class ModelRenderHooks {
         return cancel;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static void dispatchPartRenderAfter(BedrockPart part,
                                                PoseStack poseStack,
@@ -430,8 +366,6 @@ public final class ModelRenderHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static void dispatchPartStatusBefore(BedrockPart part,
                                                 PoseStack poseStack,
@@ -450,8 +384,6 @@ public final class ModelRenderHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static void dispatchPartStatusAfter(BedrockPart part,
                                                PoseStack poseStack,
@@ -470,8 +402,6 @@ public final class ModelRenderHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static void dispatchPartGeometryBefore(BedrockPart part,
                                                   PoseStack poseStack,
@@ -490,8 +420,6 @@ public final class ModelRenderHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static void dispatchPartGeometryAfter(BedrockPart part,
                                                  PoseStack poseStack,
@@ -512,8 +440,6 @@ public final class ModelRenderHooks {
 
     // --------Cube / polygon dispatch--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static void dispatchCubeRenderBefore(IBedrockCube cube,
                                                 PoseStack.Pose pose,
@@ -531,8 +457,6 @@ public final class ModelRenderHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static void dispatchCubeRenderAfter(IBedrockCube cube,
                                                PoseStack.Pose pose,
@@ -550,8 +474,6 @@ public final class ModelRenderHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void dispatchPolygonRenderBefore(BedrockPolygon polygon,
                                                    PoseStack.Pose pose,
                                                    int light, int overlay) {
@@ -564,8 +486,6 @@ public final class ModelRenderHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void dispatchPolygonRenderAfter(BedrockPolygon polygon,
                                                   PoseStack.Pose pose,
                                                   int light, int overlay) {
@@ -578,8 +498,6 @@ public final class ModelRenderHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void warnHook(Object hook, RuntimeException error) {
         if (WARNED_HOOKS.add(hook)) {
             CgcmOverrider.LOGGER.warn("[cgcmoverrider] Model render hook {} failed: {}",

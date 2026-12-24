@@ -33,8 +33,6 @@ public abstract class GunAttackManagerMixin {
     @Unique
     private static ItemStack cgcmoverrider$spreadGunItem = ItemStack.EMPTY;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "doBulletSpread", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$captureSpreadContext(ShooterProperty shooterProperty,
                                                     IGun iGun, ItemStack gunItem,
@@ -47,8 +45,6 @@ public abstract class GunAttackManagerMixin {
         cgcmoverrider$spreadGunItem = gunItem;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @ModifyArg(method = "doBulletSpread",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/gun/attack/_DefaultGunAttack;doBulletSpread(Lnet/minecraft/world/entity/LivingEntity;Ldev/xcolorful/customgun/core/api/entity/IGunProjectile;Lnet/minecraft/world/entity/projectile/Projectile;FFFF)V"),
@@ -57,8 +53,6 @@ public abstract class GunAttackManagerMixin {
         return cgcmoverrider$applySpreadModifier(uncertainty);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @ModifyArg(method = "doBulletSpread",
             at = @At(value = "INVOKE",
                     target = "Lorg/luaj/vm2/LuaValue;valueOf(F)Lorg/luaj/vm2/LuaValue;"),

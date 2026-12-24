@@ -42,8 +42,6 @@ public final class ModelTargets {
     private ModelTargets() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         anyFaces = false;
         BOUND_MODELS.clear();
@@ -52,8 +50,6 @@ public final class ModelTargets {
         SurfaceBoneAnchor.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setFaces(Map<ResourceLocation, List<SurfaceConfig.Face>> guns,
                                 Map<ResourceLocation, List<SurfaceConfig.Face>> attachments) {
         gunFaces = Map.copyOf(guns);
@@ -63,8 +59,6 @@ public final class ModelTargets {
     /**
      * 资源重载完成后，将已解析的面定义绑定到当前显示实例的模型对象上。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void refresh() {
         BOUND_MODELS.clear();
         boolean any = false;
@@ -93,8 +87,6 @@ public final class ModelTargets {
         anyFaces = any;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void bind(@Nullable ModelObject model, List<SurfaceConfig.Face> faces) {
         if (model == null) {
             return;
@@ -125,14 +117,10 @@ public final class ModelTargets {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean dynamic(ItemStack stack) {
         return dynamic(stack, ItemDisplayContext.NONE);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean dynamic(ItemStack stack, ItemDisplayContext context) {
         if (!anyFaces || SurfaceRenderer.secondaryPass()) {
             return false;
@@ -161,8 +149,6 @@ public final class ModelTargets {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean attachmentDynamic(ItemStack stack, boolean boneFaces) {
         @Nullable IAttachment attachment = IAttachmentGetter.fromItemStack(stack);
         if (attachment == null) {
@@ -177,8 +163,6 @@ public final class ModelTargets {
                 || activeFaces(index.getAttachmentModelLod(), boneFaces);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean activeFaces(@Nullable ModelObject model, boolean boneFaces) {
         if (model == null) {
             return false;
@@ -199,8 +183,6 @@ public final class ModelTargets {
     /**
      * 模型含活跃屏幕面时禁用 CGC 整模/分块静态烘焙，改走即时顶点管线以每帧采样动态纹理。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldDisableBake(@Nullable ModelObject model) {
         if (!anyFaces || SurfaceRenderer.secondaryPass()) {
             return false;
@@ -208,8 +190,6 @@ public final class ModelTargets {
         return activeFaces(model, SurfaceBoneAnchor.firstPersonDraw());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean anyFaces() {
         return anyFaces;
     }

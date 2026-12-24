@@ -18,14 +18,10 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(value = GunItem.class, remap = false)
 public abstract class GunExtraAmmoMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isMatchedAmmo(ItemStack gunItem, ItemStack ammoItem) {
         return GunExtraAmmoResolver.isMatchedAmmo((IGun) (Object) this, gunItem, ammoItem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getMagAmmoLimit(ItemStack gunItem) {
         IGun iGun = (IGun) (Object) this;
         GunData gunData = GunExtraAmmoResolver.getGunData(gunItem);

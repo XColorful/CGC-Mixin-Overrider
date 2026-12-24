@@ -24,8 +24,6 @@ public abstract class ClientAttachmentTooltipExtensionMixin {
     @Final
     private ClientAttachmentTooltip.Context context;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderText", at = @At("TAIL"), remap = false)
     private void cgcmoverrider$renderExtensionText(int startX, int startY, CallbackInfo ci) {
         if (!this.context.visibleParts.contains(AttachmentTooltipMask.BASE_INFO)) {

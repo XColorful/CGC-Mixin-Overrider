@@ -34,8 +34,6 @@ public record S2CMessageCameraPath(boolean allowMove, boolean allowRotate,
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeBoolean(this.allowMove);
         buffer.writeBoolean(this.allowRotate);
@@ -46,8 +44,6 @@ public record S2CMessageCameraPath(boolean allowMove, boolean allowRotate,
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageCameraPath decode(FriendlyByteBuf buffer) {
         boolean allowMove = buffer.readBoolean();
         boolean allowRotate = buffer.readBoolean();
@@ -64,8 +60,6 @@ public record S2CMessageCameraPath(boolean allowMove, boolean allowRotate,
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageCameraPath message = this;

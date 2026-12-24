@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = LocalShooterBolt.class, remap = false)
 public abstract class LocalShooterBoltMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "canAutoBolt", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$onlyBoltOnRelease(CallbackInfoReturnable<Boolean> cir) {
         LocalShooterAspectAccessor accessor = (LocalShooterAspectAccessor) this;

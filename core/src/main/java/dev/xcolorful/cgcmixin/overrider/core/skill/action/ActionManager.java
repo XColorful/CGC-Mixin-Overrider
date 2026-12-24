@@ -31,8 +31,6 @@ public final class ActionManager {
     private ActionManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register(String typeName, Function<YamlNode, Action> factory) {
         String trimmed = typeName.trim();
         String key = trimmed.toLowerCase(Locale.ROOT);
@@ -40,20 +38,14 @@ public final class ActionManager {
         DISPLAY_NAMES.put(key, trimmed);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isRegistered(String typeName) {
         return FACTORIES.containsKey(typeName.trim().toLowerCase(Locale.ROOT));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Set<String> registeredNames() {
         return Collections.unmodifiableSet(new LinkedHashSet<>(DISPLAY_NAMES.values()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Action create(String typeName, @Nullable YamlNode config) {
         Function<YamlNode, Action> factory = FACTORIES.get(typeName.trim().toLowerCase(Locale.ROOT));
         if (factory == null) {
@@ -62,8 +54,6 @@ public final class ActionManager {
         return factory.apply(config);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void performAction(Action action, Skill skill, SkillContext context) {
         if (action == null) {
             return;

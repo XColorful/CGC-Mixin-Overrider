@@ -61,8 +61,6 @@ public final class SelectAmmoScreen extends Screen {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         this.selectedIndex = -1;
@@ -132,8 +130,6 @@ public final class SelectAmmoScreen extends Screen {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String getAmmoDisplayName(ItemStack ammoItem, ResourceLocation ammoLocation) {
         AmmoIndexInstance indexInstance = ResourceApi.getAmmoIndexInstance(ammoLocation);
         String raw;
@@ -145,8 +141,6 @@ public final class SelectAmmoScreen extends Screen {
         return ChatFormatting.stripFormatting(raw);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isMouseOverSlot(int mouseX, int mouseY, int centerX, int centerY,
                                            double startAngle, double endAngle) {
         double dx = mouseX - centerX;
@@ -174,8 +168,6 @@ public final class SelectAmmoScreen extends Screen {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         if (button == 0) {
             this.confirmSelection();
@@ -184,8 +176,6 @@ public final class SelectAmmoScreen extends Screen {
         return super.mouseReleased(mouseX, mouseY, button);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void confirmSelection() {
         if (this.confirmed) {
             return;
@@ -201,14 +191,10 @@ public final class SelectAmmoScreen extends Screen {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isPauseScreen() {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void drawSector(org.joml.Matrix4f matrix, int centerX, int centerY,
                                    double startRad, double endRad, int color) {
         Tesselator tesselator = Tesselator.getInstance();

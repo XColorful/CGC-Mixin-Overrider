@@ -50,14 +50,10 @@ public final class MissileCameraController {
     private MissileCameraController() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isActive() {
         return active;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getEntityId() {
         return entityId;
     }
@@ -65,8 +61,6 @@ public final class MissileCameraController {
     /**
      * 处理服务端导弹同步消息（网络 ID 1023）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onSync(S2CMessageMissileSync message) {
         if (!message.active()) {
             if (active && (message.entityId() < 0 || message.entityId() == entityId)) {
@@ -126,8 +120,6 @@ public final class MissileCameraController {
     /**
      * 是否由本控制器当前接管相机角度，若是则应用角度并返回 true。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean applyToCamera(IComputeCameraAnglesEvent event) {
         if (!active) {
             return false;
@@ -149,8 +141,6 @@ public final class MissileCameraController {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void turn(double yawRaw, double pitchRaw) {
         if (!active) {
             return;
@@ -169,8 +159,6 @@ public final class MissileCameraController {
     /**
      * 客户端 tick：校验实体与远程相机会话并上报相机输入。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onClientTick() {
         if (!active) {
             return;
@@ -197,8 +185,6 @@ public final class MissileCameraController {
         updateToServer();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void updateToServer() {
         Minecraft mc = Minecraft.getInstance();
         double x = (mc.options.keyLeft.isDown() ? 1.0 : 0.0) - (mc.options.keyRight.isDown() ? 1.0 : 0.0);
@@ -216,8 +202,6 @@ public final class MissileCameraController {
         input = currentInput;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void updateClamp(Entity missile, float partialTick) {
         if (!rotationClamp || accelerationLimit <= 0.0f || speedPerTick <= 1.0e-4f) {
             return;
@@ -239,8 +223,6 @@ public final class MissileCameraController {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void closeAndNotify() {
         int id = entityId;
         resetState();
@@ -252,8 +234,6 @@ public final class MissileCameraController {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void resetState() {
         active = false;
         entityId = -1;
@@ -272,8 +252,6 @@ public final class MissileCameraController {
         cameraStateSynchronized = false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         resetState();
     }

@@ -31,8 +31,6 @@ public final class IndexMetadata {
     private IndexMetadata() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isMiscGun(ItemStack gunItem) {
         @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
@@ -41,8 +39,6 @@ public final class IndexMetadata {
         return Extras.getIndexExtras(ResourceApi.getGunIndex(iGun.getGunLocation(gunItem))).misc();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isMiscAttachment(ItemStack attachmentItem) {
         @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(attachmentItem);
         if (iAttachment == null) {
@@ -54,21 +50,15 @@ public final class IndexMetadata {
     /**
      * 获取由 {@code AttachmentCategoryMixin} 注入的 {@code MODULE} 分类；Mixin 未生效时返回 null。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable AttachmentCategory getModuleCategory() {
         return AttachmentCategory.fromString(MODULE_CATEGORY_NAME);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isModuleCategory(@Nullable AttachmentCategory category) {
         AttachmentCategory module = getModuleCategory();
         return module != null && category == module;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<String> getGunTooltipHideFlags(ResourceLocation gunLocation) {
         GunIndex gunIndex = ResourceApi.getGunIndex(gunLocation);
         return Extras.getIndexExtras(gunIndex).tooltipHideFlags();
@@ -90,8 +80,6 @@ public final class IndexMetadata {
     ) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable PreviewMetadata getPreviewMetadata(@Nullable ItemStack itemStack) {
         if (itemStack == null || itemStack.isEmpty()) {
             return null;
@@ -113,8 +101,6 @@ public final class IndexMetadata {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static PreviewMetadata fromExtras(IndexExtraHolder extras) {
         return new PreviewMetadata(
                 extras.preview(),

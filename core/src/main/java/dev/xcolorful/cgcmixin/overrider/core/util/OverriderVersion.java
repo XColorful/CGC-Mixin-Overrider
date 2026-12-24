@@ -15,22 +15,16 @@ public final class OverriderVersion {
     private OverriderVersion() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init(String version) {
         if (version != null && !version.isBlank()) {
             OverriderVersion.version = version;
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String getVersion() {
         return version;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String getDisplayVersion() {
         return "Unknown".equals(version) ? "Unknown" : "v" + version;
     }

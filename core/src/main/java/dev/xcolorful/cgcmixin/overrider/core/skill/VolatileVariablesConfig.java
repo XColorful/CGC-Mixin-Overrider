@@ -23,15 +23,11 @@ public final class VolatileVariablesConfig {
     private VolatileVariablesConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         VARIABLES.clear();
         VARIABLES.add("default");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void appendData(byte[] data) {
         String text = new String(data, StandardCharsets.UTF_8);
         YamlNode root = YamlParser.parse(text);
@@ -47,8 +43,6 @@ public final class VolatileVariablesConfig {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<String> getVariables() {
         return List.copyOf(VARIABLES);
     }

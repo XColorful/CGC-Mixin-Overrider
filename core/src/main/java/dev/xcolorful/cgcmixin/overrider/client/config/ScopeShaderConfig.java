@@ -26,8 +26,6 @@ public final class ScopeShaderConfig {
         this.prewarm = prewarm;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init(IModConfigSpecBuilder builder) {
         if (FLICKER_FIX != null) {
             throw new IllegalStateException("Scope settings registered twice");
@@ -43,14 +41,10 @@ public final class ScopeShaderConfig {
         builder.finishBuild();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ScopeShaderConfig current() {
         return new ScopeShaderConfig(getOrDefault(FLICKER_FIX), getOrDefault(PRELOAD));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean getOrDefault(IModConfigSpec<Boolean> spec) {
         if (spec == null) {
             return true;

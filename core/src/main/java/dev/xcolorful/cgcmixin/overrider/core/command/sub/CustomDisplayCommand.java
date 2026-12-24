@@ -33,8 +33,6 @@ public final class CustomDisplayCommand {
     private CustomDisplayCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("display")
                 .then(Commands.literal("spawn")
@@ -83,8 +81,6 @@ public final class CustomDisplayCommand {
                 .then(Commands.literal("list").executes(CustomDisplayCommand::list));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int spawn(CommandContext<CommandSourceStack> context, int life,
                              String animationId, String animationName, float scale, boolean visible)
             throws CommandSyntaxException {
@@ -106,15 +102,11 @@ public final class CustomDisplayCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static CustomDisplayEntity requireDisplay(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Entity entity = CommandArgument.getEntity(context, "entity");
         return entity instanceof CustomDisplayEntity display ? display : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int updateVisible(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CustomDisplayEntity entity = requireDisplay(context);
         if (entity == null) {
@@ -131,8 +123,6 @@ public final class CustomDisplayCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int updateScale(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CustomDisplayEntity entity = requireDisplay(context);
         if (entity == null) {
@@ -149,8 +139,6 @@ public final class CustomDisplayCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int updateAnimation(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CustomDisplayEntity entity = requireDisplay(context);
         if (entity == null) {
@@ -167,8 +155,6 @@ public final class CustomDisplayCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int remove(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Entity entity = CommandArgument.getEntity(context, "entity");
         if (!(entity instanceof CustomDisplayEntity display)) {
@@ -182,8 +168,6 @@ public final class CustomDisplayCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int list(CommandContext<CommandSourceStack> context) {
         Map<CustomDisplayEntity, ?> instances = CustomDisplayManager.getInstances();
         StringBuilder builder = new StringBuilder();

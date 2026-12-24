@@ -72,8 +72,6 @@ public final class PaintEditorController {
         this.host = host;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean supports(ItemStack gun) {
         if (IGunGetter.fromItemStack(gun) == null) {
             return false;
@@ -82,14 +80,10 @@ public final class PaintEditorController {
         return uuid != null && !uuid.isEmpty() && hasRegions(PaintQueries.editableRegions(gun));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasRegions(boolean[] regions) {
         return regions[0] || regions[1] || regions[2];
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void invalidateIfModule(int gunSlot, AttachmentCategory category) {
         Minecraft mc = Minecraft.getInstance();
         if (IndexMetadata.isModuleCategory(category)
@@ -100,8 +94,6 @@ public final class PaintEditorController {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private @Nullable PaintEditorPanel open(int x, int y, int width) {
         var player = Minecraft.getInstance().player;
         if (player == null) {
@@ -136,8 +128,6 @@ public final class PaintEditorController {
         return next;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String[] labels(ItemStack gun) {
         return new String[] {
                 PaintQueries.regionLabel(gun, 0),
@@ -146,8 +136,6 @@ public final class PaintEditorController {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean targetValid() {
         if (this.invalid) {
             return false;
@@ -169,8 +157,6 @@ public final class PaintEditorController {
                 && !accessor.getAttachment(gun, module).isEmpty();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void invalidateSession() {
         this.invalid = true;
         this.preview = ItemStack.EMPTY;
@@ -180,39 +166,27 @@ public final class PaintEditorController {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void closeSession() {
         submit();
         invalidateSession();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     PaintState draft() {
         return this.draft;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean pending() {
         return !this.draft.equals(this.submitted);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     ItemStack preview() {
         return this.preview;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void setAxis(int index, int q) {
         setDraft(this.draft.with(index, q));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void setDraft(PaintState next) {
         if (next.equals(this.draft)) {
             return;
@@ -222,14 +196,10 @@ public final class PaintEditorController {
         this.changedAt = System.nanoTime();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void reset() {
         setDraft(PaintState.DEFAULT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void submit() {
         if (!RuntimeConfig.getEnablePaintSystem() || !targetValid() || !pending()) {
             return;
@@ -239,8 +209,6 @@ public final class PaintEditorController {
         this.submitted = this.draft;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean prepareFrame(boolean dragging) {
         if (!targetValid()) {
             return false;
@@ -284,20 +252,14 @@ public final class PaintEditorController {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean hasPointerCapture() {
         return this.panel != null && this.panel.hasPointerCapture();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean mouseReleased(double x, double y, int button) {
         return this.panel != null && this.panel.mouseReleased(x, y, button);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void initialize() {
         restoreCovered();
         this.paintMode = canPaint();
@@ -346,8 +308,6 @@ public final class PaintEditorController {
         this.host.cgcmoverrider$addPaintWidget(this.toggle);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void validate() {
         boolean available = canPaint();
         if (available != this.paintMode) {
@@ -368,8 +328,6 @@ public final class PaintEditorController {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean canPaint() {
         var player = Minecraft.getInstance().player;
         return RuntimeConfig.getEnablePaintSystem()
@@ -378,8 +336,6 @@ public final class PaintEditorController {
                 && supports(player.getMainHandItem());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private Component toggleText() {
         return Component.translatable(
                 this.panel == null
@@ -387,8 +343,6 @@ public final class PaintEditorController {
                         : "gui.cgcmoverrider.paint.close");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void mount() {
         PaintEditorPanel panel = this.panel;
         panel.relocate(this.paintX, PAINT_Y + 18);
@@ -396,8 +350,6 @@ public final class PaintEditorController {
         this.host.cgcmoverrider$addPaintWidget(panel);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void cover() {
         PaintEditorPanel panel = this.panel;
         this.coveredHeight = panel.getHeight();
@@ -417,8 +369,6 @@ public final class PaintEditorController {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void restoreCovered() {
         this.covered.forEach((widget, state) -> {
             widget.visible = state[0];
@@ -428,8 +378,6 @@ public final class PaintEditorController {
         this.coveredHeight = -1;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void close() {
         if (this.panel != null) {
             closeSession();
@@ -439,8 +387,6 @@ public final class PaintEditorController {
         restoreCovered();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void invalidate() {
         if (this.panel != null) {
             invalidateSession();
@@ -453,8 +399,6 @@ public final class PaintEditorController {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void closeOnScreenRemoved() {
         close();
         if (this.toggle != null) {

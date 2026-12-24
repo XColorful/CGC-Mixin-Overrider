@@ -16,8 +16,6 @@ public final class ShieldEventHandlers {
     private ShieldEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(ICustomEventRegister register) {
         register.register(ShieldAttackEventHandler.get(), EventType.LIVING_ATTACK_EVENT);
         register.register(ShieldProjectileEventHandler.get(), CustomEventType.PROJECTILE_HIT_ENTITY_EVENT);

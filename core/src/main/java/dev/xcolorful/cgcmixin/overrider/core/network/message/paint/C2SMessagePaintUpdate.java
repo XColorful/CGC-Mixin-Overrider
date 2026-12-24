@@ -19,8 +19,6 @@ import java.util.function.Consumer;
 public record C2SMessagePaintUpdate(byte[] data) implements IMessage<C2SMessagePaintUpdate> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         byte[] bytes = this.data == null ? new byte[0] : this.data;
         int length = Math.min(bytes.length, PaintUpdate.MAX_BYTES);
@@ -28,15 +26,11 @@ public record C2SMessagePaintUpdate(byte[] data) implements IMessage<C2SMessageP
         buffer.writeBytes(bytes, 0, length);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessagePaintUpdate decode(FriendlyByteBuf buffer) {
         return new C2SMessagePaintUpdate(buffer.readByteArray(PaintUpdate.MAX_BYTES));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.CLIENT_TO_SERVER) {
             C2SMessagePaintUpdate message = this;

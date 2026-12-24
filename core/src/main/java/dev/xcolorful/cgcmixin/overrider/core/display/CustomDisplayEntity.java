@@ -88,50 +88,34 @@ public class CustomDisplayEntity extends LivingEntity {
         this.setInvulnerable(true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setServerTickDelegate(@Nullable EntityDelegate delegate) {
         serverTickDelegate = delegate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setClientTickDelegate(@Nullable EntityDelegate delegate) {
         clientTickDelegate = delegate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setServerRemoveDelegate(@Nullable EntityDelegate delegate) {
         serverRemoveDelegate = delegate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setClientRemoveDelegate(@Nullable EntityDelegate delegate) {
         clientRemoveDelegate = delegate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setServerDeathDelegate(@Nullable EntityDelegate delegate) {
         serverDeathDelegate = delegate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setClientDeathDelegate(@Nullable EntityDelegate delegate) {
         clientDeathDelegate = delegate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setServerBroadcastDelegate(@Nullable BroadcastDelegate delegate) {
         serverBroadcastDelegate = delegate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static AttributeSupplier.Builder createAttributes() {
         return LivingEntity.createLivingAttributes()
                 .add(Attributes.MAX_HEALTH, 1.0D)
@@ -139,14 +123,10 @@ public class CustomDisplayEntity extends LivingEntity {
                 .add(Attributes.MOVEMENT_SPEED, 0.0D);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public CompoundTag getRenderData() {
         return this.entityData.get(DATA_ACCESSOR);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setRenderData(CompoundTag renderData) {
         this.entityData.set(DATA_ACCESSOR, renderData == null ? new CompoundTag() : renderData.copy(), true);
         this.refreshDimensions();
@@ -155,42 +135,30 @@ public class CustomDisplayEntity extends LivingEntity {
     /**
      * 以函数方式更新同步渲染数据（参数更新，例如可见性、缩放或动画名）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public void updateRenderData(java.util.function.UnaryOperator<CompoundTag> updater) {
         CompoundTag updated = this.getRenderData().copy();
         CompoundTag result = updater.apply(updated);
         this.setRenderData(result == null ? updated : result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setImmuneTable(@Nullable List<String> immuneTable, boolean immuneExceptPlayer) {
         this.immuneTable = immuneTable == null ? null : List.copyOf(immuneTable);
         this.immuneExceptPlayer = immuneExceptPlayer;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable List<String> getImmuneTable() {
         return this.immuneTable == null ? null : Collections.unmodifiableList(this.immuneTable);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isImmuneExceptPlayer() {
         return this.immuneExceptPlayer;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isRenderVisible() {
         CompoundTag data = this.getRenderData();
         return !data.contains(KEY_VISIBLE) || data.getBoolean(KEY_VISIBLE);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getRenderScale() {
         CompoundTag data = this.getRenderData();
         float scale = data.contains(KEY_SCALE) ? data.getFloat(KEY_SCALE) : 1.0f;
@@ -198,8 +166,6 @@ public class CustomDisplayEntity extends LivingEntity {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void tick() {
         super.tick();
         if (this.level().isClientSide) {
@@ -218,8 +184,6 @@ public class CustomDisplayEntity extends LivingEntity {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public EntityDimensions getDimensions(Pose pose) {
         CompoundTag data = this.getRenderData();
         if (data.contains(KEY_DIMENSION_WIDTH) && data.contains(KEY_DIMENSION_HEIGHT)) {
@@ -233,22 +197,16 @@ public class CustomDisplayEntity extends LivingEntity {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isPickable() {
         return this.getRenderData().contains(KEY_MAX_HEALTH);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isInvulnerableTo(DamageSource source) {
         return this.isInvulnerable() || super.isInvulnerableTo(source);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean hurt(DamageSource source, float amount) {
         if (this.isInvulnerableTo(source)) {
             return false;
@@ -272,8 +230,6 @@ public class CustomDisplayEntity extends LivingEntity {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean broadcastToPlayer(ServerPlayer player) {
         BroadcastDelegate delegate = serverBroadcastDelegate;
         if (delegate != null) {
@@ -286,8 +242,6 @@ public class CustomDisplayEntity extends LivingEntity {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEntityEvent(byte id) {
         if (id == 3) {
             this.setRemoved(RemovalReason.KILLED);
@@ -297,16 +251,12 @@ public class CustomDisplayEntity extends LivingEntity {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(DATA_ACCESSOR, new CompoundTag());
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
         super.onSyncedDataUpdated(accessor);
         if (DATA_ACCESSOR.equals(accessor)) {
@@ -315,8 +265,6 @@ public class CustomDisplayEntity extends LivingEntity {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void readAdditionalSaveData(CompoundTag tag) {
         if (tag.contains("data", Tag.TAG_COMPOUND)) {
             this.setRenderData(tag.getCompound("data"));
@@ -324,15 +272,11 @@ public class CustomDisplayEntity extends LivingEntity {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void addAdditionalSaveData(CompoundTag tag) {
         tag.put("data", this.getRenderData());
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void onRemovedFromWorld() {
         super.onRemovedFromWorld();
         EntityDelegate delegate = this.level().isClientSide ? clientRemoveDelegate : serverRemoveDelegate;
@@ -342,8 +286,6 @@ public class CustomDisplayEntity extends LivingEntity {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     protected void tickDeath() {
         super.tickDeath();
         EntityDelegate delegate = this.level().isClientSide ? clientDeathDelegate : serverDeathDelegate;
@@ -353,63 +295,45 @@ public class CustomDisplayEntity extends LivingEntity {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public Iterable<ItemStack> getArmorSlots() {
         return Collections.emptyList();
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public ItemStack getItemBySlot(EquipmentSlot slot) {
         return ItemStack.EMPTY;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void setItemSlot(EquipmentSlot slot, ItemStack stack) {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public HumanoidArm getMainArm() {
         return HumanoidArm.RIGHT;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isPushable() {
         return false;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean canBeCollidedWith() {
         return false;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean save(CompoundTag tag) {
         return false;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean saveAsPassenger(CompoundTag tag) {
         return false;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean displayFireAnimation() {
         return false;
     }
@@ -417,8 +341,6 @@ public class CustomDisplayEntity extends LivingEntity {
     /**
      * 返回当前实体类型注册引用；未注册时返回 null。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable EntityType<CustomDisplayEntity> getEntityType() {
         try {
             return CustomDisplayEntities.CUSTOM_DISPLAY.get();

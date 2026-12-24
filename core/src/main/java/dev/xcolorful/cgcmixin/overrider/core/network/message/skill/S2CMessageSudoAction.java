@@ -43,21 +43,15 @@ public record S2CMessageSudoAction(Action action, int signal, float yaw, float p
         MELEE_ATTACK
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageSudoAction of(Action action, int signal) {
         return new S2CMessageSudoAction(action, signal, 0.0f, 0.0f, 0.0, 0.0, 0.0);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageSudoAction velocity(double x, double y, double z) {
         return new S2CMessageSudoAction(Action.SET_VELOCITY, 0, 0.0f, 0.0f, x, y, z);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.action.ordinal());
         buffer.writeVarInt(this.signal);
@@ -68,8 +62,6 @@ public record S2CMessageSudoAction(Action action, int signal, float yaw, float p
         buffer.writeDouble(this.velocityZ);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageSudoAction decode(FriendlyByteBuf buffer) {
         int ordinal = buffer.readVarInt();
         Action[] actions = Action.values();
@@ -79,8 +71,6 @@ public record S2CMessageSudoAction(Action action, int signal, float yaw, float p
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageSudoAction message = this;

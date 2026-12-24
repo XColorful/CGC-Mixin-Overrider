@@ -43,8 +43,6 @@ public abstract class ResourcePojoMixin implements PojoExtrasHolder {
     @Unique
     private @Nullable IndexExtraHolder cgcmoverrider$indexExtras;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "readCustomKey", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$readCustomKey(JsonReader reader, String key, CallbackInfoReturnable<Boolean> cir) throws IOException {
         if (ExtrasCapture.captureCustomKey(this, key, reader)) {
@@ -53,65 +51,47 @@ public abstract class ResourcePojoMixin implements PojoExtrasHolder {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "writeCustomValue", at = @At("TAIL"), remap = false)
     private void cgcmoverrider$writeCustomValue(JsonWriter writer, CallbackInfo ci) {
         ExtrasCapture.writeCustomValue(this, writer);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable GunExtraHolder getOverriderGunExtras() {
         return this.cgcmoverrider$gunExtras;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void setOverriderGunExtras(@Nullable GunExtraHolder extras) {
         this.cgcmoverrider$gunExtras = extras;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable AttachmentExtraHolder getOverriderAttachmentExtras() {
         return this.cgcmoverrider$attachmentExtras;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void setOverriderAttachmentExtras(@Nullable AttachmentExtraHolder extras) {
         this.cgcmoverrider$attachmentExtras = extras;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable BulletExtraHolder getOverriderBulletExtras() {
         return this.cgcmoverrider$bulletExtras;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void setOverriderBulletExtras(@Nullable BulletExtraHolder extras) {
         this.cgcmoverrider$bulletExtras = extras;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable IndexExtraHolder getOverriderIndexExtras() {
         return this.cgcmoverrider$indexExtras;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void setOverriderIndexExtras(@Nullable IndexExtraHolder extras) {
         this.cgcmoverrider$indexExtras = extras;
     }

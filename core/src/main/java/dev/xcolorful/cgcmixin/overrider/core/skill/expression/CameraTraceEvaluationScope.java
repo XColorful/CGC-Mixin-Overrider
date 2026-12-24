@@ -17,8 +17,6 @@ public final class CameraTraceEvaluationScope {
 
     private final Map<Entity, CameraTraceResult> results = new IdentityHashMap<>();
 
-    @NeedHumanReview
-    @PureAiGenerated
     public CameraTraceResult trace(Entity viewer) {
         CameraTraceResult cached = this.results.get(viewer);
         if (cached != null) {
@@ -29,8 +27,6 @@ public final class CameraTraceEvaluationScope {
         return computed;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void invalidate() {
         this.results.clear();
     }

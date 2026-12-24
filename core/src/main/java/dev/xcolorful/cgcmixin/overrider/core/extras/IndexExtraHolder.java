@@ -29,8 +29,6 @@ public record IndexExtraHolder(
         JsonObject rawJson
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static IndexExtraHolder parse(JsonObject raw, float defaultPreviewScale, String context) {
         return new IndexExtraHolder(
                 ExtrasJson.getBoolean(raw, "misc", false, context),

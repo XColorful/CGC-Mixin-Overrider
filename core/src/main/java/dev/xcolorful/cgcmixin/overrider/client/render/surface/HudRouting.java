@@ -15,8 +15,6 @@ public final class HudRouting {
     private HudRouting() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String owner(String identifier, Set<String> feedIds) {
         if (identifier == null || !identifier.startsWith("surface:")) {
             return null;

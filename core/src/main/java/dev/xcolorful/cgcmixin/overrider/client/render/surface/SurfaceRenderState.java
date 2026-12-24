@@ -46,8 +46,6 @@ final class SurfaceRenderState implements AutoCloseable {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void close() {
         SurfaceRenderer.endView();
         this.target.bindWrite(false);

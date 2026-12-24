@@ -87,8 +87,6 @@ public record HudElement(
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeUtf(this.identifier);
         buffer.writeVarInt(this.renderSpace.ordinal());
@@ -109,8 +107,6 @@ public record HudElement(
         writeNullableString(buffer, this.feed);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static HudElement decode(FriendlyByteBuf buffer) {
         String identifier = buffer.readUtf();
         RenderSpace renderSpace = enumOrDefault(RenderSpace.values(), buffer.readVarInt(), RenderSpace.SCREEN);
@@ -131,8 +127,6 @@ public record HudElement(
                 text, imagePath, imageWidth, imageHeight, pivot, feed);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void writeNullableString(FriendlyByteBuf buffer, @Nullable String value) {
         buffer.writeBoolean(value != null);
         if (value != null) {
@@ -140,14 +134,10 @@ public record HudElement(
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable String readNullableString(FriendlyByteBuf buffer) {
         return buffer.readBoolean() ? buffer.readUtf() : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static <E> E enumOrDefault(E[] values, int ordinal, E fallback) {
         return ordinal >= 0 && ordinal < values.length ? values[ordinal] : fallback;
     }

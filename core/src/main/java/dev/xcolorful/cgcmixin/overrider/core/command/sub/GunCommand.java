@@ -43,8 +43,6 @@ public final class GunCommand {
     private GunCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("gun")
                 .then(Commands.literal("info").executes(GunCommand::info))
@@ -77,8 +75,6 @@ public final class GunCommand {
                                 .then(Commands.literal("clear").executes(context -> setScopeOverride(context, ScopeOverride.MONOCHROME, null)))));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int info(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack mainHand = player.getMainHandItem();
@@ -121,8 +117,6 @@ public final class GunCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int switchAmmo(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         var ammoLocation = CommandArgument.getLocation(context, "ammoLocation");
@@ -135,8 +129,6 @@ public final class GunCommand {
         return 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int setUnderBarrel(CommandContext<CommandSourceStack> context, boolean using) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         boolean switched = GunUnderBarrelService.setUsingUnderBarrel(player, using);
@@ -148,8 +140,6 @@ public final class GunCommand {
         return 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int paintInfo(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack mainHand = player.getMainHandItem();
@@ -165,8 +155,6 @@ public final class GunCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clearPaint(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack mainHand = player.getMainHandItem();
@@ -194,8 +182,6 @@ public final class GunCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String describePaint(ItemStack gunItem) {
         @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         AttachmentCategory module = IndexMetadata.getModuleCategory();
@@ -217,8 +203,6 @@ public final class GunCommand {
         MONOCHROME
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int setScopeOverride(CommandContext<CommandSourceStack> context,
                                         ScopeOverride kind,
                                         @Nullable Boolean value) throws CommandSyntaxException {
@@ -243,8 +227,6 @@ public final class GunCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int setFlashlight(CommandContext<CommandSourceStack> context, boolean enabled) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         boolean switched = FlashlightService.setFlashlight(player, enabled);
@@ -256,8 +238,6 @@ public final class GunCommand {
         return 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int toggleFlashlight(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         boolean target = !GunExtrasNbt.getFlashlight(player.getMainHandItem());
@@ -270,8 +250,6 @@ public final class GunCommand {
         return 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int toggleUnderBarrel(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         boolean target = !GunUnderBarrelResolver.isUsingUnderBarrel(player.getMainHandItem());

@@ -28,8 +28,6 @@ public abstract class MuzzleFlashRenderMixin {
     @Final
     private GunModelObject gunModelObject;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "render",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/api/item/gun/FireSoundType;isMuzzleFlashSuppressed()Z"),

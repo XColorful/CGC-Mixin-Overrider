@@ -19,8 +19,6 @@ public final class PapiManager {
     private PapiManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String apply(@Nullable Player player, @Nullable String text) {
         if (text == null || text.isEmpty() || !text.contains("%") || player == null) {
             return text;

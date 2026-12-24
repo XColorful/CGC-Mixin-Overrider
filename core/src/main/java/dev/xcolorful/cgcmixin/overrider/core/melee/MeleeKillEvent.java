@@ -21,20 +21,14 @@ public final class MeleeKillEvent {
         this.damage = damage;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LivingEntity getUser() {
         return this.user;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LivingEntity getTarget() {
         return this.target;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getDamage() {
         return this.damage;
     }

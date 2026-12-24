@@ -22,8 +22,6 @@ public final class PreLoadConfig {
     private PreLoadConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init(IModConfigSpecBuilder builder) {
         builder.startBuild(ClientModConfigTag.preLoadSettings_path);
 
@@ -33,8 +31,6 @@ public final class PreLoadConfig {
         builder.finishBuild();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isDefaultStateMachineReplacementEnabled() {
         if (ENABLE_DEFAULT_STATE_MACHINE_REPLACEMENT == null) {
             return false;

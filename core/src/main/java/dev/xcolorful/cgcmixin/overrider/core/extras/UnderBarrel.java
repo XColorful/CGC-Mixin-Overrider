@@ -20,8 +20,6 @@ public record UnderBarrel(
         float animationLockTime
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static UnderBarrel parse(JsonObject raw, String context) {
         return new UnderBarrel(
                 ExtrasJson.getResourceLocation(raw, "gun", context),
@@ -32,8 +30,6 @@ public record UnderBarrel(
         );
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ResourceLocation getDisplayLocation(@Nullable ResourceLocation original) {
         if (original == null) {
             return null;

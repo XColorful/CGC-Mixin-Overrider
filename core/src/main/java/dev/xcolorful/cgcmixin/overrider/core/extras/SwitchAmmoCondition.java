@@ -14,8 +14,6 @@ public enum SwitchAmmoCondition {
     NOT_FULL,
     EMPTY;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable SwitchAmmoCondition fromString(String value) {
         return switch (value) {
             case "none" -> NONE;

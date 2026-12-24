@@ -42,14 +42,10 @@ public final class OverriderCommands {
     private OverriderCommands() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(build());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal(ROOT)
                 .requires(CommandLevel.hasPermission(2))
@@ -74,8 +70,6 @@ public final class OverriderCommands {
                 .then(SurfaceCommand.get());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reply(CommandSourceStack source, String translationKey, Object... args) {
         source.sendSuccess(() -> Component.translatable("message.cgcmoverrider.prefix")
                 .append(Component.translatable(translationKey, args)), false);

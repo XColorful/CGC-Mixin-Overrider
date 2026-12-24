@@ -19,22 +19,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = _BulletData.class, remap = false)
 public abstract class BulletDataMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "fromJsonReader", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$pushFrame(CallbackInfo ci) {
         ExtrasCapture.push(ExtrasKind.BULLET);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "fromJsonReader", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$completeFrame(CallbackInfoReturnable<_BulletData> cir) {
         ExtrasCapture.completeBullet(cir.getReturnValue());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "copyTo", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$copyExtras(CallbackInfoReturnable<_BulletData> cir) {
         ExtrasCapture.copyExtras(this, cir.getReturnValue());

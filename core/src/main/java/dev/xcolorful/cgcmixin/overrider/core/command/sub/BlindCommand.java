@@ -25,8 +25,6 @@ public final class BlindCommand {
     private BlindCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("blind")
                 .then(Commands.argument("entity", CommandArgument._entity())
@@ -34,8 +32,6 @@ public final class BlindCommand {
                                 .executes(BlindCommand::apply)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int apply(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Entity target = CommandArgument.getEntity(context, "entity");
         if (!(target instanceof LivingEntity living)) {

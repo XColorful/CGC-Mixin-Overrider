@@ -12,8 +12,6 @@ public final class _S2CMessageRemoteCamera {
     private _S2CMessageRemoteCamera() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageRemoteCamera message) {
         if (!message.active()) {
             RemoteCameraSession.close(false);

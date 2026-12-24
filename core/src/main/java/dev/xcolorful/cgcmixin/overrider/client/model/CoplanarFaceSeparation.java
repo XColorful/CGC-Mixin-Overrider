@@ -53,8 +53,6 @@ public final class CoplanarFaceSeparation {
     /**
      * 对通过 {@code ClientResourceApi.getBedrockModel} 取得的模型按命名空间与深度配置做一次共面分离。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void separateOnce(@Nullable ResourceLocation modelLocation, @Nullable BedrockModel pojo) {
         if (modelLocation == null || pojo == null) {
             return;
@@ -84,14 +82,10 @@ public final class CoplanarFaceSeparation {
     /**
      * 清空已处理标记；在客户端资源重载与退出世界时调用，使重载后的模型重新计算。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearCache() {
         SEPARATED.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isNamespaceEnabled(ResourceLocation modelLocation) {
         String namespace = modelLocation.getNamespace();
         for (String allowed : ClientConfig.getCoplanarFaceSeparationNamespaces()) {
@@ -102,8 +96,6 @@ public final class CoplanarFaceSeparation {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void separate(BedrockModel pojo, float step) {
         List<_GeometryModel> geometryModels = pojo.getGeometryModels();
         if (geometryModels == null || geometryModels.isEmpty()) {
@@ -134,8 +126,6 @@ public final class CoplanarFaceSeparation {
      * 沿冲突面的自身轴向外移动该面，相邻面随之外扩，立方体保持闭合。
      * 坐标采用 CGC 的本地坐标系（Y 与 Bedrock 相反，最小 Y 面即 Bedrock 的顶面）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     static void extend(_Cube cube, int axis, int side, float amount) {
         float[] origin = cube.getOrigin();
         float[] size = cube.getSize();
@@ -158,8 +148,6 @@ public final class CoplanarFaceSeparation {
     /**
      * 按 CGC {@code _ModelLoader} 的坐标转换将 Box 转到模型空间：Y 绕 24 翻转，旋转按 Z、Y、X 顺序施加。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     static void collect(List<_Bone> bones, List<_Cube> cubes, List<CoplanarFaceLayers.Box> boxes) {
         Map<String, _Bone> byName = new HashMap<>();
         for (_Bone bone : bones) {
@@ -214,8 +202,6 @@ public final class CoplanarFaceSeparation {
     }
 
     /** 逐面 UV 立方体可能省略某些面；CGC 此时用 EMPTY 表示不绘制。 */
-    @NeedHumanReview
-    @PureAiGenerated
     private static int faces(@Nullable _Uv uv) {
         if (uv == null || uv.getUv() != null) {
             return CoplanarFaceLayers.ALL_FACES;
@@ -229,8 +215,6 @@ public final class CoplanarFaceSeparation {
         return mask;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Matrix4f matrix(_Bone bone, Map<String, _Bone> byName, Map<_Bone, Matrix4f> matrices) {
         Matrix4f cached = matrices.get(bone);
         if (cached != null) {
@@ -261,8 +245,6 @@ public final class CoplanarFaceSeparation {
         return matrix;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void rotate(Matrix4f matrix, float[] degrees) {
         matrix.rotateZ((float) Math.toRadians(degrees[2]))
                 .rotateY((float) Math.toRadians(degrees[1]))

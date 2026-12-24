@@ -12,8 +12,6 @@ public final class _S2CMessageConfig {
     private _S2CMessageConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageConfig message) {
         RuntimeConfig.setDefaultBlockAimWhileReloading(message.defaultBlockAimWhileReloading());
         RuntimeConfig.setEnablePaintSystem(message.enablePaintSystem());

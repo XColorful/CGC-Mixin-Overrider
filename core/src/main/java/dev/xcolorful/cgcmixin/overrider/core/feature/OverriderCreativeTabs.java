@@ -61,14 +61,10 @@ public final class OverriderCreativeTabs {
     private OverriderCreativeTabs() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(Object eventBus) {
         TABS.registerAll(eventBus);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<ItemStack> buildMiscItems() {
         List<ItemStack> items = new ArrayList<>();
         ResourceApi.getAllGunIndexInstance().stream().sorted(GunTab.indexSort()).forEach(entry -> {
@@ -95,8 +91,6 @@ public final class OverriderCreativeTabs {
         return items;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<ItemStack> buildModuleItems() {
         AttachmentCategory moduleCategory = IndexMetadata.getModuleCategory();
         if (moduleCategory == null) {

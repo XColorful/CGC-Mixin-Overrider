@@ -21,8 +21,6 @@ public final class _S2CMessageAnimation {
     private _S2CMessageAnimation() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageAnimation message) {
         if (message.track() < 0) {
             return;

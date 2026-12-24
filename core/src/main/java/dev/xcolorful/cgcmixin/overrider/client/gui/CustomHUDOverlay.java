@@ -48,8 +48,6 @@ public final class CustomHUDOverlay {
     private CustomHUDOverlay() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void put(HudElement element) {
         if (element == null) {
             return;
@@ -61,8 +59,6 @@ public final class CustomHUDOverlay {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void indexFeed(HudElement element) {
         String owner = HudRouting.owner(element.identifier(), SurfaceEngine.feedIds());
         if (owner == null) {
@@ -72,8 +68,6 @@ public final class CustomHUDOverlay {
                 .put(element.identifier(), element);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void remove(@Nullable String identifier) {
         if (identifier == null) {
             reset();
@@ -94,8 +88,6 @@ public final class CustomHUDOverlay {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reindexFeeds() {
         synchronized (COMPONENTS) {
             BY_FEED.clear();
@@ -105,8 +97,6 @@ public final class CustomHUDOverlay {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Collection<HudElement> forFeed(String identifier) {
         synchronized (COMPONENTS) {
             Map<String, HudElement> elements = BY_FEED.get(identifier);
@@ -115,16 +105,12 @@ public final class CustomHUDOverlay {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Collection<HudElement> getComponents() {
         synchronized (COMPONENTS) {
             return Collections.unmodifiableList(new ArrayList<>(COMPONENTS.values()));
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         synchronized (COMPONENTS) {
             COMPONENTS.clear();
@@ -135,8 +121,6 @@ public final class CustomHUDOverlay {
     /**
      * 在关卡渲染阶段捕获世界坐标投影所需矩阵（仅 AFTER_ENTITIES，离屏相机画面渲染除外）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void captureMatrices(IRenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStage.AFTER_ENTITIES || SurfaceRenderer.isWorldPass()) {
             return;
@@ -146,8 +130,6 @@ public final class CustomHUDOverlay {
         lastCameraPosition = event.getCamera_getPosition();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void render(GuiGraphics graphics, int screenWidth, int screenHeight) {
         Collection<HudElement> elements = getComponents();
         if (elements.isEmpty()) {
@@ -172,8 +154,6 @@ public final class CustomHUDOverlay {
         renderElements(elements, graphics, screenWidth, screenHeight);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void renderElements(Collection<HudElement> elements,
                                       GuiGraphics graphics, int screenWidth, int screenHeight) {
         Minecraft minecraft = Minecraft.getInstance();
@@ -192,8 +172,6 @@ public final class CustomHUDOverlay {
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderElement(Minecraft minecraft, LocalPlayer player, Font font,
                                       GuiGraphics graphics, HudElement element,
                                       int screenWidth, int screenHeight) {
@@ -283,8 +261,6 @@ public final class CustomHUDOverlay {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float getAnchorX(HudElement.Anchor anchor, float width) {
         return switch (anchor) {
             case TOP_LEFT, CENTER_LEFT, BOTTOM_LEFT -> 0.0f;
@@ -293,8 +269,6 @@ public final class CustomHUDOverlay {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float getAnchorY(HudElement.Anchor anchor, float height) {
         return switch (anchor) {
             case TOP_LEFT, TOP_CENTER, TOP_RIGHT -> 0.0f;

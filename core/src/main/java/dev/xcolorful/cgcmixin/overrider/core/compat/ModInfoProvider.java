@@ -21,16 +21,10 @@ public final class ModInfoProvider {
     @NeedHumanReview
     @PureAiGenerated
     public interface Provider {
-        @NeedHumanReview
-        @PureAiGenerated
         boolean isModLoaded(String modId);
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Nullable String getModVersion(String modId);
 
-        @NeedHumanReview
-        @PureAiGenerated
         Set<String> getLoadedModIds();
     }
 
@@ -39,14 +33,10 @@ public final class ModInfoProvider {
     private ModInfoProvider() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setProvider(@Nullable Provider newProvider) {
         provider = newProvider;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isModLoaded(String modId) {
         if (modId == null) {
             return false;
@@ -58,15 +48,11 @@ public final class ModInfoProvider {
         return CustomGun.getMcRegistry().isModLoaded(modId);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String getModVersion(String modId) {
         Provider current = provider;
         return current == null ? null : current.getModVersion(modId);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Set<String> getLoadedModIds() {
         Provider current = provider;
         return current == null ? Collections.emptySet() : current.getLoadedModIds();

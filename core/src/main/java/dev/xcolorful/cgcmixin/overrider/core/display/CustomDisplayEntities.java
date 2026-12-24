@@ -38,8 +38,6 @@ public final class CustomDisplayEntities {
     private CustomDisplayEntities() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(Object registrarHook) {
         ENTITY_TYPES.registerAll(registrarHook);
     }

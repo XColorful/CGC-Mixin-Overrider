@@ -23,8 +23,6 @@ public enum ReverseTriggerCondition {
         this.declaredConflicts = declaredConflicts;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Set<ReverseTriggerCondition> getConflicts() {
         if (this == NEED_TRIGGER_ONCE) {
             return Set.of(NEED_NO_FAIL);
@@ -35,8 +33,6 @@ public enum ReverseTriggerCondition {
         return Set.of();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean checkValid(Set<ReverseTriggerCondition> conditions) {
         for (ReverseTriggerCondition condition : conditions) {
             for (ReverseTriggerCondition conflict : condition.getConflicts()) {
@@ -48,8 +44,6 @@ public enum ReverseTriggerCondition {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ReverseTriggerCondition fromString(@Nullable String text) {
         if (text == null) {
             return null;

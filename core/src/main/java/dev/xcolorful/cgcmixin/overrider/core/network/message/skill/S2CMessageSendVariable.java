@@ -29,16 +29,12 @@ public record S2CMessageSendVariable(Type type, String variable, String value)
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.type.ordinal());
         NetworkUtils.writeUtf(buffer, this.variable);
         NetworkUtils.writeUtf(buffer, this.value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageSendVariable decode(FriendlyByteBuf buffer) {
         int ordinal = buffer.readVarInt();
         Type[] types = Type.values();
@@ -49,8 +45,6 @@ public record S2CMessageSendVariable(Type type, String variable, String value)
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageSendVariable message = this;

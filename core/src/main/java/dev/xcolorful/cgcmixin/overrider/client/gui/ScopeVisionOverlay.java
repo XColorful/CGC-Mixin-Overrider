@@ -31,8 +31,6 @@ public final class ScopeVisionOverlay {
     private ScopeVisionOverlay() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void render(GuiGraphics graphics, int screenWidth, int screenHeight, float partialTick) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -70,14 +68,10 @@ public final class ScopeVisionOverlay {
         fillEllipse(graphics, centerX, centerY, radius, radius, fill);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clampAlpha(float alpha) {
         return Math.max(0, Math.min(255, (int) (alpha * 255.0f)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void fillEllipse(GuiGraphics graphics, float cx, float cy, float rx, float ry, int argb) {
         if (((argb >>> 24) & 0xFF) <= 0 || rx <= 0.0f || ry <= 0.0f) {
             return;

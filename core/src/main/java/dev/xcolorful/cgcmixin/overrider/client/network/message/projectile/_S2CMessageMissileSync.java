@@ -12,8 +12,6 @@ public final class _S2CMessageMissileSync {
     private _S2CMessageMissileSync() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageMissileSync message) {
         MissileCameraController.onSync(message);
     }

@@ -26,20 +26,14 @@ public final class SurfaceIrisPbr {
     private SurfaceIrisPbr() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isShaderPackInUse() {
         return IrisCompat.isShaderPackInUse();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isShadowPass() {
         return IrisCompat.isRenderShadow();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void track(SurfaceFeed feed) {
         if (IrisSurfacePbr.isAvailable()) {
             IrisSurfacePbr.track(feed);
@@ -52,8 +46,6 @@ public final class SurfaceIrisPbr {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String unavailableReason() {
         return IrisSurfacePipeline.unavailableReason();
     }

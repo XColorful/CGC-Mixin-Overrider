@@ -12,8 +12,6 @@ public final class _S2CMessageRemoveHUD {
     private _S2CMessageRemoveHUD() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageRemoveHUD message) {
         CustomHUDOverlay.remove(message.identifier());
     }

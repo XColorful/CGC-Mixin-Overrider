@@ -39,8 +39,6 @@ public final class DashCommand {
     private DashCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("dash")
                 .then(Commands.literal("omni_directional")
@@ -74,8 +72,6 @@ public final class DashCommand {
         return argument;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int execute(CommandContext<CommandSourceStack> context, DashMode mode) throws CommandSyntaxException {
         Entity target = CommandArgument.getEntity(context, "entity");
         if (!(target instanceof LivingEntity living)) {

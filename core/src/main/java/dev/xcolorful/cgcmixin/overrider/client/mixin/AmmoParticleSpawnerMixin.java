@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = AmmoParticleSpawner.class, remap = false)
 public abstract class AmmoParticleSpawnerMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "addParticle", at = @At("HEAD"), cancellable = true, remap = false)
     private static void cgcmoverrider$beforeAmmoParticle(IGunProjectile iGunProjectile,
                                                          Projectile gunProjectile,

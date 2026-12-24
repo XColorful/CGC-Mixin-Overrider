@@ -21,8 +21,6 @@ public final class SummonOwnerManager {
     private SummonOwnerManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setOwner(Entity summoned, @Nullable Entity owner) {
         if (summoned == null) {
             return;
@@ -36,8 +34,6 @@ public final class SummonOwnerManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Entity getOwner(Entity summoned) {
         if (summoned == null) {
             return null;
@@ -47,15 +43,11 @@ public final class SummonOwnerManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isOwner(Entity summoned, Entity candidate) {
         Entity owner = getOwner(summoned);
         return owner != null && owner == candidate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear(Entity summoned) {
         if (summoned != null) {
             synchronized (OWNERS) {
@@ -64,8 +56,6 @@ public final class SummonOwnerManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearAll() {
         synchronized (OWNERS) {
             OWNERS.clear();

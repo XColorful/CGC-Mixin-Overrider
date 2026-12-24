@@ -25,8 +25,6 @@ public final class FlashlightResolver {
     private FlashlightResolver() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ResourceLocation getFlashlightLocation(ItemStack gunItem) {
         @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
@@ -51,8 +49,6 @@ public final class FlashlightResolver {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Flashlight getFlashlight(ItemStack gunItem) {
         var location = getFlashlightLocation(gunItem);
         if (location == null) {
@@ -65,8 +61,6 @@ public final class FlashlightResolver {
     /**
      * 当前主手枪械是否处于可渲染手电筒状态（NBT 开关开启且存在启用 flashlight 的配件）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isActive(ItemStack gunItem) {
         return GunExtrasNbt.getFlashlight(gunItem) && getFlashlight(gunItem) != null;
     }

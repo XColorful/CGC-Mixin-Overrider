@@ -123,14 +123,10 @@ public final class Actions {
     private Actions() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void applyModifyParameter(Entity target, String name, double value, @Nullable SkillContext context) {
         ModifyAction.Parameter.applyParameter(name, target, value, context);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<Action> parseList(@Nullable List<YamlNode> nodes) {
         if (nodes == null || nodes.isEmpty()) {
             return Collections.emptyList();
@@ -142,8 +138,6 @@ public final class Actions {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Action parseNode(YamlNode node) {
         if (node == null || !node.isMap()) {
             throw new IllegalArgumentException("Action entry must be a map");
@@ -202,15 +196,11 @@ public final class Actions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             if (!this.signal.isEmpty()) {
                 SignalManager.dispatchSignal(this.signal, this.duration);
@@ -226,8 +216,6 @@ public final class Actions {
         TITLE,
         SUBTITLE;
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static MessageType fromString(String value) {
             try {
                 return valueOf(value.trim().toUpperCase(Locale.ROOT));
@@ -263,15 +251,11 @@ public final class Actions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance instance = new SelectorInstance(this.selector);
             instance.prepare(context);
@@ -351,15 +335,11 @@ public final class Actions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -414,15 +394,11 @@ public final class Actions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             for (Parameter parameter : this.parameters) {
                 try {
@@ -452,8 +428,6 @@ public final class Actions {
                 this.entities = entities;
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             static Parameter parse(YamlNode node) {
                 if (node == null || !node.isMap()) {
                     throw new IllegalArgumentException("Modify parameter must be a map");
@@ -484,8 +458,6 @@ public final class Actions {
                 return new Parameter(name, action.toLowerCase(Locale.ROOT), selector, expression, entities);
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             void execute(Skill skill, SkillContext context) {
                 SelectorInstance selectorInstance = new SelectorInstance(this.selector);
                 selectorInstance.prepare(context);
@@ -499,14 +471,10 @@ public final class Actions {
             /**
              * 兼容 F11 脚本 API 的数值入口：等价于 action=set 且无实体类型过滤。
              */
-            @NeedHumanReview
-            @PureAiGenerated
             static void applyParameter(String name, Entity target, double value, @Nullable SkillContext context) {
                 applyParameter(name, "set", target, ExpressionValue.of(value), context, null);
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             static void applyParameter(String name, String action, Entity target, ExpressionValue value,
                                        @Nullable SkillContext context, @Nullable List<String> entityTypes) {
                 double numberValue = value.asDouble();
@@ -750,8 +718,6 @@ public final class Actions {
                 }
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             private static void applyDamage(String action, ExpressionValue value,
                                             @Nullable SkillContext context, @Nullable List<String> entityTypes) {
                 if (context == null || context.getSourceEvent() == null) {
@@ -769,8 +735,6 @@ public final class Actions {
                 }
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             private static boolean passesEntityFilter(List<String> entityTypes, SkillContext context) {
                 Object sourceEvent = context.getSourceEvent();
                 Entity checked;
@@ -805,8 +769,6 @@ public final class Actions {
                 return false;
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             private static void setGunFloat(LivingEntity living, String key, float value) {
                 ItemStack gunItem = living.getMainHandItem();
                 if (IGunGetter.fromItemStack(gunItem) == null) {
@@ -817,8 +779,6 @@ public final class Actions {
                 broadcast(living);
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             private static void setGunBooleanNullable(LivingEntity living, String key, @Nullable Boolean value) {
                 ItemStack gunItem = living.getMainHandItem();
                 if (IGunGetter.fromItemStack(gunItem) == null) {
@@ -832,16 +792,12 @@ public final class Actions {
                 broadcast(living);
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             private static void broadcast(LivingEntity living) {
                 if (living instanceof ServerPlayer player) {
                     player.inventoryMenu.broadcastChanges();
                 }
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             private static @Nullable Boolean optionalBoolean(double numberValue) {
                 int intValue = (int) numberValue;
                 if (intValue == 0) {
@@ -853,8 +809,6 @@ public final class Actions {
                 return null;
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             private static String gunFloatKey(String name) {
                 return switch (name) {
                     case "RPMModifier" -> GunKeys.RPM_MODIFIER;
@@ -867,8 +821,6 @@ public final class Actions {
                 };
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             private static @Nullable ShootState stateForModifier(String name) {
                 return switch (name) {
                     case "StandRecoilModifier", "StandSpreadModifier" -> ShootState.STAND;
@@ -880,8 +832,6 @@ public final class Actions {
                 };
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             private static @Nullable _ExplosionData explosionData(@Nullable Entity bullet) {
                 if (bullet == null) {
                     return null;
@@ -890,8 +840,6 @@ public final class Actions {
                 return projectile == null ? null : projectile.getExplosionData(bullet);
             }
 
-            @NeedHumanReview
-            @PureAiGenerated
             private static void applyVariable(String name, Entity target, ExpressionValue value) {
                 if (name.startsWith("VarFloat_")) {
                     String objectiveName = name.substring("VarFloat_".length());
@@ -952,15 +900,11 @@ public final class Actions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -995,15 +939,11 @@ public final class Actions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             Runnable block = () -> {
                 for (Action action : this.actions) {
@@ -1071,15 +1011,11 @@ public final class Actions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             List<Action> branch = this.condition.check(context) ? this.succeeded : this.failed;
             if (branch != null) {
@@ -1112,15 +1048,11 @@ public final class Actions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getDelay() {
             return this.delay;
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             SelectorInstance selectorInstance = new SelectorInstance(this.selector);
             selectorInstance.prepare(context);
@@ -1161,8 +1093,6 @@ public final class Actions {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void execute(Skill skill, SkillContext context) {
             if (!this.warned) {
                 this.warned = true;

@@ -14,8 +14,6 @@ public final class _S2CMessageSyncPlayerStorage {
     private _S2CMessageSyncPlayerStorage() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageSyncPlayerStorage message) {
         PlayerExtrasClient.setData(message.data());
         if (Minecraft.getInstance().player != null) {

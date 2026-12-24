@@ -30,8 +30,6 @@ public final class _S2CMessageSudoAction {
     private _S2CMessageSudoAction() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageSudoAction message) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
@@ -56,8 +54,6 @@ public final class _S2CMessageSudoAction {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void handleDraw(LocalPlayer player, ILocalShooter localShooter, int signal) {
         if (signal == 0) {
             localShooter.cgc$clientDraw(lastDrawStack);
@@ -73,8 +69,6 @@ public final class _S2CMessageSudoAction {
         lastDrawStack = ItemStack.EMPTY;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void handleRotate(LocalPlayer player, S2CMessageSudoAction message) {
         float yaw = message.signal() == 1 ? player.getYRot() + message.yaw() : message.yaw();
         float pitch = message.signal() == 1 ? player.getXRot() + message.pitch() : message.pitch();
@@ -82,8 +76,6 @@ public final class _S2CMessageSudoAction {
         player.setXRot(Math.max(-90.0f, Math.min(90.0f, pitch)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void warnUnsupported(S2CMessageSudoAction.Action action) {
         String name = action.name().toLowerCase(Locale.ROOT);
         if (WARNED.add(name)) {
@@ -93,8 +85,6 @@ public final class _S2CMessageSudoAction {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         lastDrawStack = ItemStack.EMPTY;
         WARNED.clear();

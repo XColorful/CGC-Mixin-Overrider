@@ -35,8 +35,6 @@ public final class Frustum {
         this.range = range;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isInFrustum(Vec3 center) {
         Vec3 v = center.subtract(this.pos);
         double z = v.dot(this.look);

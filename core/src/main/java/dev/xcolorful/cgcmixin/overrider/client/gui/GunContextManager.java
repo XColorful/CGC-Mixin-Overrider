@@ -35,72 +35,50 @@ public final class GunContextManager {
     private GunContextManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldRenderScopeElement(String name) {
         return Boolean.TRUE.equals(SCOPE_ELEMENT_RENDER_MAP.get(name));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setScopeElementRenderState(String name, boolean state) {
         if (name != null) {
             SCOPE_ELEMENT_RENDER_MAP.put(name, state);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void resetScopeElementRender() {
         SCOPE_ELEMENT_RENDER_MAP.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void resetAnimationRedirect() {
         ANIMATION_REDIRECT_MAP.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void resetUnderBarrelLockReleaseTime() {
         underBarrelLockReleaseTime = 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void lockUnderBarrel(float timeSecond) {
         underBarrelLockReleaseTime = System.currentTimeMillis() + (long) (Math.max(0.0f, timeSecond) * 1000.0f);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isUnderBarrelLocked() {
         return System.currentTimeMillis() < underBarrelLockReleaseTime;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String getRedirect(String name) {
         return ANIMATION_REDIRECT_MAP.get(name);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void addRedirect(String name, String to) {
         if (name != null && to != null) {
             ANIMATION_REDIRECT_MAP.put(name, to);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void removeRedirect(String name) {
         ANIMATION_REDIRECT_MAP.remove(name);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onChangeGun() {
         if (scopeElementVolatile) {
             resetScopeElementRender();
@@ -111,16 +89,12 @@ public final class GunContextManager {
         resetAmmoElementRender();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void resetAmmoElementRender() {
         lastGunId = null;
         lastAmmoId = null;
         lastChangeAmmoMillis = 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         resetScopeElementRender();
         resetAnimationRedirect();
@@ -134,8 +108,6 @@ public final class GunContextManager {
      * 弹药 HUD 图标透明度（对应上游 MixinGunHudOverlay 的淡出计算）。
      * 切换弹种时记录时间；配置 {@code hudAmmoFadeOut <= 0} 时始终不透明。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static float getAmmoDisplayAlpha(@Nullable String gunId, @Nullable String ammoId) {
         long now = System.currentTimeMillis();
         if (!Objects.equals(lastGunId, gunId)) {

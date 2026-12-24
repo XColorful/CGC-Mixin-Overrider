@@ -22,26 +22,18 @@ public final class LivingEntityZoomSetEvent {
         this.zoomNumber = zoomNumber;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LivingEntity getEntity() {
         return this.entity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getZoomNumber() {
         return this.zoomNumber;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isCanceled() {
         return this.canceled;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setCanceled(boolean canceled) {
         this.canceled = canceled;
     }

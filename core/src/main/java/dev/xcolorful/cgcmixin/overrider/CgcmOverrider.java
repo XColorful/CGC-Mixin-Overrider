@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.display.CustomDisplayManager;
+import dev.xcolorful.cgcmixin.overrider.core.init.ModConfig;
 import dev.xcolorful.cgcmixin.overrider.core.network.NetworkHandler;
 import dev.xcolorful.cgcmixin.overrider.core.script.GunScriptApiServer;
 import dev.xcolorful.cgcmixin.overrider.core.storage.PlayerExtrasServer;
@@ -27,6 +28,7 @@ public class CgcmOverrider {
         CgcmOverrider.mcSide = mcSide;
 
         NetworkHandler.initialize(networkAdapter);
+        ModConfig.init();
 
         PlayerExtrasServer.init();
         GunScriptApiServer.init();

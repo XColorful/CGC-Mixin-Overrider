@@ -31,22 +31,16 @@ public final class GunModifierCacheEventHandler implements ICustomEventHandler {
     private GunModifierCacheEventHandler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static GunModifierCacheEventHandler get() {
         return INSTANCE;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-gun-modifier-cache";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(CustomEventType type, ICustomEvent event) {
         if (type != CustomEventType.SHOOTER_GUN_MODIFIER_CACHE_EVENT || !(event instanceof ShooterGunModifierCacheEvent cacheEvent)) {
             onReceiveWrongEvent(type);

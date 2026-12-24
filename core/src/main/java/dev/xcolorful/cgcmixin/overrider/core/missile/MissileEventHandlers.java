@@ -22,8 +22,6 @@ public final class MissileEventHandlers {
     private MissileEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(ICustomEventRegister register) {
         if (registered) {
             return;
@@ -38,8 +36,6 @@ public final class MissileEventHandlers {
         OverriderEventBus.subscribe(BulletEvent.class, MissileEventHandlers::onBulletEvent);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onBulletEvent(BulletEvent event) {
         if (event.matches(BulletTriggerType.ON_BULLET_DISCARD)) {
             MissileManager.onMissileDiscarded(event.getBullet());

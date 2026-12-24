@@ -28,15 +28,11 @@ public abstract class LivingShooterProneMixin {
     @Unique
     private boolean cgcmoverrider$previousProne;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "_setPronePose", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$capturePreviousProne(boolean isProne, CallbackInfo ci) {
         this.cgcmoverrider$previousProne = this.isProne;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "_setPronePose", at = @At("TAIL"), remap = false)
     private void cgcmoverrider$onProneChanged(boolean isProne, CallbackInfo ci) {
         if (this.cgcmoverrider$previousProne == this.isProne) {

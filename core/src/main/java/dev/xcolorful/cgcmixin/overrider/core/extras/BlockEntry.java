@@ -20,8 +20,6 @@ public record BlockEntry(
         boolean bypassGlobalDestroyLimit
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static BlockEntry parse(JsonObject raw, String context) {
         return new BlockEntry(
                 ExtrasJson.getString(raw, "key", context),

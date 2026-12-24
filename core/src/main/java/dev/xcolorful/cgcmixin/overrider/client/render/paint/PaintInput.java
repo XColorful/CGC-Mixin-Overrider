@@ -12,32 +12,22 @@ import dev.xcolorful.cgcmixin.overrider.client.paint.PaintPbr;
 @PureAiGenerated
 record PaintInput(PaintConfig.Surface config, PaintResources.Surface surface,
                  PaintResources.Recipe recipe, PaintParameters.Resolved parameters) {
-    @NeedHumanReview
-    @PureAiGenerated
     int width() {
         return surface.width();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     int height() {
         return surface.height();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     int[] compose() {
         return surface.owner().compose(this);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     int[] composePbr(boolean normal) {
         return surface.owner().composePbr(this, normal);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean hasPatternPbr() {
         for (int i = 0; i < 3; i++) {
             var channel = recipe.config().channel(i);
@@ -46,15 +36,11 @@ record PaintInput(PaintConfig.Surface config, PaintResources.Surface surface,
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     PaintResources.Base base() {
         var base = surface.base(recipe.config().base());
         return base == null || base.image().failed ? null : base;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     PaintPbr.Sources pbr() {
         var base = base();
         return PaintPbr.select(surface.original(), base == null ? null : base.pbr(),

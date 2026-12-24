@@ -18,21 +18,15 @@ import java.util.function.Consumer;
 public record S2CMessageFrostbite(int ticks) implements IMessage<S2CMessageFrostbite> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(Math.max(0, this.ticks));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageFrostbite decode(FriendlyByteBuf buffer) {
         return new S2CMessageFrostbite(Math.max(0, buffer.readVarInt()));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageFrostbite message = this;

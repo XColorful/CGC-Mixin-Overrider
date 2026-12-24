@@ -41,8 +41,6 @@ public final class YamlParser {
         this.index = 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static YamlNode parse(String source) {
         List<Line> lines = preprocess(source);
         if (lines.isEmpty()) {
@@ -57,8 +55,6 @@ public final class YamlParser {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<Line> preprocess(String source) {
         List<Line> result = new ArrayList<>();
         if (source == null) {
@@ -91,8 +87,6 @@ public final class YamlParser {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private YamlNode parseBlock(int indent) {
         if (this.index >= this.lines.size()) {
             return YamlNode.nullNode();
@@ -107,8 +101,6 @@ public final class YamlParser {
         return this.parseMap(current.indent);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private YamlNode parseList(int indent) {
         List<YamlNode> items = new ArrayList<>();
         while (this.index < this.lines.size()) {
@@ -148,8 +140,6 @@ public final class YamlParser {
         return YamlNode.list(items);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private YamlNode parseMap(int indent) {
         Map<String, YamlNode> map = new LinkedHashMap<>();
         while (this.index < this.lines.size()) {
@@ -169,8 +159,6 @@ public final class YamlParser {
         return YamlNode.map(map);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private YamlNode parseValueAfterKey(String valueText, int parentIndent, int lineNumber) {
         if (valueText.isEmpty()) {
             if (this.index < this.lines.size() && this.lines.get(this.index).indent > parentIndent) {
@@ -186,8 +174,6 @@ public final class YamlParser {
         return parseInlineValue(valueText, lineNumber);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private String parseBlockScalar(int parentIndent, boolean folded, boolean stripChomp) {
         List<String> content = new ArrayList<>();
         int blockIndent = -1;
@@ -230,21 +216,15 @@ public final class YamlParser {
         return builder.toString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isBlockScalarHeader(String text) {
         return text.equals("|") || text.equals("|-") || text.equals("|+")
                 || text.equals(">") || text.equals(">-") || text.equals(">+");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isListLine(String text) {
         return text.equals("-") || text.startsWith("- ");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static YamlNode parseInlineValue(String text, int lineNumber) {
         String trimmed = text.trim();
         if (trimmed.isEmpty()) {
@@ -273,8 +253,6 @@ public final class YamlParser {
     /**
      * 查找不在引号/流式括号内的第一个 {@code :}（要求后接空白或位于行尾，作为映射键分隔符）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static int findTopLevelColon(String text) {
         boolean inSingle = false;
         boolean inDouble = false;
@@ -316,8 +294,6 @@ public final class YamlParser {
         return -1;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String stripComment(String text) {
         boolean inSingle = false;
         boolean inDouble = false;
@@ -357,8 +333,6 @@ public final class YamlParser {
         return text;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String unquote(String text) {
         if (text.length() >= 2 && text.charAt(0) == '\'' && text.charAt(text.length() - 1) == '\'') {
             return text.substring(1, text.length() - 1).replace("''", "'");

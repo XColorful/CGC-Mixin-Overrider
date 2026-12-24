@@ -51,8 +51,6 @@ public record RotationSpec(
     /**
      * 以当前水平视角为参考的默认范围（当前偏航 ±yawRange，俯仰在给定区间内）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static RotationSpec centered(double yawMin, double yawMax, double pitchMin, double pitchMax) {
         return new RotationSpec(yawMin, yawMax, pitchMin, pitchMax,
                 "CURRENT", "HORIZONTAL", 0.0, 0.0, false, false, false);

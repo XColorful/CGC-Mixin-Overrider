@@ -21,8 +21,6 @@ public record S2CMessageGunSwitchState(int entityId, boolean usingUnderBarrel, S
                                       float animationLockTime) implements IMessage<S2CMessageGunSwitchState> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.entityId);
         buffer.writeBoolean(this.usingUnderBarrel);
@@ -30,8 +28,6 @@ public record S2CMessageGunSwitchState(int entityId, boolean usingUnderBarrel, S
         buffer.writeFloat(this.animationLockTime);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageGunSwitchState decode(FriendlyByteBuf buffer) {
         return new S2CMessageGunSwitchState(
                 buffer.readVarInt(),
@@ -41,8 +37,6 @@ public record S2CMessageGunSwitchState(int entityId, boolean usingUnderBarrel, S
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageGunSwitchState message = this;

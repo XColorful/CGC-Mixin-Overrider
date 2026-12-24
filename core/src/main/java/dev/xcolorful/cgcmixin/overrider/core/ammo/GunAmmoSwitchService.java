@@ -47,14 +47,10 @@ public final class GunAmmoSwitchService {
     private GunAmmoSwitchService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean switchAmmo(ServerPlayer player, ResourceLocation ammoLocation) {
         return switchAmmo(player, ammoLocation, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean switchAmmo(ServerPlayer player, @Nullable ResourceLocation ammoLocation, boolean bypassCondition) {
         if (player == null || ammoLocation == null) {
             return false;

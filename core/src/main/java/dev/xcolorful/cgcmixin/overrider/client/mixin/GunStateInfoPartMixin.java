@@ -24,8 +24,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = GunStateInfoPart.class, remap = false)
 public abstract class GunStateInfoPartMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "build(Ldev/xcolorful/customgun/client/gui/tooltip/gun/ClientGunTooltip$Context;Lnet/minecraft/client/gui/Font;)V",
             at = @At("TAIL"), remap = false)
     private void cgcmoverrider$applyAmmoCountOverride(ClientGunTooltip.Context context, Font font,

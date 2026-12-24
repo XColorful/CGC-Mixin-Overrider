@@ -26,8 +26,6 @@ public final class DurabilityTooltipHandler {
     private DurabilityTooltipHandler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void appendTooltip(IItemTooltipEvent event) {
         ItemStack gunItem = event.getItemStack();
         if (IGunGetter.fromItemStack(gunItem) == null) {

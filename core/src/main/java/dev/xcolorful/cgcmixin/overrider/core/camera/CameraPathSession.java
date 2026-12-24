@@ -45,14 +45,10 @@ public final class CameraPathSession {
         this.totalDurationMillis = total;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public long getId() {
         return this.id;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceKey<Level> getDimension() {
         return this.dimension;
     }
@@ -60,8 +56,6 @@ public final class CameraPathSession {
     /**
      * 校验 sessionId/维度并解析给定服务端 tick 的镜头原点；未在 latestStartTick 前启动或经过区块未加载时返回 null。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Vec3 resolveOrigin(@Nullable Long sessionId, long serverTick, ServerLevel level) {
         if (sessionId == null || sessionId != this.id || level.dimension() != this.dimension) {
             return null;
@@ -118,8 +112,6 @@ public final class CameraPathSession {
         return origin;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isExpired(long serverTick) {
         if (this.startedAtTick < 0L) {
             return serverTick > this.latestStartTick;

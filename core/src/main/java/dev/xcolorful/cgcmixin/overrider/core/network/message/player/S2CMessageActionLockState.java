@@ -28,8 +28,6 @@ public record S2CMessageActionLockState(Set<ActionLockAction> actions, long revi
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.actions.size());
         for (ActionLockAction action : this.actions) {
@@ -38,8 +36,6 @@ public record S2CMessageActionLockState(Set<ActionLockAction> actions, long revi
         buffer.writeLong(this.revision);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageActionLockState decode(FriendlyByteBuf buffer) {
         int size = buffer.readVarInt();
         EnumSet<ActionLockAction> actions = EnumSet.noneOf(ActionLockAction.class);
@@ -55,8 +51,6 @@ public record S2CMessageActionLockState(Set<ActionLockAction> actions, long revi
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {
             S2CMessageActionLockState message = this;

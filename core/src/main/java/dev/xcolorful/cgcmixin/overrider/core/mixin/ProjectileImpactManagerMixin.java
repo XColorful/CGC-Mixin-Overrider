@@ -25,8 +25,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = ProjectileImpactManager.class)
 public abstract class ProjectileImpactManagerMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "cgc$onProjectileImpact(Lnet/minecraft/world/phys/BlockHitResult;Ldev/xcolorful/customgun/core/api/entity/IGunProjectile;Lnet/minecraft/world/entity/Entity;)Z",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;sendParticles(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I"))
     private static int cgcmoverrider$toggleNormalBulletHole(ServerLevel level, ParticleOptions particle,

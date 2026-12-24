@@ -22,8 +22,6 @@ public final class BulletExtrasLookup {
     private BulletExtrasLookup() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable _BulletData getBulletData(Entity gunProjectile, @Nullable IGunProjectile iGunProjectile) {
         GunIndexInstance gunIndexInstance = iGunProjectile != null ? iGunProjectile.getGunIndexInstanceCache() : null;
         if (gunIndexInstance == null && iGunProjectile != null) {
@@ -36,8 +34,6 @@ public final class BulletExtrasLookup {
         return gunData == null ? null : gunData.getBulletData();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static BulletExtraHolder getBulletExtras(Entity gunProjectile, @Nullable IGunProjectile iGunProjectile) {
         return Extras.getBulletExtras(getBulletData(gunProjectile, iGunProjectile));
     }

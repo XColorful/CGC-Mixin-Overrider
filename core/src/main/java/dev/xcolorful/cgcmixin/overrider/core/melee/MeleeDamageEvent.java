@@ -26,38 +26,26 @@ public final class MeleeDamageEvent {
         this.damage = damage;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LivingEntity getUser() {
         return this.user;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LivingEntity getTarget() {
         return this.target;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getDamage() {
         return this.damage;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setDamage(float damage) {
         this.damage = damage;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isCanceled() {
         return this.canceled;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setCanceled(boolean canceled) {
         this.canceled = canceled;
     }

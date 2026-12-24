@@ -20,21 +20,15 @@ import java.util.function.Consumer;
 public record C2SMessageSwitchAmmo(ResourceLocation ammoLocation) implements IMessage<C2SMessageSwitchAmmo> {
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void encode(FriendlyByteBuf buffer) {
         NetworkUtils.writeResourceLocation(buffer, this.ammoLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageSwitchAmmo decode(FriendlyByteBuf buffer) {
         return new C2SMessageSwitchAmmo(NetworkUtils.readResourceLocation(buffer));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.CLIENT_TO_SERVER) {
             C2SMessageSwitchAmmo message = this;

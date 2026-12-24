@@ -13,8 +13,6 @@ import net.minecraft.world.phys.Vec3;
 @PureAiGenerated(comments = {"F21 屏幕画面系统：屏幕相机解析与配置"})
 public final class SurfaceCamera extends Camera {
 
-    @NeedHumanReview
-    @PureAiGenerated
     static SurfaceCameraPose resolve(SurfaceDefinition.Camera spec, Integer anchorId, float partialTick) {
         Minecraft mc = Minecraft.getInstance();
         float yaw = spec.yaw();
@@ -42,8 +40,6 @@ public final class SurfaceCamera extends Camera {
                 spec.vision(), spec.shaders());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void configure(SurfaceCameraPose pose, float partialTick, boolean boneCamera) {
         Minecraft mc = Minecraft.getInstance();
         boolean detached = !boneCamera && mc.player != null

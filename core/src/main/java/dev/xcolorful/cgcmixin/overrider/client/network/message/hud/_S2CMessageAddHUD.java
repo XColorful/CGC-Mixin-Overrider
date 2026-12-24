@@ -12,8 +12,6 @@ public final class _S2CMessageAddHUD {
     private _S2CMessageAddHUD() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageAddHUD message) {
         CustomHUDOverlay.put(message.element());
     }

@@ -22,8 +22,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LivingShooterZoom.class, remap = false)
 public abstract class LivingShooterZoomMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "_doZoom",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/core/api/item/attachment/AttachmentNBTAccessor;setScopeViewIndex(Lnet/minecraft/nbt/CompoundTag;I)V"),

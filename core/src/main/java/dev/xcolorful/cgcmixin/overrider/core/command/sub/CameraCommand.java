@@ -44,8 +44,6 @@ public final class CameraCommand {
     private CameraCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("camera")
                 .then(Commands.literal("path")

@@ -18,8 +18,6 @@ public final class PlaceholderAPIHelper {
     private PlaceholderAPIHelper() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasPlaceholderAPI() {
         try {
             return BukkitHelper.hasBukkit() && BukkitHelper.isPluginEnabled(PLUGIN_NAME);

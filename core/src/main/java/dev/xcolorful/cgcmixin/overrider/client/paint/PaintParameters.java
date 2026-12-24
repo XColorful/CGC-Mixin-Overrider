@@ -17,8 +17,6 @@ public final class PaintParameters {
     @NeedHumanReview
     @PureAiGenerated
     public record Resolved(Effective r, Effective g, Effective b) {
-        @NeedHumanReview
-        @PureAiGenerated
         public Effective channel(int index) {
             return switch (index) {
                 case 0 -> r;
@@ -29,8 +27,6 @@ public final class PaintParameters {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Resolved resolve(PaintConfig.Recipe recipe, int[] q) {
         if (q == null || q.length != PaintState.SIZE) throw new IllegalArgumentException("Q must have exactly " + PaintState.SIZE + " entries");
         for (int value : q) if (!PaintState.isValidQ(value)) throw new IllegalArgumentException("Q outside -1..65535");
@@ -52,8 +48,6 @@ public final class PaintParameters {
         return new Resolved(values[0], values[1], values[2]);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double[] toHsv(int rgb) {
         double r = ((rgb >>> 16) & 255) / 255.0, g = ((rgb >>> 8) & 255) / 255.0, b = (rgb & 255) / 255.0;
         double max = Math.max(r, Math.max(g, b)), min = Math.min(r, Math.min(g, b)), delta = max - min;
@@ -62,8 +56,6 @@ public final class PaintParameters {
         return new double[] {h < 0 ? h + 360 : h, max == 0 ? 0 : delta / max, max};
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int fromHsv(double degrees, double saturation, double value) {
         double h = (degrees % 360 + 360) % 360 / 60;
         double c = value * saturation, x = c * (1 - Math.abs(h % 2 - 1)), m = value - c;

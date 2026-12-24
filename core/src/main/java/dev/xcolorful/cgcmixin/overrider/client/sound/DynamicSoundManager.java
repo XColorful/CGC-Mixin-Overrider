@@ -35,8 +35,6 @@ public final class DynamicSoundManager {
     private DynamicSoundManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void play(String group, DynamicSoundInstance instance) {
         Minecraft minecraft = Minecraft.getInstance();
         if (instance == null || !hasSoundResource(minecraft, instance.getSoundName())) {
@@ -52,8 +50,6 @@ public final class DynamicSoundManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void stop(String group) {
         String key = normalizeGroup(group);
         ArrayDeque<DynamicSoundInstance> sounds = ACTIVE.remove(key);
@@ -68,16 +64,12 @@ public final class DynamicSoundManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void stopAll() {
         for (String group : ACTIVE.keySet().toArray(new String[0])) {
             stop(group);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onClientTick() {
         tickCount++;
         if (tickCount < CLEANUP_INTERVAL_TICKS) {
@@ -100,29 +92,21 @@ public final class DynamicSoundManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearSoundResourceCache() {
         RESOURCE_EXISTS_CACHE.clear();
         MISSING_SOUND_WARNED.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         stopAll();
         tickCount = 0;
         clearSoundResourceCache();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getActiveGroupCount() {
         return ACTIVE.size();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasSoundResource(Minecraft minecraft, ResourceLocation soundLocation) {
         boolean exists = RESOURCE_EXISTS_CACHE.computeIfAbsent(soundLocation,
                 id -> ResourceSoundInstance.getPathLocation(id) != null);
@@ -132,8 +116,6 @@ public final class DynamicSoundManager {
         return exists;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void limitGroupSize(ArrayDeque<DynamicSoundInstance> sounds) {
         while (sounds.size() >= MAX_ACTIVE_PER_GROUP) {
             DynamicSoundInstance oldest = sounds.pollFirst();
@@ -144,8 +126,6 @@ public final class DynamicSoundManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void cleanupInactive(Minecraft minecraft, ArrayDeque<DynamicSoundInstance> sounds) {
         Iterator<DynamicSoundInstance> iterator = sounds.iterator();
         while (iterator.hasNext()) {
@@ -156,8 +136,6 @@ public final class DynamicSoundManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String normalizeGroup(String group) {
         return group == null || group.isBlank() ? DEFAULT_GROUP : group;
     }

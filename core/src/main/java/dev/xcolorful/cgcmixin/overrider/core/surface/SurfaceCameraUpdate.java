@@ -71,8 +71,6 @@ public record SurfaceCameraUpdate(
         this(space, anchor, x, y, z, yaw, pitch, roll, durationMillis, fov, distance, vision, shaders, null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static <T> T value(T update, T previous) {
         return update == null ? previous : update;
     }
@@ -80,8 +78,6 @@ public record SurfaceCameraUpdate(
     /**
      * 将本次更新合并到既有覆盖上；空间切换时清理旧空间的锚点/骨骼。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public SurfaceCameraUpdate merge(@Nullable SurfaceCameraUpdate previous) {
         if (previous == null) {
             return this;

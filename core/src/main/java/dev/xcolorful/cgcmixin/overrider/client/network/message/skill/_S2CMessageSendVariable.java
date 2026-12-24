@@ -13,8 +13,6 @@ public final class _S2CMessageSendVariable {
     private _S2CMessageSendVariable() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageSendVariable message) {
         switch (message.type()) {
             case VARIABLE -> VariableManager.add(message.variable(), message.value());

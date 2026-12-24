@@ -18,13 +18,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(value = LivingShooterAspect.class, remap = false)
 public interface LivingShooterAspectAccessor {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Accessor("livingShooter")
     LivingEntity cgcmoverrider$getLivingShooter();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Accessor("shooterProperty")
     ShooterProperty cgcmoverrider$getShooterProperty();
 }

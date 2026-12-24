@@ -28,8 +28,6 @@ public final class ShakeCommand {
     private ShakeCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal("shake")
                 .then(Commands.literal("trigger")
@@ -47,28 +45,20 @@ public final class ShakeCommand {
                                 .executes(ShakeCommand::stop)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int triggerDefault(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         return trigger(context, DEFAULT_FREQUENCY_HZ, DEFAULT_RANDOMNESS);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int triggerFrequency(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         return trigger(context, CommandArgument.getFloat(context, "frequencyHz"), DEFAULT_RANDOMNESS);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int triggerFull(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         return trigger(context,
                 CommandArgument.getFloat(context, "frequencyHz"),
                 CommandArgument.getFloat(context, "randomness"));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int trigger(CommandContext<CommandSourceStack> context, float frequencyHz, float randomness)
             throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
@@ -91,8 +81,6 @@ public final class ShakeCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int stop(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = CommandArgument.getPlayer(context, "player");
         OverriderShakeService.stopShake(player);

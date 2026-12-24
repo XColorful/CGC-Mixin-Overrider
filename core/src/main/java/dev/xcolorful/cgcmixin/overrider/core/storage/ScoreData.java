@@ -25,36 +25,22 @@ public abstract class ScoreData<T> {
         this.data = data;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     protected abstract int tagType();
 
-    @NeedHumanReview
-    @PureAiGenerated
     protected abstract T getDefaultValue();
 
-    @NeedHumanReview
-    @PureAiGenerated
     protected abstract T get(CompoundTag dataTag, String uuid);
 
-    @NeedHumanReview
-    @PureAiGenerated
     protected abstract void set(CompoundTag dataTag, String uuid, T value);
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getName() {
         return name;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int size() {
         return data.size();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public CompoundTag save() {
         CompoundTag scoreTag = new CompoundTag();
         CompoundTag dataTag = new CompoundTag();
@@ -64,8 +50,6 @@ public abstract class ScoreData<T> {
         return scoreTag;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T, S extends ScoreData<T>> S load(DataStorage storage, CompoundTag scoreTag, ScoreDataFactory<T, S> constructor) {
         String name = scoreTag.getString("name");
         CompoundTag dataTag = scoreTag.getCompound("data");
@@ -79,14 +63,10 @@ public abstract class ScoreData<T> {
         return scoreData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean hasValue(Entity entity) {
         return data.containsKey(entity.getStringUUID());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean removeValue(Entity entity) {
         String uuid = entity.getStringUUID();
         if (data.containsKey(uuid)) {
@@ -97,8 +77,6 @@ public abstract class ScoreData<T> {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public T getValue(Entity entity) {
         return data.getOrDefault(entity.getStringUUID(), getDefaultValue());
     }
@@ -106,8 +84,6 @@ public abstract class ScoreData<T> {
     /**
      * 读取玩家值；不存在时写入默认值并标记脏数据，供后续脚本/技能系统修改后持久化。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public T getOrCreateValue(Entity entity) {
         String uuid = entity.getStringUUID();
         if (data.containsKey(uuid)) {
@@ -119,8 +95,6 @@ public abstract class ScoreData<T> {
         return created;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean setValue(Entity entity, T value) {
         data.put(entity.getStringUUID(), value);
         storage.setDirty();

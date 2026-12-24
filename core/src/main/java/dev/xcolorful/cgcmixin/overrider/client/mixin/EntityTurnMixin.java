@@ -24,8 +24,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Entity.class)
 public abstract class EntityTurnMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "turn", at = @At("HEAD"), cancellable = true)
     private void cgcmoverrider$blockLockedTurn(double yaw, double pitch, CallbackInfo ci) {
         if ((Object) this != Minecraft.getInstance().player) {

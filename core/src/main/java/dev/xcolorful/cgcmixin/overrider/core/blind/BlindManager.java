@@ -23,8 +23,6 @@ public final class BlindManager {
     /**
      * 使实体在接下来的 {@code ticks} tick 内处于致盲状态；{@code ticks <= 0} 清除致盲。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setBlindTime(LivingEntity entity, int ticks) {
         if (ticks <= 0) {
             BLIND_UNTIL.remove(entity);
@@ -33,8 +31,6 @@ public final class BlindManager {
         BLIND_UNTIL.put(entity, entity.tickCount + (long) ticks);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isBlind(LivingEntity entity) {
         Long until = BLIND_UNTIL.get(entity);
         if (until == null) {
@@ -47,8 +43,6 @@ public final class BlindManager {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         BLIND_UNTIL.clear();
     }

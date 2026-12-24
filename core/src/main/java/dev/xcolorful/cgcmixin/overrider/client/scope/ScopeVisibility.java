@@ -29,16 +29,12 @@ public final class ScopeVisibility {
     private ScopeVisibility() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean visible() {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         return player != null && visible(player, minecraft);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean gate(boolean advanced) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -72,8 +68,6 @@ public final class ScopeVisibility {
         return scopeData != null && scopeData.getEnableScope();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean visible(LocalPlayer player, Minecraft minecraft) {
         return ILocalShooterGetter.fromLocalPlayer(player)
                 .cgc$getRenderAimingProgress(minecraft.getFrameTime()) > 0.0f;

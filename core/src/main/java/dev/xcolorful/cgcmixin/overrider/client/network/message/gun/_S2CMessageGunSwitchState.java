@@ -12,8 +12,6 @@ public final class _S2CMessageGunSwitchState {
     private _S2CMessageGunSwitchState() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageGunSwitchState message) {
         ClientGunSwitchState.apply(message);
     }

@@ -18,8 +18,6 @@ final class PaintThumbnails {
     private final Map<ResourceLocation, Boolean> failed = new HashMap<>();
 
     /** Returns a drawable texture id for the pattern, or null when it cannot be decoded. */
-    @NeedHumanReview
-    @PureAiGenerated
     ResourceLocation get(ResourceLocation pattern) {
         var id = owned.get(pattern);
         if (id != null || failed.containsKey(pattern)) return id;
@@ -34,8 +32,6 @@ final class PaintThumbnails {
         return id;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     void close() {
         var textures = Minecraft.getInstance().getTextureManager();
         owned.values().forEach(location -> {

@@ -19,22 +19,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = AmmoIndex.class, remap = false)
 public abstract class AmmoIndexMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "fromJsonReader", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$pushFrame(CallbackInfo ci) {
         ExtrasCapture.push(ExtrasKind.AMMO_INDEX);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "fromJsonReader", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$completeFrame(CallbackInfoReturnable<AmmoIndex> cir) {
         ExtrasCapture.completeIndex(cir.getReturnValue(), 30.0f, "ammo_index");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "copyTo", at = @At("RETURN"), remap = false)
     private void cgcmoverrider$copyExtras(CallbackInfoReturnable<AmmoIndex> cir) {
         ExtrasCapture.copyExtras(this, cir.getReturnValue());

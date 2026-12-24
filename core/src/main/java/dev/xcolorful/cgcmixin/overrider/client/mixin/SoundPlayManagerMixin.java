@@ -28,8 +28,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = SoundPlayManager.class, remap = false)
 public abstract class SoundPlayManagerMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @ModifyVariable(method = "playClientSound", at = @At("HEAD"), argsOnly = true, ordinal = 0, remap = false)
     private ResourceLocation cgcmoverrider$replaceSoundLocation(
             ResourceLocation soundLocation,
@@ -40,8 +38,6 @@ public abstract class SoundPlayManagerMixin {
         return SoundReplacementHooks.resolveSoundLocation(originalSoundLocation, entity);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "stopMainTrackSound",
             at = @At(value = "INVOKE",
                     target = "Ldev/xcolorful/customgun/client/resource/instance/assets/GunDisplayInstance;getGunSound(Ldev/xcolorful/customgun/client/api/sound/gun/GunSoundType;)Lnet/minecraft/resources/ResourceLocation;"),

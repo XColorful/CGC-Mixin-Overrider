@@ -39,8 +39,6 @@ public abstract class AttachmentCategoryMixin {
     @Final
     private static Map<String, AttachmentCategory> CATEGORIES;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Invoker("<init>")
     public static AttachmentCategory cgcmoverrider$createEnum(String enumName, int ordinal,
                                                               String categoryName, String categoryNameOld,
@@ -48,8 +46,6 @@ public abstract class AttachmentCategoryMixin {
         throw new AssertionError();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "<clinit>", at = @At("TAIL"), remap = false)
     private static void cgcmoverrider$addModuleCategory(CallbackInfo ci) {
         if (CATEGORIES.containsKey(IndexMetadata.MODULE_CATEGORY_NAME)) {

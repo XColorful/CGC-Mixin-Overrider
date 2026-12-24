@@ -37,22 +37,16 @@ public final class GunUnderBarrelResolver {
     private GunUnderBarrelResolver() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation getBaseGunLocation(ItemStack gunItem) {
         var location = NBTUtils.getResourceLocation(gunItem, GunProperty.GUN_LOCATION.getTagName());
         return location == null ? ResourceTag.NULL_LOCATION : location;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunData getBaseGunData(ItemStack gunItem) {
         GunIndexInstance gunIndexInstance = ResourceApi.getGunIndexInstance(getBaseGunLocation(gunItem));
         return gunIndexInstance == null ? null : gunIndexInstance.getGunData();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable UnderBarrel getUnderBarrel(ItemStack gunItem) {
         var installedGrip = getRawAttachmentLocation(gunItem, AttachmentCategory.GRIP);
         UnderBarrel fromInstalledGrip = getAttachmentUnderBarrel(installedGrip);
@@ -74,8 +68,6 @@ public final class GunUnderBarrelResolver {
         return ExtrasLookup.getGunExtras(getBaseGunLocation(gunItem)).underBarrel();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable UnderBarrel getValidUnderBarrel(ItemStack gunItem) {
         UnderBarrel underBarrel = getUnderBarrel(gunItem);
         if (underBarrel == null || underBarrel.gunLocation() == null) {
@@ -87,14 +79,10 @@ public final class GunUnderBarrelResolver {
         return underBarrel;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isUsingUnderBarrel(ItemStack gunItem) {
         return GunExtrasNbt.getUsingUnderBarrel(gunItem) && getValidUnderBarrel(gunItem) != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation getActiveGunLocation(ItemStack gunItem) {
         if (isUsingUnderBarrel(gunItem)) {
             UnderBarrel underBarrel = getValidUnderBarrel(gunItem);
@@ -105,15 +93,11 @@ public final class GunUnderBarrelResolver {
         return getBaseGunLocation(gunItem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunData getActiveGunData(ItemStack gunItem) {
         GunIndexInstance gunIndexInstance = ResourceApi.getGunIndexInstance(getActiveGunLocation(gunItem));
         return gunIndexInstance == null ? null : gunIndexInstance.getGunData();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation getOriginalDisplayLocation(ItemStack gunItem) {
         var displayLocation = NBTUtils.getResourceLocation(gunItem, GunProperty.GUN_DISPLAY_LOCATION.getTagName());
         if (displayLocation != null) {
@@ -127,8 +111,6 @@ public final class GunUnderBarrelResolver {
         return indexDisplay == null ? ResourceTag.NULL_LOCATION : indexDisplay;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation getDisplayLocation(ItemStack gunItem) {
         var original = getOriginalDisplayLocation(gunItem);
         if (!isUsingUnderBarrel(gunItem)) {
@@ -149,8 +131,6 @@ public final class GunUnderBarrelResolver {
         return candidate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation getRawAttachmentLocation(ItemStack gunItem, AttachmentCategory category) {
         CompoundTag attachmentTag = NBTUtils.getCompoundTag(gunItem, category.getTagName());
         if (attachmentTag == null) {
@@ -160,8 +140,6 @@ public final class GunUnderBarrelResolver {
         return location == null ? ResourceTag.NULL_LOCATION : location;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable UnderBarrel getAttachmentUnderBarrel(@Nullable ResourceLocation attachmentLocation) {
         if (attachmentLocation == null || attachmentLocation.equals(ResourceTag.NULL_LOCATION)) {
             return null;

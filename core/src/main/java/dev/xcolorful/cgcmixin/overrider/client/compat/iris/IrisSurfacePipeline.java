@@ -26,16 +26,12 @@ public final class IrisSurfacePipeline implements SurfaceBackend {
     private IrisSurfacePipeline() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean usesShaders(SurfaceDefinition.Camera camera) {
         // 没有可用的 Iris 屏幕相机管线：光影包启用时整个相机画面不可用，关闭时走原版离屏渲染。
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String cameraUnavailableReason() {
         if (!IrisCompat.isShaderPackInUse()) {
@@ -44,8 +40,6 @@ public final class IrisSurfacePipeline implements SurfaceBackend {
         return unavailableReason();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String unavailableReason() {
         RendererCapabilities.Result capabilities = RendererCapabilities.current();
         String failure = capabilities.cameraFailure();

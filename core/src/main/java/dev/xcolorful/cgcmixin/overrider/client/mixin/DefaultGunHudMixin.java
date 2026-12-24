@@ -26,8 +26,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = DefaultGunHud.class, remap = false)
 public abstract class DefaultGunHudMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "onPrepareRenderGui", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$hidePrepareRenderGui(IPrepareRenderGuiEvent event, CallbackInfo ci) {
         if (cgcmoverrider$shouldHideGunHud()) {
@@ -35,8 +33,6 @@ public abstract class DefaultGunHudMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "onRenderGui", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$hideRenderGui(IRenderGuiEvent event, CallbackInfo ci) {
         if (cgcmoverrider$shouldHideGunHud()) {
@@ -44,8 +40,6 @@ public abstract class DefaultGunHudMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Unique
     private static boolean cgcmoverrider$shouldHideGunHud() {
         LocalPlayer player = Minecraft.getInstance().player;

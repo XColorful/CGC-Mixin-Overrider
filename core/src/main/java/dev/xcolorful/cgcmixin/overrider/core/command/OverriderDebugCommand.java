@@ -25,8 +25,6 @@ public final class OverriderDebugCommand {
     private OverriderDebugCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> debug() {
         return Commands.literal("debug")
                 .requires(CommandLevel.hasPermission(2))
@@ -34,8 +32,6 @@ public final class OverriderDebugCommand {
                         .executes(OverriderDebugCommand::status));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int status(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
         String message = "cgcmoverrider status"

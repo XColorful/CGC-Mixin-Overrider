@@ -21,8 +21,6 @@ public final class ExtrasLookup {
     private ExtrasLookup() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static GunExtraHolder getGunExtras(ItemStack gunItem) {
         @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
@@ -31,8 +29,6 @@ public final class ExtrasLookup {
         return getGunExtras(iGun.getGunLocation(gunItem));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static GunExtraHolder getGunExtras(ResourceLocation gunLocation) {
         GunIndexInstance gunIndexInstance = ResourceApi.getGunIndexInstance(gunLocation);
         if (gunIndexInstance == null) {
@@ -41,8 +37,6 @@ public final class ExtrasLookup {
         return Extras.getGunExtras(gunIndexInstance.getGunData());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static AttachmentExtraHolder getAttachmentExtras(@Nullable ResourceLocation attachmentLocation) {
         AttachmentIndexInstance attachmentIndexInstance = ResourceApi.getAttachmentIndexInstance(attachmentLocation);
         if (attachmentIndexInstance == null) {

@@ -36,8 +36,6 @@ public record PaintUpdate(int slot, String gunUuid, ResourceLocation moduleLocat
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public byte[] encode() {
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         try {
@@ -56,8 +54,6 @@ public record PaintUpdate(int slot, String gunUuid, ResourceLocation moduleLocat
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static PaintUpdate decode(byte[] bytes) {
         if (bytes == null
                 || bytes.length < PaintState.SIZE * Integer.BYTES + 4

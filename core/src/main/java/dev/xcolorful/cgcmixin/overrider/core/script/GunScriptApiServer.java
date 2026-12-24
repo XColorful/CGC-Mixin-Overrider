@@ -47,8 +47,6 @@ public final class GunScriptApiServer {
     private GunScriptApiServer() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         GunScriptApiCommon.setServerDelegate(new Delegate());
     }
@@ -58,8 +56,6 @@ public final class GunScriptApiServer {
     private static final class Delegate implements GunScriptApiCommon.ServerDelegate {
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public int getPlayerScoreInt(LivingEntity player, String name) {
             if (!(player instanceof ServerPlayer)) {
                 return 0;
@@ -85,8 +81,6 @@ public final class GunScriptApiServer {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public float getPlayerScoreFloat(LivingEntity player, String name) {
             if (!(player instanceof ServerPlayer)) {
                 return 0.0f;
@@ -107,8 +101,6 @@ public final class GunScriptApiServer {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public String getPlayerScoreString(LivingEntity player, String name) {
             if (!(player instanceof ServerPlayer)) {
                 return "";
@@ -137,8 +129,6 @@ public final class GunScriptApiServer {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean setPlayerScoreInt(LivingEntity player, String name, int value) {
             if (!(player instanceof ServerPlayer serverPlayer) || !name.startsWith(VAR_INT_PREFIX)) {
                 return false;
@@ -163,8 +153,6 @@ public final class GunScriptApiServer {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean setPlayerScoreFloat(LivingEntity player, String name, float value) {
             if (!(player instanceof ServerPlayer serverPlayer) || !name.startsWith(VAR_FLOAT_PREFIX)) {
                 return false;
@@ -183,8 +171,6 @@ public final class GunScriptApiServer {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean setPlayerScoreString(LivingEntity player, String name, String value) {
             if (!(player instanceof ServerPlayer serverPlayer) || !name.startsWith(VAR_STRING_PREFIX)) {
                 return false;
@@ -203,8 +189,6 @@ public final class GunScriptApiServer {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean dispatchSignal(LivingEntity player, String signal, int duration) {
             if (!(player instanceof ServerPlayer)) {
                 return false;
@@ -214,8 +198,6 @@ public final class GunScriptApiServer {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public @Nullable String parseExpression(LivingEntity player, String expression) {
             if (!(player instanceof ServerPlayer serverPlayer)) {
                 return null;
@@ -231,8 +213,6 @@ public final class GunScriptApiServer {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void modify(LivingEntity player, String name, String action, String expression) {
             if (!(player instanceof ServerPlayer serverPlayer) || !"set".equalsIgnoreCase(action)) {
                 return;
@@ -247,8 +227,6 @@ public final class GunScriptApiServer {
         }
 
         @Override
-        @NeedHumanReview
-        @PureAiGenerated
         public void storeLockingTarget(LivingEntity player) {
             if (player instanceof ServerPlayer serverPlayer) {
                 MissileManager.storeScriptLockingTarget(serverPlayer, MissileManager.getLockingTarget(serverPlayer));

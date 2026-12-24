@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LivingShooterBolt.class, remap = false)
 public abstract class LivingShooterBoltLockMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "bolt", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$blockLockedBolt(CallbackInfo ci) {
         LivingEntity livingShooter = ((LivingShooterAspectAccessor) this).cgcmoverrider$getLivingShooter();

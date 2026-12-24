@@ -49,8 +49,6 @@ public final class HookManager {
     /**
      * 建立钩爪到生物的连接（对应上游 {@code addHook(EntityKineticBullet, LivingEntity, LivingEntity, HookData)}）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void addHook(@Nullable Entity bullet, LivingEntity from, LivingEntity to, HookData hookData) {
         if (from.level().isClientSide() || !from.isAlive() || !to.isAlive()) {
             return;
@@ -64,8 +62,6 @@ public final class HookManager {
     /**
      * 建立钩爪到方块的连接（对应上游 {@code addHook(EntityKineticBullet, LivingEntity, BlockHitResult, HookData)}）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void addHook(@Nullable Entity bullet, LivingEntity from, BlockHitResult hitResult, HookData hookData) {
         if (from.level().isClientSide() || !from.isAlive()) {
             return;
@@ -86,8 +82,6 @@ public final class HookManager {
      *
      * @return 本次标记为释放的连接数量
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int release(LivingEntity from) {
         int released = 0;
         for (HookEntity hook : HOOK_ENTITIES) {
@@ -108,8 +102,6 @@ public final class HookManager {
     /**
      * 服务端 tick 更新所有钩爪连接，失效连接会被移除、通知客户端并发布断开事件。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onServerTick() {
         if (HOOK_ENTITIES.isEmpty() && HOOK_BLOCKS.isEmpty()) {
             return;
@@ -139,21 +131,15 @@ public final class HookManager {
     /**
      * 服务端停止时清空全部连接（不补发断开包）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         HOOK_ENTITIES.clear();
         HOOK_BLOCKS.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getActiveHookCount() {
         return HOOK_ENTITIES.size() + HOOK_BLOCKS.size();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void broadcast(LivingEntity from, HookInstance hook) {
         SendUtils.sendMessageToNearbyPlayersAndSelf(from, new S2CMessageHook(hook));
     }
@@ -162,8 +148,6 @@ public final class HookManager {
      * 按距离平滑拉拽实体（对应上游 {@code applyScaledPullForce}）：近距离横向阻尼，
      * 否则以 {@code maxForce * clamp(distance / 6, 0, 1)} 为目标速度平滑逼近，并限制纵向力。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static void applyScaledPullForce(LivingEntity entity, Vec3 targetPosition, double maxForce) {
         Vec3 deltaVec = targetPosition.subtract(entity.position());
         double distance = deltaVec.length();
@@ -185,8 +169,6 @@ public final class HookManager {
      * 写入速度并标记实体速度同步（原版 {@code hurtMarked} 由 {@code ServerEntity} 下发
      * {@code ClientboundSetEntityMotionPacket}，玩家与普通实体均适用）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static void setSyncedMovement(LivingEntity entity, Vec3 movement) {
         entity.setDeltaMovement(movement);
         entity.hasImpulse = true;
@@ -197,8 +179,6 @@ public final class HookManager {
      * 检查 {@code checkingEntity} 到 {@code targetEntity} 视线（对应上游 {@code checkEntityLineOfSight}）：
      * 前 10 tick 仅检查眼位，之后同时检查脚底位置。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean checkEntityLineOfSight(LivingEntity checkingEntity, LivingEntity targetEntity, int tick) {
         Level level = checkingEntity.level();
         Vec3 startPosEye = checkingEntity.getEyePosition();
@@ -222,8 +202,6 @@ public final class HookManager {
     /**
      * 检查 {@code from} 到方块锚点的视线，忽略锚点方块自身（锚点在射线终点时会被命中）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean checkBlockLineOfSight(LivingEntity from, BlockPos anchor, Vec3 target, int tick) {
         Level level = from.level();
         if (isPathBlocked(level, from, from.getEyePosition(), target, anchor)) {
@@ -233,8 +211,6 @@ public final class HookManager {
                 || !isPathBlocked(level, from, from.position(), target, anchor);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isPathBlocked(Level level, LivingEntity from, Vec3 start, Vec3 end, BlockPos anchor) {
         BlockHitResult hit = level.clip(new ClipContext(start, end,
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, from));
@@ -259,8 +235,6 @@ public final class HookManager {
             this.hookData = hookData;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private boolean update() {
             if (this.removed) {
                 return false;
@@ -325,8 +299,6 @@ public final class HookManager {
             this.blockHitResult = blockHitResult;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private boolean update() {
             if (this.removed) {
                 return false;

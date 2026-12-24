@@ -30,8 +30,6 @@ public final class PaintUpdateHandler {
     private PaintUpdateHandler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean apply(@Nullable ServerPlayer player, @Nullable PaintUpdate update) {
         if (player == null || update == null) {
             return false;

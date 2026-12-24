@@ -19,16 +19,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = _AssetsInstanceManager.class, remap = false)
 public abstract class AssetsInstanceManagerPaintMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "clear", at = @At("HEAD"), remap = false)
     private static void cgcmoverrider$clearPaintResources(CallbackInfo ci) {
         PaintResources.clear();
         SurfaceResources.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "reload", at = @At("TAIL"), remap = false)
     private static void cgcmoverrider$reloadPaintResources(CallbackInfo ci) {
         PaintResources.reload();

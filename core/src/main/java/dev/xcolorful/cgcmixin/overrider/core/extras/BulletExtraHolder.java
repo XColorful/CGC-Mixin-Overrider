@@ -35,8 +35,6 @@ public record BulletExtraHolder(
         JsonObject rawJson
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static BulletExtraHolder parse(@Nullable JsonObject raw, String context) {
         JsonObject object = raw == null ? new JsonObject() : raw;
         JsonObject missileObject = ExtrasJson.getObject(object, "missile", context);

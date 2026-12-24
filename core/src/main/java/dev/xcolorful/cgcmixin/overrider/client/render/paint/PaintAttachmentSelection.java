@@ -27,8 +27,6 @@ public final class PaintAttachmentSelection {
     private PaintAttachmentSelection() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static List<ResourceLocation> installedAttachments(ItemStack gun) {
         @Nullable IGun accessor = IGunGetter.fromItemStack(gun);
         if (accessor == null) {

@@ -41,44 +41,30 @@ public final class HookEvent {
         this.hookData = hookData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public HookTriggerType getTriggerType() {
         return this.triggerType;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean matches(HookTriggerType listened) {
         return listened == this.triggerType;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LivingEntity getFrom() {
         return this.from;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable LivingEntity getToEntity() {
         return this.toEntity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable BlockHitResult getBlockHitResult() {
         return this.blockHitResult;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Entity getBullet() {
         return this.bullet;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public HookData getHookData() {
         return this.hookData;
     }

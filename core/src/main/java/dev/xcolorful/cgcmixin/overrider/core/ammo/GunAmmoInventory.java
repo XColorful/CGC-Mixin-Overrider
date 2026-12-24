@@ -29,8 +29,6 @@ public final class GunAmmoInventory {
     public record Result(int amount, boolean allTypeCreative) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Result countAmmo(Player player, ResourceLocation ammoLocation) {
         Inventory inventory = player.getInventory();
         long total = 0L;

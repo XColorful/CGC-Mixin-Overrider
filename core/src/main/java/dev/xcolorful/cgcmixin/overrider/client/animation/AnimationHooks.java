@@ -34,16 +34,12 @@ public final class AnimationHooks {
     private AnimationHooks() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setAnimationSpeed(@Nullable ObjectAnimationRunner runner, float speed) {
         if (runner instanceof AnimationSpeedAccess accessor) {
             accessor.cgcmoverrider$setAnimationSpeed(sanitizeSpeed(speed));
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float getAnimationSpeed(@Nullable ObjectAnimationRunner runner) {
         return runner instanceof AnimationSpeedAccess accessor ? accessor.cgcmoverrider$getAnimationSpeed() : 1.0f;
     }
@@ -51,8 +47,6 @@ public final class AnimationHooks {
     /**
      * 设置运行器及其过渡目标的速度倍率；{@code modifier <= 0} 或非有限值时保持速度 1。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void applyTimeModifier(@Nullable ObjectAnimationRunner runner, float modifier) {
         if (runner == null) {
             return;
@@ -68,8 +62,6 @@ public final class AnimationHooks {
     /**
      * 解析动画名：先应用 {@link GunContextManager} 的动画重定向，再在使用下挂枪时为非旁路动画加 {@code sub_} 前缀。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static String resolveAnimationName(String animationName, @Nullable AnimStateContext context) {
         String resolved = animationName;
         String redirect = GunContextManager.getRedirect(resolved);
@@ -98,8 +90,6 @@ public final class AnimationHooks {
     /**
      * 动画名是否属于受换弹/瞄准/拉栓/切枪时间修饰影响的类别。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isTimeModifiedAnimation(String animationName) {
         return animationName != null && (animationName.contains("reload")
                 || animationName.contains("aim") || animationName.contains("ads")
@@ -109,8 +99,6 @@ public final class AnimationHooks {
     /**
      * 返回动画名对应的时间修饰倍率（换弹/瞄准/拉栓/切枪），无匹配或无效值返回 1。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static float getTimeModifier(@Nullable GunAnimStateContext gunContext, String animationName) {
         if (gunContext == null) {
             return 1.0f;
@@ -135,8 +123,6 @@ public final class AnimationHooks {
         return Float.isFinite(modifier) && modifier > 0.0f ? modifier : 1.0f;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float sanitizeSpeed(float speed) {
         return Float.isFinite(speed) && speed >= 0.0f ? speed : 1.0f;
     }

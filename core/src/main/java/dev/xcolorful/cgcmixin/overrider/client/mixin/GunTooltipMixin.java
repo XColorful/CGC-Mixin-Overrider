@@ -28,8 +28,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = GunTooltip.class, remap = false)
 public abstract class GunTooltipMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "fromItem", at = @At("RETURN"), cancellable = true, remap = false)
     private static void cgcmoverrider$useCurrentAmmo(@Nullable ItemStack gunItem,
                                                      CallbackInfoReturnable<GunTooltip> cir) {

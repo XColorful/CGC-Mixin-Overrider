@@ -25,8 +25,6 @@ public final class Extras {
     private Extras() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static GunExtraHolder getGunExtras(@Nullable ResourcePojo<?> pojo) {
         if (pojo instanceof PojoExtrasHolder holder) {
             GunExtraHolder extras = holder.getOverriderGunExtras();
@@ -37,8 +35,6 @@ public final class Extras {
         return DEFAULT_GUN_EXTRAS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static AttachmentExtraHolder getAttachmentExtras(@Nullable ResourcePojo<?> pojo) {
         if (pojo instanceof PojoExtrasHolder holder) {
             AttachmentExtraHolder extras = holder.getOverriderAttachmentExtras();
@@ -49,8 +45,6 @@ public final class Extras {
         return DEFAULT_ATTACHMENT_EXTRAS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static BulletExtraHolder getBulletExtras(@Nullable ResourcePojo<?> pojo) {
         if (pojo instanceof PojoExtrasHolder holder) {
             BulletExtraHolder extras = holder.getOverriderBulletExtras();
@@ -61,8 +55,6 @@ public final class Extras {
         return DEFAULT_BULLET_EXTRAS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static IndexExtraHolder getIndexExtras(@Nullable ResourcePojo<?> pojo) {
         if (pojo instanceof PojoExtrasHolder holder) {
             IndexExtraHolder extras = holder.getOverriderIndexExtras();
@@ -73,8 +65,6 @@ public final class Extras {
         return DEFAULT_INDEX_EXTRAS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isHidden(@Nullable ResourcePojo<?> pojo) {
         if (pojo instanceof _DataIndex<?> index) {
             return index.getHideInGame();

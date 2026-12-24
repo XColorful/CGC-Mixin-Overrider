@@ -25,8 +25,6 @@ public final class RotationEventHandlers implements IEventHandler {
     private RotationEventHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(IEventRegister register) {
         register.register(INSTANCE, EventType.SERVER_TICK_EVENT, EventPriority.NORMAL, false);
         register.register(INSTANCE, EventType.SERVER_PLAYER_TICK_EVENT, EventPriority.NORMAL, false);
@@ -35,15 +33,11 @@ public final class RotationEventHandlers implements IEventHandler {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-rotation";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
             case SERVER_TICK_EVENT -> RotationManager.onServerTick();

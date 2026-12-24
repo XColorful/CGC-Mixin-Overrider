@@ -27,62 +27,44 @@ public final class ScopeLensComposition {
     private ScopeLensComposition() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isComposing() {
         return compositionDepth > 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void beginComposition() {
         compositionDepth++;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void endComposition() {
         if (compositionDepth > 0) {
             compositionDepth--;
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isTrackingDraw() {
         return divisionDepth > 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void beginDivisionDraw() {
         divisionDepth++;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void endDivisionDraw() {
         if (divisionDepth > 0) {
             divisionDepth--;
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable RenderType divisionType(@Nullable RenderType type) {
         RenderType previous = divisionType;
         divisionType = type;
         return previous;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean preserveThermalMask() {
         return scopeAdvancedActive();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean usesArcanaVision() {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
@@ -97,22 +79,16 @@ public final class ScopeLensComposition {
     /**
      * 上游在全部手部图层之后运行后处理合成；无 shader 降级实现无需合成，保留空实现供接口兼容。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void finish() {
         // degraded: no post-process shader compositor is available without shader assets
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         compositionDepth = 0;
         divisionDepth = 0;
         divisionType = null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean scopeAdvancedActive() {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {

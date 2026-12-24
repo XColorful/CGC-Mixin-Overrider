@@ -23,8 +23,6 @@ public final class _S2CMessageDynamicSound {
     private _S2CMessageDynamicSound() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageDynamicSound message) {
         switch (message.action()) {
             case PLAY -> play(message);
@@ -32,8 +30,6 @@ public final class _S2CMessageDynamicSound {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void play(S2CMessageDynamicSound message) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null || message.soundName() == null) {
@@ -55,8 +51,6 @@ public final class _S2CMessageDynamicSound {
         DynamicSoundManager.play(message.group(), instance);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Entity resolveEntity(LocalPlayer player, int sourceEntityId) {
         if (sourceEntityId < 0 || player.level() == null) {
             return null;

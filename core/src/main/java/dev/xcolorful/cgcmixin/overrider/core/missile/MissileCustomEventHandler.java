@@ -21,22 +21,16 @@ public final class MissileCustomEventHandler implements ICustomEventHandler {
     private MissileCustomEventHandler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static MissileCustomEventHandler get() {
         return INSTANCE;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public String getEventHandlerName() {
         return "cgcmoverrider-missile-fire";
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (eventType != CustomEventType.GUN_FIRE_EVENT) {
             onReceiveWrongEvent(eventType);

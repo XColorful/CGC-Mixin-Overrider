@@ -23,14 +23,10 @@ public enum GuidanceType {
         this.remoteCamera = remoteCamera;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isRemoteCamera() {
         return this.remoteCamera;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GuidanceType fromString(String value) {
         return switch (value) {
             case "none" -> NONE;

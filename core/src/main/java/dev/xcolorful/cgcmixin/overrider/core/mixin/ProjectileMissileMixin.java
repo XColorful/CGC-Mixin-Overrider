@@ -21,8 +21,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = ProjectilePhysicsManager.class, remap = false)
 public abstract class ProjectileMissileMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "physicTick", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$beforePhysicTick(IProjectileProcessRuntime.TickContext tickContext,
                                                 IGunProjectile iGunProjectile, Entity gunProjectile,

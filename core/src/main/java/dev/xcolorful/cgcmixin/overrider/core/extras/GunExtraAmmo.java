@@ -36,8 +36,6 @@ public record GunExtraAmmo(
         JsonObject rawJson
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static GunExtraAmmo parse(JsonObject raw, String context) {
         JsonObject bulletObject = ExtrasJson.getObject(raw, "bullet", context);
         JsonObject hiddenAttachmentObject = ExtrasJson.getObject(raw, "hidden_attachment", context);
@@ -58,8 +56,6 @@ public record GunExtraAmmo(
         );
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable _BulletData parseBulletData(@Nullable JsonObject raw, String context) {
         if (raw == null) {
             return null;
@@ -78,8 +74,6 @@ public record GunExtraAmmo(
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable AttachmentData parseAttachmentData(@Nullable JsonObject raw, String context) {
         if (raw == null) {
             return null;
@@ -98,38 +92,26 @@ public record GunExtraAmmo(
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isInherit() {
         return inherit;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isOverrideGunBaseAmmo() {
         return overrideGunBaseAmmo;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isTriggerBaseAmmoReloadEvent() {
         return triggerBaseAmmoReloadEvent;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isHide() {
         return hide || overrideGunBaseAmmo;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isAutoModelControl() {
         return autoModelControl;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getChangeModelDelay() {
         return changeModelDelay;
     }

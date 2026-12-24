@@ -42,8 +42,6 @@ public final class VariableManager {
     private VariableManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void add(String variable, String value) {
         if (variable == null) {
             return;
@@ -52,24 +50,18 @@ public final class VariableManager {
         CACHE.put(variable, new Entry(value == null ? "" : value, System.currentTimeMillis()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void reset() {
         CACHE.clear();
         FETCHING.clear();
         PENDING_REQUESTS.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void request(String variable) {
         if (variable != null && FETCHING.add(variable)) {
             PENDING_REQUESTS.offer(variable);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onClientTick() {
         if (PENDING_REQUESTS.isEmpty()) {
             return;
@@ -84,8 +76,6 @@ public final class VariableManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String get(String variable) {
         if (variable == null) {
             return UNKNOWN;
@@ -102,8 +92,6 @@ public final class VariableManager {
         return entry.value();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void invalidate(@Nullable String variable) {
         if (variable == null) {
             return;
@@ -113,16 +101,12 @@ public final class VariableManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void invalidateAll() {
         for (String variable : CACHE.keySet()) {
             request(variable);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String processString(@Nullable String input) {
         if (input == null || input.isEmpty() || !input.contains("%")) {
             return input;
@@ -140,8 +124,6 @@ public final class VariableManager {
         return builder.toString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String replace(String variable, @Nullable String decimalPlaces, @Nullable String defaultValue) {
         String value = get(variable);
         if (LOADING.equals(value) || UNKNOWN.equals(value)) {

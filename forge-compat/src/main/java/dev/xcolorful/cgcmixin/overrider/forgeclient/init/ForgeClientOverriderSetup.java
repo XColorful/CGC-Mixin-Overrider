@@ -36,8 +36,6 @@ public final class ForgeClientOverriderSetup {
     private ForgeClientOverriderSetup() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
@@ -56,8 +54,6 @@ public final class ForgeClientOverriderSetup {
         });
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @SubscribeEvent
     public static void onRegisterReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener(ClientResourceReloadHooks.INSTANCE);

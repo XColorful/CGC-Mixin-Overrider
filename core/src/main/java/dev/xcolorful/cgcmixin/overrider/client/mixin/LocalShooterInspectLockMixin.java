@@ -18,8 +18,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LocalShooterInspect.class, remap = false)
 public abstract class LocalShooterInspectLockMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "inspect", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$blockLockedInspect(CallbackInfo ci) {
         if (ClientActionLockState.isLocked(ActionLockAction.INSPECT)) {

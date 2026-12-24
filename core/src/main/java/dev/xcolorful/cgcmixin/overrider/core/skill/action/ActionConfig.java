@@ -23,20 +23,14 @@ public final class ActionConfig {
         this.actions = Collections.unmodifiableList(actions);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getName() {
         return this.name;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<Action> getActions() {
         return this.actions;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ActionConfig fromYaml(YamlNode node) {
         if (node == null || !node.isMap()) {
             throw new IllegalArgumentException("Action definition must be a map");
@@ -48,8 +42,6 @@ public final class ActionConfig {
         return new ActionConfig(name, actions);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ActionConfig parse(String yaml) {
         return fromYaml(YamlParser.parse(yaml));
     }

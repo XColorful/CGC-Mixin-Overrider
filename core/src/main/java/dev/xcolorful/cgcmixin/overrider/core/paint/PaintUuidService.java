@@ -23,8 +23,6 @@ public final class PaintUuidService {
     private PaintUuidService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean ensureGunUuid(ItemStack gunItem) {
         if (gunItem == null || gunItem.isEmpty() || IGunGetter.fromItemStack(gunItem) == null) {
             return false;
@@ -46,8 +44,6 @@ public final class PaintUuidService {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String getGunUuid(ItemStack gunItem) {
         return GunExtrasNbt.getGunUuid(gunItem);
     }

@@ -20,8 +20,6 @@ public final class OverriderShakeService {
     private OverriderShakeService() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void triggerShake(ServerPlayer player, ShakeSpec spec) {
         SendUtils.sendMessageToPlayer(player, new S2CMessageShake(
                 spec.amplitudeYRot(),
@@ -35,8 +33,6 @@ public final class OverriderShakeService {
         ));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void stopShake(ServerPlayer player) {
         SendUtils.sendMessageToPlayer(player, new S2CMessageStopShake());
     }

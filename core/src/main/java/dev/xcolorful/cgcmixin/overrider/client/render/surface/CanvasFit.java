@@ -10,8 +10,6 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 @PureAiGenerated(comments = {"F21 屏幕画面系统：HUD 画布缩放/偏移适配"})
 public record CanvasFit(float sx, float sy, float x, float y) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static CanvasFit of(String mode, int cw, int ch, int tw, int th) {
         float sx = (float) tw / cw;
         float sy = (float) th / ch;

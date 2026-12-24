@@ -12,8 +12,6 @@ public final class _S2CMessageFlashlightState {
     private _S2CMessageFlashlightState() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void apply(S2CMessageFlashlightState message) {
         FlashlightClientState.apply(message);
     }
