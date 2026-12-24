@@ -94,6 +94,19 @@
 - 客户端视觉/涂装/瞄具/预加载配置的消费逻辑随 F20（涂装）、F22（手电筒）、F23（瞄具夜视/热成像/单色）、F26（模型渲染增强）接入；F25 已接入 `enableDefaultStateMachineReplacement`、`enableRenderFunc` 登录提示与 `enableModsCompatibilityCheck`。
 - 服务端导弹干扰/雷达配置已随 F09 生效，激光等配置的消费逻辑仍待后续功能接入；`defaultBlockAimWhileReloading` 已随 F11 生效，`returnAmmoAllTypeCreativeAmmoBox` 已随 F03 生效。
 
+## 技能定义文件
+
+F12/F13 使用以下本地文件（无需数据包也可运行）：
+
+- `config/cgcmoverrider/skills/*.yml|yaml`：技能定义（`Name`/`Lore`/`Guns`/`Attachments`/`Trigger`/`Flags`/`Conditions`/`Actions`/`ReverseActions`）
+- `config/cgcmoverrider/conditions/*.yml|yaml`：命名条件组（`Name`/`Conditions`）
+- `config/cgcmoverrider/actions/*.yml|yaml`：命名动作组（`Name`/`Actions`）
+- `config/cgcmoverrider/values.yml`：全局值（`Val_` 前缀），与数据包 `values.json` 共同提供值变量
+- `config/cgcmoverrider/volatile_variables.yml`：易变变量列表（当前仅解析保留，待后续消费）
+
+数据包可使用 `expansions/{skills,conditions,actions}/*.yaml` 或 `cgcmoverrider/{skills,conditions,actions}/*.yaml`；根目录 `gunpack_skills.json` 将枪械 ID 映射到技能名列表。修改后可执行 `/cgcmoverrider skill reload` 或触发数据包重载事务刷新。
+
+
 # English
 > wiki version: `0.0.0`.7
 
@@ -187,3 +200,16 @@ Client runtime config is not written to disk: `defaultBlockAimWhileReloading` is
 
 - Client visual/paint/scope/preload options are consumed as F20 (paint), F22 (flashlight), F23 (scope night vision/thermal/monochrome), and F26 (model render enhancements) are ported; F25 has wired `enableDefaultStateMachineReplacement`, the `enableRenderFunc` login notice, and `enableModsCompatibilityCheck`.
 - Server missile jamming/radar options are active since F09; laser and related options await later features. `defaultBlockAimWhileReloading` is active since F11 and `returnAmmoAllTypeCreativeAmmoBox` is active since F03.
+
+## Skill definition files
+
+F12/F13 support these local files (no data pack required):
+
+- `config/cgcmoverrider/skills/*.yml|yaml`: skill definitions (`Name`/`Lore`/`Guns`/`Attachments`/`Trigger`/`Flags`/`Conditions`/`Actions`/`ReverseActions`)
+- `config/cgcmoverrider/conditions/*.yml|yaml`: named condition groups (`Name`/`Conditions`)
+- `config/cgcmoverrider/actions/*.yml|yaml`: named action groups (`Name`/`Actions`)
+- `config/cgcmoverrider/values.yml`: global values (`Val_` prefix), together with data-pack `values.json`
+- `config/cgcmoverrider/volatile_variables.yml`: volatile variable list (parsed and retained; consumption pending)
+
+Data packs may use `expansions/{skills,conditions,actions}/*.yaml` or `cgcmoverrider/{skills,conditions,actions}/*.yaml`; root `gunpack_skills.json` maps gun IDs to skill name lists. After editing, run `/cgcmoverrider skill reload` or trigger a data-pack reload transaction.
+
