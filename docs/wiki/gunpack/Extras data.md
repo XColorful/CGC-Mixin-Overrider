@@ -1,9 +1,9 @@
 [English](#English)
 
 # 枪包扩展数据
-> wiki 版本：`0.0.0`.9
+> wiki 版本：`0.0.0`.10
 
-本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、枪械 NBT 属性修饰与行为开关、多弹种与临时切弹（`ammo_types`）、下挂枪械（`under_barrel`）、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与钩爪（`hook`）、以及索引元数据的 `misc` / `tooltip_hide_flags` / `module` 分类行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随后续功能（如 F09 导弹制导）接入生效。
+本模组在 CGC 原有枪包数据格式上额外解析以下扩展字段，字段会随 CGC 资源同步在服务端与客户端之间传输。其中 `shield`、`aim_shake`、`durability`、枪械 NBT 属性修饰与行为开关、多弹种与临时切弹（`ammo_types`）、下挂枪械（`under_barrel`）、子弹 `extras` 的穿透/偏转/近炸/弹孔/爆炸延迟与钩爪（`hook`）、导弹（`missile`）、静态贴图覆盖与动画/声音钩子、以及索引元数据的 `misc` / `tooltip_hide_flags` / `module` 分类行为已生效（见“已生效的扩展行为”与“物品元数据与模块配件”），其余字段的具体玩法行为随后续功能接入生效。
 
 字段类型错误时会在日志输出 `[cgcmoverrider] Malformed extras field ...` 警告并回退默认值，其余字段与整个枪包仍会继续加载。原始 JSON 会保留并随资源同步原样回传。
 
@@ -165,6 +165,24 @@
 - 连接建立/断开通过 Overrider 事件总线发布 `HookEvent`（`HookTriggerType`：`ON_HOOK_ATTACH_ENTITY` / `ON_HOOK_ATTACH_BLOCK` / `ON_HOOK_DETACH_ENTITY` / `ON_HOOK_DETACH_BLOCK`），供后续技能系统订阅。
 - `run_lock` / `jump_lock` / `reload_lock` / `inspect_lock` / `move_lock` / `inventory_lock` 随连接数据同步保留，钩爪锁字段与动作/动作锁的联动仍待后续接入；释放动作接口为服务端 `HookManager.release` 与客户端 `ClientHookManager.requestRelease()`，当前未绑定按键。
 
+### 导弹 `missile`
+
+- 子弹 `extras.missile.is_missile: true` 时成为制导导弹：按 `guidance_type` 支持 `none`、`semi_active_laser` / `semi_active_laser_2`（玩家瞄准解析锁定目标或准星落点）、`active_radar`（按服务端 `radarCheckDelay` 在 `max_locking_distance` 与 `max_off_axis_angle_on_locking` 内搜索最近的 `targetable_entity_types` 目标）、`tv`（相机视线引导，忽略锁定目标）与 `drone`（键盘移动输入引导）；`targetable_entity_types` 支持实体 ID、`#` 标签与内置条件 `any` / `otherteamplayers` / `offtheground` / `riding` / `isnotdragonparts`。
+- 制导从发射后 `guidance_delay` tick 开始，持续 `fuel` tick；`max_speed`、`thrust`、`acceleration_limit` 控制加速与转向能力。`flight_profile_type` 选择飞行剖面：`pure_pursuit`、`height_offset_pure_pursuit`（附加 `height_offset`）、`proportional_navigation`（按 `navigation_gain` 提前量）与 `top_attack`（`climb_distance`、`ascent_angle`、`strike_angle`）。
+- 简单锁定：瞄准并位于 `max_locking_distance` 内时锁定目标并累计 `locking_time`，失去瞄准后目标保留 `locking_remaining_time` tick；`is_simple_locking: false` 时使用技能锁定目标（F12 预留，可按 `otherteamplayers` 等条件解析）。`must_locking: true` 时未满足锁定时不能发射，并加入 F15 `MISSILE_FIRE` 内部锁；TV/无人机引导期间也会暂时锁定再次发射，且引导期间再次开火会被取消。
+- 干扰：按 `ServerConfig.jammingCheckDelay` 检查导弹周围 `jammable_angle` / `max_jammable_distance` 内且符合全局 `ServerConfig.jammingEntities` 或枪械 `extras.jamming_entities`（`实体类型或#标签,efficiency,radius`，全局优先）规则的实体；被遮挡的目标会提高干扰概率，`guidance_stability` 越高越抗干扰，成功干扰后导弹转向干扰实体。
+- 枪械物品 NBT 覆盖：`Extras.MissileFlightProfileType`（整数 `0`–`3`，`-1` 清除）覆盖本次发射的飞行剖面；`Extras.EnforcingSimpleLockMode`（布尔）强制使用简单锁定（覆盖 `is_simple_locking`）。
+- 近炸：导弹 `proximity_fuze_range` / `proximity_fuze_arming_ticks` / `proximity_fuze_arming_distance` 在满足解锁条件且接近目标时触发 CGC 爆炸（沿用 `extras` 子弹爆炸与 `ON_BULLET_EXPLOSION_HURT` / `KILL` 事件）；导弹丢弃或命中时清理运行时状态并解除 TV/无人机相机绑定。
+- TV/无人机引导会通过 F17 远程相机跟随导弹，并通过 `S2CMessageMissileSync`（1023）同步位置、速度与旋转限制，复用 F24 `TVOverlay` 显示速度/高度/罗盘（`tv_overlay_texture` 为背景贴图）；`tv_rotation_lock` / `tv_rotation_clamp` / `tv_rotation_clamp_modifier` 控制相机视角锁定与偏转钳制。完整锁定目标/进度 HUD 同步尚未接入。
+
+### 动态音效、动画与贴图扩展
+
+- 静态贴图覆盖：物品 NBT `Extras.OverrideTexture` 为资源位置字符串；客户端校验资源存在后覆盖枪械基础显示贴图（`GunItemRenderer` 物品栏/第一人称与基模型渲染）；LOD 独立贴图与涂装系统仍随后续功能接入。
+- 动画时间修饰：`ReloadTimeModifier` / `AimTimeModifier` / `BoltSpeedModifier` / `DrawSpeedModifier`（枪械 `Extras` × 玩家扩展数据）除了驱动默认换弹/瞄准/拉栓/切枪流程外，还会按状态机动画名（含 `reload` / `aim` 或 `ads` / `bolt` / `draw`）缩放对应 CGC 动画运行器速度（倍率 `1 / modifier`）；`sub_` 下挂动画前缀与 F24 动画重定向 `GunContextManager.getRedirect` 在状态机 `runAnimation` 时应用，下挂模式下的常态/移动/近战/滑铲等旁路动画不添加前缀。
+- 状态机脚本 API：`GunAnimStateContext` 可直接调用 `getPlayerScoreInt` / `getPlayerScoreFloat` / `getPlayerScoreString`，返回值复用 F11/F30 计分板与变量读取。
+- 动态音效：CGC 枪声/动画声统一入口 `SoundPlayManager#playClientSound` 支持自定义声音替换（含下挂主枪声音回退规则）；服务端可通过 F25 `DynamicSoundService` 与 `S2CMessageDynamicSound`（1025）向客户端播放分组动态音效，按组限制最多 8 个实例并按距离衰减，停止组或断开连接时清理。
+- 默认状态机替换：`enableDefaultStateMachineReplacement` 开启时，默认枪包状态机脚本可由 `config/cgcmoverrider/default_state_machine.lua`、资源包 `cgcmoverrider:default_state_machine` 或显式 API 替换；均缺失或无效时记录警告并回退原脚本。
+
 ## 索引元数据
 
 枪械索引、配件索引与弹药索引支持以下顶层字段：
@@ -190,9 +208,9 @@
 - `preview`、`preview_scale`、`preview_offset_x/y/z`、`preview_title`、`preview_detail` 仅解析与同步，预览界面与 Tooltip 定制随 F27 接入。
 
 # English
-> wiki version: `0.0.0`.9
+> wiki version: `0.0.0`.10
 
-This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, gun NBT attribute modifiers and behavior switches, extra ammo types and switching (`ammo_types`), under-barrel guns (`under_barrel`), bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and hook), and the index metadata `misc` / `tooltip_hide_flags` / `module` category is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as the remaining features (such as F09 missile guidance) are ported.
+This mod additionally parses the following extension fields on top of CGC's gunpack data format. They are transmitted between server and client through CGC resource sync. The behavior of `shield`, `aim_shake`, `durability`, gun NBT attribute modifiers and behavior switches, extra ammo types and switching (`ammo_types`), under-barrel guns (`under_barrel`), bullet `extras` (penetration, deflection, proximity fuze, bullet holes, explosion delay and hook), missiles (`missile`), static texture overrides and animation/sound hooks, and the index metadata `misc` / `tooltip_hide_flags` / `module` category is active now (see "Active extension behavior" and "Item metadata and module attachment"); other fields take effect as the remaining features are ported.
 
 Fields with a wrong type log a `[cgcmoverrider] Malformed extras field ...` warning and fall back to their defaults; other fields and the whole pack still load. The original JSON is preserved and sent back as-is through resource sync.
 
@@ -353,6 +371,24 @@ Gun data (`GunData`), attachment data (`AttachmentData`) and bullet data (`_Bull
 - Link attach/detach is synced through an S2C message to nearby players and the shooter, and clients draw a rope and a wireframe hook head. The rope starts at the entity rope-hold position (not the first-person gun muzzle), and ropes for in-flight bullets are not drawn.
 - Attach/detach events are published on the Overrider event bus as `HookEvent` (`HookTriggerType`: `ON_HOOK_ATTACH_ENTITY` / `ON_HOOK_ATTACH_BLOCK` / `ON_HOOK_DETACH_ENTITY` / `ON_HOOK_DETACH_BLOCK`) for future skill subscriptions.
 - `run_lock` / `jump_lock` / `reload_lock` / `inspect_lock` / `move_lock` / `inventory_lock` are synced with the link data; wiring the hook lock fields to actions/action locks is still pending. Release entry points are server `HookManager.release` and client `ClientHookManager.requestRelease()`; no key binding is assigned yet.
+
+### Missile `missile`
+
+- A bullet with `extras.missile.is_missile: true` becomes a guided missile: `guidance_type` supports `none`, `semi_active_laser` / `semi_active_laser_2` (the player's aimed lock-on target or look hit point), `active_radar` (every `radarCheckDelay` ticks, searches for the nearest `targetable_entity_types` target within `max_locking_distance` and `max_off_axis_angle_on_locking`), `tv` (steered by camera view, ignoring the locked target), and `drone` (steered by keyboard movement input); `targetable_entity_types` accepts entity IDs, `#` tags, and built-in conditions `any` / `otherteamplayers` / `offtheground` / `riding` / `isnotdragonparts`.
+- Guidance starts `guidance_delay` ticks after launch and lasts `fuel` ticks; `max_speed`, `thrust`, and `acceleration_limit` control acceleration and turning. `flight_profile_type` selects the profile: `pure_pursuit`, `height_offset_pure_pursuit` (offset by `height_offset`), `proportional_navigation` (lead by `navigation_gain`), and `top_attack` (`climb_distance`, `ascent_angle`, `strike_angle`).
+- Simple locking: while aiming, a target within `max_locking_distance` is locked and `locking_time` accumulates; after aiming ends the target is kept for `locking_remaining_time` ticks. With `is_simple_locking: false`, the skill locking target is used (F12 placeholder; resolved with conditions such as `otherteamplayers`). With `must_locking: true`, firing is blocked without a valid lock and an internal F15 `MISSILE_FIRE` lock is applied; TV/drone guidance also temporarily blocks firing and cancels a second shot during guidance.
+- Jamming: every `ServerConfig.jammingCheckDelay` ticks, entities within `jammable_angle` / `max_jammable_distance` matching the global `ServerConfig.jammingEntities` or gun `extras.jamming_entities` rules (`entity_type_or_#tag,efficiency,radius`; global rules take precedence) are checked; occluded targets increase jamming probability, higher `guidance_stability` resists jamming, and a successful jam makes the missile turn toward the jamming entity.
+- Gun item NBT overrides: `Extras.MissileFlightProfileType` (integer `0`–`3`; `-1` clears) overrides the flight profile for the next launch; `Extras.EnforcingSimpleLockMode` (boolean) forces simple locking (overriding `is_simple_locking`).
+- Proximity fuze: when `proximity_fuze_range` / `proximity_fuze_arming_ticks` / `proximity_fuze_arming_distance` are armed and the missile closes on the target, CGC explosion is triggered (using the bullet `extras` explosion and `ON_BULLET_EXPLOSION_HURT` / `KILL` events); discarding or hitting a missile clears its runtime state and releases the TV/drone camera binding.
+- TV/drone guidance follows the missile through the F17 remote camera, syncs position, velocity, and rotation limits via `S2CMessageMissileSync` (1023), and reuses the F24 `TVOverlay` for speed/height/compass (`tv_overlay_texture` is the background texture); `tv_rotation_lock` / `tv_rotation_clamp` / `tv_rotation_clamp_modifier` control camera view locking and deviation clamping. Full HUD sync for lock target/progress is not wired yet.
+
+### Dynamic sound, animation, and texture extensions
+
+- Static texture override: the item NBT key `Extras.OverrideTexture` is a resource location string; after the client verifies the resource exists, it overrides the gun's base display texture (inventory/first-person and base-model rendering in `GunItemRenderer`); separate LOD textures and the paint system await later features.
+- Animation time modifiers: `ReloadTimeModifier` / `AimTimeModifier` / `BoltSpeedModifier` / `DrawSpeedModifier` (`gun Extras × player extras`) drive the default reload/aim/bolt/draw flow and also scale the corresponding CGC animation runner speed by state-machine animation name (containing `reload` / `aim` or `ads` / `bolt` / `draw`; multiplier `1 / modifier`); the `sub_` under-barrel animation prefix and F24 animation redirect `GunContextManager.getRedirect` are applied in state-machine `runAnimation`, while under-barrel bypass animations (idle/movement/melee/slide, etc.) get no prefix.
+- State-machine script API: `GunAnimStateContext` can call `getPlayerScoreInt` / `getPlayerScoreFloat` / `getPlayerScoreString` directly, reusing F11/F30 scoreboard and variable lookup.
+- Dynamic sound: CGC's unified gun/animation sound entry `SoundPlayManager#playClientSound` supports custom sound replacement (including the under-barrel main-gun sound fallback rule); the server can play grouped dynamic sounds on the client through F25 `DynamicSoundService` and `S2CMessageDynamicSound` (1025), limited to 8 instances per group with distance attenuation, and clears them on group stop or disconnect.
+- Default state machine replacement: when `enableDefaultStateMachineReplacement` is enabled, the default pack state machine script can be replaced by `config/cgcmoverrider/default_state_machine.lua`, the resource-pack script `cgcmoverrider:default_state_machine`, or an explicit API registration; when none is valid, a warning is logged and the original script is kept.
 
 ## Index metadata
 
