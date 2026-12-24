@@ -3,7 +3,7 @@
 > 本文件只列出**你可以手动在游戏中验证**的项目；日志、编译与 Mixin 注入等由 Agent 检查，不列在这里。
 > 本文件只保留待验证项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目移出并记录在 [docs/branches/feat/bukkit-integration.md](docs/branches/feat/bukkit-integration.md)、[docs/branches/feature/config-commands-scoreboard.md](docs/branches/feature/config-commands-scoreboard.md)、[docs/branches/feature/extras-data-sync.md](docs/branches/feature/extras-data-sync.md)、[docs/branches/feature/aim-shake-and-gun-shield.md](docs/branches/feature/aim-shake-and-gun-shield.md)、[docs/branches/feature/gun-durability-and-metadata.md](docs/branches/feature/gun-durability-and-metadata.md)、[docs/branches/feature/hook-and-dash-melee.md](docs/branches/feature/hook-and-dash-melee.md) 与 [docs/branches/feature/script-api-and-action-lock.md](docs/branches/feature/script-api-and-action-lock.md)。
 > 分支处理记录、提交记录与审查状态见对应分支文档。
-> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。F10 抓钩弹与拉拽与 F28 冲刺与近战等状态扩展尚未做运行时验证。F11 枪械脚本 API 与 NBT 属性修饰与 F15 动作锁与输入/交互禁用尚未做运行时验证。
+> 2026-12-24：纯 Forge 启动与状态指令已从日志验证并归档；混合端插件集成测试暂时搁置。F30 配置/指令/计分板尚未做运行时验证。F01 扩展枪包数据解析与同步尚未做运行时验证。F06 瞄准抖动与 F07 枪械护盾尚未做运行时验证。F05 枪械耐久与 F02 模块配件/物品元数据尚未做运行时验证。F08 子弹扩展弹道与 F29 可视化方块破坏进度尚未做运行时验证。F10 抓钩弹与拉拽与 F28 冲刺与近战等状态扩展尚未做运行时验证。F11 枪械脚本 API 与 NBT 属性修饰与 F15 动作锁与输入/交互禁用尚未做运行时验证。F03 多弹种与临时切换弹药与 F04 下挂枪械切换尚未做运行时验证。
 
 ## 调试与数据指令
 
@@ -22,6 +22,7 @@
 | `/cgcmoverrider dash <mode> <entity> <yaw> <pitch> <speed> <durationTicks> [cooldownTicks] [drag] [impactDamage] [selfImpactDamage]` | 直接为玩家或生物触发一次冲刺；`mode` 为 `omni_directional` / `ground_follow` / `blink`，`durationTicks` 为 `0` 时不限制持续时间；`drag` 默认 `0.95`，伤害类型固定 `minecraft:in_wall`；写入 `[cgcmoverrider-debug]` 日志 |
 | `/cgcmoverrider blind <entity> <ticks>` | 设置指定生物的致盲时长（`0` 清除；写入 `[cgcmoverrider-debug]` 日志） |
 | `/cgcmoverrider actionlock <lock\|statuslock\|internal\|remove\|removestatus\|removeinternal\|statusenter\|statusleave\|clear\|disableitem\|get> ...` | 管理服务端权威动作锁（`lock <player> <action> <ticks> [id]`、`get <player>` 等；动作名 `sprint`/`aim`/`walk`/`jump`/`fire`/`reload`/`missile_fire`/`zoom`/`rotate`/`shoot_key`/`inventory`/`inspect`/`drop`；写入 `[cgcmoverrider-debug] actionlock ...` 日志） |
+| `/cgcmoverrider gun info` / `switchammo <ammoId>` / `underbarrel on\|off\|toggle` | 查询主手枪械状态并切换弹种/下挂枪（写入 `[cgcmoverrider-debug] gun info ...` 与 `switch ammo ...` / `switch underbarrel ...` 日志） |
 
 ## F30 配置、指令与计分板（待测试）
 
@@ -189,6 +190,33 @@
 - [ ] `disableitem <player> 100`：目标玩家主手物品进入约 100 tick 冷却，冷却期间无法使用/右键交互（原版与 CGC 枪械均被拦截）；冷却结束后恢复正常；`ticks` 参数必须 ≥1；日志出现 `op=disableitem ... ticks=100`
 - [ ] 网络与状态同步：多次连续锁定/解锁时客户端以 revision 递增应用（旧 revision 消息不会覆盖新状态），`get` 与服务端日志一致；被锁玩家重新登录、死亡重生、切换下界/末地维度后锁状态按服务端重新初始化且不残留客户端拦截；服务端停止/重启后无残留锁与异常
 - [ ] 启动日志无 `Mixin apply failed`（尤其 `ServerGamePacketListenerImplMixin`、`LivingShooterZoomLockMixin`、`LivingShooterBoltLockMixin`、`LocalShooter*LockMixin`、`KeyboardInputMixin`、`MinecraftKeybindMixin`、`InventorySwapPaintMixin`、`EntityTurnMixin`），refmap 映射正常应用
+
+## F03 多弹种与临时切换弹药（待测试）
+
+> 准备带 `extras.ammo_types` 多弹种的枪械与对应弹药（至少两种，可分别配置 `switch_ammo_condition`），服务端与客户端使用同一枪包；默认按键 `K`，调试指令需权限等级 2。
+
+- [ ] 未持枪或枪械未配置多弹种时按 `K` 不打开界面；配置多弹种时按 `K` 打开环形选弹界面并显示弹种图标/名称/数量，鼠标移动高亮扇区，左键或再次按 `K` 发送切换请求，Esc 可关闭；创造与生存模式均验证
+- [ ] 切换成功后枪械 NBT `Extras.ExtraAmmo` 写入目标弹种（切回默认弹种时移除），服务端日志出现 `[cgcmoverrider-debug] switch ammo ...`；HUD/弹匣/备弹/开火弹丸数据与数量/枪声随新弹种变化，客户端触发一次切枪动画
+- [ ] `switch_ammo_condition`：`not_full` 满弹匣时拒绝、消耗部分弹药后可切；`empty` 弹匣有弹时拒绝、打空后（闭膛枪还需枪管无已上膛弹）可切；`none` 随时可切；换弹/拉栓中、目标弹种无效或与当前相同、非创造且无备弹时拒绝并提示，创造模式跳过库存检查
+- [ ] 归还与库存：生存模式切弹按 CGC 卸弹规则归还旧弹匣弹药（闭膛枪未击发的枪管弹退回 1 发）；全类型创造弹药箱默认不归还，配置 `returnAmmoAllTypeCreativeAmmoBox: true` 后归还；创造模式切弹后新弹匣补满并在需要时补 1 发枪管弹
+- [ ] 换弹/卸弹/掉落只使用当前弹种的备弹与容量（含扩容弹匣）；`OverrideBulletAmount > 0`（脚本或 NBT）时单发弹丸数量按覆盖值变化，`< 0` 恢复默认；`ammo_types` 的 `inherit` / `hide` / 配件内置来源合并去重正确，外部 `reference` 条目跳过且不崩溃
+- [ ] `hidden_attachment`、`trigger_base_ammo_reload_event`、`auto_model_control`、`change_model_delay` 不驱动附件/模型切换或额外换弹（仅写入 `GunAmmoSwitchEvent`），无相关日志异常；切弹期间退出、切维度或死亡重进后无残留选弹界面/pending 动画
+- [ ] `/cgcmoverrider gun info` 输出的 `ammo/mag/limit/barrel/available` 与 NBT 一致并写入日志；`/cgcmoverrider gun switchammo <ammoId>` 成功/拒绝反馈正确且与按键结果一致
+- [ ] 启动日志无 `Mixin apply failed`（尤其 `GunExtraAmmoMixin`、`GunProjectileConstructorMixin`、`GunInventoryAmmoMixin`、`DefaultGunFireMixin`），refmap 映射正常应用
+
+## F04 下挂枪械切换（待测试）
+
+> 准备带 `under_barrel` 的主枪与下挂枪资源（含 `gun_display_namespace/prefix` 或主显示回退）；分别验证握把已安装配件、主枪内置握把、枪械自身三种下挂来源。服务端与客户端使用同一枪包；默认按键 `I`，调试指令需权限等级 2。
+
+- [ ] 手持带有效下挂主枪按 `I`：切换为下挂枪（枪械位置/显示、HUD、开火模式、弹匣/枪管弹均为下挂数据），再次按 `I` 切回主枪且主枪弹匣/开火模式/配件保留；日志出现 `[cgcmoverrider-debug] switch underbarrel ...`
+- [ ] 来源优先级与显示回退：握把已安装配件下挂优先于内置握把配件，再优先于枪械自身；下挂显示资源存在时显示 `gun_display_prefix + 主显示路径`（命名空间按 `gun_display_namespace`），缺失时回退主枪原显示且不崩溃；`gun` 无效或缺少下挂时按 `I` 无效、指令拒绝
+- [ ] 下挂独立状态：在下挂模式切换开火模式、射击/换弹、安装/卸下配件、修改配件自定义数据、产生热量/过热/附件锁、调整激光颜色与获得经验，切回主枪后主枪这些状态不受影响，再切回下挂保留；NBT 位于 `Extras.UnderBarrelRoot`，主枪状态位于物品根标签，`Extras.UsingUnderBarrel` 正确切换
+- [ ] F03 联动：下挂配置独立 `ammo_types` 时，下挂模式按 `K` 切换下挂弹种，主枪与下挂的 `Extras.ExtraAmmo` 互不覆盖；`/cgcmoverrider gun info` 的 `gun` 为当前下挂且 `ammo/mag/available` 为下挂数据
+- [ ] `ignore_silencer: true` 进入下挂后射击恢复普通枪声距离并关闭消音；`ignore_silencer: false` 时保持消音效果（对比听觉或调试日志）
+- [ ] `animation_lock_time`（例如 `1.0`）：进入下挂后锁定时间内无法瞄准/开火/蓄力/换弹/拉栓/切倍率/切换开火模式，正在瞄准会立即退出；时间结束后操作恢复；切回主枪无锁定残留
+- [ ] 拒绝条件：换弹中、拉栓中按 `I` 或执行 `/cgcmoverrider gun underbarrel toggle` 被拒绝且状态不变；瞄准中切换会取消瞄准并重置动作状态，无卡死/残留瞄准
+- [ ] `/cgcmoverrider gun underbarrel on|off|toggle` 成功/拒绝提示正确，重复 on/off 返回拒绝；`info` 的 `usingUnderBarrel` 与实际一致；登出重进后 `UsingUnderBarrel` 持久化且客户端动作锁不残留
+- [ ] 限制确认：卸下握把不会自动清理原 `UnderBarrelRoot`（切回主枪正常，重装同下挂保留旧状态）；`UnderBarrelRoot` 无 `manager_group` 走默认组；启动日志无 `Mixin apply failed`（尤其 `GunItemUnderBarrelMixin`、`LocalShooterSwitchFireModeLockMixin`、F15 各 `LocalShooter*LockMixin`、`DefaultGunFireMixin`）
 
 ## 搁置测试
 
