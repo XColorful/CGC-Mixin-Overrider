@@ -4,6 +4,8 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.command.sub.BlindCommand;
+import dev.xcolorful.cgcmixin.overrider.core.command.sub.DashCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.DumpCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.HookCommand;
 import dev.xcolorful.cgcmixin.overrider.core.command.sub.ScoreCommand;
@@ -46,7 +48,9 @@ public final class OverriderCommands {
                 .then(SignalCommand.get())
                 .then(ScoreCommand.get())
                 .then(ShakeCommand.get())
-                .then(HookCommand.get());
+                .then(HookCommand.get())
+                .then(DashCommand.get())
+                .then(BlindCommand.get());
     }
 
     @NeedHumanReview
