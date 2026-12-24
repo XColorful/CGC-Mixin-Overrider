@@ -34,5 +34,9 @@
   "message.cgcmoverrider.gun.no_gun": "Main hand is not a gun. ",
   "message.cgcmoverrider.gun.info": "Gun Info: %s",
   "message.cgcmoverrider.gun.switch_ammo.success": "Switched ammo type to %s. ",
-  "message.cgcmoverrider.gun.switch_ammo.rejected": "Cannot switch ammo type to %s. "
+  "message.cgcmoverrider.gun.switch_ammo.rejected": "Cannot switch ammo type to %s. ",
+  "key.cgcmoverrider.switch_under_barrel": "Switch Under-Barrel Gun",
+  "message.cgcmoverrider.gun.underbarrel.success": "Under-barrel gun: %s. ",
+  "message.cgcmoverrider.gun.underbarrel.rejected": "Cannot switch under-barrel gun state. ",
+  "message.cgcmoverrider.gun.underbarrel.usage": "Usage: /cgcmoverrider gun underbarrel <on|off|toggle>"
 }

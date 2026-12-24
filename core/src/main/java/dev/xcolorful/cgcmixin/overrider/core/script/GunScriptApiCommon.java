@@ -5,6 +5,8 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunKeys;
+import dev.xcolorful.cgcmixin.overrider.core.extras.UnderBarrel;
+import dev.xcolorful.cgcmixin.overrider.core.underbarrel.GunUnderBarrelResolver;
 import dev.xcolorful.customgun.core.api.entity.ILivingShooter;
 import dev.xcolorful.customgun.core.api.entity.ShootState;
 import dev.xcolorful.customgun.core.api.item.IGun;
@@ -584,5 +586,18 @@ public final class GunScriptApiCommon {
         if (shooter != null) {
             GunExtrasNbt.refreshModifierCache(gunItem, shooter);
         }
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean hasUnderBarrel(ItemStack gunItem) {
+        return GunUnderBarrelResolver.getValidUnderBarrel(gunItem) != null;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static String getUnderBarrelGunId(ItemStack gunItem) {
+        UnderBarrel underBarrel = GunUnderBarrelResolver.getValidUnderBarrel(gunItem);
+        return underBarrel == null || underBarrel.gunId() == null ? "" : underBarrel.gunId().toString();
     }
 }

@@ -34,5 +34,9 @@
   "message.cgcmoverrider.gun.no_gun": "主手不是枪械. ",
   "message.cgcmoverrider.gun.info": "枪械信息：%s",
   "message.cgcmoverrider.gun.switch_ammo.success": "已切换弹种为 %s. ",
-  "message.cgcmoverrider.gun.switch_ammo.rejected": "无法切换弹种为 %s. "
+  "message.cgcmoverrider.gun.switch_ammo.rejected": "无法切换弹种为 %s. ",
+  "key.cgcmoverrider.switch_under_barrel": "切换下挂枪",
+  "message.cgcmoverrider.gun.underbarrel.success": "下挂枪状态：%s. ",
+  "message.cgcmoverrider.gun.underbarrel.rejected": "无法切换下挂枪状态. ",
+  "message.cgcmoverrider.gun.underbarrel.usage": "用法：/cgcmoverrider gun underbarrel <on|off|toggle>"
 }

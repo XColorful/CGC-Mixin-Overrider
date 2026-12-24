@@ -5,10 +5,13 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.durability.GunDurabilityManager;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
+import dev.xcolorful.cgcmixin.overrider.core.extras.UnderBarrel;
+import dev.xcolorful.cgcmixin.overrider.core.underbarrel.GunUnderBarrelResolver;
 import dev.xcolorful.customgun.core.api.entity.ShooterProperty;
 import dev.xcolorful.customgun.core.api.entity.ILivingShooter;
 import dev.xcolorful.customgun.core.api.gun.attack.IGunAttackRuntime;
 import dev.xcolorful.customgun.core.api.item.IGun;
+import dev.xcolorful.customgun.core.config.GunConfig;
 import dev.xcolorful.customgun.core.gun.attack._DefaultGunFire;
 import dev.xcolorful.customgun.core.resource.data.data.GunData;
 import dev.xcolorful.customgun.core.resource.data.data.gun._BulletData;
@@ -71,6 +74,12 @@ public abstract class DefaultGunFireMixin {
                 bulletSplitAmount = bulletData.getBulletSplitAmount();
             }
             context.bulletSplitAmount = Math.max(1, bulletSplitAmount);
+        }
+        UnderBarrel underBarrel = GunUnderBarrelResolver.getValidUnderBarrel(gunItem);
+        if (GunUnderBarrelResolver.isUsingUnderBarrel(gunItem) && underBarrel != null && underBarrel.ignoreSilencer()) {
+            int defaultDistance = GunConfig.DEFAULT_GUN_FIRE_SOUND_DISTANCE.get();
+            context.soundDistance = defaultDistance * gunData.getFireSoundData().getNormalMultiplier();
+            context.silenceSound = false;
         }
     }
 }

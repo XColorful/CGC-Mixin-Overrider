@@ -25,6 +25,7 @@ public final class OverriderKeyMappings {
     public static final String SWITCH_UNDER_BARREL_KEY = "key.cgcmoverrider.switch_under_barrel";
 
     private static @Nullable IKeyMapping switchAmmo;
+    private static @Nullable IKeyMapping switchUnderBarrel;
     private static boolean initialized;
 
     private OverriderKeyMappings() {
@@ -46,6 +47,12 @@ public final class OverriderKeyMappings {
                 ClientInputUtils.KeyType.keyboard(),
                 ClientInputUtils.KeyCode._KEY_K(),
                 CATEGORY_KEY);
+        switchUnderBarrel = creator.create(SWITCH_UNDER_BARREL_KEY,
+                IKeyConflictContext.Type.IN_GAME,
+                IKeyModifier.Type.NONE,
+                ClientInputUtils.KeyType.keyboard(),
+                ClientInputUtils.KeyCode._KEY_I(),
+                CATEGORY_KEY);
         initialized = true;
     }
 
@@ -58,10 +65,20 @@ public final class OverriderKeyMappings {
 
     @NeedHumanReview
     @PureAiGenerated
+    public static @Nullable IKeyMapping getSwitchUnderBarrel() {
+        ensureInitialized();
+        return switchUnderBarrel;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
     public static void registerForge(Consumer<KeyMapping> register) {
         ensureInitialized();
         if (switchAmmo != null) {
             register.accept(switchAmmo.get());
+        }
+        if (switchUnderBarrel != null) {
+            register.accept(switchUnderBarrel.get());
         }
     }
 }

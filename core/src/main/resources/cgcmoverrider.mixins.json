@@ -38,7 +38,8 @@
     "LivingShooterBoltLockMixin",
     "GunExtraAmmoMixin",
     "GunProjectileConstructorMixin",
-    "GunInventoryAmmoMixin"
+    "GunInventoryAmmoMixin",
+    "GunItemUnderBarrelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

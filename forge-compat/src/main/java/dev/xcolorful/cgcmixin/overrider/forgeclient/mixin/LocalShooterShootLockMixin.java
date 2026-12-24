@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.forgeclient.mixin;
 
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientActionLockState;
+import dev.xcolorful.cgcmixin.overrider.client.input.ClientGunSwitchState;
 import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockAction;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
@@ -39,6 +40,7 @@ public abstract class LocalShooterShootLockMixin {
 
     private static boolean isFireLocked() {
         return ClientActionLockState.isLocked(ActionLockAction.FIRE)
-                || ClientActionLockState.isLocked(ActionLockAction.SHOOT_KEY);
+                || ClientActionLockState.isLocked(ActionLockAction.SHOOT_KEY)
+                || ClientGunSwitchState.isLocked();
     }
 }

@@ -6,16 +6,21 @@ import dev.xcolorful.cgcmixin.overrider.client.input.OverriderKeyMappings;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageSwitchUnderBarrel;
+import dev.xcolorful.cgcmixin.overrider.core.underbarrel.GunUnderBarrelResolver;
+import dev.xcolorful.customgun.client.api.entity.shooter.ILocalShooterGetter;
 import dev.xcolorful.customgun.client.api.event.IClientTickEvent;
 import dev.xcolorful.customgun.client.api.event.IInputKeyEvent;
 import dev.xcolorful.customgun.client.api.input.IKeyMapping;
 import dev.xcolorful.customgun.client.api.input.InputAction;
 import dev.xcolorful.customgun.client.util.ClientInputUtils;
 import dev.xcolorful.customgun.core.api.event.EventPriority;
+import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import dev.xcolorful.customgun.core.api.event.EventType;
 import dev.xcolorful.customgun.core.api.event.IEvent;
 import dev.xcolorful.customgun.core.api.event.IEventHandler;
 import dev.xcolorful.customgun.core.api.event.IEventRegister;
+import dev.xcolorful.customgun.core.util.SendUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
@@ -108,6 +113,15 @@ public final class GunSwitchClientEventHandlers implements IEventHandler {
             if (selectableAmmo.size() > 1 && !ClientGunSwitchState.isLocked()) {
                 mc.setScreen(new SelectAmmoScreen(selectableAmmo));
             }
+            return;
+        }
+        IKeyMapping switchUnderBarrel = OverriderKeyMappings.getSwitchUnderBarrel();
+        if (switchUnderBarrel != null && switchUnderBarrel.matches(event.getKeyEvent())) {
+            if (!ClientGunSwitchState.isLocked()
+                    && IGunGetter.fromMainHand(player) != null
+                    && GunUnderBarrelResolver.getValidUnderBarrel(mainHand) != null) {
+                SendUtils.sendMessageToServer(new C2SMessageSwitchUnderBarrel());
+            }
         }
     }
 
@@ -115,6 +129,11 @@ public final class GunSwitchClientEventHandlers implements IEventHandler {
     @PureAiGenerated
     private static void onClientTick() {
         Minecraft mc = Minecraft.getInstance();
-        ClientGunSwitchState.tick(mc.player);
+        LocalPlayer player = mc.player;
+        ClientGunSwitchState.tick(player);
+        if (player != null && ClientGunSwitchState.isLocked()
+                && ILocalShooterGetter.fromLocalPlayer(player).cgc$isAim()) {
+            ILocalShooterGetter.fromLocalPlayer(player).cgc$aim(false);
+        }
     }
 }

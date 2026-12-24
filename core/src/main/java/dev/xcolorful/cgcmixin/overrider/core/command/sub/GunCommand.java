@@ -10,7 +10,8 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.command.OverriderCommands;
 import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtraAmmoResolver;
-import dev.xcolorful.cgcmixin.overrider.core.extras.GunExtrasNbt;
+import dev.xcolorful.cgcmixin.overrider.core.underbarrel.GunUnderBarrelResolver;
+import dev.xcolorful.cgcmixin.overrider.core.underbarrel.GunUnderBarrelService;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import dev.xcolorful.customgun.core.resource.data.data.GunData;
@@ -41,7 +42,11 @@ public final class GunCommand {
                 .then(Commands.literal("info").executes(GunCommand::info))
                 .then(Commands.literal("switchammo")
                         .then(Commands.argument("ammoId", ResourceLocationArgument.id())
-                                .executes(GunCommand::switchAmmo)));
+                                .executes(GunCommand::switchAmmo)))
+                .then(Commands.literal("underbarrel")
+                        .then(Commands.literal("on").executes(context -> setUnderBarrel(context, true)))
+                        .then(Commands.literal("off").executes(context -> setUnderBarrel(context, false)))
+                        .then(Commands.literal("toggle").executes(GunCommand::toggleUnderBarrel)));
     }
 
     @NeedHumanReview
@@ -57,7 +62,7 @@ public final class GunCommand {
         GunData gunData = GunExtraAmmoResolver.getGunData(mainHand);
         ResourceLocation currentAmmoId = GunExtraAmmoResolver.getCurrentAmmoId(gunData, mainHand);
         List<ResourceLocation> availableAmmo = GunExtraAmmoResolver.getSelectableAmmoIds(mainHand);
-        boolean usingUnderBarrel = GunExtrasNbt.getUsingUnderBarrel(mainHand);
+        boolean usingUnderBarrel = GunUnderBarrelResolver.isUsingUnderBarrel(mainHand);
         String gunId = iGun.getGunLocation(mainHand).toString();
         String info = String.format("gun=%s usingUnderBarrel=%s ammo=%s mag=%d/%d barrel=%d available=%s",
                 gunId,
@@ -84,6 +89,33 @@ public final class GunCommand {
             return Command.SINGLE_SUCCESS;
         }
         OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.switch_ammo.rejected", ammoId.toString());
+        return 0;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static int setUnderBarrel(CommandContext<CommandSourceStack> context, boolean using) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        boolean switched = GunUnderBarrelService.setUsingUnderBarrel(player, using);
+        if (switched) {
+            OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.underbarrel.success", using);
+            return Command.SINGLE_SUCCESS;
+        }
+        OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.underbarrel.rejected");
+        return 0;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static int toggleUnderBarrel(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        boolean target = !GunUnderBarrelResolver.isUsingUnderBarrel(player.getMainHandItem());
+        boolean switched = GunUnderBarrelService.switchUnderBarrel(player);
+        if (switched) {
+            OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.underbarrel.success", target);
+            return Command.SINGLE_SUCCESS;
+        }
+        OverriderCommands.reply(context.getSource(), "message.cgcmoverrider.gun.underbarrel.rejected");
         return 0;
     }
 }

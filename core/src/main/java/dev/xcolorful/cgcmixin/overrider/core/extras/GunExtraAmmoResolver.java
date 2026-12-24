@@ -2,6 +2,7 @@ package dev.xcolorful.cgcmixin.overrider.core.extras;
 
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.overrider.core.underbarrel.GunUnderBarrelResolver;
 import dev.xcolorful.customgun.core.api.item.IAmmo;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.ammo.IAmmoGetter;
@@ -158,7 +159,7 @@ public final class GunExtraAmmoResolver {
     @NeedHumanReview
     @PureAiGenerated
     public static @Nullable GunExtraAmmo getCurrentBaseAmmo(@Nullable GunData gunData, ItemStack gunItem) {
-        if (GunExtrasNbt.getUsingUnderBarrel(gunItem)) {
+        if (GunUnderBarrelResolver.isUsingUnderBarrel(gunItem)) {
             return null;
         }
         for (GunExtraAmmo entry : getExtraAmmoList(gunData, gunItem)) {

@@ -4,6 +4,7 @@ import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageReleaseHook;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageSwitchAmmo;
+import dev.xcolorful.cgcmixin.overrider.core.network.message.C2SMessageSwitchUnderBarrel;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageActionLockState;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageConfig;
 import dev.xcolorful.cgcmixin.overrider.core.network.message.S2CMessageGunSwitchState;
@@ -35,6 +36,7 @@ public final class ForgeNetworkRegistry {
     private static final int S2C_ACTION_LOCK_STATE_MESSAGE_ID = 1006;
     private static final int C2S_SWITCH_AMMO_MESSAGE_ID = 1007;
     private static final int S2C_GUN_SWITCH_STATE_MESSAGE_ID = 1008;
+    private static final int C2S_SWITCH_UNDER_BARREL_MESSAGE_ID = 1009;
 
     private static boolean registered;
 
@@ -60,6 +62,7 @@ public final class ForgeNetworkRegistry {
         adapter.registerMessage(S2C_ACTION_LOCK_STATE_MESSAGE_ID, S2CMessageActionLockState.class, S2CMessageActionLockState::decode, MessageDirection.SERVER_TO_CLIENT);
         adapter.registerMessage(C2S_SWITCH_AMMO_MESSAGE_ID, C2SMessageSwitchAmmo.class, C2SMessageSwitchAmmo::decode, MessageDirection.CLIENT_TO_SERVER);
         adapter.registerMessage(S2C_GUN_SWITCH_STATE_MESSAGE_ID, S2CMessageGunSwitchState.class, S2CMessageGunSwitchState::decode, MessageDirection.SERVER_TO_CLIENT);
+        adapter.registerMessage(C2S_SWITCH_UNDER_BARREL_MESSAGE_ID, C2SMessageSwitchUnderBarrel.class, C2SMessageSwitchUnderBarrel::decode, MessageDirection.CLIENT_TO_SERVER);
         registered = true;
     }
 }

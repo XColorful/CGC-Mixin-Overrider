@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.forgeclient.mixin;
 
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientActionLockState;
+import dev.xcolorful.cgcmixin.overrider.client.input.ClientGunSwitchState;
 import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockAction;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
@@ -22,7 +23,7 @@ public abstract class LocalShooterBoltLockMixin {
     @PureAiGenerated
     @Inject(method = "bolt", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$blockLockedBolt(CallbackInfo ci) {
-        if (ClientActionLockState.isLocked(ActionLockAction.RELOAD)) {
+        if (ClientActionLockState.isLocked(ActionLockAction.RELOAD) || ClientGunSwitchState.isLocked()) {
             ci.cancel();
         }
     }

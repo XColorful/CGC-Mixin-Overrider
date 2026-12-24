@@ -396,6 +396,20 @@ public abstract class GunScriptApiMixin {
     @NeedHumanReview
     @PureAiGenerated
     @Unique
+    public boolean hasUnderBarrel() {
+        return GunScriptApiCommon.hasUnderBarrel(this.gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Unique
+    public String getUnderBarrelGunId() {
+        return GunScriptApiCommon.getUnderBarrelGunId(this.gunItem);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Unique
     public float getPlayerExtraFloat(String key, float defaultValue) {
         return GunScriptApiCommon.getPlayerExtraFloat(this.livingShooter, key, defaultValue);
     }

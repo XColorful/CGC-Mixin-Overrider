@@ -22,7 +22,8 @@
     "KeyboardInputMixin",
     "MinecraftKeybindMixin",
     "InventorySwapPaintMixin",
-    "EntityTurnMixin"
+    "EntityTurnMixin",
+    "LocalShooterSwitchFireModeLockMixin"
   ],
   "injectors": {
     "defaultRequire": 1

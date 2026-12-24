@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.overrider.forgeclient.mixin;
 
 import dev.xcolorful.cgcmixin.overrider.client.input.ClientActionLockState;
+import dev.xcolorful.cgcmixin.overrider.client.input.ClientGunSwitchState;
 import dev.xcolorful.cgcmixin.overrider.core.action.ActionLockAction;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.overrider.core.api.annotation.PureAiGenerated;
@@ -23,7 +24,7 @@ public abstract class LocalShooterAimLockMixin {
     @PureAiGenerated
     @Inject(method = "aim", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcmoverrider$blockLockedAim(boolean isAiming, CallbackInfo ci) {
-        if (isAiming && ClientActionLockState.isLocked(ActionLockAction.AIM)) {
+        if (isAiming && (ClientActionLockState.isLocked(ActionLockAction.AIM) || ClientGunSwitchState.isLocked())) {
             ci.cancel();
         }
     }
@@ -33,7 +34,7 @@ public abstract class LocalShooterAimLockMixin {
     @Inject(method = "tickAimingProgress", at = @At("HEAD"), remap = false)
     private void cgcmoverrider$enforceAimLock(CallbackInfo ci) {
         LocalShooterProperty property = ((LocalShooterAspectAccessor) this).cgcmoverrider$getLocalShooterProperty();
-        if (property.clientIsAiming && ClientActionLockState.isLocked(ActionLockAction.AIM)) {
+        if (property.clientIsAiming && (ClientActionLockState.isLocked(ActionLockAction.AIM) || ClientGunSwitchState.isLocked())) {
             ((LocalShooterAim) (Object) this).aim(false);
         }
     }
