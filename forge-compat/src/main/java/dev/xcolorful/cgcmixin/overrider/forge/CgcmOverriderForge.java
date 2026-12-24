@@ -1,0 +1,29 @@
+package dev.xcolorful.cgcmixin.overrider.forge;
+
+import dev.xcolorful.cgcmixin.overrider.CgcmOverrider;
+import dev.xcolorful.cgcmixin.overrider.forgeclient.CgcmOverriderForgeClient;
+import dev.xcolorful.customgun.core.api.common.McSide;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.loading.FMLLoader;
+
+@Mod(CgcmOverrider.MOD_ID)
+public class CgcmOverriderForge {
+
+    public CgcmOverriderForge() {
+        Dist dist = FMLLoader.getDist();
+        McSide mcSide = dist.isClient() ? McSide.CLIENT : McSide.DEDICATED_SERVER;
+
+        CgcmOverrider.init();
+
+        if (mcSide == McSide.CLIENT) {
+            _CgcmOverriderForgeClient.init();
+        }
+    }
+
+    private static class _CgcmOverriderForgeClient {
+        public static void init() {
+            CgcmOverriderForgeClient.init();
+        }
+    }
+}
