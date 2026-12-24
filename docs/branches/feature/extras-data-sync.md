@@ -17,8 +17,8 @@
 - 修改已有代码：`core/src/main/resources/cgcmoverrider.mixins.json`（Mixin 包名由 `dev.xcolorful.cgcmixin.overrider.mixin` 调整为 `dev.xcolorful.cgcmixin.overrider.forge.mixin` 并登记 7 个 Mixin）
 - 依赖变更：无新增编译期/运行时依赖；沿用既有 CGC `compileOnly` 依赖与 Minecraft/CGC 自带 Gson、`org.jetbrains:annotations`
 - 待审查平台 API：Mixin 注入 CGC `ResourcePojo#readCustomKey` / `writeCustomValue` 以及 `GunData`、`AttachmentData`、`_BulletData`、`GunIndex`、`AttachmentIndex`、`AmmoIndex` 的 `fromJsonReader` / `copyTo`；`core` 未引入平台 import，`ResourceLocation` 使用 CGC `CustomGun.getMcRegistry().createResourceLocation` 兼容封装
-- 推送状态：未推送
-- PR 状态：未创建
+- 推送状态：已推送 `origin/feature/extras-data-sync`
+- PR 状态：https://github.com/XColorful/CGC-Mixin-Overrider/pull/3（待审查）
 
 ## 提交记录
 
