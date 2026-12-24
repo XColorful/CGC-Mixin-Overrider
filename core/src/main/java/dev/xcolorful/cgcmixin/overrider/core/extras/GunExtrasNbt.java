@@ -22,6 +22,8 @@ public final class GunExtrasNbt {
     public static final String AIM_SHAKE_X_MODIFIER = "AimShakeXModifier";
     public static final String AIM_SHAKE_Y_MODIFIER = "AimShakeYModifier";
     public static final String AIM_SHAKE_FREQUENCY_MODIFIER = "AimShakeFrequencyModifier";
+    public static final String DURABILITY_DAMAGE = "DurabilityDamage";
+    public static final String OVERRIDE_BLOCKING_POWER = "OverrideBlockingPower";
 
     private GunExtrasNbt() {
     }
@@ -81,5 +83,34 @@ public final class GunExtrasNbt {
     public static float getAimShakeFrequencyModifier(@Nullable LivingEntity shooter, ItemStack gunItem) {
         return getGunFloat(gunItem, AIM_SHAKE_FREQUENCY_MODIFIER, 1.0f)
                 * (shooter == null ? 1.0f : getPlayerFloat(shooter, AIM_SHAKE_FREQUENCY_MODIFIER, 1.0f));
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getDurabilityDamage(ItemStack gunItem) {
+        CompoundTag root = getGunRootTag(gunItem);
+        if (root == null || !root.contains(DURABILITY_DAMAGE, Tag.TAG_INT)) {
+            return 0;
+        }
+        return root.getInt(DURABILITY_DAMAGE);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void setDurabilityDamage(ItemStack gunItem, int value) {
+        CompoundTag tag = gunItem.getOrCreateTag();
+        CompoundTag root = tag.contains(ROOT_KEY, Tag.TAG_COMPOUND) ? tag.getCompound(ROOT_KEY) : new CompoundTag();
+        root.putInt(DURABILITY_DAMAGE, value);
+        tag.put(ROOT_KEY, root);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable Float getOverrideBlockingPower(ItemStack gunItem) {
+        CompoundTag root = getGunRootTag(gunItem);
+        if (root == null || !root.contains(OVERRIDE_BLOCKING_POWER, Tag.TAG_FLOAT)) {
+            return null;
+        }
+        return root.getFloat(OVERRIDE_BLOCKING_POWER);
     }
 }
